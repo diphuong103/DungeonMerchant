@@ -7,40 +7,59 @@ namespace DungeonMerchant.Player
     [DisallowMultipleComponent]
     public sealed class PlayerHealth : MonoBehaviour, IDamageable
     {
-        [SerializeField, Min(1)] private int maxHealth = 100;
         [SerializeField] private float invulnerabilitySeconds = 0.45f;
         [SerializeField] private UnityEvent<int, int> onHealthChanged;
-        private int currentHealth;
+        private PlayerStats stats;
         private float invulnerableUntil;
         private Rigidbody2D body;
 
-        public int CurrentHealth => currentHealth;
-        public int MaxHealth => maxHealth;
-        public bool IsDead => currentHealth <= 0;
+        public int CurrentHealth => stats != null ? stats.CurrentHealth : 0;
+        public int MaxHealth => stats != null ? stats.MaxHealth : 0;
+        public bool IsDead => CurrentHealth <= 0;
+        public event System.Action Died;
+        public event System.Action<int, int> HealthChanged;
 
         private void Awake()
         {
-            currentHealth = maxHealth;
+            stats = GetComponent<PlayerStats>();
+            if (stats == null) stats = gameObject.AddComponent<PlayerStats>();
+            stats.Initialize();
+            stats.HealthChanged += OnStatsHealthChanged;
             body = GetComponent<Rigidbody2D>();
-            onHealthChanged?.Invoke(currentHealth, maxHealth);
+            if (GetComponent<PlayerConsumableUse>() == null) gameObject.AddComponent<PlayerConsumableUse>();
+            if (GetComponent<PlayerQuestLog>() == null) gameObject.AddComponent<PlayerQuestLog>();
+            if (GetComponent<PlayerSaveAgent>() == null) gameObject.AddComponent<PlayerSaveAgent>();
+            OnStatsHealthChanged(CurrentHealth, MaxHealth);
+        }
+
+        private void OnDestroy()
+        {
+            if (stats != null) stats.HealthChanged -= OnStatsHealthChanged;
+        }
+
+        private void OnStatsHealthChanged(int current, int maximum)
+        {
+            onHealthChanged?.Invoke(current, maximum);
+            HealthChanged?.Invoke(current, maximum);
         }
 
         public void TakeDamage(int amount, Vector2 hitDirection, float knockback = 0f)
         {
             if (IsDead || Time.time < invulnerableUntil || amount <= 0) return;
-            currentHealth = Mathf.Max(0, currentHealth - amount);
+            stats.ApplyPhysicalDamage(amount);
             invulnerableUntil = Time.time + invulnerabilitySeconds;
             if (body != null && knockback > 0f)
                 body.AddForce(hitDirection.normalized * knockback, ForceMode2D.Impulse);
-            onHealthChanged?.Invoke(currentHealth, maxHealth);
-            if (IsDead) gameObject.SendMessage("OnPlayerDeath", SendMessageOptions.DontRequireReceiver);
+            if (IsDead)
+            {
+                Died?.Invoke();
+                gameObject.SendMessage("OnPlayerDeath", SendMessageOptions.DontRequireReceiver);
+            }
         }
 
-        public void RestoreHealth(int amount)
+        public bool RestoreHealth(int amount)
         {
-            if (amount <= 0 || IsDead) return;
-            currentHealth = Mathf.Min(maxHealth, currentHealth + amount);
-            onHealthChanged?.Invoke(currentHealth, maxHealth);
+            return stats != null && stats.RestoreHealth(amount);
         }
     }
 }

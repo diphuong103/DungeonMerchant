@@ -88,6 +88,7 @@ GameObject:
   - component: {fileID: 7315363400350101584}
   - component: {fileID: 6885442178200854138}
   - component: {fileID: 9209460412172053674}
+  - component: {fileID: 945000001}
   m_Layer: 0
   m_Name: HUD_Player
   m_TagString: Untagged
@@ -178,6 +179,25 @@ MonoBehaviour:
   m_EffectColor: {r: 0.3, g: 0.43, b: 0.58, a: 1}
   m_EffectDistance: {x: 2, y: 2}
   m_UseGraphicAlpha: 1
+--- !u!114 &945000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2517262917748060683}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 063faa05bce847bcbae6dbd2495612e0, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.UI.DungeonHUDController
+  playerHealth: {fileID: 0}
+  healthText: {fileID: 1681835604052497769}
+  objectiveText: {fileID: 0}
+  bossHealthRoot: {fileID: 0}
+  bossHealthText: {fileID: 0}
+  bossHealthFill: {fileID: 0}
+  bossRevealDistance: 12
 --- !u!1 &3141604760026478951
 GameObject:
   m_ObjectHideFlags: 0

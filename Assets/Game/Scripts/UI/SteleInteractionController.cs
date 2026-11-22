@@ -75,6 +75,13 @@ namespace Cainos.PixelArtTopDown_Basic
                 return;
             }
 
+            if (HubMenuHotkeys.IsActive && HubMenuHotkeys.Instance.BlocksSteleInteraction())
+            {
+                if (promptRoot != null && promptRoot.activeSelf)
+                    promptRoot.SetActive(false);
+                return;
+            }
+
             RefreshNearbySteles();
             focusedStele = FindClosestStele();
             bool canPrompt = focusedStele != null && (interactionPanel == null || !interactionPanel.activeSelf);
@@ -181,10 +188,16 @@ namespace Cainos.PixelArtTopDown_Basic
         private void TryInteractAtPointer()
         {
             var gameCamera = Camera.main;
-            if (gameCamera == null)
+            Vector2 pointerPosition = Input.mousePosition;
+            if (gameCamera == null || !gameCamera.pixelRect.Contains(pointerPosition))
                 return;
 
-            var point = gameCamera.ScreenToWorldPoint(Input.mousePosition);
+            Ray pointerRay = gameCamera.ScreenPointToRay(pointerPosition);
+            var interactionPlane = new Plane(Vector3.forward, Vector3.zero);
+            if (!interactionPlane.Raycast(pointerRay, out float distance))
+                return;
+
+            Vector2 point = pointerRay.GetPoint(distance);
             var hits = Physics2D.OverlapPointAll(point);
             foreach (var hit in hits)
             {

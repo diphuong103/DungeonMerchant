@@ -1,0 +1,509 @@
+fileFormatVersion: 2
+guid: c5189f529b612bf41aec73c94c4b7924
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2508076209106177942
+    second: Ruins_0
+  - first:
+      213: -3579199425006380740
+    second: Ruins_1
+  - first:
+      213: -5307945143961219977
+    second: Ruins_2
+  - first:
+      213: -3458860759034849533
+    second: Ruins_3
+  - first:
+      213: 4717808083563764728
+    second: Ruins_4
+  - first:
+      213: -4339790442619048220
+    second: Ruins_5
+  - first:
+      213: -8472588000465553796
+    second: Ruins_6
+  - first:
+      213: 3157580291745446169
+    second: Ruins_7
+  - first:
+      213: -6617014813377031178
+    second: Ruins_8
+  - first:
+      213: 2857380835317201843
+    second: Ruins_9
+  - first:
+      213: 7865076189700516055
+    second: Ruins_10
+  - first:
+      213: 4137195729166373818
+    second: Ruins_11
+  - first:
+      213: -8334252978625359922
+    second: Ruins_12
+  - first:
+      213: -8473231525549883829
+    second: Ruins_13
+  - first:
+      213: 2678343881694453899
+    second: Ruins_14
+  - first:
+      213: 1545802103142636055
+    second: Ruins_15
+  - first:
+      213: -4825282221581132654
+    second: Ruins_16
+  - first:
+      213: -7377901262079613382
+    second: Ruins_17
+  - first:
+      213: 1773906836722545291
+    second: Ruins_18
+  - first:
+      213: 8089723958602713139
+    second: Ruins_19
+  - first:
+      213: -4554599882996967077
+    second: Ruin_Rubble_S_A
+  - first:
+      213: -8553174174825990461
+    second: Ruin_Rubble_S_B
+  - first:
+      213: 3717948863018750085
+    second: Ruin_Rubble_M
+  - first:
+      213: 7222422183447419101
+    second: Ruin_Brick_Pile
+  - first:
+      213: 1303244262950414371
+    second: Ruin_Face_Collapsed
+  - first:
+      213: -5235738906182912618
+    second: Ruin_Cap_Broken_A
+  - first:
+      213: -2745286955534334521
+    second: Ruin_Cap_Broken_B
+  - first:
+      213: -4083337629867632106
+    second: Ruin_Wall_Stub
+  - first:
+      213: -9213041815482881796
+    second: Ruin_Column_Fallen_H
+  - first:
+      213: 8067709188735568809
+    second: Ruin_Column_Fallen_V
+  - first:
+      213: -4240280041110261050
+    second: Ruin_Rubble_L
+  - first:
+      213: 5380716357696184081
+    second: Ruin_Tower_Stub
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Ruin_Rubble_S_A
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b591ee7a98fcac0c0800000000000000
+      internalID: -4554599882996967077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ruin_Rubble_S_B
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 64
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c6b37797650d4980800000000000000
+      internalID: -8553174174825990461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ruin_Rubble_M
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 580dc49dacec89330800000000000000
+      internalID: 3717948863018750085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ruin_Brick_Pile
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 64
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd8d846b5b23b3460800000000000000
+      internalID: 7222422183447419101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ruin_Face_Collapsed
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 64
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 328a9b490cd061210800000000000000
+      internalID: 1303244262950414371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ruin_Cap_Broken_A
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 64
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6957648743be657b0800000000000000
+      internalID: -5235738906182912618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ruin_Cap_Broken_B
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c5ccd02f08c6e9d0800000000000000
+      internalID: -2745286955534334521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ruin_Wall_Stub
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 32
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61a11c16f021557c0800000000000000
+      internalID: -4083337629867632106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ruin_Column_Fallen_H
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 32
+        width: 64
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf8a2571843b42080800000000000000
+      internalID: -9213041815482881796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ruin_Column_Fallen_V
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 32
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ab0db933c246ff60800000000000000
+      internalID: 8067709188735568809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ruin_Rubble_L
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c2b171c4cf7725c0800000000000000
+      internalID: -4240280041110261050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ruin_Tower_Stub
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11f5d91e4052caa40800000000000000
+      internalID: 5380716357696184081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Ruin_Brick_Pile: 7222422183447419101
+      Ruin_Cap_Broken_A: -5235738906182912618
+      Ruin_Cap_Broken_B: -2745286955534334521
+      Ruin_Column_Fallen_H: -9213041815482881796
+      Ruin_Column_Fallen_V: 8067709188735568809
+      Ruin_Face_Collapsed: 1303244262950414371
+      Ruin_Rubble_L: -4240280041110261050
+      Ruin_Rubble_M: 3717948863018750085
+      Ruin_Rubble_S_A: -4554599882996967077
+      Ruin_Rubble_S_B: -8553174174825990461
+      Ruin_Tower_Stub: 5380716357696184081
+      Ruin_Wall_Stub: -4083337629867632106
+      Ruins_0: 2508076209106177942
+      Ruins_1: -3579199425006380740
+      Ruins_10: 7865076189700516055
+      Ruins_11: 4137195729166373818
+      Ruins_12: -8334252978625359922
+      Ruins_13: -8473231525549883829
+      Ruins_14: 2678343881694453899
+      Ruins_15: 1545802103142636055
+      Ruins_16: -4825282221581132654
+      Ruins_17: -7377901262079613382
+      Ruins_18: 1773906836722545291
+      Ruins_19: 8089723958602713139
+      Ruins_2: -5307945143961219977
+      Ruins_3: -3458860759034849533
+      Ruins_4: 4717808083563764728
+      Ruins_5: -4339790442619048220
+      Ruins_6: -8472588000465553796
+      Ruins_7: 3157580291745446169
+      Ruins_8: -6617014813377031178
+      Ruins_9: 2857380835317201843
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

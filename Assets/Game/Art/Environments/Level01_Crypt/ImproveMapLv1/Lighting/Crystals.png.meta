@@ -1,0 +1,567 @@
+fileFormatVersion: 2
+guid: 5ed40a301c244974cb9f0ba5f0daeb49
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4775630859605534401
+    second: Crystals_0
+  - first:
+      213: 7308664677214642820
+    second: Crystals_1
+  - first:
+      213: -8237667901665138252
+    second: Crystals_2
+  - first:
+      213: -2467140366469486843
+    second: Crystals_3
+  - first:
+      213: -8602326965400858886
+    second: Crystals_4
+  - first:
+      213: -3283395716511959148
+    second: Crystals_5
+  - first:
+      213: -5767893256424630917
+    second: Crystals_6
+  - first:
+      213: 8659395192287804456
+    second: Crystals_7
+  - first:
+      213: -8747334222587537330
+    second: Crystals_8
+  - first:
+      213: -2321988763090295741
+    second: Crystals_9
+  - first:
+      213: 8446484670797891575
+    second: Crystals_10
+  - first:
+      213: 4736382922188801479
+    second: Crystals_11
+  - first:
+      213: 7160417608231448423
+    second: Crystals_12
+  - first:
+      213: 5166005433260654894
+    second: Crystals_13
+  - first:
+      213: 7954692425196772049
+    second: Crystals_14
+  - first:
+      213: -1591340321760170763
+    second: Crystal_Blue_Small
+  - first:
+      213: 6718045935065308137
+    second: Crystal_Blue_Medium
+  - first:
+      213: -1353276585152175074
+    second: Crystal_Blue_Large
+  - first:
+      213: 6563511814767438706
+    second: Crystal_Blue_Shards
+  - first:
+      213: 2311010082701418110
+    second: Crystal_Blue_Geode
+  - first:
+      213: -8617031276189095565
+    second: Crystal_Purple_Small
+  - first:
+      213: -8948665395533367641
+    second: Crystal_Purple_Medium
+  - first:
+      213: 2049824234614213369
+    second: Crystal_Purple_Large
+  - first:
+      213: 1459112153681792070
+    second: Crystal_Purple_Shards
+  - first:
+      213: -8168189222123943129
+    second: Crystal_Purple_Geode
+  - first:
+      213: 2748553675445961854
+    second: Crystal_Cyan_Small
+  - first:
+      213: 7841160148517331235
+    second: Crystal_Cyan_Medium
+  - first:
+      213: 5143315996447921314
+    second: Crystal_Cyan_Large
+  - first:
+      213: 4336428775382731676
+    second: Crystal_Cyan_Shards
+  - first:
+      213: 6123943830611875728
+    second: Crystal_Cyan_Geode
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Crystal_Blue_Small
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fcaabc986c6ae9e0800000000000000
+      internalID: -1591340321760170763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crystal_Blue_Medium
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 160
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9eb13582f2b4b3d50800000000000000
+      internalID: 6718045935065308137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crystal_Blue_Large
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 32
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e14a623ad12383de0800000000000000
+      internalID: -1353276585152175074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crystal_Blue_Shards
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 160
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27bea467837461b50800000000000000
+      internalID: 6563511814767438706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crystal_Blue_Geode
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 160
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7e93cb0d6b521020800000000000000
+      internalID: 2311010082701418110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crystal_Purple_Small
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 379615495b72a6880800000000000000
+      internalID: -8617031276189095565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crystal_Purple_Medium
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 96
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a6376d1c34ffc380800000000000000
+      internalID: -8948665395533367641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crystal_Purple_Large
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 32
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9faca2ce740727c10800000000000000
+      internalID: 2049824234614213369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crystal_Purple_Shards
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64c88a7e5cecf3410800000000000000
+      internalID: 1459112153681792070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crystal_Purple_Geode
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 96
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72bc02ded23c4ae80800000000000000
+      internalID: -8168189222123943129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crystal_Cyan_Small
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 32
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e740d0f5103d42620800000000000000
+      internalID: 2748553675445961854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crystal_Cyan_Medium
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 32
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 321235f5c9561dc60800000000000000
+      internalID: 7841160148517331235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crystal_Cyan_Large
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 32
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a4dcd7f5aab06740800000000000000
+      internalID: 5143315996447921314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crystal_Cyan_Shards
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 32
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9b487eeef61e2c30800000000000000
+      internalID: 4336428775382731676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crystal_Cyan_Geode
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 32
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 097d018c77e9cf450800000000000000
+      internalID: 6123943830611875728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Crystal_Blue_Geode: 2311010082701418110
+      Crystal_Blue_Large: -1353276585152175074
+      Crystal_Blue_Medium: 6718045935065308137
+      Crystal_Blue_Shards: 6563511814767438706
+      Crystal_Blue_Small: -1591340321760170763
+      Crystal_Cyan_Geode: 6123943830611875728
+      Crystal_Cyan_Large: 5143315996447921314
+      Crystal_Cyan_Medium: 7841160148517331235
+      Crystal_Cyan_Shards: 4336428775382731676
+      Crystal_Cyan_Small: 2748553675445961854
+      Crystal_Purple_Geode: -8168189222123943129
+      Crystal_Purple_Large: 2049824234614213369
+      Crystal_Purple_Medium: -8948665395533367641
+      Crystal_Purple_Shards: 1459112153681792070
+      Crystal_Purple_Small: -8617031276189095565
+      Crystals_0: 4775630859605534401
+      Crystals_1: 7308664677214642820
+      Crystals_10: 8446484670797891575
+      Crystals_11: 4736382922188801479
+      Crystals_12: 7160417608231448423
+      Crystals_13: 5166005433260654894
+      Crystals_14: 7954692425196772049
+      Crystals_2: -8237667901665138252
+      Crystals_3: -2467140366469486843
+      Crystals_4: -8602326965400858886
+      Crystals_5: -3283395716511959148
+      Crystals_6: -5767893256424630917
+      Crystals_7: 8659395192287804456
+      Crystals_8: -8747334222587537330
+      Crystals_9: -2321988763090295741
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

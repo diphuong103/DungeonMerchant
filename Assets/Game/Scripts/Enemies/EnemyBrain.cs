@@ -11,6 +11,7 @@ namespace DungeonMerchant.Enemies
     {
         [Header("Identity and balance")]
         [SerializeField] private string enemyId = "skeleton_warrior";
+        [SerializeField, Min(0)] private int experienceReward;
         [SerializeField, Min(1)] private int maxHealth = 40;
         [SerializeField, Min(0)] private int damage = 8;
         [SerializeField, Min(0.1f)] private float moveSpeed = 2f;
@@ -48,6 +49,7 @@ namespace DungeonMerchant.Enemies
         public string EnemyId => enemyId;
         public int CurrentHealth => currentHealth;
         public int MaxHealth => maxHealth;
+        public bool IsBoss => enemyId == "boss_death_lord";
 
         private void Awake()
         {
@@ -92,7 +94,7 @@ namespace DungeonMerchant.Enemies
                 float distance = Vector2.Distance(transform.position, player.position);
                 bool visible = distance <= detectionRadius && HasLineOfSight(player.position);
                 if (visible) lostSightTimer = 0.6f; else lostSightTimer -= Time.deltaTime;
-                if (visible && enemyId == "boss_death_lord" && Time.time >= specialReadyAt)
+                if (visible && isBoss && Time.time >= specialReadyAt)
                 {
                     BeginSpecial();
                     return;
@@ -251,16 +253,23 @@ namespace DungeonMerchant.Enemies
         }
         private void Die()
         {
+            if (experienceReward > 0 && player != null)
+            {
+                PlayerStats stats = player.GetComponent<PlayerStats>();
+                if (stats != null) stats.AddExperience(experienceReward);
+            }
             if (deathEffectPrefab != null) Instantiate(deathEffectPrefab, transform.position, Quaternion.identity);
             SetState(EnemyMotionState.Dead);
             body.linearVelocity = Vector2.zero; body.simulated = false;
             if (hitCollider != null) hitCollider.enabled = false;
             if (lootPrefab != null) Instantiate(lootPrefab, transform.position, Quaternion.identity);
-            if (enemyId == "boss_death_lord")
+            if (isBoss)
                 DungeonOverlayUI.NotifyBossDefeated(lootPrefab != null ? lootPrefab.name : null);
             CancelInvoke(nameof(ReturnToPool));
             Invoke(nameof(ReturnToPool), Mathf.Max(0.45f, (animationView.FrameCount / 8f) + 0.15f));
         }
+
+        private bool isBoss => IsBoss;
         private void ReturnToPool()
         {
             if (ownerPool != null) ownerPool.Return(this);

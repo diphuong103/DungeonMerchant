@@ -5,31 +5,108 @@ using UnityEngine.InputSystem;
 
 namespace Cainos.PixelArtTopDown_Basic
 {
+    [DefaultExecutionOrder(-100)]
     public sealed class HubMenuHotkeys : MonoBehaviour
     {
+        public static HubMenuHotkeys Instance { get; private set; }
+        public static bool IsActive => Instance != null && Instance.isActiveAndEnabled;
+        public static bool WorldInputBlocked => IsActive &&
+            (HasServiceOverlayOpen() || Instance.HasOpenHubPanel(true));
+
         [SerializeField] private GameObject inventoryPanel;
         [SerializeField] private GameObject settingsPanel;
         [SerializeField] private GameObject characterPanel;
         [SerializeField] private GameObject steleInteractionPanel;
 
+        private void Awake()
+        {
+            Instance = this;
+            if (GetComponent<HubPlayerStatsUI>() == null)
+                gameObject.AddComponent<HubPlayerStatsUI>();
+            if (characterPanel != null && characterPanel.GetComponent<CharacterEquipmentPanelUI>() == null)
+                characterPanel.AddComponent<CharacterEquipmentPanelUI>();
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
+        }
+
         private void Update()
         {
+            if (KeyPressed(KeyCode.Escape))
+            {
+                HandleEscape();
+                return;
+            }
+
+            if (HasServiceOverlayOpen()) return;
+
             if (KeyPressed(KeyCode.B))
                 ToggleInventory();
 
-            if (KeyPressed(KeyCode.Escape))
-            {
-                if (steleInteractionPanel != null && steleInteractionPanel.activeSelf)
-                {
-                    steleInteractionPanel.SetActive(false);
-                    return;
-                }
-
-                ToggleSettings();
-            }
-
             if (KeyPressed(KeyCode.Tab))
                 ToggleCharacter();
+        }
+
+        private void HandleEscape()
+        {
+            if (WorldMapScreen.Instance != null && WorldMapScreen.Instance.IsOpen)
+            {
+                WorldMapScreen.Instance.Close();
+                return;
+            }
+            if (SteleServicePopupUI.Instance != null && SteleServicePopupUI.Instance.IsOpen)
+            {
+                SteleServicePopupUI.Instance.Close();
+                return;
+            }
+            if (BlacksmithPopupUI.Instance != null && BlacksmithPopupUI.Instance.IsOpen)
+            {
+                BlacksmithPopupUI.Instance.Close();
+                return;
+            }
+
+            // Hub panels are direct children of the canvas. Close the topmost
+            // open panel first and consume this key press.
+            for (int i = transform.childCount - 1; i >= 0; i--)
+            {
+                Transform child = transform.GetChild(i);
+                if (child.gameObject != settingsPanel && child.name.StartsWith("Panel - ") &&
+                    child.gameObject.activeInHierarchy)
+                {
+                    child.gameObject.SetActive(false);
+                    return;
+                }
+            }
+
+            if (settingsPanel != null)
+                settingsPanel.SetActive(!settingsPanel.activeSelf);
+        }
+
+        public bool BlocksSteleInteraction()
+        {
+            return HasServiceOverlayOpen() || HasOpenHubPanel(false);
+        }
+
+        private bool HasOpenHubPanel(bool includeSteleInteraction)
+        {
+            for (int i = 0; i < transform.childCount; i++)
+            {
+                Transform child = transform.GetChild(i);
+                if ((includeSteleInteraction || child.gameObject != steleInteractionPanel) &&
+                    child.name.StartsWith("Panel - ") &&
+                    child.gameObject.activeInHierarchy)
+                    return true;
+            }
+            return false;
+        }
+
+        private static bool HasServiceOverlayOpen()
+        {
+            return (WorldMapScreen.Instance != null && WorldMapScreen.Instance.IsOpen) ||
+                (SteleServicePopupUI.Instance != null && SteleServicePopupUI.Instance.IsOpen) ||
+                (BlacksmithPopupUI.Instance != null && BlacksmithPopupUI.Instance.IsOpen);
         }
 
         public void ToggleInventory()

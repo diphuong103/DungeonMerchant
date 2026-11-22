@@ -72,16 +72,18 @@ namespace Cainos.PixelArtTopDown_Basic
         }
 
         /// <summary>Wire this to the exit/return button in a dungeon scene.</summary>
-        public static void ReturnToVillage()
+        public static bool ReturnToVillage()
         {
             string sceneName = PlayerPrefs.GetString(ReturnSceneKey, string.Empty);
             if (!string.IsNullOrWhiteSpace(sceneName) && Application.CanStreamedLevelBeLoaded(sceneName))
             {
+                if (!PlayerSaveAgent.SaveBeforeTransition()) return false;
                 SceneManager.LoadScene(sceneName);
-                return;
+                return true;
             }
 
             Debug.LogError("Không thể quay lại làng: scene xuất phát chưa được lưu hoặc chưa có trong Build Settings.");
+            return false;
         }
 
         /// <summary>Use from a profile reset flow if map progression should be wiped.</summary>

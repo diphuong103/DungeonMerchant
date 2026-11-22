@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using DungeonMerchant.Player;
 
 namespace Cainos.PixelArtTopDown_Basic
 {
@@ -66,7 +67,7 @@ namespace Cainos.PixelArtTopDown_Basic
             if (!IsOpen)
                 return;
 
-            if (Input.GetKeyDown(KeyCode.Escape))
+            if (!HubMenuHotkeys.IsActive && Input.GetKeyDown(KeyCode.Escape))
             {
                 Close();
                 return;
@@ -234,14 +235,17 @@ namespace Cainos.PixelArtTopDown_Basic
                 detailTitle.text = node.NodeName;
             if (detailDescription != null)
                 detailDescription.text = node.Description;
+            PlayerStats stats = FindFirstObjectByType<PlayerStats>();
+            bool meetsLevel = stats != null && stats.Level >= node.RequiredLevel;
             if (lockedMessage != null)
             {
-                lockedMessage.text = "KHU VỰC NÀY ĐANG BỊ PHONG ẤN\nHãy hoàn thành hầm ngục trước đó.";
-                lockedMessage.color = node.IsUnlocked ? PaleGold : new Color(0.91f, 0.46f, 0.43f, 1f);
-                lockedMessage.gameObject.SetActive(!node.IsUnlocked);
+                lockedMessage.text = !node.IsUnlocked ? "KHU VỰC NÀY ĐANG BỊ PHONG ẤN\nHãy hoàn thành hầm ngục trước đó."
+                    : "YÊU CẦU CẤP " + node.RequiredLevel;
+                lockedMessage.color = new Color(0.91f, 0.46f, 0.43f, 1f);
+                lockedMessage.gameObject.SetActive(!node.IsUnlocked || !meetsLevel);
             }
             if (fightButton != null)
-                fightButton.interactable = node.IsUnlocked;
+                fightButton.interactable = node.IsUnlocked && meetsLevel;
 
             detailPopup.SetActive(true);
             detailPopup.transform.SetAsLastSibling();
@@ -251,9 +255,17 @@ namespace Cainos.PixelArtTopDown_Basic
         {
             if (selectedNode == null || !selectedNode.IsUnlocked)
                 return;
+            PlayerStats stats = FindFirstObjectByType<PlayerStats>();
+            if (stats == null || stats.Level < selectedNode.RequiredLevel)
+                return;
 
             if (!string.IsNullOrWhiteSpace(selectedNode.TargetSceneName) && Application.CanStreamedLevelBeLoaded(selectedNode.TargetSceneName))
             {
+                if (!PlayerSaveAgent.SaveBeforeTransition())
+                {
+                    if (statusText != null) statusText.text = "Không thể lưu nhân vật. Kiểm tra Console trước khi vào hầm ngục.";
+                    return;
+                }
                 WorldMapProgress.SetReturnScene(SceneManager.GetActiveScene().name);
                 WorldMapProgress.SetCurrentDungeonId(selectedNode.NodeID);
                 SceneManager.LoadScene(selectedNode.TargetSceneName);

@@ -2861,6 +2861,7 @@ GameObject:
   - component: {fileID: 54120848}
   - component: {fileID: 54120849}
   - component: {fileID: 54120850}
+  - component: {fileID: 54120851}
   m_Layer: 0
   m_Name: UI - Rough Frame
   m_TagString: Untagged
@@ -3160,6 +3161,21 @@ MonoBehaviour:
   frame: {fileID: 757079895}
   body: {fileID: 1311736783}
   title: {fileID: 73393582}
+--- !u!114 &54120851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 54120843}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 266a695e2dbfc9a418a43a625c4bbf3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ConsumableQuickBarUI
+  inventory: {fileID: 0}
+  consumableUse: {fileID: 0}
+  slotCount: 3
 --- !u!1 &54244233
 GameObject:
   m_ObjectHideFlags: 0
@@ -4072,6 +4088,8 @@ GameObject:
   - component: {fileID: 71996100}
   - component: {fileID: 71996102}
   - component: {fileID: 71996101}
+  - component: {fileID: 71996103}
+  - component: {fileID: 71996104}
   m_Layer: 0
   m_Name: Panel - Inventory
   m_TagString: Untagged
@@ -4137,6 +4155,38 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 71996099}
   m_CullTransparentMesh: 1
+--- !u!114 &71996103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 71996099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98e9268f630588f46b18ce676e469090, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InventoryPanelUI
+  inventory: {fileID: 0}
+  equipment: {fileID: 0}
+  consumableUse: {fileID: 0}
+  slotCount: 20
+  iconPadding: 8
+--- !u!114 &71996104
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 71996099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4cf57592018953f4483620b6b2bef3e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentPanelUI
+  equipment: {fileID: 0}
+  slotSize: 72
+  spacing: 10
 --- !u!1 &73393580
 GameObject:
   m_ObjectHideFlags: 0
@@ -19131,7 +19181,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 7
+  orthographic size: 8
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -50552,6 +50602,12 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1075170745}
   m_CullTransparentMesh: 1
+--- !u!1 &1076753970 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2942502198075962418, guid: 0667bb10e253d614a9c21d62816e5f25,
+    type: 3}
+  m_PrefabInstance: {fileID: 2079007061}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1078571100
 GameObject:
   m_ObjectHideFlags: 0
@@ -107437,7 +107493,19 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2942502198075962418, guid: 0667bb10e253d614a9c21d62816e5f25,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2079007063}
+    - targetCorrespondingSourceObject: {fileID: 2942502198075962418, guid: 0667bb10e253d614a9c21d62816e5f25,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2079007071}
+    - targetCorrespondingSourceObject: {fileID: 2942502198075962418, guid: 0667bb10e253d614a9c21d62816e5f25,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2079007070}
   m_SourcePrefab: {fileID: 100100000, guid: 0667bb10e253d614a9c21d62816e5f25, type: 3}
 --- !u!4 &2079007062 stripped
 Transform:
@@ -107445,6 +107513,61 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 2079007061}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2079007063
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1076753970}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce009c930df64e14593c1b8b235da0e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
+  database: {fileID: 11400000, guid: 7a8d63e2fc74ee8449db65dd658d1ffe, type: 2}
+  capacity: 20
+  stacks: []
+  startingItemIds:
+  - I111
+  - I127
+  - I130
+--- !u!114 &2079007070
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1076753970}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1fe6a4272793859459f83fcfe52d480a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerConsumableUse
+  inventory: {fileID: 0}
+  health: {fileID: 0}
+  equipment: {fileID: 0}
+  currentMana: 0
+  baseMaxMana: 100
+--- !u!114 &2079007071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1076753970}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e36e7aa625a41ee468a5a5079bea7955, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerEquipment
+  inventory: {fileID: 0}
+  equippedItems:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!1 &2079070480
 GameObject:
   m_ObjectHideFlags: 0

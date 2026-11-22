@@ -1,0 +1,215 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+[Serializable]
+public class InventoryStack
+{
+    [SerializeField] private ItemData item;
+    [Min(1)]
+    [SerializeField] private int quantity = 1;
+
+    public ItemData Item => item;
+    public int Quantity => quantity;
+
+    public InventoryStack(ItemData item, int quantity)
+    {
+        this.item = item;
+        this.quantity = quantity;
+    }
+
+    public int Add(int amount)
+    {
+        if (item == null || amount <= 0)
+        {
+            return amount;
+        }
+
+        int space = Mathf.Max(0, item.MaxStack - quantity);
+        int added = Mathf.Min(space, amount);
+        quantity += added;
+        return amount - added;
+    }
+
+    public bool Remove(int amount)
+    {
+        if (amount <= 0 || amount > quantity)
+        {
+            return false;
+        }
+
+        quantity -= amount;
+        return true;
+    }
+}
+
+public sealed class PlayerInventory : MonoBehaviour
+{
+    [SerializeField] private ItemDatabase database;
+    [Min(1)]
+    [SerializeField] private int capacity = 20;
+    [SerializeField] private List<InventoryStack> stacks = new List<InventoryStack>();
+    [SerializeField] private string[] startingItemIds = { "I111", "I127", "I130" };
+    private bool initialized;
+
+    public event Action Changed;
+    public ItemDatabase Database => database;
+    public int Capacity => capacity;
+    public IReadOnlyList<InventoryStack> Stacks => stacks;
+
+    private void Awake() => Initialize();
+
+    public void Initialize()
+    {
+        if (initialized) return;
+        initialized = true;
+        if (database == null)
+        {
+            PlayerSaveSettings settings = Resources.Load<PlayerSaveSettings>("PlayerSaveSettings");
+            if (settings != null) database = settings.ItemDatabase;
+        }
+        if (stacks.Count == 0)
+        {
+            SeedStartingItems();
+        }
+    }
+
+    public void RestoreStacks(List<InventoryStack> savedStacks)
+    {
+        stacks = new List<InventoryStack>(savedStacks);
+        Changed?.Invoke();
+    }
+
+    public InventoryStack GetSlot(int index)
+    {
+        return index >= 0 && index < stacks.Count ? stacks[index] : null;
+    }
+
+    public bool AddItem(string itemId, int amount = 1)
+    {
+        if (database == null || amount <= 0 || !database.TryGet(itemId, out ItemData item))
+        {
+            return false;
+        }
+
+        return AddItem(item, amount);
+    }
+
+    public bool AddItem(ItemData item, int amount = 1)
+    {
+        if (item == null || item.MaxStack < 1 || amount <= 0)
+        {
+            return false;
+        }
+
+        long available = (long)Mathf.Max(0, capacity - stacks.Count) * item.MaxStack;
+        foreach (InventoryStack stack in stacks)
+            if (stack.Item == item)
+                available += Mathf.Max(0, item.MaxStack - stack.Quantity);
+        if (available < amount) return false;
+
+        int remaining = amount;
+        foreach (InventoryStack stack in stacks)
+        {
+            if (stack.Item == item)
+            {
+                remaining = stack.Add(remaining);
+                if (remaining == 0)
+                {
+                    Changed?.Invoke();
+                    return true;
+                }
+            }
+        }
+
+        while (remaining > 0 && stacks.Count < capacity)
+        {
+            int stackAmount = Mathf.Min(item.MaxStack, remaining);
+            stacks.Add(new InventoryStack(item, stackAmount));
+            remaining -= stackAmount;
+        }
+
+        bool success = remaining == 0;
+        if (success)
+        {
+            Changed?.Invoke();
+        }
+        return success;
+    }
+
+    public bool RemoveItem(string itemId, int amount = 1)
+    {
+        if (database == null || amount <= 0 || !database.TryGet(itemId, out ItemData item))
+        {
+            return false;
+        }
+
+        return RemoveItem(item, amount);
+    }
+
+    public bool RemoveItem(ItemData item, int amount = 1)
+    {
+        if (item == null || amount <= 0)
+        {
+            return false;
+        }
+
+        int available = 0;
+        foreach (InventoryStack stack in stacks)
+            if (stack.Item == item) available += stack.Quantity;
+        if (available < amount) return false;
+
+        int remaining = amount;
+        for (int i = stacks.Count - 1; i >= 0 && remaining > 0; i--)
+        {
+            InventoryStack stack = stacks[i];
+            if (stack.Item != item) continue;
+            int removed = Mathf.Min(remaining, stack.Quantity);
+            stack.Remove(removed);
+            remaining -= removed;
+
+            if (stack.Quantity == 0)
+            {
+                stacks.RemoveAt(i);
+            }
+
+        }
+        Changed?.Invoke();
+        return true;
+    }
+
+    public int CountOf(string itemId)
+    {
+        if (database == null || !database.TryGet(itemId, out ItemData item))
+        {
+            return 0;
+        }
+
+        int total = 0;
+        foreach (InventoryStack stack in stacks)
+        {
+            if (stack.Item == item)
+            {
+                total += stack.Quantity;
+            }
+        }
+        return total;
+    }
+
+    private void SeedStartingItems()
+    {
+        foreach (string itemId in startingItemIds)
+        {
+            AddItem(itemId, 1);
+        }
+    }
+
+    private void OnValidate()
+    {
+        capacity = Mathf.Max(1, capacity);
+        if (stacks.Count > capacity)
+        {
+            stacks.RemoveRange(capacity, stacks.Count - capacity);
+        }
+    }
+}

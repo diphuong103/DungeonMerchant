@@ -1,0 +1,1091 @@
+{
+ "grid": [
+  54,
+  30
+ ],
+ "tile": 32,
+ "floorRects": [
+  [
+   2,
+   5,
+   10,
+   8
+  ],
+  [
+   5,
+   4,
+   8,
+   4
+  ],
+  [
+   4,
+   9,
+   9,
+   10
+  ],
+  [
+   4,
+   11,
+   8,
+   14
+  ],
+  [
+   4,
+   12,
+   17,
+   14
+  ],
+  [
+   3,
+   15,
+   9,
+   18
+  ],
+  [
+   4,
+   19,
+   12,
+   21
+  ],
+  [
+   15,
+   8,
+   19,
+   14
+  ],
+  [
+   15,
+   7,
+   24,
+   8
+  ],
+  [
+   18,
+   15,
+   21,
+   18
+  ],
+  [
+   21,
+   16,
+   33,
+   19
+  ],
+  [
+   13,
+   19,
+   30,
+   25
+  ],
+  [
+   18,
+   26,
+   24,
+   27
+  ],
+  [
+   30,
+   12,
+   33,
+   12
+  ],
+  [
+   31,
+   13,
+   32,
+   15
+  ],
+  [
+   26,
+   6,
+   38,
+   11
+  ],
+  [
+   26,
+   4,
+   28,
+   5
+  ],
+  [
+   36,
+   4,
+   38,
+   5
+  ],
+  [
+   29,
+   4,
+   35,
+   5
+  ],
+  [
+   30,
+   2,
+   34,
+   3
+  ],
+  [
+   39,
+   9,
+   42,
+   11
+  ],
+  [
+   43,
+   8,
+   51,
+   16
+  ],
+  [
+   44,
+   5,
+   51,
+   7
+  ],
+  [
+   46,
+   17,
+   48,
+   20
+  ],
+  [
+   34,
+   17,
+   38,
+   19
+  ]
+ ],
+ "placements": [
+  {
+   "kind": "ground",
+   "sprite": "Floor_Ancient_3",
+   "col": 19,
+   "row": 19
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Ancient_3",
+   "col": 19,
+   "row": 20
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Ancient_3",
+   "col": 19,
+   "row": 21
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Ancient_3",
+   "col": 19,
+   "row": 22
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Ancient_3",
+   "col": 20,
+   "row": 19
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Dark_A",
+   "col": 20,
+   "row": 20
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Dark_A",
+   "col": 20,
+   "row": 21
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Ancient_3",
+   "col": 20,
+   "row": 22
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Ancient_3",
+   "col": 21,
+   "row": 19
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Dark_A",
+   "col": 21,
+   "row": 20
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Dark_B",
+   "col": 21,
+   "row": 21
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Ancient_3",
+   "col": 21,
+   "row": 22
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Ancient_3",
+   "col": 22,
+   "row": 19
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Dark_B",
+   "col": 22,
+   "row": 20
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Dark_B",
+   "col": 22,
+   "row": 21
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Ancient_3",
+   "col": 22,
+   "row": 22
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Ancient_3",
+   "col": 23,
+   "row": 19
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Dark_B",
+   "col": 23,
+   "row": 20
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Dark_A",
+   "col": 23,
+   "row": 21
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Ancient_3",
+   "col": 23,
+   "row": 22
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Ancient_3",
+   "col": 24,
+   "row": 19
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Ancient_3",
+   "col": 24,
+   "row": 20
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Ancient_3",
+   "col": 24,
+   "row": 21
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Ancient_3",
+   "col": 24,
+   "row": 22
+  },
+  {
+   "kind": "ground",
+   "sprite": "Circle_Dim_64",
+   "col": 21,
+   "row": 20
+  },
+  {
+   "kind": "ground",
+   "sprite": "Compass_Seal",
+   "col": 31,
+   "row": 7
+  },
+  {
+   "kind": "ground",
+   "sprite": "Ritual_Octagon_Blue",
+   "col": 46,
+   "row": 11
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Carpet_End_Top",
+   "col": 47,
+   "row": 14
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Carpet_V",
+   "col": 47,
+   "row": 15
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Carpet_End_Bottom",
+   "col": 47,
+   "row": 16
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Ritual_Purple_Star",
+   "col": 44,
+   "row": 8
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Ritual_Purple_Star",
+   "col": 51,
+   "row": 8
+  },
+  {
+   "kind": "ground",
+   "sprite": "Stairs_Grand_Up",
+   "col": 5,
+   "row": 4
+  },
+  {
+   "kind": "ground",
+   "sprite": "Stairs_Grand_Down",
+   "col": 5,
+   "row": 9
+  },
+  {
+   "kind": "ground",
+   "sprite": "Stairs_N_Down_L",
+   "col": 30,
+   "row": 12
+  },
+  {
+   "kind": "ground",
+   "sprite": "Stairs_N_Down_M",
+   "col": 31,
+   "row": 12
+  },
+  {
+   "kind": "ground",
+   "sprite": "Stairs_N_Down_M",
+   "col": 32,
+   "row": 12
+  },
+  {
+   "kind": "ground",
+   "sprite": "Stairs_N_Down_R",
+   "col": 33,
+   "row": 12
+  },
+  {
+   "kind": "ground",
+   "sprite": "Stairs_N_Up_L",
+   "col": 46,
+   "row": 20
+  },
+  {
+   "kind": "ground",
+   "sprite": "Stairs_N_Up_M",
+   "col": 47,
+   "row": 20
+  },
+  {
+   "kind": "ground",
+   "sprite": "Stairs_N_Up_R",
+   "col": 48,
+   "row": 20
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Threshold_H",
+   "col": 31,
+   "row": 14
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Threshold_H",
+   "col": 32,
+   "row": 14
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Stone_A",
+   "col": 18,
+   "row": 14
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Stone_A",
+   "col": 19,
+   "row": 14
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Stone_A",
+   "col": 31,
+   "row": 15
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Stone_A",
+   "col": 32,
+   "row": 15
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Stone_A",
+   "col": 40,
+   "row": 9
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Stone_A",
+   "col": 41,
+   "row": 9
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Stone_A",
+   "col": 42,
+   "row": 9
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Stone_A",
+   "col": 40,
+   "row": 10
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Stone_A",
+   "col": 41,
+   "row": 10
+  },
+  {
+   "kind": "ground",
+   "sprite": "Floor_Stone_A",
+   "col": 42,
+   "row": 10
+  },
+  {
+   "kind": "wall-piece",
+   "sprite": "Door_N_Sealed",
+   "col": 32,
+   "row": 0
+  },
+  {
+   "kind": "wall-piece",
+   "sprite": "Door_N_Open",
+   "col": 27,
+   "row": 14
+  },
+  {
+   "kind": "wall-piece",
+   "sprite": "Door_N_Iron",
+   "col": 22,
+   "row": 14
+  },
+  {
+   "kind": "wall-piece",
+   "sprite": "Portal_Arch_Blue_0",
+   "col": 6,
+   "row": 2
+  },
+  {
+   "kind": "object",
+   "sprite": "Pedestal_Glow_Blue",
+   "col": 32,
+   "row": 3
+  },
+  {
+   "kind": "object",
+   "sprite": "Brazier_Blue_0",
+   "col": 4,
+   "row": 5
+  },
+  {
+   "kind": "object",
+   "sprite": "Brazier_Blue_2",
+   "col": 9,
+   "row": 5
+  },
+  {
+   "kind": "object",
+   "sprite": "Pillar_Stone",
+   "col": 26,
+   "row": 5
+  },
+  {
+   "kind": "object",
+   "sprite": "Brazier_Orange_0",
+   "col": 27,
+   "row": 5
+  },
+  {
+   "kind": "object",
+   "sprite": "Altar_Ancient",
+   "col": 31,
+   "row": 5
+  },
+  {
+   "kind": "object",
+   "sprite": "Brazier_Orange_2",
+   "col": 37,
+   "row": 5
+  },
+  {
+   "kind": "object",
+   "sprite": "Pillar_Stone",
+   "col": 38,
+   "row": 5
+  },
+  {
+   "kind": "object",
+   "sprite": "Statue_Hooded",
+   "col": 2,
+   "row": 6
+  },
+  {
+   "kind": "object",
+   "sprite": "Pot_A",
+   "col": 10,
+   "row": 6
+  },
+  {
+   "kind": "object",
+   "sprite": "Brazier_Blue_0",
+   "col": 28,
+   "row": 6
+  },
+  {
+   "kind": "object",
+   "sprite": "Statue_Gargoyle",
+   "col": 29,
+   "row": 6
+  },
+  {
+   "kind": "object",
+   "sprite": "Statue_Gargoyle",
+   "col": 34,
+   "row": 6
+  },
+  {
+   "kind": "object",
+   "sprite": "Brazier_Blue_2",
+   "col": 35,
+   "row": 6
+  },
+  {
+   "kind": "object",
+   "sprite": "Candle_0",
+   "col": 3,
+   "row": 7
+  },
+  {
+   "kind": "object",
+   "sprite": "Statue_Knight",
+   "col": 10,
+   "row": 7
+  },
+  {
+   "kind": "object",
+   "sprite": "Candle_1",
+   "col": 17,
+   "row": 7
+  },
+  {
+   "kind": "object",
+   "sprite": "Candle_2",
+   "col": 22,
+   "row": 7
+  },
+  {
+   "kind": "object",
+   "sprite": "Brazier_Purple_0",
+   "col": 44,
+   "row": 7
+  },
+  {
+   "kind": "object",
+   "sprite": "Statue_Gargoyle_Purple",
+   "col": 45,
+   "row": 7
+  },
+  {
+   "kind": "object",
+   "sprite": "Boss_Throne",
+   "col": 46,
+   "row": 7
+  },
+  {
+   "kind": "object",
+   "sprite": "Statue_Gargoyle_Purple",
+   "col": 49,
+   "row": 7
+  },
+  {
+   "kind": "object",
+   "sprite": "Brazier_Purple_2",
+   "col": 51,
+   "row": 7
+  },
+  {
+   "kind": "object",
+   "sprite": "Crate_A",
+   "col": 2,
+   "row": 8
+  },
+  {
+   "kind": "object",
+   "sprite": "Crate_Small",
+   "col": 3,
+   "row": 8
+  },
+  {
+   "kind": "object",
+   "sprite": "Barrel_A",
+   "col": 9,
+   "row": 8
+  },
+  {
+   "kind": "object",
+   "sprite": "Barrel_Open",
+   "col": 10,
+   "row": 8
+  },
+  {
+   "kind": "object",
+   "sprite": "Statue_Knight",
+   "col": 27,
+   "row": 8
+  },
+  {
+   "kind": "object",
+   "sprite": "Statue_Knight",
+   "col": 37,
+   "row": 8
+  },
+  {
+   "kind": "object",
+   "sprite": "Pillar_Dark",
+   "col": 43,
+   "row": 9
+  },
+  {
+   "kind": "object",
+   "sprite": "Pillar_Dark",
+   "col": 51,
+   "row": 9
+  },
+  {
+   "kind": "object",
+   "sprite": "Pillar_Dark",
+   "col": 4,
+   "row": 10
+  },
+  {
+   "kind": "object",
+   "sprite": "Pillar_Dark",
+   "col": 9,
+   "row": 10
+  },
+  {
+   "kind": "object",
+   "sprite": "Candle_3",
+   "col": 30,
+   "row": 10
+  },
+  {
+   "kind": "object",
+   "sprite": "Candle_0",
+   "col": 34,
+   "row": 10
+  },
+  {
+   "kind": "object",
+   "sprite": "Pot_B",
+   "col": 9,
+   "row": 12
+  },
+  {
+   "kind": "object",
+   "sprite": "Pillar_Ruined",
+   "col": 16,
+   "row": 12
+  },
+  {
+   "kind": "object",
+   "sprite": "Pillar_Dark",
+   "col": 44,
+   "row": 13
+  },
+  {
+   "kind": "object",
+   "sprite": "Pillar_Dark",
+   "col": 51,
+   "row": 13
+  },
+  {
+   "kind": "object",
+   "sprite": "Crate_A",
+   "col": 4,
+   "row": 14
+  },
+  {
+   "kind": "object",
+   "sprite": "Barrel_A",
+   "col": 5,
+   "row": 14
+  },
+  {
+   "kind": "object",
+   "sprite": "Brazier_Blue_1",
+   "col": 6,
+   "row": 14
+  },
+  {
+   "kind": "object",
+   "sprite": "Brazier_Purple_3",
+   "col": 51,
+   "row": 14
+  },
+  {
+   "kind": "object",
+   "sprite": "Crystal_Purple_Small",
+   "col": 43,
+   "row": 15
+  },
+  {
+   "kind": "object",
+   "sprite": "Brazier_Purple_1",
+   "col": 44,
+   "row": 15
+  },
+  {
+   "kind": "object",
+   "sprite": "Table_Wood",
+   "col": 3,
+   "row": 16
+  },
+  {
+   "kind": "object",
+   "sprite": "Candelabra_0",
+   "col": 5,
+   "row": 16
+  },
+  {
+   "kind": "object",
+   "sprite": "Crate_Small",
+   "col": 8,
+   "row": 16
+  },
+  {
+   "kind": "object",
+   "sprite": "Barrel_Open",
+   "col": 9,
+   "row": 16
+  },
+  {
+   "kind": "object",
+   "sprite": "Statue_Hooded",
+   "col": 25,
+   "row": 16
+  },
+  {
+   "kind": "object",
+   "sprite": "Crystal_Cyan_Small",
+   "col": 29,
+   "row": 16
+  },
+  {
+   "kind": "object",
+   "sprite": "Pillar_Dark",
+   "col": 45,
+   "row": 16
+  },
+  {
+   "kind": "object",
+   "sprite": "Pillar_Dark",
+   "col": 49,
+   "row": 16
+  },
+  {
+   "kind": "object",
+   "sprite": "Crystal_Purple_Medium",
+   "col": 50,
+   "row": 16
+  },
+  {
+   "kind": "object",
+   "sprite": "Chest_Gold_Closed",
+   "col": 37,
+   "row": 17
+  },
+  {
+   "kind": "object",
+   "sprite": "Barrel_Open",
+   "col": 3,
+   "row": 18
+  },
+  {
+   "kind": "object",
+   "sprite": "Pillar_Dark",
+   "col": 8,
+   "row": 18
+  },
+  {
+   "kind": "object",
+   "sprite": "Skull_Pile",
+   "col": 30,
+   "row": 18
+  },
+  {
+   "kind": "object",
+   "sprite": "Table_Wood",
+   "col": 36,
+   "row": 18
+  },
+  {
+   "kind": "object",
+   "sprite": "Pot_B",
+   "col": 38,
+   "row": 18
+  },
+  {
+   "kind": "object",
+   "sprite": "Mushrooms_Blue",
+   "col": 4,
+   "row": 19
+  },
+  {
+   "kind": "object",
+   "sprite": "Pillar_Stone",
+   "col": 29,
+   "row": 19
+  },
+  {
+   "kind": "object",
+   "sprite": "Crystal_Cyan_Shards",
+   "col": 34,
+   "row": 19
+  },
+  {
+   "kind": "object",
+   "sprite": "Coins_Pile",
+   "col": 35,
+   "row": 19
+  },
+  {
+   "kind": "object",
+   "sprite": "Statue_Knight",
+   "col": 5,
+   "row": 20
+  },
+  {
+   "kind": "object",
+   "sprite": "Crate_Stack",
+   "col": 11,
+   "row": 20
+  },
+  {
+   "kind": "object",
+   "sprite": "Obelisk_Dark",
+   "col": 21,
+   "row": 20
+  },
+  {
+   "kind": "object",
+   "sprite": "Brazier_Blue_3",
+   "col": 8,
+   "row": 21
+  },
+  {
+   "kind": "object",
+   "sprite": "Barrel_A",
+   "col": 12,
+   "row": 21
+  },
+  {
+   "kind": "object",
+   "sprite": "Pillar_Dark",
+   "col": 16,
+   "row": 21
+  },
+  {
+   "kind": "object",
+   "sprite": "Brazier_Blue_1",
+   "col": 21,
+   "row": 21
+  },
+  {
+   "kind": "object",
+   "sprite": "Pillar_Dark",
+   "col": 26,
+   "row": 21
+  },
+  {
+   "kind": "object",
+   "sprite": "Crystal_Blue_Small",
+   "col": 28,
+   "row": 22
+  },
+  {
+   "kind": "object",
+   "sprite": "Crate_A",
+   "col": 29,
+   "row": 23
+  },
+  {
+   "kind": "object",
+   "sprite": "Crate_Small",
+   "col": 30,
+   "row": 23
+  },
+  {
+   "kind": "object",
+   "sprite": "Statue_Knight",
+   "col": 14,
+   "row": 24
+  },
+  {
+   "kind": "object",
+   "sprite": "Pillar_Dark",
+   "col": 17,
+   "row": 24
+  },
+  {
+   "kind": "object",
+   "sprite": "Coffin_Wood_Closed",
+   "col": 21,
+   "row": 24
+  },
+  {
+   "kind": "object",
+   "sprite": "Pillar_Dark",
+   "col": 25,
+   "row": 24
+  },
+  {
+   "kind": "object",
+   "sprite": "Barrel_A",
+   "col": 15,
+   "row": 25
+  },
+  {
+   "kind": "object",
+   "sprite": "Barrel_Open",
+   "col": 16,
+   "row": 25
+  },
+  {
+   "kind": "object",
+   "sprite": "Brazier_Blue_3",
+   "col": 19,
+   "row": 25
+  },
+  {
+   "kind": "object",
+   "sprite": "Crate_Stack",
+   "col": 29,
+   "row": 25
+  },
+  {
+   "kind": "object",
+   "sprite": "Brazier_Blue_0",
+   "col": 20,
+   "row": 26
+  },
+  {
+   "kind": "object",
+   "sprite": "Candle_2",
+   "col": 23,
+   "row": 26
+  },
+  {
+   "kind": "object",
+   "sprite": "Mushrooms_Blue",
+   "col": 18,
+   "row": 27
+  },
+  {
+   "kind": "wall-deco",
+   "sprite": "Torch_Wall_Orange_0",
+   "col": 2,
+   "row": 4
+  },
+  {
+   "kind": "wall-deco",
+   "sprite": "Torch_Wall_Orange_2",
+   "col": 10,
+   "row": 4
+  },
+  {
+   "kind": "wall-deco",
+   "sprite": "Torch_Wall_Blue_1",
+   "col": 29,
+   "row": 3
+  },
+  {
+   "kind": "wall-deco",
+   "sprite": "Torch_Wall_Blue_3",
+   "col": 35,
+   "row": 3
+  },
+  {
+   "kind": "wall-deco",
+   "sprite": "Torch_Wall_Orange_1",
+   "col": 21,
+   "row": 6
+  },
+  {
+   "kind": "wall-deco",
+   "sprite": "Torch_Wall_Orange_3",
+   "col": 24,
+   "row": 6
+  },
+  {
+   "kind": "wall-deco",
+   "sprite": "Wall_Skull",
+   "col": 12,
+   "row": 11
+  },
+  {
+   "kind": "wall-deco",
+   "sprite": "Torch_Wall_Purple_0",
+   "col": 45,
+   "row": 4
+  },
+  {
+   "kind": "wall-deco",
+   "sprite": "Torch_Wall_Purple_2",
+   "col": 50,
+   "row": 4
+  },
+  {
+   "kind": "wall-deco",
+   "sprite": "Torch_Wall_Blue_2",
+   "col": 25,
+   "row": 15
+  },
+  {
+   "kind": "wall-deco",
+   "sprite": "Torch_Wall_Orange_0",
+   "col": 29,
+   "row": 15
+  },
+  {
+   "kind": "wall-deco",
+   "sprite": "Torch_Wall_Orange_2",
+   "col": 14,
+   "row": 18
+  }
+ ]
+}

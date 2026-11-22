@@ -19,9 +19,15 @@ namespace Cainos.PixelArtTopDown_Basic
         int selected;
         int tab;
         bool actionUsed;
+        PlayerInventory playerInventory;
+        PlayerEquipment playerEquipment;
+        DungeonMerchant.Player.PlayerStats playerStats;
+        PlayerQuestLog playerQuests;
+        int tradeFilter;
+        int tradePage;
+        int forgePage;
+        readonly List<ItemData> displayedItems = new List<ItemData>();
         readonly HashSet<int> boundPopupRoots = new HashSet<int>();
-        int combatDemoPoints = 1250;
-        readonly int[] combatLevels = { 15, 15, 15, 15, 15 };
         Service service;
         string serviceTitle;
         static readonly Color Gold = new Color(1f, .76f, .33f);
@@ -36,8 +42,15 @@ namespace Cainos.PixelArtTopDown_Basic
                 if (child.name.StartsWith("Popup Canvas - ")) child.gameObject.SetActive(false);
             if (root != null) root.SetActive(false);
         }
-        void OnDestroy() { if (Instance == this) Instance = null; }
-        void Update() { if (IsOpen && Input.GetKeyDown(KeyCode.Escape)) Close(); }
+        void OnDestroy()
+        {
+            if (playerInventory != null) playerInventory.Changed -= OnInventoryChanged;
+            if (playerEquipment != null) playerEquipment.Changed -= OnInventoryChanged;
+            if (playerStats != null) playerStats.Changed -= OnStatsChanged;
+            if (playerQuests != null) playerQuests.Changed -= OnQuestChanged;
+            if (Instance == this) Instance = null;
+        }
+        void Update() { if (!HubMenuHotkeys.IsActive && IsOpen && Input.GetKeyDown(KeyCode.Escape)) Close(); }
         public void Close() { if (root != null) root.SetActive(false); }
 
         public void OpenFor(string value)
@@ -54,7 +67,11 @@ namespace Cainos.PixelArtTopDown_Basic
             else if (service == Service.Forge) serviceTitle = "LÒ RÈN - NÂNG CẤP VŨ KHÍ";
             else if (service == Service.Trade) serviceTitle = "BIA GIAO THƯƠNG";
             SelectPopupCanvas(service);
-            selected = 0; tab = service == Service.Trade ? 2 : 0; actionUsed = false;
+            selected = -1; tab = service == Service.Trade ? 2 : 0; actionUsed = false;
+            tradeFilter = 0; tradePage = 0; forgePage = 0;
+            BindPlayerInventory();
+            BindPlayerStats();
+            BindPlayerQuests();
             title.text = serviceTitle;
             Rebuild();
             BindCloseForCurrentPopup();
@@ -63,7 +80,63 @@ namespace Cainos.PixelArtTopDown_Basic
             if (service == Service.Trade && body.Find("Trade Layout") != null) BindTradeLayout();
             if (service == Service.Quest && body.Find("Quest Layout") != null) BindQuestLayout();
             if (service == Service.Combat && body.Find("Combat Layout") != null) BindCombatLayout();
+            if (service == Service.Trade) UpdateTradeLayout();
+            if (service == Service.Forge) UpdateForgeLayout();
+            if (service == Service.Combat) UpdateCombatLayout();
+            if (service == Service.Quest) UpdateQuestLayout();
+            root.transform.SetAsLastSibling();
+            Transform closeButton = frame.Find("Close");
+            if (closeButton != null) closeButton.SetAsLastSibling();
             root.SetActive(true);
+            if (service == Service.Combat && playerQuests != null) playerQuests.NotifyEvent("service:Combat");
+        }
+
+        void BindPlayerQuests()
+        {
+            PlayerQuestLog current = FindFirstObjectByType<PlayerQuestLog>();
+            if (current == playerQuests) return;
+            if (playerQuests != null) playerQuests.Changed -= OnQuestChanged;
+            playerQuests = current;
+            if (playerQuests != null) playerQuests.Changed += OnQuestChanged;
+        }
+
+        void OnQuestChanged()
+        {
+            if (IsOpen && service == Service.Quest) UpdateQuestLayout();
+        }
+
+        void BindPlayerInventory()
+        {
+            PlayerInventory current = FindFirstObjectByType<PlayerInventory>();
+            if (current == playerInventory) return;
+            if (playerInventory != null) playerInventory.Changed -= OnInventoryChanged;
+            if (playerEquipment != null) playerEquipment.Changed -= OnInventoryChanged;
+            playerInventory = current;
+            playerEquipment = current != null ? current.GetComponent<PlayerEquipment>() : null;
+            if (playerInventory != null) playerInventory.Changed += OnInventoryChanged;
+            if (playerEquipment != null) playerEquipment.Changed += OnInventoryChanged;
+        }
+
+        void OnInventoryChanged()
+        {
+            if (!IsOpen) return;
+            selected = -1;
+            if (service == Service.Trade) UpdateTradeLayout();
+            else if (service == Service.Forge) UpdateForgeLayout();
+        }
+
+        void BindPlayerStats()
+        {
+            var current = FindFirstObjectByType<DungeonMerchant.Player.PlayerStats>();
+            if (current == playerStats) return;
+            if (playerStats != null) playerStats.Changed -= OnStatsChanged;
+            playerStats = current;
+            if (playerStats != null) playerStats.Changed += OnStatsChanged;
+        }
+
+        void OnStatsChanged()
+        {
+            if (IsOpen && service == Service.Combat) UpdateCombatLayout();
         }
 
         [ContextMenu("Create Editable Forge Popup Canvas")]
@@ -156,31 +229,24 @@ namespace Cainos.PixelArtTopDown_Basic
         void BindCombatLayout()
         {
             if (!boundPopupRoots.Add(root.GetInstanceID())) return;
-            Transform close = frame.Find("Close");
-            if (close != null) close.GetComponent<Button>().onClick.AddListener(Close);
-            for (int i = 0; i < 5; i++)
-            {
-                int index = i;
-                Transform button = body.Find("Combat Layout/Upgrade List/Upgrade Row " + i + "/Upgrade Action");
-                if (button != null) button.GetComponent<Button>().onClick.AddListener(delegate
-                {
-                    if (combatDemoPoints < 250) return;
-                    combatDemoPoints -= 250;
-                    combatLevels[index]++;
-                    UpdateCombatLayout();
-                });
-            }
         }
 
         void UpdateCombatLayout()
         {
             Transform layout = body != null ? body.Find("Combat Layout") : null;
             if (layout == null) return;
-            string[] names = { "TAN CONG", "PHONG THU", "SINH LUC", "NANG LUONG", "CHI MANG" };
-            string[] units = { "sat thuong", "giap", "HP toi da", "Mana toi da", "%" };
-            int[] gains = { 10, 8, 50, 20, 2 };
+            var stats = playerStats != null ? playerStats : FindFirstObjectByType<DungeonMerchant.Player.PlayerStats>();
+            string[] names = { "TẤN CÔNG", "PHÒNG THỦ", "SINH LỰC", "NĂNG LƯỢNG", "CHÍ MẠNG" };
+            string[] values = stats != null
+                ? new[] { stats.Attack.ToString(), stats.Defense.ToString(), stats.MaxHealth.ToString(),
+                    stats.MaxMana.ToString(), (stats.CritRate * 100f).ToString("0.#") + "%" }
+                : new[] { "—", "—", "—", "—", "—" };
             Transform points = layout.Find("Points Value");
-            if (points != null) points.GetComponent<TMP_Text>().text = combatDemoPoints.ToString("N0");
+            if (points != null) points.GetComponent<TMP_Text>().text = stats != null ? stats.SkillPoints.ToString("N0") : "—";
+            Transform note = layout.Find("Combat Note");
+            if (note != null) note.GetComponent<TMP_Text>().text = "Chỉ số hiện tại của nhân vật. Phân bổ nâng cấp chưa khả dụng.";
+            Transform source = layout.Find("Points Source");
+            if (source != null) source.GetComponent<TMP_Text>().text = "Điểm kỹ năng\nnhận khi lên cấp";
             for (int i = 0; i < names.Length; i++)
             {
                 Transform row = layout.Find("Upgrade List/Upgrade Row " + i);
@@ -188,19 +254,17 @@ namespace Cainos.PixelArtTopDown_Basic
                 Transform label = row.Find("Stat Name");
                 if (label != null) label.GetComponent<TMP_Text>().text = names[i];
                 Transform value = row.Find("Stat Value");
-                if (value != null) value.GetComponent<TMP_Text>().text = "Cấp " + combatLevels[i] + "  •  +" + gains[i] + " " + units[i];
+                if (value != null) value.GetComponent<TMP_Text>().text = "Hiện tại: " + values[i];
                 Transform button = row.Find("Upgrade Action/Label");
-                if (button != null) button.GetComponent<TMP_Text>().text = combatDemoPoints >= 250 ? "NANG CAP (250)" : "THIEU DIEM";
+                if (button != null) button.GetComponent<TMP_Text>().text = "CHƯA KHẢ DỤNG";
                 Button action = row.Find("Upgrade Action") != null ? row.Find("Upgrade Action").GetComponent<Button>() : null;
-                if (action != null) action.interactable = combatDemoPoints >= 250;
+                if (action != null) action.interactable = false;
             }
         }
 
         void BindMagicLayout()
         {
             if (!boundPopupRoots.Add(root.GetInstanceID())) return;
-            Transform close = frame.Find("Close");
-            if (close != null) close.GetComponent<Button>().onClick.AddListener(Close);
             for (int i = 0; i < 12; i++)
             {
                 Transform spell = body.Find("Magic Layout/Spell Grid/Spell Slot " + i);
@@ -226,37 +290,69 @@ namespace Cainos.PixelArtTopDown_Basic
         void BindTradeLayout()
         {
             if (!boundPopupRoots.Add(root.GetInstanceID())) return;
-            Transform close = frame.Find("Close");
-            if (close != null) close.GetComponent<Button>().onClick.AddListener(Close);
             for (int i = 0; i < 3; i++)
             {
                 int index = i;
                 Transform tradeTab = body.Find("Trade Layout/Trade Tabs/Tab " + i);
                 if (tradeTab != null) tradeTab.GetComponent<Button>().onClick.AddListener(delegate
                 {
-                    tab = index; selected = 0; actionUsed = false; UpdateTradeLayout();
+                    tab = index; selected = -1; tradePage = 0; actionUsed = false; UpdateTradeLayout();
                 });
             }
-            for (int i = 0; i < 16; i++)
+            for (int i = 0; i < 4; i++)
+            {
+                int index = i;
+                Transform filter = body.Find("Trade Layout/Player Inventory/Inventory Filters/Filter " + i);
+                if (filter != null) filter.GetComponent<Button>().onClick.AddListener(delegate
+                {
+                    tradeFilter = index; tradePage = 0; selected = -1; UpdateTradeLayout();
+                });
+            }
+            for (int i = 0; i < 12; i++)
             {
                 int index = i;
                 Transform slot = body.Find("Trade Layout/Player Inventory/Item Slot " + i);
                 if (slot != null) slot.GetComponent<Button>().onClick.AddListener(delegate
                 {
-                    selected = index; UpdateTradeLayout();
+                    selected = tradePage * 12 + index; UpdateTradeLayout();
                 });
             }
-            Transform action = body.Find("Trade Layout/Trade Details/Primary Action");
-            if (action != null) action.GetComponent<Button>().onClick.AddListener(delegate
+            Transform inventory = body.Find("Trade Layout/Player Inventory");
+            if (inventory != null)
             {
-                actionUsed = true; UpdateTradeLayout();
-            });
+                for (int i = 12; i < 16; i++)
+                {
+                    Transform extra = inventory.Find("Item Slot " + i);
+                    if (extra != null) extra.gameObject.SetActive(false);
+                }
+                MakePageControls(inventory, false);
+            }
         }
 
         void UpdateTradeLayout()
         {
             Transform layout = body != null ? body.Find("Trade Layout") : null;
             if (layout == null) return;
+            displayedItems.Clear();
+            if (playerInventory != null)
+            {
+                if (tab == 0 && playerInventory.Database != null)
+                {
+                    foreach (ItemData item in playerInventory.Database.Items)
+                        if (item != null && item.RuntimeEnabled && !item.IsLegacy && item.IsTradable &&
+                            item.BuyPrice > 0 && MatchesTradeFilter(item)) displayedItems.Add(item);
+                }
+                else if (tab != 0)
+                {
+                    foreach (InventoryStack stack in playerInventory.Stacks)
+                        if (stack != null && stack.Item != null && MatchesTradeFilter(stack.Item) && !displayedItems.Contains(stack.Item))
+                            displayedItems.Add(stack.Item);
+                }
+            }
+            tradePage = Mathf.Clamp(tradePage, 0, Mathf.Max(0, (displayedItems.Count - 1) / 12));
+            if (selected >= displayedItems.Count || selected < tradePage * 12 || selected >= (tradePage + 1) * 12)
+                selected = -1;
+            ItemData selectedItem = selected >= 0 ? displayedItems[selected] : null;
             string[] labels = { "MUA", "BÁN", "TRAO ĐỔI" };
             for (int i = 0; i < labels.Length; i++)
             {
@@ -268,29 +364,59 @@ namespace Cainos.PixelArtTopDown_Basic
             }
             Transform inventoryTitle = layout.Find("Player Inventory/Inventory Heading");
             if (inventoryTitle != null)
-                inventoryTitle.GetComponent<TMP_Text>().text = tab == 0 ? "VẬT PHẨM ĐANG BÁN" : "HÒM ĐỒ CỦA BẠN";
-            for (int i = 0; i < 16; i++)
+                inventoryTitle.GetComponent<TMP_Text>().text = tab == 0 ? "DANH MỤC THAM KHẢO" : "HÒM ĐỒ CỦA BẠN";
+            for (int i = 0; i < 4; i++)
+            {
+                Transform filter = layout.Find("Player Inventory/Inventory Filters/Filter " + i);
+                if (filter != null) filter.GetComponent<Image>().sprite = SpriteFor(i == tradeFilter ? "tab_active" : "tab_inactive");
+            }
+            for (int i = 0; i < 12; i++)
             {
                 Transform slot = layout.Find("Player Inventory/Item Slot " + i);
-                if (slot != null) slot.GetComponent<Image>().sprite = SpriteFor(i == selected ? "slot_selected" : "slot_empty");
+                if (slot == null) continue;
+                int index = tradePage * 12 + i;
+                ItemData item = index < displayedItems.Count ? displayedItems[index] : null;
+                slot.GetComponent<Image>().sprite = SpriteFor(item != null && index == selected ? "slot_selected" : "slot_empty");
+                Button button = slot.GetComponent<Button>();
+                if (button != null) button.interactable = item != null;
+                ShowItemIcon(slot, item, tab != 0 && item != null ? playerInventory.CountOf(item.ItemId) : 0);
             }
+            UpdatePageLabel(layout.Find("Player Inventory"), tradePage, displayedItems.Count, 12);
             Transform heading = layout.Find("Trade Details/Mode Heading");
             if (heading != null) heading.GetComponent<TMP_Text>().text = tab == 0 ? "CHI TIẾT VẬT PHẨM" : tab == 1 ? "BÁN VẬT PHẨM" : "CHI TIẾT TRAO ĐỔI";
             Transform action = layout.Find("Trade Details/Primary Action");
             if (action != null)
             {
                 Transform label = action.Find("Label");
-                if (label != null) label.GetComponent<TMP_Text>().text = actionUsed ? "ĐÃ XÁC NHẬN" : tab == 0 ? "MUA VẬT PHẨM" : tab == 1 ? "BÁN VẬT PHẨM" : "ĐĂNG TIN TRAO ĐỔI";
+                if (label != null) label.GetComponent<TMP_Text>().text = tab == 0 ? "MUA VẬT PHẨM" : tab == 1 ? "BÁN VẬT PHẨM" : "ĐĂNG TIN TRAO ĐỔI";
+                Button button = action.GetComponent<Button>();
+                if (button != null) button.interactable = false;
             }
+            Transform itemSlot = layout.Find("Trade Details/Offered Item Card/Selected Item Slot");
+            if (itemSlot != null) ShowItemIcon(itemSlot, selectedItem, 0);
+            Transform itemName = layout.Find("Trade Details/Offered Item Card/Selected Item Name");
+            if (itemName != null) itemName.GetComponent<TMP_Text>().text = selectedItem == null ? "Chưa chọn vật phẩm" :
+                selectedItem.ItemName + "\n" + selectedItem.ItemId + (tab == 0 ? "" : "  ×" + playerInventory.CountOf(selectedItem.ItemId));
+            Transform requirement = layout.Find("Trade Details/Trade Requirements/Requirement Label 0");
+            if (requirement != null) requirement.GetComponent<TMP_Text>().text = tab == 0 ? "Giá mua tham khảo" : tab == 1 ? "Giá bán tham khảo" : "Có thể giao dịch";
+            Transform value = layout.Find("Trade Details/Trade Requirements/Requirement Value 0");
+            if (value != null) value.GetComponent<TMP_Text>().text = selectedItem == null ? "—" :
+                tab == 0 ? selectedItem.BuyPrice.ToString("N0") : tab == 1 ? selectedItem.SellPrice.ToString("N0") : selectedItem.IsTradable ? "Có" : "Không";
             Transform status = layout.Find("Trade Details/Trade Status");
-            if (status != null) status.GetComponent<TMP_Text>().text = actionUsed ? "Thao tác minh họa đã được xác nhận." : "Chưa chọn vật phẩm. Dữ liệu giao dịch là minh họa.";
+            if (status != null) status.GetComponent<TMP_Text>().text = playerInventory == null
+                ? "Không tìm thấy túi đồ của nhân vật."
+                : "Danh sách và giá từ dữ liệu item. Giao dịch chưa khả dụng.";
+        }
+
+        bool MatchesTradeFilter(ItemData item)
+        {
+            return tradeFilter == 0 || (tradeFilter == 1 && item.IsEquipment) ||
+                (tradeFilter == 2 && item.IsConsumable) || (tradeFilter == 3 && item.Category == ItemCategory.Material);
         }
 
         void BindQuestLayout()
         {
             if (!boundPopupRoots.Add(root.GetInstanceID())) return;
-            Transform close = frame.Find("Close");
-            if (close != null) close.GetComponent<Button>().onClick.AddListener(Close);
             for (int i = 0; i < 2; i++)
             {
                 int index = i;
@@ -312,19 +438,30 @@ namespace Cainos.PixelArtTopDown_Basic
             Transform action = body.Find("Quest Layout/Quest Details/Accept Action");
             if (action != null) action.GetComponent<Button>().onClick.AddListener(delegate
             {
-                actionUsed = true; UpdateQuestLayout();
+                List<QuestDefinition> entries = VisibleQuests();
+                if (playerQuests == null || selected < 0 || selected >= entries.Count) return;
+                string id = entries[selected].id;
+                if (playerQuests.GetState(id) == 0) playerQuests.Accept(id);
+                else if (playerQuests.GetState(id) == 2) playerQuests.Claim(id);
+                UpdateQuestLayout();
             });
+        }
+
+        List<QuestDefinition> VisibleQuests()
+        {
+            var entries = new List<QuestDefinition>();
+            if (playerQuests != null)
+                foreach (QuestDefinition q in playerQuests.Definitions)
+                    if (q.category == (tab == 0 ? "Main" : "Side")) entries.Add(q);
+            return entries;
         }
 
         void UpdateQuestLayout()
         {
             Transform layout = body != null ? body.Find("Quest Layout") : null;
             if (layout == null) return;
-            string[][] names =
-            {
-                new[] { "GIẢI CỨU LÀNG", "KHÁM PHÁ HANG ĐỘNG", "TÌM DẤU VẾT", "DỌN SẠCH QUÁI VẬT", "ĐƯA HÀNG ĐẾN LÀNG" },
-                new[] { "THU THẬP DƯỢC THẢO", "SĂN SÓI ĐỒNG", "TÌM MẤT TÍCH", "GIAO HÀNG", "TÌM DI VẬT CỔ" }
-            };
+            List<QuestDefinition> entries = VisibleQuests();
+            selected = entries.Count == 0 ? -1 : Mathf.Clamp(selected, 0, Mathf.Min(entries.Count, 5) - 1);
             for (int i = 0; i < 2; i++)
             {
                 Transform button = layout.Find("Quest Tabs/Tab " + i);
@@ -337,34 +474,40 @@ namespace Cainos.PixelArtTopDown_Basic
             {
                 Transform row = layout.Find("Quest List/Quest Row " + i);
                 if (row == null) continue;
+                row.gameObject.SetActive(i < entries.Count);
+                if (i >= entries.Count) continue;
                 row.GetComponent<Image>().sprite = SpriteFor(i == selected ? "row_selected" : "row_normal");
                 Transform label = row.Find("Quest Name");
-                if (label != null) label.GetComponent<TMP_Text>().text = names[tab][i];
+                int state = playerQuests.GetState(entries[i].id);
+                if (label != null) label.GetComponent<TMP_Text>().text = entries[i].title +
+                    (state == 1 ? "  • ĐANG LÀM" : state == 2 ? "  • NHẬN THƯỞNG" : state == 3 ? "  • HOÀN THÀNH" : "");
             }
             Transform details = layout.Find("Quest Details");
-            string selectedName = names[tab][Mathf.Clamp(selected, 0, 4)];
+            if (details == null) return;
+            QuestDefinition quest = selected >= 0 && selected < entries.Count ? entries[selected] : null;
+            int questState = quest != null ? playerQuests.GetState(quest.id) : 0;
             Transform name = details.Find("Quest Name");
-            if (name != null) name.GetComponent<TMP_Text>().text = selectedName;
+            if (name != null) name.GetComponent<TMP_Text>().text = quest != null ? quest.title : "CHƯA CÓ NHIỆM VỤ";
             Transform description = details.Find("Quest Description");
-            if (description != null) description.GetComponent<TMP_Text>().text = tab == 0
-                ? "Giặc dữ kéo đến làng, người dân đang cần được giúp đỡ. Hãy lên đường và bảo vệ quê nhà."
-                : "Dân làng cần người hỗ trợ. Hoàn thành công việc để nhận phần thưởng tương xứng.";
+            if (description != null) description.GetComponent<TMP_Text>().text = quest != null ? quest.description : "";
             Transform objectives = details.Find("Quest Objectives");
-            if (objectives != null) objectives.GetComponent<TMP_Text>().text = tab == 0
-                ? "• Nói chuyện với trưởng làng\n• Đánh bại nhóm quái vật ở phía bắc"
-                : "• Tìm vật phẩm được yêu cầu\n• Quay lại báo cáo cho người giao nhiệm vụ";
+            if (objectives != null) objectives.GetComponent<TMP_Text>().text = quest != null
+                ? "• " + quest.objective + (questState >= 2 ? "  (1/1)" : "  (0/1)") : "";
             Transform rewards = details.Find("Quest Rewards");
-            if (rewards != null) rewards.GetComponent<TMP_Text>().text = "100 Vàng\n10 EXP";
+            if (rewards != null) rewards.GetComponent<TMP_Text>().text = quest != null ? quest.experienceReward + " EXP" : "";
             Transform action = details.Find("Accept Action");
             if (action != null)
             {
                 Transform label = action.Find("Label");
-                if (label != null) label.GetComponent<TMP_Text>().text = actionUsed ? "ĐÃ NHẬN NHIỆM VỤ" : "NHẬN NHIỆM VỤ";
+                Button button = action.GetComponent<Button>();
+                if (button != null) button.interactable = quest != null && (questState == 0 || questState == 2);
+                if (label != null) label.GetComponent<TMP_Text>().text = questState == 1 ? "ĐANG THỰC HIỆN" :
+                    questState == 2 ? "NHẬN THƯỞNG" : questState == 3 ? "ĐÃ HOÀN THÀNH" : "NHẬN NHIỆM VỤ";
             }
             Transform status = details.Find("Quest Status");
-            if (status != null) status.GetComponent<TMP_Text>().text = actionUsed
-                ? "Nhiệm vụ minh họa đã được nhận."
-                : "Thông tin và phần thưởng hiện là dữ liệu minh họa.";
+            if (status != null) status.GetComponent<TMP_Text>().text = quest == null ? "Chưa có nhiệm vụ trong mục này." :
+                questState == 1 ? "Hãy hoàn thành mục tiêu." : questState == 2 ? "Mục tiêu hoàn tất, hãy nhận thưởng." :
+                questState == 3 ? "Đã nhận phần thưởng." : "Nhận nhiệm vụ để bắt đầu theo dõi.";
         }
 
         void UpdateMagicSelection()
@@ -402,40 +545,75 @@ namespace Cainos.PixelArtTopDown_Basic
         void BindForgeLayout()
         {
             if (!boundPopupRoots.Add(root.GetInstanceID())) return;
-            Transform close = frame.Find("Close");
-            if (close != null) close.GetComponent<Button>().onClick.AddListener(Close);
-            string[] weapons = { "THANH KIẾM DŨNG SĨ", "KIẾM SẮT", "RÌU CHIẾN", "KHIÊN ĐỒNG", "CUNG GỖ" };
-            for (int i = 0; i < weapons.Length; i++)
+            for (int i = 0; i < 5; i++)
             {
                 int index = i;
                 Transform row = body.Find("Forge Inventory/Weapon Row " + i);
                 if (row == null) continue;
                 row.GetComponent<Button>().onClick.AddListener(delegate
                 {
-                    selected = index;
-                    Transform name = body.Find("Forge Details/Selected Weapon Name");
-                    if (name != null) name.GetComponent<TMP_Text>().text = weapons[index];
-                    for (int j = 0; j < weapons.Length; j++)
-                    {
-                        Transform item = body.Find("Forge Inventory/Weapon Row " + j);
-                        if (item != null)
-                        {
-                            item.GetComponent<Image>().sprite = SpriteFor(j == index ? "row_selected" : "row_normal");
-                            Transform slot = item.Find("Empty Weapon Slot");
-                            if (slot != null) slot.GetComponent<Image>().sprite = SpriteFor(j == index ? "slot_selected" : "slot_empty");
-                        }
-                    }
+                    selected = forgePage * 5 + index;
+                    UpdateForgeLayout();
                 });
             }
-            Transform action = body.Find("Forge Details/Action");
-            if (action != null) action.GetComponent<Button>().onClick.AddListener(delegate
+            Transform inventory = body.Find("Forge Inventory");
+            if (inventory != null) MakePageControls(inventory, true);
+        }
+
+        void UpdateForgeLayout()
+        {
+            if (body == null) return;
+            Transform inventory = body.Find("Forge Inventory");
+            Transform detail = body.Find("Forge Details");
+            if (inventory == null || detail == null) return;
+            displayedItems.Clear();
+            if (playerInventory != null)
             {
-                actionUsed = true;
-                Transform status = body.Find("Forge Details/Status");
-                if (status != null) status.GetComponent<TMP_Text>().text = "Đã xác nhận demo • không trừ vật phẩm.";
-                Transform label = action.Find("Label");
-                if (label != null) label.GetComponent<TMP_Text>().text = "ĐÃ XÁC NHẬN";
-            });
+                foreach (InventoryStack stack in playerInventory.Stacks)
+                    if (stack != null && stack.Item != null && stack.Item.Category == ItemCategory.Weapon && !displayedItems.Contains(stack.Item))
+                        displayedItems.Add(stack.Item);
+                ItemData equipped = playerEquipment != null ? playerEquipment.GetEquipped(EquipmentSlot.MainHand) : null;
+                if (equipped != null && equipped.Category == ItemCategory.Weapon && !displayedItems.Contains(equipped))
+                    displayedItems.Add(equipped);
+            }
+            forgePage = Mathf.Clamp(forgePage, 0, Mathf.Max(0, (displayedItems.Count - 1) / 5));
+            if (selected >= displayedItems.Count || selected < forgePage * 5 || selected >= (forgePage + 1) * 5)
+                selected = -1;
+            ItemData chosen = selected >= 0 ? displayedItems[selected] : null;
+            for (int i = 0; i < 5; i++)
+            {
+                Transform row = inventory.Find("Weapon Row " + i);
+                if (row == null) continue;
+                int index = forgePage * 5 + i;
+                ItemData item = index < displayedItems.Count ? displayedItems[index] : null;
+                row.GetComponent<Image>().sprite = SpriteFor(item != null && index == selected ? "row_selected" : "row_normal");
+                Button button = row.GetComponent<Button>();
+                if (button != null) button.interactable = item != null;
+                Transform label = row.Find("Weapon Name");
+                if (label != null) label.GetComponent<TMP_Text>().text = item != null
+                    ? item.ItemName + (playerInventory.CountOf(item.ItemId) == 0 ? " (đang trang bị)" : "") : "—";
+                Transform slot = row.Find("Empty Weapon Slot");
+                if (slot != null) ShowItemIcon(slot, item, item != null ? playerInventory.CountOf(item.ItemId) : 0);
+            }
+            UpdatePageLabel(inventory, forgePage, displayedItems.Count, 5);
+            Transform selectedSlot = detail.Find("Empty Selected Item");
+            if (selectedSlot != null) ShowItemIcon(selectedSlot, chosen, 0);
+            Transform name = detail.Find("Selected Weapon Name");
+            if (name != null) name.GetComponent<TMP_Text>().text = chosen != null ? chosen.ItemName : "Chọn vũ khí trong túi";
+            Transform from = detail.Find("Upgrade From");
+            if (from != null) from.GetComponent<TMP_Text>().text = chosen != null ? "Cấp yêu cầu: " + chosen.RequiredLevel : "";
+            Transform to = detail.Find("Upgrade To");
+            if (to != null) to.GetComponent<TMP_Text>().text = "";
+            Transform arrow = detail.Find("Upgrade Arrow");
+            if (arrow != null) arrow.gameObject.SetActive(false);
+            Transform stats = detail.Find("Stats Card/Stats Values");
+            if (stats != null) stats.GetComponent<TMP_Text>().text = chosen != null ? "TẤN CÔNG\n" + chosen.AttackBonus : "—";
+            Transform materials = detail.Find("Materials Card/Materials Values");
+            if (materials != null) materials.GetComponent<TMP_Text>().text = "Chưa có công thức nâng cấp.";
+            Transform status = detail.Find("Status");
+            if (status != null) status.GetComponent<TMP_Text>().text = playerInventory == null ? "Không tìm thấy túi đồ." : "Nâng cấp chưa khả dụng.";
+            Transform action = detail.Find("Action");
+            if (action != null && action.GetComponent<Button>() != null) action.GetComponent<Button>().interactable = false;
         }
 
         void BuildShell()
@@ -518,7 +696,11 @@ namespace Cainos.PixelArtTopDown_Basic
             Transform close = frame.Find("Close");
             if (close == null || !boundPopupRoots.Add(close.GetInstanceID())) return;
             Button button = close.GetComponent<Button>();
-            if (button != null) button.onClick.AddListener(Close);
+            if (button != null)
+            {
+                button.onClick.RemoveListener(Close);
+                button.onClick.AddListener(Close);
+            }
         }
 
         void Rebuild()
@@ -569,6 +751,61 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        void MakePageControls(Transform parent, bool forge)
+        {
+            if (parent.Find("Item Pages") != null) return;
+            RectTransform pages = Rect("Item Pages", parent, new Vector2(0, 0), new Vector2(1, 0),
+                new Vector2(12, 4), new Vector2(-12, 38));
+            Btn("Previous", pages, "‹", "tab_inactive", new Vector2(0, 0), new Vector2(.24f, 1),
+                Vector2.zero, Vector2.zero, delegate
+                {
+                    if (forge) { forgePage = Mathf.Max(0, forgePage - 1); selected = -1; UpdateForgeLayout(); }
+                    else { tradePage = Mathf.Max(0, tradePage - 1); selected = -1; UpdateTradeLayout(); }
+                });
+            Txt("Page Label", pages, "1 / 1", 15, Color.white, new Vector2(.25f, 0), new Vector2(.75f, 1),
+                Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
+            Btn("Next", pages, "›", "tab_inactive", new Vector2(.76f, 0), new Vector2(1, 1),
+                Vector2.zero, Vector2.zero, delegate
+                {
+                    if (forge) { forgePage++; selected = -1; UpdateForgeLayout(); }
+                    else { tradePage++; selected = -1; UpdateTradeLayout(); }
+                });
+        }
+
+        void UpdatePageLabel(Transform parent, int page, int count, int pageSize)
+        {
+            if (parent == null) return;
+            Transform label = parent.Find("Item Pages/Page Label");
+            if (label != null) label.GetComponent<TMP_Text>().text = (page + 1) + " / " + Mathf.Max(1, (count + pageSize - 1) / pageSize);
+        }
+
+        void ShowItemIcon(Transform slot, ItemData item, int count)
+        {
+            Transform iconTransform = slot.Find("Runtime Item Icon");
+            Image icon;
+            if (iconTransform == null)
+            {
+                GameObject go = new GameObject("Runtime Item Icon", typeof(RectTransform), typeof(Image));
+                RectTransform rect = (RectTransform)go.transform;
+                rect.SetParent(slot, false);
+                rect.anchorMin = Vector2.zero;
+                rect.anchorMax = Vector2.one;
+                rect.offsetMin = new Vector2(7, 7);
+                rect.offsetMax = new Vector2(-7, -7);
+                icon = go.GetComponent<Image>();
+                icon.preserveAspect = true;
+                icon.raycastTarget = false;
+            }
+            else icon = iconTransform.GetComponent<Image>();
+            icon.sprite = item != null ? item.Icon : null;
+            icon.enabled = icon.sprite != null;
+            Transform existing = slot.Find("Runtime Item Count");
+            TMP_Text quantity = existing != null ? existing.GetComponent<TMP_Text>() :
+                Txt("Runtime Item Count", slot, "", 15, Color.white, Vector2.zero, Vector2.one,
+                    new Vector2(2, 2), new Vector2(-4, -2), TextAlignmentOptions.BottomRight);
+            quantity.text = count > 1 ? count.ToString() : "";
+        }
+
         void SetStaticLayoutVisibility(Service show)
         {
             Transform magic = body.Find("Magic Layout");
@@ -594,7 +831,7 @@ namespace Cainos.PixelArtTopDown_Basic
             RectTransform profile = Panel("Combat Summary", layout, "panel_inset_dark", new Vector2(0,0), new Vector2(.30f,1), new Vector2(0,0), new Vector2(-10,0));
             RectTransform upgrades = Panel("Upgrade List", layout, "panel_inset_dark", new Vector2(.30f,0), Vector2.one, new Vector2(8,0), Vector2.zero);
             Txt("Summary Heading", profile, "DIEM NANG CAP", 18, Gold, new Vector2(.05f,1), new Vector2(.95f,1), new Vector2(0,-48), new Vector2(0,-12), TextAlignmentOptions.Center);
-            Txt("Points Value", profile, combatDemoPoints.ToString("N0"), 38, Color.white, new Vector2(.05f,.64f), new Vector2(.95f,.84f), Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
+            Txt("Points Value", profile, "—", 38, Color.white, new Vector2(.05f,.64f), new Vector2(.95f,.84f), Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
             Txt("Points Source", profile, "Diem nhan khi hoan thanh\nham nguc", 17, Color.white, new Vector2(.08f,.48f), new Vector2(.92f,.64f), Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
             Img("Points Divider", profile, "divider_ornate", new Vector2(.08f,.42f), new Vector2(.92f,.46f), Vector2.zero, Vector2.zero);
             Txt("Combat Note", profile, "Moi lan nang cap ton 250 diem.\n\nDu lieu hien tai la minh hoa.", 15, new Color(.78f,.84f,.92f), new Vector2(.09f,.17f), new Vector2(.91f,.40f), Vector2.zero, Vector2.zero, TextAlignmentOptions.TopLeft);
@@ -648,7 +885,7 @@ namespace Cainos.PixelArtTopDown_Basic
                     new Vector2(.06f, 0), new Vector2(.95f, 1), Vector2.zero, Vector2.zero, TextAlignmentOptions.MidlineLeft);
             }
 
-            Txt("Quest Name", detail, questNames[tab][selected], 22, new Color(.24f, .17f, .11f),
+            Txt("Quest Name", detail, questNames[tab][Mathf.Clamp(selected, 0, 4)], 22, new Color(.24f, .17f, .11f),
                 new Vector2(.05f, 1), new Vector2(.95f, 1), new Vector2(0, -42), new Vector2(0, -8), TextAlignmentOptions.Center);
             Img("Quest Divider", detail, "divider_ornate",
                 new Vector2(.06f, .87f), new Vector2(.94f, .90f), Vector2.zero, Vector2.zero);
@@ -960,7 +1197,7 @@ void Forge()
         }
         TMP_Text Txt(string name,Transform parent,string value,int size,Color color,Vector2 amin,Vector2 amax,Vector2 omin,Vector2 omax,TextAlignmentOptions align)
         {
-            RectTransform rt=Rect(name,parent,amin,amax,omin,omax);TMP_Text t=rt.gameObject.AddComponent<TextMeshProUGUI>();t.text=value;t.fontSize=size;t.color=color;t.alignment=align;t.enableWordWrapping=true;t.raycastTarget=false;return t;
+            RectTransform rt=Rect(name,parent,amin,amax,omin,omax);TMP_Text t=rt.gameObject.AddComponent<TextMeshProUGUI>();t.text=value;t.fontSize=size;t.color=color;t.alignment=align;t.textWrappingMode=TextWrappingModes.Normal;t.raycastTarget=false;return t;
         }
         Button Btn(string name,Transform parent,string label,string sprite,Vector2 amin,Vector2 amax,Vector2 omin,Vector2 omax,UnityEngine.Events.UnityAction action)
         {

@@ -1,0 +1,141 @@
+{
+ "sheet": "Doors_Gates.png",
+ "cellSize": 32,
+ "width": 256,
+ "height": 256,
+ "sprites": [
+  {
+   "name": "Door_N_Open",
+   "x": 0,
+   "y": 0,
+   "w": 32,
+   "h": 64
+  },
+  {
+   "name": "Door_N_Iron",
+   "x": 32,
+   "y": 0,
+   "w": 32,
+   "h": 64
+  },
+  {
+   "name": "Door_N_IronOpen",
+   "x": 64,
+   "y": 0,
+   "w": 32,
+   "h": 64
+  },
+  {
+   "name": "Door_N_Wood",
+   "x": 96,
+   "y": 0,
+   "w": 32,
+   "h": 64
+  },
+  {
+   "name": "Door_N_Sealed",
+   "x": 128,
+   "y": 0,
+   "w": 32,
+   "h": 64
+  },
+  {
+   "name": "Door_S_Open",
+   "x": 0,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Door_S_Iron",
+   "x": 32,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Door_S_Wood",
+   "x": 64,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Door_W_Open",
+   "x": 96,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Door_W_Iron",
+   "x": 128,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Door_W_Wood",
+   "x": 160,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Door_E_Open",
+   "x": 192,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Door_E_Iron",
+   "x": 224,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Door_E_Wood",
+   "x": 0,
+   "y": 96,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Archway_Wide",
+   "x": 0,
+   "y": 128,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "name": "Portcullis_Closed",
+   "x": 64,
+   "y": 128,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "name": "Portcullis_Open",
+   "x": 128,
+   "y": 128,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "name": "Stone_Gate_Closed",
+   "x": 192,
+   "y": 128,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "name": "Stone_Gate_Open",
+   "x": 0,
+   "y": 192,
+   "w": 64,
+   "h": 64
+  }
+ ]
+}

@@ -1,0 +1,221 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
+using DungeonMerchant.Player;
+using UnityEngine;
+
+[Serializable]
+public sealed class SavedItemStack
+{
+    public string itemId;
+    public int quantity;
+}
+
+[Serializable]
+public sealed class PlayerSaveData
+{
+    public int version;
+    public int totalExperience;
+    public int spentSkillPoints;
+    public int health;
+    public int mana;
+    public List<SavedItemStack> inventory;
+    public string[] equipment;
+    public string[] quickSlots;
+    public List<SavedQuest> quests;
+}
+
+/// <summary>Owns the character save across scene changes and application restarts.</summary>
+[DisallowMultipleComponent]
+public sealed class PlayerSaveAgent : MonoBehaviour
+{
+    private const int CurrentVersion = 1;
+    private static readonly EquipmentSlot[] EquipmentSlots = {
+        EquipmentSlot.MainHand, EquipmentSlot.OffHand, EquipmentSlot.Armor,
+        EquipmentSlot.Helmet, EquipmentSlot.Accessory
+    };
+    private PlayerInventory inventory;
+    private PlayerEquipment equipment;
+    private PlayerStats stats;
+    private PlayerQuestLog quests;
+    private ConsumableQuickBarUI quickBar;
+    private string[] quickSlots = new string[QuickSlotBindings.Capacity];
+    private bool dirty;
+    private bool loadFailed;
+    private float retryAfter;
+
+    public bool HasSavedQuickSlots { get; private set; }
+    public string[] QuickSlots => (string[])quickSlots.Clone();
+    public static string SavePath => Path.Combine(Application.persistentDataPath, "player-save-v1.json");
+
+    private void Awake()
+    {
+        inventory = GetComponent<PlayerInventory>();
+        equipment = GetComponent<PlayerEquipment>();
+        stats = GetComponent<PlayerStats>();
+        quests = GetComponent<PlayerQuestLog>();
+        if (inventory == null || equipment == null || stats == null || quests == null || inventory.Database == null)
+        {
+            loadFailed = true;
+            Debug.LogError("Cannot load player: inventory, equipment, stats or item database is missing. Existing save was preserved.", this);
+            return;
+        }
+        inventory.Initialize();
+        Load();
+        inventory.Changed += MarkDirty;
+        equipment.Changed += MarkDirty;
+        stats.Changed += MarkDirty;
+        quests.Changed += MarkDirty;
+        if (!loadFailed) dirty = true;
+    }
+
+    private void OnDestroy()
+    {
+        if (inventory != null) inventory.Changed -= MarkDirty;
+        if (equipment != null) equipment.Changed -= MarkDirty;
+        if (stats != null) stats.Changed -= MarkDirty;
+        if (quests != null) quests.Changed -= MarkDirty;
+        if (quickBar != null) quickBar.Changed -= CaptureQuickBar;
+    }
+
+    private void LateUpdate()
+    {
+        // Defer until a complete inventory/equipment transaction has finished.
+        if (dirty && !loadFailed && Time.unscaledTime >= retryAfter && !Save())
+            retryAfter = Time.unscaledTime + 5f;
+    }
+
+    private void OnApplicationPause(bool paused) { if (paused && dirty) Save(); }
+    private void OnApplicationQuit() { if (dirty) Save(); }
+    private void MarkDirty() { dirty = true; }
+
+    public void RegisterQuickBar(ConsumableQuickBarUI bar)
+    {
+        if (quickBar != null) quickBar.Changed -= CaptureQuickBar;
+        quickBar = bar;
+        if (quickBar == null) return;
+        quickBar.Changed += CaptureQuickBar;
+        CaptureQuickBar();
+    }
+
+    private void CaptureQuickBar()
+    {
+        if (quickBar == null) return;
+        for (int i = 0; i < quickSlots.Length; i++) quickSlots[i] = quickBar.GetAssignment(i);
+        HasSavedQuickSlots = true;
+        MarkDirty();
+    }
+
+    public static bool SaveBeforeTransition()
+    {
+        PlayerSaveAgent agent = FindFirstObjectByType<PlayerSaveAgent>();
+        if (agent != null) return agent.Save();
+        Debug.LogError("Cannot change scene: player save system was not found.");
+        return false;
+    }
+
+    private void Load()
+    {
+        try
+        {
+            if (!File.Exists(SavePath))
+            {
+                if (File.Exists(SavePath + ".bak")) throw new InvalidDataException("Primary save is missing; a backup exists and must be recovered.");
+                return; // PlayerStats already migrated legacy EXP and spent skill points.
+            }
+            PlayerSaveData data = JsonUtility.FromJson<PlayerSaveData>(File.ReadAllText(SavePath));
+            if (!Validate(data, out List<InventoryStack> restored, out ItemData[] equipped, out string error))
+                throw new InvalidDataException(error);
+            inventory.RestoreStacks(restored);
+            equipment.RestoreEquipment(equipped);
+            stats.RestoreSavedState(data.totalExperience, data.spentSkillPoints, data.health, data.mana);
+            quests.Restore(data.quests);
+            quickSlots = (string[])data.quickSlots.Clone();
+            HasSavedQuickSlots = true;
+        }
+        catch (Exception ex)
+        {
+            loadFailed = true;
+            Debug.LogError("Player save could not be loaded. Saving and scene transitions are disabled to preserve it: " + ex.Message, this);
+        }
+    }
+
+    private bool Validate(PlayerSaveData data, out List<InventoryStack> restored, out ItemData[] equipped, out string error)
+    {
+        restored = new List<InventoryStack>();
+        equipped = new ItemData[EquipmentSlots.Length];
+        error = "Invalid player save.";
+        if (data == null || data.version != CurrentVersion || data.inventory == null ||
+            data.equipment == null || data.equipment.Length != EquipmentSlots.Length ||
+            data.quickSlots == null || data.quickSlots.Length != QuickSlotBindings.Capacity ||
+            data.inventory.Count > inventory.Capacity || data.health < 0 || data.mana < 0 ||
+            !stats.CanRestoreProgress(data.totalExperience, data.spentSkillPoints)) return false;
+        if (!quests.CanRestore(data.quests))
+        { error = "Quest save is invalid or its definitions are unavailable."; return false; }
+        foreach (SavedItemStack stack in data.inventory)
+        {
+            ItemData item = stack != null ? inventory.Database.Get(stack.itemId) : null;
+            if (item == null || stack.quantity <= 0 || stack.quantity > item.MaxStack)
+            { error = "Unknown item or invalid inventory quantity: " + (stack != null ? stack.itemId : "null"); return false; }
+            restored.Add(new InventoryStack(item, stack.quantity));
+        }
+        for (int i = 0; i < equipped.Length; i++)
+        {
+            if (string.IsNullOrEmpty(data.equipment[i])) continue;
+            ItemData item = inventory.Database.Get(data.equipment[i]);
+            if (item == null || !item.IsEquipment || item.EquipmentSlot != EquipmentSlots[i])
+            { error = "Unknown or invalid equipped item: " + data.equipment[i]; return false; }
+            equipped[i] = item;
+        }
+        var seen = new HashSet<string>();
+        foreach (string id in data.quickSlots)
+        {
+            if (string.IsNullOrEmpty(id)) continue;
+            ItemData item = inventory.Database.Get(id);
+            if (item == null || !item.IsConsumable || !seen.Add(id))
+            { error = "Unknown or invalid quick-slot item: " + id; return false; }
+        }
+        return true;
+    }
+
+    public bool Save()
+    {
+        if (loadFailed) return false;
+        try
+        {
+            var data = new PlayerSaveData {
+                version = CurrentVersion, totalExperience = stats.TotalExperience,
+                spentSkillPoints = stats.SpentSkillPoints, health = stats.CurrentHealth,
+                mana = stats.CurrentMana, inventory = new List<SavedItemStack>(),
+                equipment = new string[EquipmentSlots.Length], quickSlots = (string[])quickSlots.Clone(),
+                quests = quests.Capture()
+            };
+            foreach (InventoryStack stack in inventory.Stacks)
+                data.inventory.Add(new SavedItemStack { itemId = stack.Item != null ? stack.Item.ItemId : null, quantity = stack.Quantity });
+            for (int i = 0; i < EquipmentSlots.Length; i++)
+            {
+                ItemData item = equipment.GetEquipped(EquipmentSlots[i]);
+                data.equipment[i] = item != null ? item.ItemId : null;
+            }
+            if (!Validate(data, out _, out _, out string error)) throw new InvalidDataException(error);
+            string path = SavePath;
+            string temporary = path + ".tmp";
+            byte[] bytes = new UTF8Encoding(false).GetBytes(JsonUtility.ToJson(data, true));
+            using (var stream = new FileStream(temporary, FileMode.Create, FileAccess.Write, FileShare.None))
+            {
+                stream.Write(bytes, 0, bytes.Length);
+                stream.Flush(true);
+            }
+            if (File.Exists(path)) File.Replace(temporary, path, path + ".bak");
+            else File.Move(temporary, path);
+            dirty = false;
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError("Player save failed; the previous save was preserved: " + ex.Message, this);
+            return false;
+        }
+    }
+}

@@ -1,0 +1,232 @@
+{
+ "sheet": "Wall_Corners.png",
+ "cellSize": 32,
+ "width": 256,
+ "height": 160,
+ "sprites": [
+  {
+   "name": "Corner_Outer_TL",
+   "x": 0,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Corner_Outer_TR",
+   "x": 32,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Corner_Outer_BL",
+   "x": 64,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Corner_Outer_BR",
+   "x": 96,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Wall_Thin_H",
+   "x": 128,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Wall_Thin_V",
+   "x": 160,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Wall_Isolated",
+   "x": 192,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Wall_End_Top",
+   "x": 224,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Wall_End_Right",
+   "x": 0,
+   "y": 32,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Wall_End_Bottom",
+   "x": 32,
+   "y": 32,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Wall_End_Left",
+   "x": 64,
+   "y": 32,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Inner_TL",
+   "x": 0,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Inner_TR",
+   "x": 32,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Inner_BL",
+   "x": 64,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Inner_BR",
+   "x": 96,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Inner_TLTR",
+   "x": 128,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Inner_TLBL",
+   "x": 160,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Inner_TLBR",
+   "x": 192,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Inner_TRBL",
+   "x": 224,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Inner_TRBR",
+   "x": 0,
+   "y": 96,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Inner_BLBR",
+   "x": 32,
+   "y": 96,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Inner_TLTRBL",
+   "x": 64,
+   "y": 96,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Inner_TLTRBR",
+   "x": 96,
+   "y": 96,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Inner_TLBLBR",
+   "x": 128,
+   "y": 96,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Inner_TRBLBR",
+   "x": 160,
+   "y": 96,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Inner_TLTRBLBR",
+   "x": 192,
+   "y": 96,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Face_Edge_L",
+   "x": 0,
+   "y": 128,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Face_Edge_R",
+   "x": 32,
+   "y": 128,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Face_Edge_LR",
+   "x": 64,
+   "y": 128,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Face_S_Edge_L",
+   "x": 96,
+   "y": 128,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Face_S_Edge_R",
+   "x": 128,
+   "y": 128,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Face_S_Edge_LR",
+   "x": 160,
+   "y": 128,
+   "w": 32,
+   "h": 32
+  }
+ ]
+}

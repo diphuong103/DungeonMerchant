@@ -1,0 +1,316 @@
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+public sealed class InventoryPanelUI : MonoBehaviour
+{
+    [SerializeField] private PlayerInventory inventory;
+    [SerializeField] private PlayerEquipment equipment;
+    [SerializeField] private PlayerConsumableUse consumableUse;
+    private ConsumableQuickBarUI quickBar;
+    [Min(1)] [SerializeField] private int slotCount = 20;
+    [Min(0f)] [SerializeField] private float iconPadding = 8f;
+
+    private readonly List<InventoryStack> visibleStacks = new List<InventoryStack>();
+    private Image[] icons;
+    private TMP_Text[] quantities;
+    private Button[] slotButtons;
+    private TMP_Text detailText;
+    private TMP_Text statusText;
+    private TMP_Text capacityText;
+    private TMP_Text actionLabel;
+    private Button actionButton;
+    private GameObject quickAssignments;
+    private TMP_Text[] quickLabels;
+    private ItemData selected;
+    private int category;
+
+    private void Awake()
+    {
+        ResolveReferences();
+        Build();
+    }
+
+    private void OnEnable()
+    {
+        ResolveReferences();
+        if (inventory != null) inventory.Changed += Refresh;
+        if (quickBar != null) quickBar.Changed += RefreshDetails;
+        Refresh();
+    }
+
+    private void OnDisable()
+    {
+        if (inventory != null) inventory.Changed -= Refresh;
+        if (quickBar != null) quickBar.Changed -= RefreshDetails;
+    }
+
+    private void ResolveReferences()
+    {
+        if (inventory == null) inventory = FindFirstObjectByType<PlayerInventory>();
+        if (equipment == null && inventory != null) equipment = inventory.GetComponent<PlayerEquipment>();
+        if (consumableUse == null && inventory != null) consumableUse = inventory.GetComponent<PlayerConsumableUse>();
+        if (quickBar == null) quickBar = FindFirstObjectByType<ConsumableQuickBarUI>();
+    }
+
+    public void Refresh()
+    {
+        if (icons == null) Build();
+        if (icons == null) return;
+        visibleStacks.Clear();
+        if (inventory != null)
+            foreach (InventoryStack stack in inventory.Stacks)
+                if (stack != null && stack.Item != null && MatchesCategory(stack.Item))
+                    visibleStacks.Add(stack);
+
+        if (selected != null && (inventory == null || inventory.CountOf(selected.ItemId) == 0 || !MatchesCategory(selected)))
+            selected = null;
+
+        for (int i = 0; i < icons.Length; i++)
+        {
+            InventoryStack stack = i < visibleStacks.Count ? visibleStacks[i] : null;
+            if (icons[i] == null) continue;
+            icons[i].sprite = stack != null ? stack.Item.Icon : null;
+            icons[i].enabled = icons[i].sprite != null;
+            quantities[i].text = stack != null && stack.Quantity > 1 ? stack.Quantity.ToString() : "";
+            slotButtons[i].interactable = stack != null;
+        }
+        if (capacityText != null)
+            capacityText.text = inventory == null ? "Không tìm thấy túi đồ" : $"Ô đã dùng: {inventory.Stacks.Count}/{inventory.Capacity}";
+        RefreshDetails();
+    }
+
+    private bool MatchesCategory(ItemData item)
+    {
+        switch (category)
+        {
+            case 1: return item.IsEquipment;
+            case 2: return item.IsConsumable;
+            case 3: return item.Category == ItemCategory.Material;
+            case 4: return item.Category == ItemCategory.QuestItem || item.Category == ItemCategory.KeyItem;
+            default: return true;
+        }
+    }
+
+    private void SelectSlot(int index)
+    {
+        if (index < 0 || index >= visibleStacks.Count) return;
+        selected = visibleStacks[index].Item;
+        if (statusText != null) statusText.text = "";
+        RefreshDetails();
+    }
+
+    public ItemData GetVisibleItem(int index) =>
+        index >= 0 && index < visibleStacks.Count ? visibleStacks[index].Item : null;
+
+    private void SetCategory(int value)
+    {
+        category = value;
+        selected = null;
+        if (statusText != null) statusText.text = "";
+        Refresh();
+    }
+
+    private void PerformAction()
+    {
+        if (selected == null) return;
+        ItemData item = selected;
+        var stats = inventory != null ? inventory.GetComponent<DungeonMerchant.Player.PlayerStats>() : null;
+        if (stats != null && item.RequiredLevel > stats.Level)
+        {
+            statusText.text = "Cần đạt cấp " + item.RequiredLevel + " để sử dụng.";
+            return;
+        }
+        bool success = item.IsEquipment
+            ? equipment != null && equipment.TryEquip(item.ItemId)
+            : item.IsConsumable && consumableUse != null && consumableUse.UseItem(item.ItemId);
+        if (statusText != null)
+            statusText.text = success ? (item.IsEquipment ? "Đã trang bị." : "Đã sử dụng.")
+                : item.IsEquipment ? "Không thể trang bị. Hãy kiểm tra chỗ trống trong túi."
+                : "Không thể sử dụng ở trạng thái hiện tại.";
+        Refresh();
+    }
+
+    private void RefreshDetails()
+    {
+        if (detailText == null) return;
+        if (selected == null)
+        {
+            detailText.text = "CHI TIẾT VẬT PHẨM\n\nChọn một vật phẩm để xem thông tin.";
+            actionButton.gameObject.SetActive(false);
+            if (quickAssignments != null) quickAssignments.SetActive(false);
+            return;
+        }
+
+        string info = $"<b>{selected.ItemName}</b>\n{selected.ItemId}  •  {selected.Rarity}\n\n{selected.Description}";
+        info += $"\n\nSố lượng: {inventory.CountOf(selected.ItemId)}\nCấp yêu cầu: {selected.RequiredLevel}";
+        if (selected.IsEquipment)
+        {
+            info += $"\nVị trí: {selected.EquipmentSlot}";
+            if (selected.AttackBonus != 0) info += $"\nTấn công: +{selected.AttackBonus}";
+            if (selected.DefenseBonus != 0) info += $"\nPhòng thủ: +{selected.DefenseBonus}";
+            if (selected.HPBonus != 0) info += $"\nHP: +{selected.HPBonus}";
+            if (selected.ManaBonus != 0) info += $"\nMana: +{selected.ManaBonus}";
+        }
+        else if (selected.IsConsumable)
+            info += $"\nHiệu ứng: {selected.EffectType}  {selected.EffectValue}";
+        detailText.text = info;
+        bool actionable = selected.IsEquipment || selected.IsConsumable;
+        actionButton.gameObject.SetActive(actionable);
+        actionLabel.text = selected.IsEquipment ? "TRANG BỊ" : "SỬ DỤNG";
+        if (quickAssignments != null)
+        {
+            quickAssignments.SetActive(selected.IsConsumable && quickBar != null);
+            if (quickLabels != null && quickBar != null)
+                for (int i = 0; i < ConsumableQuickBarUI.SlotCount; i++)
+                    quickLabels[i].text = quickBar.GetAssignment(i) == selected.ItemId ? (i + 1) + " ✓" : (i + 1).ToString();
+        }
+    }
+
+    private void Build()
+    {
+        Transform frame = transform.Find("Window Frame");
+        Transform detail = frame != null ? frame.Find("Item Details") : null;
+        Transform rail = frame != null ? frame.Find("Category Rail") : null;
+        if (frame == null || detail == null || rail == null)
+        {
+            Debug.LogWarning("Inventory panel is missing its frame, category rail or item details.", this);
+            return;
+        }
+        TMP_Text template = detail.GetComponentInChildren<TMP_Text>(true);
+        if (template == null)
+        {
+            Debug.LogWarning("Inventory panel needs its existing TextMeshPro detail text.", this);
+            return;
+        }
+        TMP_FontAsset font = template.font;
+        template.gameObject.SetActive(false);
+        Transform oldCategories = rail.Find("Categories");
+        if (oldCategories != null) oldCategories.gameObject.SetActive(false);
+
+        icons = new Image[slotCount];
+        quantities = new TMP_Text[slotCount];
+        slotButtons = new Button[slotCount];
+        for (int i = 0; i < slotCount; i++)
+        {
+            Transform slot = frame.Find($"Inventory Slot {i + 1}");
+            if (slot == null) continue;
+            GameObject iconObject = new GameObject("Item Icon", typeof(RectTransform), typeof(Image));
+            RectTransform iconRect = (RectTransform)iconObject.transform;
+            iconRect.SetParent(slot, false);
+            iconRect.anchorMin = Vector2.zero;
+            iconRect.anchorMax = Vector2.one;
+            iconRect.offsetMin = new Vector2(iconPadding, iconPadding);
+            iconRect.offsetMax = new Vector2(-iconPadding, -iconPadding);
+            icons[i] = iconObject.GetComponent<Image>();
+            icons[i].preserveAspect = true;
+            icons[i].raycastTarget = false;
+            quantities[i] = MakeText("Quantity", slot, font, 21, TextAlignmentOptions.BottomRight,
+                new Vector2(0, 0), new Vector2(1, 1), new Vector2(3, 2), new Vector2(-4, -2));
+            Button button = slot.GetComponent<Button>();
+            if (button == null) button = slot.gameObject.AddComponent<Button>();
+            button.targetGraphic = slot.GetComponent<Image>();
+            int index = i;
+            button.onClick.AddListener(() => SelectSlot(index));
+            slotButtons[i] = button;
+            InventoryDragSource drag = slot.GetComponent<InventoryDragSource>();
+            if (drag == null) drag = slot.gameObject.AddComponent<InventoryDragSource>();
+            drag.Configure(this, i);
+        }
+
+        detailText = MakeText("Item Details Text", detail, font, 22, TextAlignmentOptions.TopLeft,
+            Vector2.zero, Vector2.one, new Vector2(20, 190), new Vector2(-20, -20));
+        statusText = MakeText("Action Status", detail, font, 16, TextAlignmentOptions.MidlineLeft,
+            new Vector2(0, 0), new Vector2(1, 0), new Vector2(20, 60), new Vector2(-20, 105));
+        actionButton = MakeButton("Item Action", detail, font, new Vector2(20, 14), new Vector2(-20, 56), out actionLabel);
+        actionButton.onClick.AddListener(PerformAction);
+        BuildQuickAssignments(detail, font);
+        capacityText = MakeText("Capacity", frame, font, 20, TextAlignmentOptions.MidlineLeft,
+            new Vector2(0, 1), new Vector2(0, 1), new Vector2(232, -535), new Vector2(670, -495));
+
+        string[] filters = { "TẤT CẢ", "TRANG BỊ", "TIÊU HAO", "NGUYÊN LIỆU", "NHIỆM VỤ" };
+        for (int i = 0; i < filters.Length; i++)
+        {
+            int index = i;
+            TMP_Text label;
+            Button button = MakeButton("Category " + i, rail, font, new Vector2(12, -75 - i * 70), new Vector2(-12, -20 - i * 70), out label, true);
+            label.text = filters[i];
+            button.onClick.AddListener(() => SetCategory(index));
+        }
+    }
+
+    private void BuildQuickAssignments(Transform detail, TMP_FontAsset font)
+    {
+        quickAssignments = new GameObject("Quick Slot Assignments", typeof(RectTransform));
+        RectTransform group = (RectTransform)quickAssignments.transform;
+        group.SetParent(detail, false);
+        group.anchorMin = new Vector2(0, 0); group.anchorMax = new Vector2(1, 0);
+        group.offsetMin = new Vector2(20, 105); group.offsetMax = new Vector2(-20, 175);
+        MakeText("Heading", group, font, 16, TextAlignmentOptions.MidlineLeft,
+            new Vector2(0, 1), new Vector2(1, 1), new Vector2(0, -25), new Vector2(0, 0)).text = "GÁN NHANH 1–4  ·  CHUỘT PHẢI ĐỂ BỎ";
+        quickLabels = new TMP_Text[ConsumableQuickBarUI.SlotCount];
+        for (int i = 0; i < ConsumableQuickBarUI.SlotCount + 1; i++)
+        {
+            GameObject obj = new GameObject("Quick Slot " + (i + 1), typeof(RectTransform), typeof(Image), typeof(Button));
+            RectTransform rect = (RectTransform)obj.transform;
+            rect.SetParent(group, false);
+            rect.anchorMin = new Vector2(i / 5f, 0);
+            rect.anchorMax = new Vector2((i + 1) / 5f, 0);
+            rect.offsetMin = new Vector2(2, 0); rect.offsetMax = new Vector2(-2, 40);
+            obj.GetComponent<Image>().color = new Color(.22f, .19f, .16f, .95f);
+            TMP_Text label = MakeText("Label", obj.transform, font, 16, TextAlignmentOptions.Center,
+                Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            int index = i;
+            if (i < ConsumableQuickBarUI.SlotCount)
+            {
+                quickLabels[i] = label;
+                obj.GetComponent<Button>().onClick.AddListener(() =>
+                {
+                    if (selected != null && quickBar != null && quickBar.Assign(index, selected))
+                        statusText.text = "Đã gán vào ô nhanh " + (index + 1) + ".";
+                });
+            }
+            else
+            {
+                label.text = "BỎ GÁN";
+                obj.GetComponent<Button>().onClick.AddListener(() =>
+                {
+                    if (selected == null || quickBar == null) return;
+                    quickBar.ClearItem(selected.ItemId);
+                    statusText.text = "Đã bỏ gán vật phẩm.";
+                });
+            }
+        }
+        quickAssignments.SetActive(false);
+    }
+
+    private static TMP_Text MakeText(string name, Transform parent, TMP_FontAsset font, float size,
+        TextAlignmentOptions alignment, Vector2 anchorMin, Vector2 anchorMax, Vector2 min, Vector2 max)
+    {
+        GameObject go = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI));
+        RectTransform rect = (RectTransform)go.transform;
+        rect.SetParent(parent, false);
+        rect.anchorMin = anchorMin; rect.anchorMax = anchorMax;
+        rect.offsetMin = min; rect.offsetMax = max;
+        TMP_Text text = go.GetComponent<TMP_Text>();
+        text.font = font; text.fontSize = size; text.alignment = alignment;
+        text.color = new Color(0.94f, 0.9f, 0.8f); text.raycastTarget = false;
+        return text;
+    }
+
+    private static Button MakeButton(string name, Transform parent, TMP_FontAsset font,
+        Vector2 min, Vector2 max, out TMP_Text label, bool top = false)
+    {
+        GameObject go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));
+        RectTransform rect = (RectTransform)go.transform;
+        rect.SetParent(parent, false);
+        rect.anchorMin = new Vector2(0, top ? 1 : 0);
+        rect.anchorMax = new Vector2(1, top ? 1 : 0);
+        rect.offsetMin = min; rect.offsetMax = max;
+        go.GetComponent<Image>().color = new Color(0.22f, 0.19f, 0.16f, 0.95f);
+        label = MakeText("Label", go.transform, font, 18, TextAlignmentOptions.Center,
+            Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+        return go.GetComponent<Button>();
+    }
+}

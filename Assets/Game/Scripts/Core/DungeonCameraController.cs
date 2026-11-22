@@ -37,6 +37,8 @@ namespace Cainos.PixelArtTopDown_Basic
                 transform.position = Vector3.Lerp(transform.position, targetPosition, followSpeed * Time.deltaTime);
             }
 
+            if (HubMenuHotkeys.WorldInputBlocked) return;
+
             float scroll = Input.GetAxis("Mouse ScrollWheel");
             if (Mathf.Abs(scroll) > 0.001f)
             {

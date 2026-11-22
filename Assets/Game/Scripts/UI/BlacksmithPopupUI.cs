@@ -52,7 +52,7 @@ namespace Cainos.PixelArtTopDown_Basic
 
         private void Update()
         {
-            if (IsOpen && Input.GetKeyDown(KeyCode.Escape))
+            if (!HubMenuHotkeys.IsActive && IsOpen && Input.GetKeyDown(KeyCode.Escape))
                 Close();
         }
 

@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce174f4c70161544c81f4945c7236ac7, type: 3}
+  m_Name: "I140_B\xF9a_H\u1ED9_M\u1EC7nh_B\xF3ng"
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  itemId: I140
+  itemName: "B\xF9a H\u1ED9 M\u1EC7nh B\xF3ng"
+  description: "B\xF9a h\u1ED9 m\u1EC7nh t\u1EEB Th\xE1p b\xF3ng t\u1ED1i; t\u0103ng
+    may m\u1EAFn, t\u1ED1c ch\u1EA1y v\xE0 ch\xED m\u1EA1ng."
+  icon: {fileID: 8266820909914174698, guid: eb3b0f08bdb557043b28dd28a6160911, type: 3}
+  category: 4
+  rarity: 4
+  isLegacy: 0
+  runtimeEnabled: 1
+  maxStack: 1
+  buyPrice: 5000
+  sellPrice: 2500
+  requiredLevel: 24
+  weight: 0.1
+  isTradable: 1
+  isCraftable: 0
+  equipmentSlot: 5
+  attackBonus: 0
+  magicPowerBonus: 0
+  hpBonus: 0
+  manaBonus: 0
+  defenseBonus: 0
+  magicDefenseBonus: 0
+  critRateBonus: 0.06
+  critDamageBonus: 0
+  attackSpeedBonus: 0
+  moveSpeedBonus: 0.9
+  cooldownRateBonus: 0
+  luckBonus: 0.15
+  durability: 0
+  effectType: 0
+  effectValue: 0
+  effectDuration: 0
+  cooldown: 0
+  statusEffectId: 
+  removeEffectOnDeath: 0

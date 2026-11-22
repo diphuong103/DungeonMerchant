@@ -1,7 +1,9 @@
-using TMPro;
+﻿using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using DungeonMerchant.Player;
+using Cainos.PixelArtTopDown_Basic;
 
 namespace DungeonMerchant.UI
 {
@@ -16,6 +18,7 @@ namespace DungeonMerchant.UI
         [SerializeField] private TMP_Text rewardListText;
 
         private bool resultShown;
+        private PlayerHealth playerHealth;
         public static DungeonOverlayUI Instance { get; private set; }
 
         private void Awake()
@@ -23,7 +26,7 @@ namespace DungeonMerchant.UI
             Instance = this;
             Bind(pausePanel, "Continue", ResumeGame);
             Bind(pausePanel, "Settings", OpenSettings);
-            Bind(pausePanel, "Give Up", GiveUp);
+            Bind(pausePanel, "Exit", ReturnToVillage);
             Bind(settingsPanel, "Back", ReturnToPause);
             Bind(gameOverPanel, "Retry", RestartLevel);
             Bind(gameOverPanel, "Return", ReturnToVillage);
@@ -31,23 +34,33 @@ namespace DungeonMerchant.UI
 
             SetPanels(false, false, false, false);
             Time.timeScale = 1f;
+            playerHealth = FindFirstObjectByType<PlayerHealth>();
+            if (playerHealth != null) playerHealth.Died += HandlePlayerDied;
         }
 
         private void OnDestroy()
         {
+            if (playerHealth != null) playerHealth.Died -= HandlePlayerDied;
             if (Instance == this) Instance = null;
         }
 
         private void Update()
         {
-            if (!Input.GetKeyDown(KeyCode.Escape) || resultShown) return;
+            if (resultShown) return;
 
-            if (settingsPanel != null && settingsPanel.activeSelf)
-                ReturnToPause();
-            else if (pausePanel != null && pausePanel.activeSelf)
-                ResumeGame();
-            else
-                PauseGame();
+            if (Input.GetKeyDown(KeyCode.P))
+            {
+                if (settingsPanel != null && settingsPanel.activeSelf)
+                    ReturnToPause();
+                else if (pausePanel != null && pausePanel.activeSelf)
+                    ResumeGame();
+                else
+                    PauseGame();
+            }
+
+            if (!HubMenuHotkeys.IsActive && Input.GetKeyDown(KeyCode.Escape))
+                if (Cainos.PixelArtTopDown_Basic.WorldMapScreen.Instance == null || !Cainos.PixelArtTopDown_Basic.WorldMapScreen.Instance.IsOpen)
+                    PauseGame();
         }
 
         public void PauseGame()
@@ -77,23 +90,34 @@ namespace DungeonMerchant.UI
             SetPanels(true, false, false, false);
         }
 
-        public void GiveUp()
+        public void GiveUp() => ShowGameOver();
+
+        private void HandlePlayerDied() => ShowGameOver();
+
+        private void ShowGameOver()
         {
+            if (resultShown) return;
             resultShown = true;
+            if (playerHealth != null) playerHealth.enabled = false;
+            var controller = FindFirstObjectByType<TopDownCharacterController>();
+            if (controller != null) controller.enabled = false;
             SetPanels(false, false, true, false);
             Time.timeScale = 0f;
         }
 
         public void RestartLevel()
         {
+            if (!PlayerSaveAgent.SaveBeforeTransition()) return;
             Time.timeScale = 1f;
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
 
         public void ReturnToVillage()
         {
+            float previousTimeScale = Time.timeScale;
             Time.timeScale = 1f;
-            Cainos.PixelArtTopDown_Basic.WorldMapProgress.ReturnToVillage();
+            if (!Cainos.PixelArtTopDown_Basic.WorldMapProgress.ReturnToVillage())
+                Time.timeScale = previousTimeScale;
         }
 
         public void CompleteAndReturnToVillage()
@@ -117,12 +141,16 @@ namespace DungeonMerchant.UI
 
         private void ShowVictory(string rewardName)
         {
+            if (resultShown) return;
             resultShown = true;
+            if (playerHealth != null) playerHealth.enabled = false;
+            var controller = FindFirstObjectByType<TopDownCharacterController>();
+            if (controller != null) controller.enabled = false;
             if (rewardListText != null)
             {
                 rewardListText.text = string.IsNullOrWhiteSpace(rewardName)
-                    ? "Vật phẩm nhận được:\nChưa có phần thưởng được cấu hình."
-                    : "Vật phẩm nhận được:\n• " + rewardName.Replace("PF_", string.Empty).Replace('_', ' ');
+                    ? "Boss da bi danh bai. Ham mo da duoc khai thong."
+                    : "Boss da bi danh bai!\n\nChien loi pham: " + rewardName.Replace("PF_", string.Empty).Replace('_', ' ');
             }
 
             SetPanels(false, false, false, true);

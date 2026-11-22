@@ -1,0 +1,92 @@
+{
+ "sheet": "Stairs.png",
+ "cellSize": 32,
+ "width": 256,
+ "height": 128,
+ "sprites": [
+  {
+   "name": "Stairs_N_Up_L",
+   "x": 0,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Stairs_N_Up_M",
+   "x": 32,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Stairs_N_Up_R",
+   "x": 64,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Stairs_N_Down_L",
+   "x": 96,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Stairs_N_Down_M",
+   "x": 128,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Stairs_N_Down_R",
+   "x": 160,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Stairs_W_Up",
+   "x": 0,
+   "y": 32,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Stairs_E_Up",
+   "x": 32,
+   "y": 32,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Stairs_W_Down",
+   "x": 64,
+   "y": 32,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Stairs_E_Down",
+   "x": 96,
+   "y": 32,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Stairs_Grand_Up",
+   "x": 0,
+   "y": 64,
+   "w": 128,
+   "h": 64
+  },
+  {
+   "name": "Stairs_Grand_Down",
+   "x": 128,
+   "y": 64,
+   "w": 128,
+   "h": 64
+  }
+ ]
+}

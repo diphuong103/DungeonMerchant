@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using DungeonMerchant.Combat;
+using DungeonMerchant.Player;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -20,6 +21,7 @@ namespace Cainos.PixelArtTopDown_Basic
         [SerializeField, Min(0f)] private float attackHitDistance = 0.48f;
         [SerializeField, Min(0.05f)] private float attackHitRadius = 0.38f;
         [SerializeField, Min(0f)] private float attackKnockback = 1.5f;
+        [SerializeField] private PlayerEquipment equipment;
 
         private static readonly int WalkDown = Animator.StringToHash("WalkDown");
         private static readonly int WalkUp = Animator.StringToHash("WalkUp");
@@ -27,6 +29,7 @@ namespace Cainos.PixelArtTopDown_Basic
         private static readonly int WalkRight = Animator.StringToHash("WalkRight");
 
         private Rigidbody2D body;
+        private PlayerStats stats;
         private Animator animator;
         private SpriteRenderer spriteRenderer;
         private Sprite idleSprite;
@@ -43,6 +46,11 @@ namespace Cainos.PixelArtTopDown_Basic
             animator = GetComponent<Animator>();
             spriteRenderer = GetComponent<SpriteRenderer>();
             idleSprite = spriteRenderer != null ? spriteRenderer.sprite : null;
+            stats = GetComponent<PlayerStats>();
+            if (stats == null) stats = gameObject.AddComponent<PlayerStats>();
+            stats.Initialize();
+            if (equipment == null)
+                equipment = GetComponent<PlayerEquipment>();
 
             body.gravityScale = 0f;
             body.freezeRotation = true;
@@ -58,6 +66,13 @@ namespace Cainos.PixelArtTopDown_Basic
 
         private void Update()
         {
+            if (HubMenuHotkeys.WorldInputBlocked)
+            {
+                movement = Vector2.zero;
+                if (!isAttacking) animator.speed = 0f;
+                return;
+            }
+
             movement = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
             movement = Vector2.ClampMagnitude(movement, 1f);
 
@@ -74,7 +89,7 @@ namespace Cainos.PixelArtTopDown_Basic
                     UpdateWeaponFacing(facing);
                 }
 
-                animator.speed = 1f;
+                animator.speed = DungeonMerchant.World.CryptStairSurface.SpeedMultiplier(body.position, movement, gameObject.scene);
             }
             else if (!isAttacking)
             {
@@ -83,7 +98,9 @@ namespace Cainos.PixelArtTopDown_Basic
                 animator.speed = 0f;
             }
 
-            if (!isAttacking && LeftMousePressedThisFrame())
+            if (!isAttacking && LeftMousePressedThisFrame() &&
+                (UnityEngine.EventSystems.EventSystem.current == null ||
+                 !UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject()))
                 BeginAttack();
         }
 
@@ -98,7 +115,16 @@ namespace Cainos.PixelArtTopDown_Basic
 
         private void FixedUpdate()
         {
-            body.linearVelocity = movement * speed;
+            if (HubMenuHotkeys.WorldInputBlocked)
+            {
+                movement = Vector2.zero;
+                body.linearVelocity = Vector2.zero;
+                return;
+            }
+
+            float stairSpeed = DungeonMerchant.World.CryptStairSurface.SpeedMultiplier(body.position, movement, gameObject.scene);
+            float moveSpeed = stats != null ? stats.MoveSpeed : speed;
+            body.linearVelocity = movement * (moveSpeed * stairSpeed);
         }
 
         private static int GetFacingState(Vector2 facing)
@@ -140,7 +166,7 @@ namespace Cainos.PixelArtTopDown_Basic
         {
             Vector2 attackFacing = lastFacing;
             int frameOffset = GetAttackDirectionIndex(attackFacing) * 8;
-            float frameDuration = 1f / attackFramesPerSecond;
+            float frameDuration = 1f / (attackFramesPerSecond * (stats != null ? stats.AttackSpeed : 1f));
 
             animator.enabled = false;
             if (weaponSprite != null)
@@ -149,7 +175,7 @@ namespace Cainos.PixelArtTopDown_Basic
             for (int frame = 0; frame < 8; frame++)
             {
                 SetAttackFrame(attackSprites[frameOffset + frame]);
-                if (frame == attackHitFrame)
+                if (frame == attackHitFrame && !HubMenuHotkeys.WorldInputBlocked)
                     ApplyAttackDamage(attackFacing);
 
                 yield return new WaitForSeconds(frameDuration);
@@ -191,7 +217,12 @@ namespace Cainos.PixelArtTopDown_Basic
                         continue;
 
                     if (damagedTargets.Add(behaviour.GetInstanceID()))
-                        damageable.TakeDamage(attackDamage, facing, attackKnockback);
+                    {
+                        int damage = stats != null ? stats.Attack : attackDamage;
+                        if (stats != null && Random.value < stats.CritRate)
+                            damage = Mathf.RoundToInt(damage * stats.CritDamage);
+                        damageable.TakeDamage(damage, facing, attackKnockback);
+                    }
                     break;
                 }
             }

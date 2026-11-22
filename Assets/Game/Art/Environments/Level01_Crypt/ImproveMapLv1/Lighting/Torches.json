@@ -1,0 +1,267 @@
+{
+ "sheet": "Torches.png",
+ "cellSize": 32,
+ "width": 256,
+ "height": 224,
+ "sprites": [
+  {
+   "name": "Torch_Wall_Orange_0",
+   "x": 0,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Torch_Wall_Orange_1",
+   "x": 32,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Torch_Wall_Orange_2",
+   "x": 64,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Torch_Wall_Orange_3",
+   "x": 96,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Torch_Wall_Blue_0",
+   "x": 128,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Torch_Wall_Blue_1",
+   "x": 160,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Torch_Wall_Blue_2",
+   "x": 192,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Torch_Wall_Blue_3",
+   "x": 224,
+   "y": 0,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Torch_Wall_Purple_0",
+   "x": 0,
+   "y": 32,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Torch_Wall_Purple_1",
+   "x": 32,
+   "y": 32,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Torch_Wall_Purple_2",
+   "x": 64,
+   "y": 32,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Torch_Wall_Purple_3",
+   "x": 96,
+   "y": 32,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Torch_Wall_Unlit",
+   "x": 128,
+   "y": 32,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Brazier_Orange_0",
+   "x": 0,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Brazier_Orange_1",
+   "x": 32,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Brazier_Orange_2",
+   "x": 64,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Brazier_Orange_3",
+   "x": 96,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Brazier_Blue_0",
+   "x": 128,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Brazier_Blue_1",
+   "x": 160,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Brazier_Blue_2",
+   "x": 192,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Brazier_Blue_3",
+   "x": 224,
+   "y": 64,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Brazier_Purple_0",
+   "x": 0,
+   "y": 96,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Brazier_Purple_1",
+   "x": 32,
+   "y": 96,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Brazier_Purple_2",
+   "x": 64,
+   "y": 96,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Brazier_Purple_3",
+   "x": 96,
+   "y": 96,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Candle_0",
+   "x": 128,
+   "y": 96,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Candle_1",
+   "x": 160,
+   "y": 96,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Candle_2",
+   "x": 192,
+   "y": 96,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Candle_3",
+   "x": 224,
+   "y": 96,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Candle_Cluster_0",
+   "x": 0,
+   "y": 128,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Candle_Cluster_1",
+   "x": 32,
+   "y": 128,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Candle_Cluster_2",
+   "x": 64,
+   "y": 128,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Candle_Cluster_3",
+   "x": 96,
+   "y": 128,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "Candelabra_0",
+   "x": 0,
+   "y": 160,
+   "w": 32,
+   "h": 64
+  },
+  {
+   "name": "Candelabra_1",
+   "x": 32,
+   "y": 160,
+   "w": 32,
+   "h": 64
+  },
+  {
+   "name": "Candelabra_2",
+   "x": 64,
+   "y": 160,
+   "w": 32,
+   "h": 64
+  },
+  {
+   "name": "Candelabra_3",
+   "x": 96,
+   "y": 160,
+   "w": 32,
+   "h": 64
+  }
+ ]
+}
