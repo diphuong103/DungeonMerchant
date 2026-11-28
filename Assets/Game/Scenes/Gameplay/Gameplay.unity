@@ -3175,7 +3175,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ConsumableQuickBarUI
   inventory: {fileID: 0}
   consumableUse: {fileID: 0}
-  slotCount: 3
 --- !u!1 &54244233
 GameObject:
   m_ObjectHideFlags: 0
@@ -107546,9 +107545,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerConsumableUse
   inventory: {fileID: 0}
   health: {fileID: 0}
-  equipment: {fileID: 0}
-  currentMana: 0
-  baseMaxMana: 100
 --- !u!114 &2079007071
 MonoBehaviour:
   m_ObjectHideFlags: 0

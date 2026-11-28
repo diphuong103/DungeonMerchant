@@ -1,0 +1,533 @@
+fileFormatVersion: 2
+guid: de7bb90a7ffcf864e967743349d385ba
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3528056156590766844
+    second: walk-4dir-sheet_0
+  - first:
+      213: 4940753961591112267
+    second: walk-4dir-sheet_1
+  - first:
+      213: 8016513519866103962
+    second: walk-4dir-sheet_2
+  - first:
+      213: 5722396557088525412
+    second: walk-4dir-sheet_3
+  - first:
+      213: -3290504328057209545
+    second: walk-4dir-sheet_4
+  - first:
+      213: -2080140304934982379
+    second: walk-4dir-sheet_5
+  - first:
+      213: -1830536601297514948
+    second: walk-4dir-sheet_6
+  - first:
+      213: -7033270926636362422
+    second: walk-4dir-sheet_7
+  - first:
+      213: 4508571445197796207
+    second: walk-4dir-sheet_8
+  - first:
+      213: 4355744038528201623
+    second: walk-4dir-sheet_9
+  - first:
+      213: -3034296398960435681
+    second: walk-4dir-sheet_10
+  - first:
+      213: 2283623184472735905
+    second: walk-4dir-sheet_11
+  - first:
+      213: 7947760034040532001
+    second: walk-4dir-sheet_12
+  - first:
+      213: -6428285097745769066
+    second: walk-4dir-sheet_13
+  - first:
+      213: -7131191039154797597
+    second: walk-4dir-sheet_14
+  - first:
+      213: 1813551867434069372
+    second: walk-4dir-sheet_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 425
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: walk-4dir-01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 876
+        width: 208
+        height: 292
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9ae466d1fc11234e98400e8ffe46aca
+      internalID: -1362416518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: walk-4dir-02
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 876
+        width: 208
+        height: 292
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d0e1a20fda323d429b5856ee7cbe074
+      internalID: -1755121450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: walk-4dir-03
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 876
+        width: 208
+        height: 292
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb0d8ccf084cd39498f5307b6e915aac
+      internalID: 1578689399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: walk-4dir-04
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 876
+        width: 208
+        height: 292
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25895fc8d52f2e44b81d90a7f4f9fb89
+      internalID: 1272731471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: walk-4dir-05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 584
+        width: 208
+        height: 292
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83f9da61b62aa944885f7e56b09fb542
+      internalID: -2063207400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: walk-4dir-06
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 584
+        width: 208
+        height: 292
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e0a6b5f3e46ae44aacbf0725a6831ee
+      internalID: 1900864911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: walk-4dir-07
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 584
+        width: 208
+        height: 292
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5081404763572d43a99f50d9a9e0bce
+      internalID: -1759049597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: walk-4dir-08
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 584
+        width: 208
+        height: 292
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbd9efb2b9ff62940beef7ddcb28010b
+      internalID: -1096041570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: walk-4dir-09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 292
+        width: 208
+        height: 292
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b47ad4e8b888668488db5a9401c44db1
+      internalID: -1711380644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: walk-4dir-10
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 292
+        width: 208
+        height: 292
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75ea4297ea836cd41b6f2b85398d7247
+      internalID: -1817617053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: walk-4dir-11
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 292
+        width: 208
+        height: 292
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83978f2d01d87724d96c3d41eac5ac57
+      internalID: 738278943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: walk-4dir-12
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 292
+        width: 208
+        height: 292
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0196a8eaadcf9744b889b5c5c6134a0a
+      internalID: -1899609959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: walk-4dir-13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 208
+        height: 292
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a203b93cf61172c43a823d27ecbb643f
+      internalID: 214226828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: walk-4dir-14
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 0
+        width: 208
+        height: 292
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e53749bf857131f438599367f3ae3086
+      internalID: 1146015102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: walk-4dir-15
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 0
+        width: 208
+        height: 292
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d251c2cee6cdadc438b876ba2c47c0ec
+      internalID: 284199386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: walk-4dir-16
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 0
+        width: 208
+        height: 292
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12c48b9c25ee5d5459df0bb06d3ae77f
+      internalID: -437462536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 83aab45c0b00b9b40a32a60395907438
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      walk-4dir-01: -1362416518
+      walk-4dir-02: -1755121450
+      walk-4dir-03: 1578689399
+      walk-4dir-04: 1272731471
+      walk-4dir-05: -2063207400
+      walk-4dir-06: 1900864911
+      walk-4dir-07: -1759049597
+      walk-4dir-08: -1096041570
+      walk-4dir-09: -1711380644
+      walk-4dir-10: -1817617053
+      walk-4dir-11: 738278943
+      walk-4dir-12: -1899609959
+      walk-4dir-13: 214226828
+      walk-4dir-14: 1146015102
+      walk-4dir-15: 284199386
+      walk-4dir-16: -437462536
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

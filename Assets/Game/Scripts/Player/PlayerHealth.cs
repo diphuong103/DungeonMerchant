@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.Events;
 using DungeonMerchant.Combat;
 
@@ -17,6 +17,7 @@ namespace DungeonMerchant.Player
         public int MaxHealth => stats != null ? stats.MaxHealth : 0;
         public bool IsDead => CurrentHealth <= 0;
         public event System.Action Died;
+        public event System.Action<Vector2> Damaged;
         public event System.Action<int, int> HealthChanged;
 
         private void Awake()
@@ -54,6 +55,10 @@ namespace DungeonMerchant.Player
             {
                 Died?.Invoke();
                 gameObject.SendMessage("OnPlayerDeath", SendMessageOptions.DontRequireReceiver);
+            }
+            else
+            {
+                Damaged?.Invoke(hitDirection);
             }
         }
 

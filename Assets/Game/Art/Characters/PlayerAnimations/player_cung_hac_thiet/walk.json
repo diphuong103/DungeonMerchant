@@ -1,0 +1,85 @@
+{
+  "name": "walk",
+  "frameCount": 8,
+  "frameWidth": 176,
+  "frameHeight": 272,
+  "cols": 8,
+  "rows": 1,
+  "fps": 10,
+  "loop": true,
+  "anchor": "bottom",
+  "frames": [
+    {
+      "index": 0,
+      "key": "walk-01",
+      "x": 0,
+      "y": 0,
+      "w": 176,
+      "h": 272,
+      "durationMs": 100
+    },
+    {
+      "index": 1,
+      "key": "walk-02",
+      "x": 176,
+      "y": 0,
+      "w": 176,
+      "h": 272,
+      "durationMs": 100
+    },
+    {
+      "index": 2,
+      "key": "walk-03",
+      "x": 352,
+      "y": 0,
+      "w": 176,
+      "h": 272,
+      "durationMs": 100
+    },
+    {
+      "index": 3,
+      "key": "walk-04",
+      "x": 528,
+      "y": 0,
+      "w": 176,
+      "h": 272,
+      "durationMs": 100
+    },
+    {
+      "index": 4,
+      "key": "walk-05",
+      "x": 704,
+      "y": 0,
+      "w": 176,
+      "h": 272,
+      "durationMs": 100
+    },
+    {
+      "index": 5,
+      "key": "walk-06",
+      "x": 880,
+      "y": 0,
+      "w": 176,
+      "h": 272,
+      "durationMs": 100
+    },
+    {
+      "index": 6,
+      "key": "walk-07",
+      "x": 1056,
+      "y": 0,
+      "w": 176,
+      "h": 272,
+      "durationMs": 100
+    },
+    {
+      "index": 7,
+      "key": "walk-08",
+      "x": 1232,
+      "y": 0,
+      "w": 176,
+      "h": 272,
+      "durationMs": 100
+    }
+  ]
+}

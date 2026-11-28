@@ -1,0 +1,85 @@
+{
+  "name": "jump",
+  "frameCount": 8,
+  "frameWidth": 338,
+  "frameHeight": 446,
+  "cols": 8,
+  "rows": 1,
+  "fps": 10,
+  "loop": false,
+  "anchor": "cell",
+  "frames": [
+    {
+      "index": 0,
+      "key": "jump-01",
+      "x": 0,
+      "y": 0,
+      "w": 338,
+      "h": 446,
+      "durationMs": 100
+    },
+    {
+      "index": 1,
+      "key": "jump-02",
+      "x": 338,
+      "y": 0,
+      "w": 338,
+      "h": 446,
+      "durationMs": 100
+    },
+    {
+      "index": 2,
+      "key": "jump-03",
+      "x": 676,
+      "y": 0,
+      "w": 338,
+      "h": 446,
+      "durationMs": 100
+    },
+    {
+      "index": 3,
+      "key": "jump-04",
+      "x": 1014,
+      "y": 0,
+      "w": 338,
+      "h": 446,
+      "durationMs": 100
+    },
+    {
+      "index": 4,
+      "key": "jump-05",
+      "x": 1352,
+      "y": 0,
+      "w": 338,
+      "h": 446,
+      "durationMs": 100
+    },
+    {
+      "index": 5,
+      "key": "jump-06",
+      "x": 1690,
+      "y": 0,
+      "w": 338,
+      "h": 446,
+      "durationMs": 100
+    },
+    {
+      "index": 6,
+      "key": "jump-07",
+      "x": 2028,
+      "y": 0,
+      "w": 338,
+      "h": 446,
+      "durationMs": 100
+    },
+    {
+      "index": 7,
+      "key": "jump-08",
+      "x": 2366,
+      "y": 0,
+      "w": 338,
+      "h": 446,
+      "durationMs": 100
+    }
+  ]
+}

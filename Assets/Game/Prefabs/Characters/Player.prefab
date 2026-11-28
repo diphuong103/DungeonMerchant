@@ -87,8 +87,7 @@ SpriteRenderer:
   m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 4261282624527995264, guid: e654b247a5cc388488a83ce347ef5036,
-    type: 3}
+  m_Sprite: {fileID: -1308028645, guid: cf133e476bda204419294dce785fb2ad, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -197,6 +196,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Cainos.PixelArtTopDown_Basic.TopDownCharacterController
   speed: 3
+  dodgeSpeedMultiplier: 2.15
+  dodgeCooldown: 0.8
+  visualDatabase: {fileID: 11400000, guid: 71591b5252daaed49a21166d6f15251e, type: 2}
   weaponSprite: {fileID: 0}
   attackSprites:
   - {fileID: -415094398508091771, guid: 1a026ae2aca3f104489e1efb3bff6f17, type: 3}
@@ -231,12 +233,22 @@ MonoBehaviour:
   - {fileID: -6330445136185940108, guid: 1a026ae2aca3f104489e1efb3bff6f17, type: 3}
   - {fileID: -8180949629892263769, guid: 1a026ae2aca3f104489e1efb3bff6f17, type: 3}
   - {fileID: -1920284138667782601, guid: 1a026ae2aca3f104489e1efb3bff6f17, type: 3}
+  walkFramesPerSecond: 8
+  idleFramesPerSecond: 6
   attackFramesPerSecond: 14
+  bowFramesPerSecond: 12
+  dodgeFramesPerSecond: 14
+  hurtFramesPerSecond: 12
+  fallFramesPerSecond: 10
+  castFramesPerSecond: 10
   attackDamage: 20
   attackHitFrame: 4
+  bowReleaseFrame: 4
   attackHitDistance: 0.48
   attackHitRadius: 0.38
   attackKnockback: 1.5
+  arrowSpeed: 10
+  equipment: {fileID: 0}
 --- !u!114 &1164805780339830521
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -249,7 +261,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34c29f95ecc031d42a37056df18e30a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.Player.PlayerHealth
-  maxHealth: 100
   invulnerabilitySeconds: 0.45
   onHealthChanged:
     m_PersistentCalls:
@@ -361,7 +372,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &3147078245739004324
 Transform:
   m_ObjectHideFlags: 0
