@@ -92,10 +92,10 @@ namespace Cainos.PixelArtTopDown_Basic
                 if (promptTitle != null)
                     promptTitle.text = focusedStele.InteractionTitle;
                 if (promptText != null)
-                    promptText.text = "[ SPACE ] / CLICK ĐỂ TƯƠNG TÁC\n" + focusedStele.InteractionHint;
+                    promptText.text = "[ F ] / CLICK ĐỂ TƯƠNG TÁC\n" + focusedStele.InteractionHint;
             }
 
-            if (Input.GetKeyDown(KeyCode.Space))
+            if (Input.GetKeyDown(KeyCode.F))
             {
                 if (interactionPanel != null && interactionPanel.activeSelf)
                     ClosePanel();

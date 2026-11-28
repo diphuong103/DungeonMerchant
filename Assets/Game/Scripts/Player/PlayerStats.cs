@@ -25,12 +25,21 @@ namespace DungeonMerchant.Player
         private const string SpentSkillPointsKey = "DungeonMerchant.Player.SpentSkillPoints.v1";
         private static PlayerProgressionRow[] progression;
 
+        private sealed class TimedBuff
+        {
+            public ItemEffectType EffectType;
+            public float Value;
+            public float ExpiresAt;
+        }
+
+        private readonly System.Collections.Generic.List<TimedBuff> activeBuffs = new System.Collections.Generic.List<TimedBuff>();
         private PlayerEquipment equipment;
         private int levelIndex;
         private int totalExperience;
         private int spentSkillPoints;
         private int currentHealth;
         private int currentMana;
+        private float currentStamina;
         private bool initialized;
 
         public event Action Changed;
@@ -50,19 +59,29 @@ namespace DungeonMerchant.Player
         public int MaxMana => Mathf.Max(0, Row.MaxMana + (equipment != null ? equipment.ManaBonus : 0));
         public int CurrentHealth => currentHealth;
         public int CurrentMana => currentMana;
-        public int Attack => Mathf.Max(0, Row.Attack + (equipment != null ? equipment.AttackBonus : 0));
+        public float CurrentStamina => currentStamina;
+        public int Attack => Mathf.Max(0, Row.Attack + (equipment != null ? equipment.AttackBonus : 0) + Mathf.RoundToInt(GetBuffSum(ItemEffectType.IncreaseAttack)));
         public int MagicPower => Mathf.Max(0, Row.MagicPower + (equipment != null ? equipment.MagicPowerBonus : 0));
-        public int Defense => Mathf.Max(0, Row.Defense + (equipment != null ? equipment.DefenseBonus : 0));
+        public int Defense => Mathf.Max(0, Row.Defense + (equipment != null ? equipment.DefenseBonus : 0) + Mathf.RoundToInt(GetBuffSum(ItemEffectType.IncreaseDefense)));
         public int MagicDefense => Mathf.Max(0, Row.MagicDefense + (equipment != null ? equipment.MagicDefenseBonus : 0));
-        public float CritRate => Mathf.Clamp01(Row.CritRate + (equipment != null ? equipment.CritRateBonus : 0));
+        public float CritRate => Mathf.Clamp01(Row.CritRate + (equipment != null ? equipment.CritRateBonus : 0) + GetBuffSum(ItemEffectType.IncreaseCritRate));
         public float CritDamage => Mathf.Max(1f, Row.CritDamage + (equipment != null ? equipment.CritDamageBonus : 0));
         public float AttackSpeed => Mathf.Max(0.01f, Row.AttackSpeed + (equipment != null ? equipment.AttackSpeedBonus : 0));
-        public float MoveSpeed => Mathf.Max(0f, Row.MoveSpeed + (equipment != null ? equipment.MoveSpeedBonus : 0));
+        public float BaseMoveSpeed => Row.MoveSpeed;
+        public float MoveSpeed => Mathf.Max(0f, Row.MoveSpeed + (equipment != null ? equipment.MoveSpeedBonus : 0) + GetBuffSum(ItemEffectType.IncreaseMoveSpeed));
         public float CooldownRate => equipment != null ? equipment.CooldownRateBonus : 0f;
         public float Luck => equipment != null ? equipment.LuckBonus : 0f;
         public int MaxStamina => Row.MaxStamina;
 
-        private PlayerProgressionRow Row => progression[levelIndex];
+        private PlayerProgressionRow Row
+        {
+            get
+            {
+                if (progression == null || progression.Length == 0)
+                    LoadProgression();
+                return progression[Mathf.Clamp(levelIndex, 0, progression.Length - 1)];
+            }
+        }
         private int EarnedSkillPoints
         {
             get
@@ -90,6 +109,7 @@ namespace DungeonMerchant.Player
             spentSkillPoints = Mathf.Clamp(PlayerPrefs.GetInt(SpentSkillPointsKey, 0), 0, EarnedSkillPoints);
             currentHealth = MaxHealth;
             currentMana = MaxMana;
+            currentStamina = MaxStamina > 0 ? MaxStamina : 100f;
             initialized = true;
         }
 
@@ -127,6 +147,72 @@ namespace DungeonMerchant.Player
         private void OnDisable()
         {
             if (equipment != null) equipment.Changed -= OnEquipmentChanged;
+        }
+
+        private void Update()
+        {
+            float maxStam = MaxStamina > 0 ? MaxStamina : 100f;
+            if (currentStamina < maxStam && currentHealth > 0)
+                currentStamina = Mathf.Min(maxStam, currentStamina + 22f * Time.deltaTime);
+
+            if (activeBuffs.Count == 0) return;
+            bool removed = false;
+            float now = Time.time;
+            for (int i = activeBuffs.Count - 1; i >= 0; i--)
+            {
+                if (now >= activeBuffs[i].ExpiresAt)
+                {
+                    activeBuffs.RemoveAt(i);
+                    removed = true;
+                }
+            }
+            if (removed) Changed?.Invoke();
+        }
+
+        public bool TrySpendStamina(float amount)
+        {
+            if (amount <= 0f) return true;
+            if (currentHealth <= 0 || currentStamina < amount) return false;
+            currentStamina = Mathf.Max(0f, currentStamina - amount);
+            return true;
+        }
+
+        public void RestoreFullStamina()
+        {
+            currentStamina = MaxStamina > 0 ? MaxStamina : 100f;
+        }
+
+        public bool AddTimedBuff(ItemEffectType effectType, float value, float durationSeconds)
+        {
+            if (value <= 0f) return false;
+            float duration = durationSeconds > 0f ? durationSeconds : 15f;
+            float normalizedValue = value;
+            if (effectType == ItemEffectType.IncreaseCritRate && value > 1f)
+                normalizedValue = value * 0.01f;
+            else if (effectType == ItemEffectType.IncreaseMoveSpeed)
+                normalizedValue = Mathf.Clamp(value > 5f ? value * 0.03f : value, 0.2f, 1.8f);
+            for (int i = 0; i < activeBuffs.Count; i++)
+            {
+                if (activeBuffs[i].EffectType == effectType)
+                {
+                    activeBuffs[i].Value = Mathf.Max(activeBuffs[i].Value, normalizedValue);
+                    activeBuffs[i].ExpiresAt = Time.time + duration;
+                    Changed?.Invoke();
+                    return true;
+                }
+            }
+            activeBuffs.Add(new TimedBuff { EffectType = effectType, Value = normalizedValue, ExpiresAt = Time.time + duration });
+            Changed?.Invoke();
+            return true;
+        }
+
+        private float GetBuffSum(ItemEffectType effectType)
+        {
+            if (activeBuffs == null) return 0f;
+            float sum = 0f;
+            for (int i = 0; i < activeBuffs.Count; i++)
+                if (activeBuffs[i].EffectType == effectType) sum += activeBuffs[i].Value;
+            return sum;
         }
 
         public bool AddExperience(int amount)

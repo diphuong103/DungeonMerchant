@@ -15,7 +15,7 @@ public sealed class EquipmentPanelUI : MonoBehaviour
         EquipmentSlot.MainHand, EquipmentSlot.OffHand, EquipmentSlot.Armor,
         EquipmentSlot.Helmet, EquipmentSlot.Accessory
     };
-    private static readonly string[] Names = { "Vũ khí", "Tay phụ", "Giáp", "Mũ", "Phụ kiện" };
+    private static readonly string[] Names = { "Vũ khí 1", "Vũ khí 2", "Giáp", "Mũ", "Phụ kiện" };
     private Image[] icons;
     private TMP_Text[] labels;
     private Button[] buttons;
@@ -48,7 +48,13 @@ public sealed class EquipmentPanelUI : MonoBehaviour
             ItemData item = equipment != null ? equipment.GetEquipped(Slots[i]) : null;
             icons[i].sprite = item != null ? item.Icon : null;
             icons[i].enabled = item != null && item.Icon != null;
-            labels[i].text = Names[i] + (item != null ? "\n" + item.ItemName : "\nTrống");
+            string itemLabel = item != null ? item.ItemName : "Trống";
+            if (item != null && equipment != null && item.Durability > 0)
+            {
+                int curDur = equipment.GetDurability(item);
+                itemLabel += curDur <= 0 ? " (HỎNG)" : $" ({curDur}/{item.Durability})";
+            }
+            labels[i].text = Names[i] + "\n" + itemLabel;
             buttons[i].interactable = item != null;
         }
     }
@@ -68,12 +74,14 @@ public sealed class EquipmentPanelUI : MonoBehaviour
             ? pointer.pointerDrag.GetComponent<InventoryDragSource>() : null;
         ItemData item = source != null ? source.DraggedItem : null;
         if (item == null || equipment == null) return;
-        if (!item.IsEquipment || item.EquipmentSlot != Slots[index])
+        bool acceptsWeapon = item.Category == ItemCategory.Weapon && item.EquipmentSlot == EquipmentSlot.MainHand &&
+            (Slots[index] == EquipmentSlot.MainHand || Slots[index] == EquipmentSlot.OffHand);
+        if (!item.IsEquipment || (item.EquipmentSlot != Slots[index] && !acceptsWeapon))
         {
             status.text = "Vật phẩm không phù hợp với ô này.";
             return;
         }
-        bool success = equipment.TryEquip(item.ItemId);
+        bool success = equipment.TryEquipToSlot(item.ItemId, Slots[index]);
         status.text = success ? "Đã trang bị " + item.ItemName + "." :
             "Không thể trang bị: kiểm tra cấp yêu cầu và chỗ trống.";
     }
@@ -93,7 +101,7 @@ public sealed class EquipmentPanelUI : MonoBehaviour
         buttons = new Button[Slots.Length];
         TMP_Text heading = MakeText("Equipment Heading", frame, template.font, 19, TextAlignmentOptions.MidlineLeft);
         Place(heading.rectTransform, new Vector2(232, -535), new Vector2(500, 25));
-        heading.text = "TRANG BỊ  ·  BẤM ĐỂ THÁO";
+        heading.text = "TRANG BỊ  ·  BẤM ĐỂ THÁO  ·  [X] ĐỔI VŨ KHÍ";
 
         for (int i = 0; i < Slots.Length; i++)
         {

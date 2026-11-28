@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using DungeonMerchant.Combat;
 
@@ -13,9 +14,11 @@ namespace DungeonMerchant.Player
         private float speed;
         private int damage;
         private float knockback;
+        private int remainingHits = 1;
         private float lifetime = 3f;
         private float age;
         private Transform owner;
+        private readonly HashSet<int> hitTargetIds = new HashSet<int>();
 
         public static PlayerArrowProjectile Spawn(
             Vector3 origin,
@@ -27,7 +30,8 @@ namespace DungeonMerchant.Player
             Sprite customSprite,
             Color tint,
             int sortingLayerId,
-            int sortingOrder)
+            int sortingOrder,
+            int maxHits = 1)
         {
             Vector2 dir = heading.sqrMagnitude > 0.0001f ? heading.normalized : Vector2.right;
             GameObject go = new GameObject("PlayerArrow");
@@ -55,6 +59,7 @@ namespace DungeonMerchant.Player
             proj.speed = Mathf.Max(1f, moveSpeed);
             proj.damage = Mathf.Max(0, hitDamage);
             proj.knockback = Mathf.Max(0f, hitKnockback);
+            proj.remainingHits = Mathf.Max(1, maxHits);
             proj.owner = shooter;
             return proj;
         }
@@ -80,8 +85,13 @@ namespace DungeonMerchant.Player
             {
                 if (behaviours[i] is IDamageable damageable)
                 {
+                    if (!hitTargetIds.Add(behaviours[i].GetInstanceID()))
+                        return;
+
                     damageable.TakeDamage(damage, direction, knockback);
-                    Destroy(gameObject);
+                    remainingHits--;
+                    if (remainingHits <= 0)
+                        Destroy(gameObject);
                     return;
                 }
             }
@@ -112,17 +122,14 @@ namespace DungeonMerchant.Player
             for (int i = 0; i < pixels.Length; i++)
                 pixels[i] = clear;
 
-            // Shaft (row 2, x = 1..12)
             for (int x = 1; x <= 12; x++)
                 pixels[2 * w + x] = shaft;
 
-            // Fletching (x = 0..2)
             pixels[1 * w + 0] = fletch;
             pixels[3 * w + 0] = fletch;
             pixels[1 * w + 1] = fletch;
             pixels[3 * w + 1] = fletch;
 
-            // Arrowhead (x = 12..15)
             pixels[1 * w + 12] = tip;
             pixels[3 * w + 12] = tip;
             pixels[1 * w + 13] = tip;

@@ -198,6 +198,8 @@ MonoBehaviour:
   speed: 3
   dodgeSpeedMultiplier: 2.15
   dodgeCooldown: 0.8
+  jumpSpeedMultiplier: 1.15
+  jumpCooldown: 0.55
   visualDatabase: {fileID: 11400000, guid: 71591b5252daaed49a21166d6f15251e, type: 2}
   weaponSprite: {fileID: 0}
   attackSprites:
@@ -238,6 +240,7 @@ MonoBehaviour:
   attackFramesPerSecond: 14
   bowFramesPerSecond: 12
   dodgeFramesPerSecond: 14
+  jumpFramesPerSecond: 13
   hurtFramesPerSecond: 12
   fallFramesPerSecond: 10
   castFramesPerSecond: 10
@@ -249,6 +252,7 @@ MonoBehaviour:
   attackKnockback: 1.5
   arrowSpeed: 10
   equipment: {fileID: 0}
+  mapEdgePadding: 0.55
 --- !u!114 &1164805780339830521
 MonoBehaviour:
   m_ObjectHideFlags: 0

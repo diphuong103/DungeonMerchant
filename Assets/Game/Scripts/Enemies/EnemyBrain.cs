@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using DungeonMerchant.Combat;
 using DungeonMerchant.Player;
 using DungeonMerchant.UI;
@@ -253,10 +253,28 @@ namespace DungeonMerchant.Enemies
         }
         private void Die()
         {
-            if (experienceReward > 0 && player != null)
+            int rewardExp = experienceReward > 0 ? experienceReward : (IsBoss ? 100 : 18);
+            if (player != null)
             {
                 PlayerStats stats = player.GetComponent<PlayerStats>();
-                if (stats != null) stats.AddExperience(experienceReward);
+                if (stats != null) stats.AddExperience(rewardExp);
+
+                PlayerInventory inv = player.GetComponent<PlayerInventory>();
+                if (inv != null)
+                {
+                    inv.AddGold(IsBoss ? 80 : Random.Range(8, 18));
+                    string[] dropPool = IsBoss
+                        ? new[] { "I104", "I106", "I110" }
+                        : new[] { "I101", "I102", "I103", "I105", "I107", "I108", "I109" };
+                    string dropId = dropPool[Random.Range(0, dropPool.Length)];
+                    inv.AddItem(dropId, IsBoss ? 2 : 1);
+                }
+
+                if (IsBoss)
+                {
+                    PlayerQuestLog quests = player.GetComponent<PlayerQuestLog>();
+                    if (quests != null) quests.NotifyEvent("boss:" + enemyId);
+                }
             }
             if (deathEffectPrefab != null) Instantiate(deathEffectPrefab, transform.position, Quaternion.identity);
             SetState(EnemyMotionState.Dead);

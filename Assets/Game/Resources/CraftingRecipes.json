@@ -1,0 +1,202 @@
+{
+  "recipes": [
+    {
+      "outputItemId": "I111",
+      "outputQuantity": 1,
+      "goldCost": 20,
+      "ingredients": [
+        { "itemId": "I101", "quantity": 3 }
+      ]
+    },
+    {
+      "outputItemId": "I112",
+      "outputQuantity": 1,
+      "goldCost": 60,
+      "ingredients": [
+        { "itemId": "I102", "quantity": 4 },
+        { "itemId": "I101", "quantity": 2 }
+      ]
+    },
+    {
+      "outputItemId": "I113",
+      "outputQuantity": 1,
+      "goldCost": 150,
+      "ingredients": [
+        { "itemId": "I104", "quantity": 5 },
+        { "itemId": "I102", "quantity": 2 }
+      ]
+    },
+    {
+      "outputItemId": "I114",
+      "outputQuantity": 1,
+      "goldCost": 320,
+      "ingredients": [
+        { "itemId": "I106", "quantity": 4 },
+        { "itemId": "I104", "quantity": 4 }
+      ]
+    },
+    {
+      "outputItemId": "I115",
+      "outputQuantity": 1,
+      "goldCost": 20,
+      "ingredients": [
+        { "itemId": "I101", "quantity": 3 },
+        { "itemId": "I105", "quantity": 1 }
+      ]
+    },
+    {
+      "outputItemId": "I116",
+      "outputQuantity": 1,
+      "goldCost": 65,
+      "ingredients": [
+        { "itemId": "I102", "quantity": 3 },
+        { "itemId": "I105", "quantity": 2 }
+      ]
+    },
+    {
+      "outputItemId": "I117",
+      "outputQuantity": 1,
+      "goldCost": 160,
+      "ingredients": [
+        { "itemId": "I104", "quantity": 4 },
+        { "itemId": "I105", "quantity": 3 }
+      ]
+    },
+    {
+      "outputItemId": "I118",
+      "outputQuantity": 1,
+      "goldCost": 340,
+      "ingredients": [
+        { "itemId": "I106", "quantity": 4 },
+        { "itemId": "I105", "quantity": 4 }
+      ]
+    },
+    {
+      "outputItemId": "I119",
+      "outputQuantity": 1,
+      "goldCost": 30,
+      "ingredients": [
+        { "itemId": "I105", "quantity": 4 }
+      ]
+    },
+    {
+      "outputItemId": "I120",
+      "outputQuantity": 1,
+      "goldCost": 80,
+      "ingredients": [
+        { "itemId": "I103", "quantity": 4 },
+        { "itemId": "I105", "quantity": 2 }
+      ]
+    },
+    {
+      "outputItemId": "I121",
+      "outputQuantity": 1,
+      "goldCost": 180,
+      "ingredients": [
+        { "itemId": "I104", "quantity": 5 },
+        { "itemId": "I103", "quantity": 2 }
+      ]
+    },
+    {
+      "outputItemId": "I122",
+      "outputQuantity": 1,
+      "goldCost": 360,
+      "ingredients": [
+        { "itemId": "I106", "quantity": 4 },
+        { "itemId": "I104", "quantity": 4 }
+      ]
+    },
+    {
+      "outputItemId": "I123",
+      "outputQuantity": 1,
+      "goldCost": 25,
+      "ingredients": [
+        { "itemId": "I105", "quantity": 3 }
+      ]
+    },
+    {
+      "outputItemId": "I124",
+      "outputQuantity": 1,
+      "goldCost": 65,
+      "ingredients": [
+        { "itemId": "I103", "quantity": 3 },
+        { "itemId": "I105", "quantity": 1 }
+      ]
+    },
+    {
+      "outputItemId": "I125",
+      "outputQuantity": 1,
+      "goldCost": 140,
+      "ingredients": [
+        { "itemId": "I104", "quantity": 4 },
+        { "itemId": "I103", "quantity": 1 }
+      ]
+    },
+    {
+      "outputItemId": "I126",
+      "outputQuantity": 1,
+      "goldCost": 280,
+      "ingredients": [
+        { "itemId": "I106", "quantity": 3 },
+        { "itemId": "I104", "quantity": 3 }
+      ]
+    },
+    {
+      "outputItemId": "I128",
+      "outputQuantity": 1,
+      "goldCost": 25,
+      "ingredients": [
+        { "itemId": "I127", "quantity": 1 },
+        { "itemId": "I107", "quantity": 2 }
+      ]
+    },
+    {
+      "outputItemId": "I129",
+      "outputQuantity": 1,
+      "goldCost": 60,
+      "ingredients": [
+        { "itemId": "I128", "quantity": 1 },
+        { "itemId": "I107", "quantity": 3 },
+        { "itemId": "I110", "quantity": 1 }
+      ]
+    },
+    {
+      "outputItemId": "I131",
+      "outputQuantity": 1,
+      "goldCost": 25,
+      "ingredients": [
+        { "itemId": "I130", "quantity": 1 },
+        { "itemId": "I108", "quantity": 2 }
+      ]
+    },
+    {
+      "outputItemId": "I132",
+      "outputQuantity": 1,
+      "goldCost": 60,
+      "ingredients": [
+        { "itemId": "I131", "quantity": 1 },
+        { "itemId": "I108", "quantity": 3 },
+        { "itemId": "I110", "quantity": 1 }
+      ]
+    },
+    {
+      "outputItemId": "I134",
+      "outputQuantity": 1,
+      "goldCost": 30,
+      "ingredients": [
+        { "itemId": "I133", "quantity": 1 },
+        { "itemId": "I109", "quantity": 2 }
+      ]
+    },
+    {
+      "outputItemId": "I135",
+      "outputQuantity": 1,
+      "goldCost": 70,
+      "ingredients": [
+        { "itemId": "I134", "quantity": 1 },
+        { "itemId": "I109", "quantity": 3 },
+        { "itemId": "I110", "quantity": 1 }
+      ]
+    }
+  ]
+}

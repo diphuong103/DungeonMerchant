@@ -199,8 +199,7 @@ public sealed class ConsumableQuickBarUI : MonoBehaviour
             var entry = new EventTrigger.Entry { eventID = EventTriggerType.PointerClick };
             entry.callback.AddListener(data =>
             {
-                if (data is PointerEventData pointer && pointer.button == PointerEventData.InputButton.Right &&
-                    !Cainos.PixelArtTopDown_Basic.HubMenuHotkeys.WorldInputBlocked)
+                if (data is PointerEventData pointer && pointer.button == PointerEventData.InputButton.Right)
                     ClearSlot(index);
             });
             trigger.triggers.Add(entry);

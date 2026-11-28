@@ -3,20 +3,38 @@
     {
       "id": "quest_crypt_scout",
       "category": "Main",
-      "title": "KHẢO SÁT HẦM MỘ",
-      "description": "Tìm đường đến hầm mộ và quay lại báo cáo tại bia nhiệm vụ.",
-      "objective": "Vào hầm mộ Level 1",
+      "title": "ĐƯỜNG VỀ NHÀ: HẦM MỘ CỔ",
+      "description": "Bạn bị lạc vào vùng đất cổ bí ẩn. Hãy tiến vào Hầm Mộ Level 1, tìm manh mối và đánh bại Chúa Tể Tử Thần để mở khóa chặng đường tiếp theo về nhà.",
+      "objective": "Tiến vào Hầm Mộ Level 1",
       "eventKey": "scene:Level01_Crypt",
-      "experienceReward": 10
+      "experienceReward": 30
+    },
+    {
+      "id": "quest_boss_crypt",
+      "category": "Main",
+      "title": "PHÁ ẤN HẦM MỘ",
+      "description": "Tiêu diệt Chúa Tể Tử Thần canh giữ tầng cuối Hầm Mộ Level 1 để thu thập dấu ấn mở Cổng Hồi Hương.",
+      "objective": "Đánh bại Chúa Tể Tử Thần ở Hầm Mộ Level 1",
+      "eventKey": "boss:boss_death_lord",
+      "experienceReward": 120
     },
     {
       "id": "quest_combat_preparation",
       "category": "Side",
-      "title": "CHUẨN BỊ CHIẾN ĐẤU",
-      "description": "Tìm hiểu các chỉ số nhân vật tại bia chiến đấu, sau đó quay lại báo cáo.",
-      "objective": "Mở bia chiến đấu ở sảnh",
+      "title": "CHUẨN BỊ HÀNH TRANG",
+      "description": "Kiểm tra chỉ số và trang bị vũ khí tại sảnh trước khi bước vào hầm ngục.",
+      "objective": "Mở Bia Chiến Đấu ở sảnh",
       "eventKey": "service:Combat",
-      "experienceReward": 5
+      "experienceReward": 15
+    },
+    {
+      "id": "quest_first_craft",
+      "category": "Side",
+      "title": "RÈN TRANG BỊ ĐẦU TIÊN",
+      "description": "Sử dụng nguyên liệu thu thập được để chế tạo một trang bị hoặc bình thuốc tại Lò Rèn.",
+      "objective": "Chế tạo 1 vật phẩm tại Lò Rèn",
+      "eventKey": "craft:any",
+      "experienceReward": 25
     }
   ]
 }

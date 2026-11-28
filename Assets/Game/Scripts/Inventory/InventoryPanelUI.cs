@@ -11,6 +11,8 @@ public sealed class InventoryPanelUI : MonoBehaviour
     private ConsumableQuickBarUI quickBar;
     [Min(1)] [SerializeField] private int slotCount = 20;
     [Min(0f)] [SerializeField] private float iconPadding = 8f;
+    [SerializeField] private Sprite normalSlotSprite;
+    [SerializeField] private Sprite selectedSlotSprite;
 
     private readonly List<InventoryStack> visibleStacks = new List<InventoryStack>();
     private Image[] icons;
@@ -24,7 +26,13 @@ public sealed class InventoryPanelUI : MonoBehaviour
     private GameObject quickAssignments;
     private TMP_Text[] quickLabels;
     private ItemData selected;
+    private InventoryStack selectedStack;
     private int category;
+    private int page;
+    private Button previousPageButton;
+    private Button nextPageButton;
+    private TMP_Text pageLabel;
+    private int PageCount => Mathf.Max(1, Mathf.CeilToInt(visibleStacks.Count / (float)slotCount));
 
     private void Awake()
     {
@@ -61,15 +69,26 @@ public sealed class InventoryPanelUI : MonoBehaviour
         visibleStacks.Clear();
         if (inventory != null)
             foreach (InventoryStack stack in inventory.Stacks)
-                if (stack != null && stack.Item != null && MatchesCategory(stack.Item))
+                if (stack != null && stack.Item != null &&
+                    stack.Item.Category != ItemCategory.Currency &&
+                    MatchesCategory(stack.Item))
                     visibleStacks.Add(stack);
 
-        if (selected != null && (inventory == null || inventory.CountOf(selected.ItemId) == 0 || !MatchesCategory(selected)))
+        if (selected != null && (inventory == null || !visibleStacks.Contains(selectedStack)))
+        {
             selected = null;
+            selectedStack = null;
+        }
+
+        page = Mathf.Clamp(page, 0, PageCount - 1);
+        if (pageLabel != null) pageLabel.text = $"{page + 1} / {PageCount}";
+        if (previousPageButton != null) previousPageButton.interactable = page > 0;
+        if (nextPageButton != null) nextPageButton.interactable = page + 1 < PageCount;
 
         for (int i = 0; i < icons.Length; i++)
         {
-            InventoryStack stack = i < visibleStacks.Count ? visibleStacks[i] : null;
+            int stackIndex = page * slotCount + i;
+            InventoryStack stack = stackIndex < visibleStacks.Count ? visibleStacks[stackIndex] : null;
             if (icons[i] == null) continue;
             icons[i].sprite = stack != null ? stack.Item.Icon : null;
             icons[i].enabled = icons[i].sprite != null;
@@ -77,7 +96,7 @@ public sealed class InventoryPanelUI : MonoBehaviour
             slotButtons[i].interactable = stack != null;
         }
         if (capacityText != null)
-            capacityText.text = inventory == null ? "Không tìm thấy túi đồ" : $"Ô đã dùng: {inventory.Stacks.Count}/{inventory.Capacity}";
+            capacityText.text = inventory == null ? "Không tìm thấy túi đồ" : $"Ô đã dùng: {inventory.UsedItemSlots}/{inventory.Capacity}";
         RefreshDetails();
     }
 
@@ -95,19 +114,33 @@ public sealed class InventoryPanelUI : MonoBehaviour
 
     private void SelectSlot(int index)
     {
-        if (index < 0 || index >= visibleStacks.Count) return;
-        selected = visibleStacks[index].Item;
+        ItemData item = GetVisibleItem(index);
+        if (item == null) return;
+        selected = item;
+        selectedStack = visibleStacks[page * slotCount + index];
         if (statusText != null) statusText.text = "";
         RefreshDetails();
     }
 
     public ItemData GetVisibleItem(int index) =>
-        index >= 0 && index < visibleStacks.Count ? visibleStacks[index].Item : null;
+        index >= 0 && index < slotCount && page * slotCount + index < visibleStacks.Count
+            ? visibleStacks[page * slotCount + index].Item : null;
+
+    private void ChangePage(int delta)
+    {
+        page = Mathf.Clamp(page + delta, 0, PageCount - 1);
+        selected = null;
+        selectedStack = null;
+        if (statusText != null) statusText.text = "";
+        Refresh();
+    }
 
     private void SetCategory(int value)
     {
         category = value;
+        page = 0;
         selected = null;
+        selectedStack = null;
         if (statusText != null) statusText.text = "";
         Refresh();
     }
@@ -134,6 +167,7 @@ public sealed class InventoryPanelUI : MonoBehaviour
 
     private void RefreshDetails()
     {
+        RefreshSelectionBorder();
         if (detailText == null) return;
         if (selected == null)
         {
@@ -147,14 +181,22 @@ public sealed class InventoryPanelUI : MonoBehaviour
         info += $"\n\nSố lượng: {inventory.CountOf(selected.ItemId)}\nCấp yêu cầu: {selected.RequiredLevel}";
         if (selected.IsEquipment)
         {
-            info += $"\nVị trí: {selected.EquipmentSlot}";
+            info += $"\nVị trí: {FormatEquipmentSlot(selected.EquipmentSlot)}";
             if (selected.AttackBonus != 0) info += $"\nTấn công: +{selected.AttackBonus}";
+            if (selected.MagicPowerBonus != 0) info += $"\nPhép thuật: +{selected.MagicPowerBonus}";
             if (selected.DefenseBonus != 0) info += $"\nPhòng thủ: +{selected.DefenseBonus}";
             if (selected.HPBonus != 0) info += $"\nHP: +{selected.HPBonus}";
             if (selected.ManaBonus != 0) info += $"\nMana: +{selected.ManaBonus}";
+            if (selected.CritRateBonus > 0f) info += $"\nChí mạng: +{Mathf.RoundToInt(selected.CritRateBonus * 100f)}%";
+            if (selected.AttackSpeedBonus > 0f) info += $"\nTốc đánh: +{Mathf.RoundToInt(selected.AttackSpeedBonus * 100f)}%";
+            if (selected.Durability > 0 && equipment != null)
+            {
+                int curDur = equipment.GetDurability(selected);
+                info += $"\nĐộ bền: {curDur}/{selected.Durability}" + (curDur <= 0 ? " (HỎNG - Sửa tại Bia Hồi Hương)" : "");
+            }
         }
         else if (selected.IsConsumable)
-            info += $"\nHiệu ứng: {selected.EffectType}  {selected.EffectValue}";
+            info += $"\nHiệu ứng: {FormatEffect(selected.EffectType, selected.EffectValue, selected.EffectDuration)}";
         detailText.text = info;
         bool actionable = selected.IsEquipment || selected.IsConsumable;
         actionButton.gameObject.SetActive(actionable);
@@ -164,7 +206,21 @@ public sealed class InventoryPanelUI : MonoBehaviour
             quickAssignments.SetActive(selected.IsConsumable && quickBar != null);
             if (quickLabels != null && quickBar != null)
                 for (int i = 0; i < ConsumableQuickBarUI.SlotCount; i++)
-                    quickLabels[i].text = quickBar.GetAssignment(i) == selected.ItemId ? (i + 1) + " ✓" : (i + 1).ToString();
+                    quickLabels[i].text = quickBar.GetAssignment(i) == selected.ItemId ? (i + 1) + " *" : (i + 1).ToString();
+        }
+    }
+
+    private void RefreshSelectionBorder()
+    {
+        if (slotButtons == null) return;
+        for (int i = 0; i < slotButtons.Length; i++)
+        {
+            Image background = slotButtons[i] != null ? slotButtons[i].targetGraphic as Image : null;
+            if (background == null) continue;
+            int index = page * slotCount + i;
+            bool isSelected = selectedStack != null && index < visibleStacks.Count &&
+                visibleStacks[index] == selectedStack;
+            background.sprite = isSelected ? selectedSlotSprite : normalSlotSprite;
         }
     }
 
@@ -211,6 +267,9 @@ public sealed class InventoryPanelUI : MonoBehaviour
             Button button = slot.GetComponent<Button>();
             if (button == null) button = slot.gameObject.AddComponent<Button>();
             button.targetGraphic = slot.GetComponent<Image>();
+            // The authored slot backgrounds are decorative until wired as buttons.
+            // Receive pointer events here; icons and quantity labels stay non-blocking.
+            if (button.targetGraphic != null) button.targetGraphic.raycastTarget = true;
             int index = i;
             button.onClick.AddListener(() => SelectSlot(index));
             slotButtons[i] = button;
@@ -227,7 +286,8 @@ public sealed class InventoryPanelUI : MonoBehaviour
         actionButton.onClick.AddListener(PerformAction);
         BuildQuickAssignments(detail, font);
         capacityText = MakeText("Capacity", frame, font, 20, TextAlignmentOptions.MidlineLeft,
-            new Vector2(0, 1), new Vector2(0, 1), new Vector2(232, -535), new Vector2(670, -495));
+            new Vector2(0, 1), new Vector2(0, 1), new Vector2(232, -535), new Vector2(450, -495));
+        BuildPageControls(frame, font);
 
         string[] filters = { "TẤT CẢ", "TRANG BỊ", "TIÊU HAO", "NGUYÊN LIỆU", "NHIỆM VỤ" };
         for (int i = 0; i < filters.Length; i++)
@@ -238,6 +298,24 @@ public sealed class InventoryPanelUI : MonoBehaviour
             label.text = filters[i];
             button.onClick.AddListener(() => SetCategory(index));
         }
+    }
+
+    private void BuildPageControls(Transform frame, TMP_FontAsset font)
+    {
+        var group = new GameObject("Inventory Pages", typeof(RectTransform)).GetComponent<RectTransform>();
+        group.SetParent(frame, false);
+        group.anchorMin = group.anchorMax = new Vector2(0, 1);
+        group.pivot = new Vector2(0, 1);
+        group.anchoredPosition = new Vector2(470, -495);
+        group.sizeDelta = new Vector2(208, 40);
+        previousPageButton = MakeButton("Previous Page", group, font, Vector2.zero, new Vector2(-148, 40), out TMP_Text previous);
+        previous.text = "<";
+        previousPageButton.onClick.AddListener(() => ChangePage(-1));
+        pageLabel = MakeText("Page Number", group, font, 20, TextAlignmentOptions.Center,
+            Vector2.zero, Vector2.one, new Vector2(60, 0), new Vector2(-60, 0));
+        nextPageButton = MakeButton("Next Page", group, font, new Vector2(148, 0), new Vector2(0, 40), out TMP_Text next);
+        next.text = ">";
+        nextPageButton.onClick.AddListener(() => ChangePage(1));
     }
 
     private void BuildQuickAssignments(Transform detail, TMP_FontAsset font)
@@ -312,5 +390,34 @@ public sealed class InventoryPanelUI : MonoBehaviour
         label = MakeText("Label", go.transform, font, 18, TextAlignmentOptions.Center,
             Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
         return go.GetComponent<Button>();
+    }
+
+    private static string FormatEquipmentSlot(EquipmentSlot slot)
+    {
+        switch (slot)
+        {
+            case EquipmentSlot.MainHand: return "Vũ khí (1 / 2)";
+            case EquipmentSlot.OffHand: return "Vũ khí 2";
+            case EquipmentSlot.Armor: return "Giáp";
+            case EquipmentSlot.Helmet: return "Mũ";
+            case EquipmentSlot.Accessory: return "Phụ kiện";
+            default: return "Khác";
+        }
+    }
+
+    private static string FormatEffect(ItemEffectType effect, float value, float duration)
+    {
+        string dur = duration > 0f ? $" ({Mathf.RoundToInt(duration)}s)" : "";
+        switch (effect)
+        {
+            case ItemEffectType.HealHP: return $"Hồi +{Mathf.RoundToInt(value)} HP";
+            case ItemEffectType.RestoreMana: return $"Hồi +{Mathf.RoundToInt(value)} Mana";
+            case ItemEffectType.IncreaseAttack: return $"Tăng +{Mathf.RoundToInt(value)} Tấn công{dur}";
+            case ItemEffectType.IncreaseDefense: return $"Tăng +{Mathf.RoundToInt(value)} Phòng thủ{dur}";
+            case ItemEffectType.IncreaseMoveSpeed: return $"Tăng +{value:0.#} Tốc chạy{dur}";
+            case ItemEffectType.IncreaseCritRate: return $"Tăng Chí mạng{dur}";
+            case ItemEffectType.Teleport: return "Dịch chuyển về Sảnh";
+            default: return effect.ToString();
+        }
     }
 }

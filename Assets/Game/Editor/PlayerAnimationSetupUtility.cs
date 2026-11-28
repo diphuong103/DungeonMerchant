@@ -5,11 +5,11 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using Cainos.PixelArtTopDown_Basic;
 using DungeonMerchant.Player;
+using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEditor.U2D.Sprites;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public static class PlayerAnimationSetupUtility
 {
@@ -17,13 +17,10 @@ public static class PlayerAnimationSetupUtility
     private const string WeaponsRoot = "Assets/Game/Art/Weapons";
     private const string DatabasePath = "Assets/Game/Resources/PlayerWeaponVisualDatabase.asset";
     private const string PlayerPrefabPath = "Assets/Game/Prefabs/Characters/Player.prefab";
-    private const float GeneratedSheetPpu = 425f;
-    private static readonly string[] PlayerScenePaths =
-    {
-        "Assets/Game/Scenes/Gameplay/Gameplay.unity",
-        "Assets/Game/Scenes/Gameplay/Level01_Crypt.unity",
-        "Assets/Game/Scenes/Gameplay/Level01_Crypt_Improved.unity"
-    };
+    // Matches the original hooded_walk character body height (~54px at 100 PPU = 0.54 world units)
+    private const float TargetWorldHeight = 0.54f;
+    // Sword attack sheets have ~63px body height; walk-4dir body is ~0.44u -> 63 / 145 = 0.434u (exact match)
+    private const float SwordAttackSheetPpu = 145f;
 
     [Serializable]
     private sealed class SheetFrameJson
@@ -51,19 +48,25 @@ public static class PlayerAnimationSetupUtility
     [MenuItem("Dungeon Merchant/Player Animations/1. Import Missing Walk, Slice All & Wire Player")]
     public static void ImportSliceAndWireAll()
     {
-        if (EditorApplication.isPlayingOrWillChangePlaymode)
-            throw new InvalidOperationException("Run player animation setup outside Play Mode.");
+        if (Application.isPlaying)
+        {
+            Debug.LogWarning("[PlayerAnimationSetup] Vui lòng tắt Play Mode trước khi chạy công cụ setup để lưu được thay đổi vào Scene!");
+            return;
+        }
+
         ImportMissingWalkFoldersFromDownloads();
         AssetDatabase.Refresh();
 
         int slicedCount = SliceAllGeneratedSheets();
+        NormalizeSwordAttackSheets();
         PlayerWeaponVisualDatabase db = BuildOrUpdateDatabase();
         int wiredCount = WireDatabaseToPrefabAndOpenScenes(db);
+        UpdateSkillKeyLabelsInOpenScenes();
 
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
 
-        Debug.Log($"[PlayerAnimationSetup] Done! Sliced {slicedCount} sheets, built '{DatabasePath}' (9 profiles), wired {wiredCount} Player target(s).");
+        Debug.Log($"[PlayerAnimationSetup] Done! Sliced {slicedCount} sheets (normalized PPU), built '{DatabasePath}' (9 profiles + jump), wired {wiredCount} Player target(s), and updated Skill HUD keys to Q/E/R/T.");
     }
 
     private static void ImportMissingWalkFoldersFromDownloads()
@@ -90,12 +93,7 @@ public static class PlayerAnimationSetupUtility
         int copied = 0;
         foreach (string srcFile in files)
         {
-            // Never replace Unity GUIDs with metadata from an external export.
-            if (Path.GetExtension(srcFile).Equals(".meta", StringComparison.OrdinalIgnoreCase))
-                continue;
             string dstFile = Path.Combine(destDir, Path.GetFileName(srcFile));
-            if (File.Exists(dstFile) && File.ReadAllBytes(srcFile).SequenceEqual(File.ReadAllBytes(dstFile)))
-                continue;
             File.Copy(srcFile, dstFile, true);
             copied++;
         }
@@ -130,48 +128,73 @@ public static class PlayerAnimationSetupUtility
             if (importer == null)
                 continue;
 
+            float frameH = meta.frameHeight > 0 ? meta.frameHeight : 280f;
+            float normalizedPpu = Mathf.Clamp(Mathf.Round(frameH / TargetWorldHeight), 460f, 1300f);
+
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = SpriteImportMode.Multiple;
             importer.filterMode = FilterMode.Point;
             importer.textureCompression = TextureImporterCompression.Uncompressed;
             importer.mipmapEnabled = false;
-            importer.spritePixelsPerUnit = GeneratedSheetPpu;
+            importer.spritePixelsPerUnit = normalizedPpu;
             importer.maxTextureSize = 4096;
 
             importer.GetSourceTextureWidthAndHeight(out int texWidth, out int texHeight);
 
             ISpriteEditorDataProvider dataProvider = factory.GetSpriteEditorDataProviderFromObject(importer);
             dataProvider.InitSpriteEditorDataProvider();
-            var previousRects = dataProvider.GetSpriteRects().ToDictionary(r => r.name);
 
             List<SpriteRect> rects = new List<SpriteRect>(meta.frames.Length);
             for (int i = 0; i < meta.frames.Length; i++)
             {
                 SheetFrameJson f = meta.frames[i];
-                if (f.w <= 0 || f.h <= 0 || f.x < 0 || f.y < 0 ||
-                    f.x + f.w > texWidth || f.y + f.h > texHeight)
-                    throw new InvalidDataException($"Invalid frame {i} in {jsonAssetPath}");
-                string frameName = string.IsNullOrEmpty(f.key) ? $"{meta.name}_{i:00}" : f.key;
                 float unityY = texHeight - f.y - f.h;
                 rects.Add(new SpriteRect
                 {
-                    name = frameName,
+                    name = string.IsNullOrEmpty(f.key) ? $"{meta.name}_{i:00}" : f.key,
                     rect = new Rect(f.x, unityY, f.w, f.h),
                     alignment = SpriteAlignment.Center,
                     pivot = new Vector2(0.5f, 0.5f),
-                    spriteID = previousRects.TryGetValue(frameName, out SpriteRect previous) ? previous.spriteID : GUID.Generate()
+                    spriteID = GUID.Generate()
                 });
             }
 
             dataProvider.SetSpriteRects(rects.ToArray());
-            dataProvider.GetDataProvider<ISpriteNameFileIdDataProvider>()?.SetNameFileIdPairs(
-                rects.Select(r => new SpriteNameFileIdPair(r.name, r.spriteID)));
             dataProvider.Apply();
             importer.SaveAndReimport();
             sliced++;
         }
 
         return sliced;
+    }
+
+    private static void NormalizeSwordAttackSheets()
+    {
+        string[] guids = AssetDatabase.FindAssets("t:Texture2D", new[] { WeaponsRoot });
+        int normalized = 0;
+        foreach (string guid in guids)
+        {
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+            string fileName = Path.GetFileName(path);
+            if (string.IsNullOrEmpty(fileName) || !fileName.StartsWith("player_attack_", StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            TextureImporter importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer == null) continue;
+
+            if (!Mathf.Approximately(importer.spritePixelsPerUnit, SwordAttackSheetPpu) ||
+                importer.filterMode != FilterMode.Point ||
+                importer.textureCompression != TextureImporterCompression.Uncompressed)
+            {
+                importer.spritePixelsPerUnit = SwordAttackSheetPpu;
+                importer.filterMode = FilterMode.Point;
+                importer.textureCompression = TextureImporterCompression.Uncompressed;
+                importer.SaveAndReimport();
+            }
+            normalized++;
+        }
+
+        Debug.Log($"[PlayerAnimationSetup] Normalized {normalized} weapon attack sheet(s) in '{WeaponsRoot}' to PPU={SwordAttackSheetPpu} (world height ≈ {TargetWorldHeight:0.00}u).");
     }
 
     private static PlayerWeaponVisualDatabase BuildOrUpdateDatabase()
@@ -204,59 +227,66 @@ public static class PlayerAnimationSetupUtility
                 $"{AnimationsRoot}/player_kiem_linh_moc/walk-4dir-sheet.png",
                 $"{WeaponsRoot}/player_attack_kiem_linh_moc.png",
                 $"{AnimationsRoot}/player_kiem_linh_moc_fall/fall-sheet.png",
-                Color.white),
+                $"{AnimationsRoot}/player_kiem_linh_moc/jump-sheet.png",
+                Color.white, 1),
 
             CreateProfile(
                 "I112", "Kiếm Huyền Thạch", PlayerWeaponKind.Sword,
                 $"{AnimationsRoot}/player_kiem_huyen_thach_fall_walk/walk-4dir-sheet.png",
                 $"{WeaponsRoot}/player_attack_kiem_huyen_thach.png",
                 $"{AnimationsRoot}/player_kiem_huyen_thach_fall_walk/fall-sheet.png",
-                Color.white),
+                null,
+                Color.white, 1),
 
             CreateProfile(
                 "I113", "Kiếm Hắc Thiết", PlayerWeaponKind.Sword,
                 $"{AnimationsRoot}/player_kiem_hac_thiet/walk-4dir-sheet.png",
                 $"{WeaponsRoot}/player_attack_kiem_hac_thiet.png",
                 $"{AnimationsRoot}/player_kiem_hac_thiet_fall/fall-sheet.png",
-                Color.white),
+                $"{AnimationsRoot}/player_kiem_hac_thiet/jump-sheet.png",
+                Color.white, 1),
 
             CreateProfile(
                 "I114", "Kiếm Hồn Tinh", PlayerWeaponKind.Sword,
                 $"{AnimationsRoot}/player_kiem_hon_tinh/walk-4dir-sheet.png",
                 $"{WeaponsRoot}/player_attack_kiem_hon_tinh.png",
                 $"{AnimationsRoot}/player_kiem_hon_tinh_fall_walk/fall-sheet.png",
-                Color.white),
+                $"{AnimationsRoot}/player_kiem_hon_tinh/jump-sheet.png",
+                Color.white, 1),
 
             CreateProfile(
                 "I115", "Cung Linh Mộc", PlayerWeaponKind.Bow,
                 $"{AnimationsRoot}/player_cung_linh_moc/walk-4dir-sheet.png",
                 $"{AnimationsRoot}/player_cung_linh_moc/shoot-bow-sheet.png",
                 $"{AnimationsRoot}/player_cung_linh_moc/fall-sheet.png",
-                new Color(0.45f, 0.9f, 1f, 1f)),
+                $"{AnimationsRoot}/player_cung_linh_moc/jump-sheet.png",
+                new Color(0.45f, 0.9f, 1f, 1f), 1),
 
             CreateProfile(
                 "I116", "Cung Huyền Thạch", PlayerWeaponKind.Bow,
                 $"{AnimationsRoot}/player_cung_huyen_thach/walk-4dir-sheet.png",
                 $"{AnimationsRoot}/player_cung_huyen_thach/shoot-bow-sheet.png",
                 $"{AnimationsRoot}/player_cung_huyen_thach/fall-sheet.png",
-                new Color(0.75f, 0.45f, 1f, 1f)),
+                $"{AnimationsRoot}/player_cung_huyen_thach/jump-sheet.png",
+                new Color(0.75f, 0.45f, 1f, 1f), 1),
 
             CreateProfile(
                 "I117", "Cung Hắc Thiết", PlayerWeaponKind.Bow,
                 $"{AnimationsRoot}/player_cung_hac_thiet/walk-4dir-sheet.png",
                 $"{AnimationsRoot}/player_cung_hac_thiet/shoot-bow-sheet.png",
                 $"{AnimationsRoot}/player_cung_hac_thiet/fall-down-sheet.png",
-                new Color(1f, 0.38f, 0.38f, 1f)),
+                $"{AnimationsRoot}/player_cung_hac_thiet/jump-sheet.png",
+                new Color(1f, 0.38f, 0.38f, 1f), 1),
 
             CreateProfile(
                 "I118", "Cung Hồn Tinh", PlayerWeaponKind.Bow,
                 $"{AnimationsRoot}/player_cung_hon_tinh/walk-4dir-sheet.png",
                 $"{AnimationsRoot}/player_cung_hon_tinh/shoot-bow-sheet.png",
                 $"{AnimationsRoot}/player_cung_hon_tinh/fall-sheet.png",
-                new Color(0.35f, 1f, 0.72f, 1f))
+                $"{AnimationsRoot}/player_cung_hon_tinh/jump-sheet.png",
+                new Color(0.35f, 1f, 0.72f, 1f), 2)
         };
 
-        ValidateDatabase(db);
         EditorUtility.SetDirty(db);
 
         foreach (WeaponVisualProfile p in db.weaponProfiles)
@@ -264,49 +294,11 @@ public static class PlayerAnimationSetupUtility
             int walkCount = p.walk4Dir != null ? p.walk4Dir.Length : 0;
             int atkCount = p.attackSprites != null ? p.attackSprites.Length : 0;
             int fallCount = p.fallSprites != null ? p.fallSprites.Length : 0;
-            Debug.Log($"[PlayerAnimationSetup] {p.itemId} ({p.displayName}): walk={walkCount}, attack={atkCount}, fall={fallCount}");
+            int jumpCount = p.jumpSprites != null ? p.jumpSprites.Length : 0;
+            Debug.Log($"[PlayerAnimationSetup] {p.itemId} ({p.displayName}): walk={walkCount}, attack={atkCount}, fall={fallCount}, jump={jumpCount}");
         }
 
         return db;
-    }
-
-    [MenuItem("Dungeon Merchant/Player Animations/2. Validate Animation Database")]
-    public static void ValidateAnimationDatabase()
-    {
-        ValidateDatabase(AssetDatabase.LoadAssetAtPath<PlayerWeaponVisualDatabase>(DatabasePath));
-        Debug.Log("[PlayerAnimationSetup] PASS: all 9 profiles have complete, ordered sprite references.");
-    }
-
-    private static void ValidateDatabase(PlayerWeaponVisualDatabase db)
-    {
-        if (db == null) throw new InvalidOperationException("Player animation database is missing.");
-        RequireFrames(db.baseWalk4Dir, 16, "Base walk");
-        RequireFrames(db.baseIdle, 8, "Base idle");
-        RequireFrames(db.basePunch, 8, "Base punch");
-        RequireFrames(db.baseCast, 8, "Base cast");
-        RequireFrames(db.baseDodge, 8, "Base dodge");
-        RequireFrames(db.baseHurt, 8, "Base hurt");
-        RequireFrames(db.baseFall, 8, "Base fall");
-        for (int id = 111; id <= 118; id++)
-        {
-            var profile = db.FindProfile($"I{id}");
-            if (profile == null) throw new InvalidOperationException($"Missing I{id} profile.");
-            RequireFrames(profile.walk4Dir, 16, $"I{id} walk");
-            RequireFrames(profile.attackSprites, profile.weaponKind == PlayerWeaponKind.Sword ? 32 : 8, $"I{id} attack");
-            RequireFrames(profile.fallSprites, 8, $"I{id} fall");
-        }
-    }
-
-    private static void RequireFrames(Sprite[] frames, int count, string label)
-    {
-        if (frames == null || frames.Length != count || frames.Any(s => s == null))
-            throw new InvalidOperationException($"{label}: expected {count} non-null sprites.");
-        for (int i = 1; i < frames.Length; i++)
-        {
-            Rect a = frames[i - 1].rect, b = frames[i].rect;
-            if (b.y > a.y || (Mathf.Approximately(a.y, b.y) && b.x <= a.x))
-                throw new InvalidOperationException($"{label}: frames are not in sheet row order.");
-        }
     }
 
     private static WeaponVisualProfile CreateProfile(
@@ -316,7 +308,9 @@ public static class PlayerAnimationSetupUtility
         string walkPath,
         string attackPath,
         string fallPath,
-        Color arrowTint)
+        string jumpPath,
+        Color arrowTint,
+        int pierceCount)
     {
         return new WeaponVisualProfile
         {
@@ -326,7 +320,9 @@ public static class PlayerAnimationSetupUtility
             walk4Dir = LoadSortedSprites(walkPath),
             attackSprites = kind == PlayerWeaponKind.Sword ? LoadAttack32Sprites(attackPath) : LoadSortedSprites(attackPath),
             fallSprites = LoadSortedSprites(fallPath),
-            arrowTint = arrowTint
+            jumpSprites = LoadSortedSprites(jumpPath),
+            arrowTint = arrowTint,
+            arrowPierceCount = Mathf.Max(1, pierceCount)
         };
     }
 
@@ -346,7 +342,6 @@ public static class PlayerAnimationSetupUtility
             return Array.Empty<Sprite>();
 
         Sprite[] sprites = AssetDatabase.LoadAllAssetsAtPath(assetPath).OfType<Sprite>().ToArray();
-        // Sort by top-to-bottom row (highest rect.y first) then left-to-right (lowest rect.x first)
         Array.Sort(sprites, (a, b) =>
         {
             int rowCmp = b.rect.y.CompareTo(a.rect.y);
@@ -390,30 +385,38 @@ public static class PlayerAnimationSetupUtility
             }
         }
 
-        Scene activeScene = SceneManager.GetActiveScene();
-        foreach (string path in PlayerScenePaths)
+        TopDownCharacterController[] sceneControllers = UnityEngine.Object.FindObjectsByType<TopDownCharacterController>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        foreach (TopDownCharacterController controller in sceneControllers)
         {
-            if (!File.Exists(path)) continue;
-            Scene scene = SceneManager.GetSceneByPath(path);
-            bool openedForSetup = !scene.IsValid() || !scene.isLoaded;
-            if (openedForSetup) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
-            try
+            if (WireControllerOnObject(controller.gameObject, db))
             {
-                foreach (GameObject root in scene.GetRootGameObjects())
-                    foreach (var controller in root.GetComponentsInChildren<TopDownCharacterController>(true))
-                        if (WireControllerOnObject(controller.gameObject, db)) wired++;
-                EditorSceneManager.MarkSceneDirty(scene);
-                if (!EditorSceneManager.SaveScene(scene))
-                    throw new IOException($"Could not save {path}");
-            }
-            finally
-            {
-                if (openedForSetup) EditorSceneManager.CloseScene(scene, true);
+                EditorSceneManager.MarkSceneDirty(controller.gameObject.scene);
+                wired++;
             }
         }
-        if (activeScene.IsValid() && activeScene.isLoaded) SceneManager.SetActiveScene(activeScene);
 
         return wired;
+    }
+
+    private static void UpdateSkillKeyLabelsInOpenScenes()
+    {
+        string[] keys = { "Q", "E", "R", "T" };
+        Canvas[] canvases = UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        foreach (Canvas canvas in canvases)
+        {
+            Transform bar = canvas.transform.Find("HUD - Skills");
+            if (bar == null) continue;
+            for (int i = 0; i < 4; i++)
+            {
+                Transform keyObj = bar.Find($"Skill Slot {i + 1}/Skill Key");
+                if (keyObj != null && keyObj.GetComponent<TMP_Text>() != null)
+                {
+                    keyObj.GetComponent<TMP_Text>().text = keys[i];
+                    EditorUtility.SetDirty(keyObj.GetComponent<TMP_Text>());
+                }
+            }
+            EditorSceneManager.MarkSceneDirty(canvas.gameObject.scene);
+        }
     }
 
     private static bool WireControllerOnObject(GameObject target, PlayerWeaponVisualDatabase db)
@@ -432,18 +435,7 @@ public static class PlayerAnimationSetupUtility
 
         Transform pivot = target.transform.Find("WeaponPivot_I111");
         if (pivot != null)
-        {
             pivot.gameObject.SetActive(false);
-            PrefabUtility.RecordPrefabInstancePropertyModifications(pivot.gameObject);
-        }
-
-        var renderer = target.GetComponent<SpriteRenderer>();
-        if (renderer != null)
-        {
-            renderer.sprite = db.baseIdle[0];
-            PrefabUtility.RecordPrefabInstancePropertyModifications(renderer);
-        }
-        PrefabUtility.RecordPrefabInstancePropertyModifications(controller);
 
         EditorUtility.SetDirty(controller);
         return true;

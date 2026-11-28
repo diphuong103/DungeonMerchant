@@ -22,6 +22,10 @@ namespace DungeonMerchant.Player
         public Sprite[] attackSprites;
         [Tooltip("8 sprites for death/fall animation with this weapon.")]
         public Sprite[] fallSprites;
+        [Tooltip("8 sprites for jump animation with this weapon (optional).")]
+        public Sprite[] jumpSprites;
+        [Min(1)]
+        public int arrowPierceCount = 1;
         public Color arrowTint = Color.white;
         public Sprite customArrowSprite;
     }

@@ -45,17 +45,67 @@ public class InventoryStack
 
 public sealed class PlayerInventory : MonoBehaviour
 {
+    public const string GoldItemId = "I017";
+
     [SerializeField] private ItemDatabase database;
     [Min(1)]
     [SerializeField] private int capacity = 20;
     [SerializeField] private List<InventoryStack> stacks = new List<InventoryStack>();
     [SerializeField] private string[] startingItemIds = { "I111", "I127", "I130" };
+    [SerializeField, Min(0)] private int startingGold = 150;
     private bool initialized;
 
     public event Action Changed;
     public ItemDatabase Database => database;
     public int Capacity => capacity;
     public IReadOnlyList<InventoryStack> Stacks => stacks;
+    public int Gold => CountOf(GoldItemId);
+    public int UsedItemSlots
+    {
+        get
+        {
+            int count = 0;
+            for (int i = 0; i < stacks.Count; i++)
+                if (stacks[i] != null && stacks[i].Item != null && stacks[i].Item.Category != ItemCategory.Currency)
+                    count++;
+            return count;
+        }
+    }
+
+    public bool AddGold(int amount)
+    {
+        if (amount <= 0 || database == null || !database.TryGet(GoldItemId, out ItemData goldItem))
+            return false;
+
+        foreach (InventoryStack stack in stacks)
+        {
+            if (stack.Item == goldItem)
+            {
+                stack.Add(amount);
+                Changed?.Invoke();
+                return true;
+            }
+        }
+
+        // Currency never gets blocked by bag slot limit
+        stacks.Add(new InventoryStack(goldItem, Mathf.Min(goldItem.MaxStack, amount)));
+        Changed?.Invoke();
+        return true;
+    }
+
+    public bool TrySpendGold(int amount)
+    {
+        if (amount <= 0) return true;
+        if (Gold < amount) return false;
+        return RemoveItem(GoldItemId, amount);
+    }
+
+    public void EnsureCapacity(int minimum)
+    {
+        if (minimum <= capacity) return;
+        capacity = minimum;
+        Changed?.Invoke();
+    }
 
     private void Awake() => Initialize();
 
@@ -201,6 +251,10 @@ public sealed class PlayerInventory : MonoBehaviour
         foreach (string itemId in startingItemIds)
         {
             AddItem(itemId, 1);
+        }
+        if (startingGold > 0 && Gold == 0)
+        {
+            AddGold(startingGold);
         }
     }
 

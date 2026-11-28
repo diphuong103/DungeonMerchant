@@ -4171,6 +4171,10 @@ MonoBehaviour:
   consumableUse: {fileID: 0}
   slotCount: 20
   iconPadding: 8
+  normalSlotSprite: {fileID: 9061751733500797726, guid: c21fe39b31d4e1748b10de117fabf5b7,
+    type: 3}
+  selectedSlotSprite: {fileID: -6023263358938864934, guid: 07a2c0f2bd90acc43a6f60fa00c5d933,
+    type: 3}
 --- !u!114 &71996104
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55374,7 +55378,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: F
+  m_text: T
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -57821,7 +57825,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: W
+  m_text: E
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -107489,6 +107493,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 8291032127861145964, guid: 0667bb10e253d614a9c21d62816e5f25,
+        type: 3}
+      propertyPath: speed
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -107531,6 +107540,7 @@ MonoBehaviour:
   - I111
   - I127
   - I130
+  startingGold: 150
 --- !u!114 &2079007070
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.UI;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -21,10 +23,36 @@ namespace Cainos.PixelArtTopDown_Basic
         private void Awake()
         {
             Instance = this;
+            BindCloseButton(inventoryPanel, CloseInventory);
+            BindCloseButton(characterPanel, CloseCharacter);
+            BindCloseButton(settingsPanel, CloseSettings);
+            BindHudButton("Player Portrait", ToggleCharacter);
+            BindHudButton("Button - Inventory", ToggleInventory);
+            BindHudButton("Button - Settings", ToggleSettings);
             if (GetComponent<HubPlayerStatsUI>() == null)
                 gameObject.AddComponent<HubPlayerStatsUI>();
+            if (GetComponent<DungeonMerchant.UI.PlayerSkillBarUI>() == null)
+                gameObject.AddComponent<DungeonMerchant.UI.PlayerSkillBarUI>();
             if (characterPanel != null && characterPanel.GetComponent<CharacterEquipmentPanelUI>() == null)
                 characterPanel.AddComponent<CharacterEquipmentPanelUI>();
+        }
+
+        private static void BindCloseButton(GameObject panel, UnityAction close)
+        {
+            if (panel == null) return;
+            Transform target = panel.transform.Find("Window Frame/Close Button");
+            if (target == null) return;
+
+            Button button = target.GetComponent<Button>();
+            if (button == null) button = target.gameObject.AddComponent<Button>();
+            Graphic graphic = target.GetComponent<Graphic>();
+            if (graphic != null)
+            {
+                graphic.raycastTarget = true;
+                button.targetGraphic = graphic;
+            }
+            button.onClick.RemoveListener(close);
+            button.onClick.AddListener(close);
         }
 
         private void OnDestroy()
@@ -134,6 +162,43 @@ namespace Cainos.PixelArtTopDown_Basic
         {
             if (characterPanel != null)
                 characterPanel.SetActive(false);
+        }
+
+        public void CloseSettings()
+        {
+            if (settingsPanel != null)
+                settingsPanel.SetActive(false);
+        }
+
+        private void BindHudButton(string objectName, UnityAction onClick)
+        {
+            Transform target = FindDescendantByName(transform, objectName);
+            if (target == null) return;
+
+            Button button = target.GetComponent<Button>();
+            if (button == null) button = target.gameObject.AddComponent<Button>();
+            Graphic graphic = target.GetComponent<Graphic>();
+            if (graphic == null) graphic = target.GetComponentInChildren<Graphic>(true);
+            if (graphic != null)
+            {
+                graphic.raycastTarget = true;
+                button.targetGraphic = graphic;
+            }
+            button.onClick.RemoveListener(onClick);
+            button.onClick.AddListener(onClick);
+        }
+
+        private static Transform FindDescendantByName(Transform root, string targetName)
+        {
+            if (root == null) return null;
+            for (int i = 0; i < root.childCount; i++)
+            {
+                Transform child = root.GetChild(i);
+                if (child.name == targetName) return child;
+                Transform nested = FindDescendantByName(child, targetName);
+                if (nested != null) return nested;
+            }
+            return null;
         }
 
         private static bool KeyPressed(KeyCode key)

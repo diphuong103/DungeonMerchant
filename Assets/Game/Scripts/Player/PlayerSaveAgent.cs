@@ -20,6 +20,7 @@ public sealed class PlayerSaveData
     public int spentSkillPoints;
     public int health;
     public int mana;
+    public int inventoryCapacity;
     public List<SavedItemStack> inventory;
     public string[] equipment;
     public string[] quickSlots;
@@ -127,6 +128,7 @@ public sealed class PlayerSaveAgent : MonoBehaviour
             PlayerSaveData data = JsonUtility.FromJson<PlayerSaveData>(File.ReadAllText(SavePath));
             if (!Validate(data, out List<InventoryStack> restored, out ItemData[] equipped, out string error))
                 throw new InvalidDataException(error);
+            inventory.EnsureCapacity(data.inventoryCapacity);
             inventory.RestoreStacks(restored);
             equipment.RestoreEquipment(equipped);
             stats.RestoreSavedState(data.totalExperience, data.spentSkillPoints, data.health, data.mana);
@@ -149,7 +151,8 @@ public sealed class PlayerSaveAgent : MonoBehaviour
         if (data == null || data.version != CurrentVersion || data.inventory == null ||
             data.equipment == null || data.equipment.Length != EquipmentSlots.Length ||
             data.quickSlots == null || data.quickSlots.Length != QuickSlotBindings.Capacity ||
-            data.inventory.Count > inventory.Capacity || data.health < 0 || data.mana < 0 ||
+            data.inventoryCapacity < 0 ||
+            data.inventory.Count > Mathf.Max(inventory.Capacity, data.inventoryCapacity) || data.health < 0 || data.mana < 0 ||
             !stats.CanRestoreProgress(data.totalExperience, data.spentSkillPoints)) return false;
         if (!quests.CanRestore(data.quests))
         { error = "Quest save is invalid or its definitions are unavailable."; return false; }
@@ -164,7 +167,11 @@ public sealed class PlayerSaveAgent : MonoBehaviour
         {
             if (string.IsNullOrEmpty(data.equipment[i])) continue;
             ItemData item = inventory.Database.Get(data.equipment[i]);
-            if (item == null || !item.IsEquipment || item.EquipmentSlot != EquipmentSlots[i])
+            if (item == null || !item.IsEquipment)
+            { error = "Unknown or invalid equipped item: " + data.equipment[i]; return false; }
+            bool validSlot = item.EquipmentSlot == EquipmentSlots[i] ||
+                (i == 1 && item.Category == ItemCategory.Weapon && item.EquipmentSlot == EquipmentSlot.MainHand);
+            if (!validSlot)
             { error = "Unknown or invalid equipped item: " + data.equipment[i]; return false; }
             equipped[i] = item;
         }
@@ -187,7 +194,7 @@ public sealed class PlayerSaveAgent : MonoBehaviour
             var data = new PlayerSaveData {
                 version = CurrentVersion, totalExperience = stats.TotalExperience,
                 spentSkillPoints = stats.SpentSkillPoints, health = stats.CurrentHealth,
-                mana = stats.CurrentMana, inventory = new List<SavedItemStack>(),
+                mana = stats.CurrentMana, inventoryCapacity = inventory.Capacity, inventory = new List<SavedItemStack>(),
                 equipment = new string[EquipmentSlots.Length], quickSlots = (string[])quickSlots.Clone(),
                 quests = quests.Capture()
             };

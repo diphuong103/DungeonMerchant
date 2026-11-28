@@ -62,12 +62,13 @@ namespace Cainos.PixelArtTopDown_Basic
                 text.Contains("NHIỆM VỤ") ? Service.Quest :
                 text.Contains("PHÉP THUẬT") ? Service.Magic :
                 text.Contains("CHIẾN LƯỢC") || text.Contains("CHIẾN ĐẤU") ? Service.Combat : Service.Memorial;
-            if (service == Service.Combat) serviceTitle = "BIA CHIEN DAU";
+            if (service == Service.Combat) serviceTitle = "BIA CHIẾN ĐẤU";
             else if (service == Service.Magic) serviceTitle = "BIA PHÙ THỦY";
-            else if (service == Service.Forge) serviceTitle = "LÒ RÈN - NÂNG CẤP VŨ KHÍ";
+            else if (service == Service.Forge) serviceTitle = "LÒ RÈN - CHẾ TẠO TRANG BỊ";
             else if (service == Service.Trade) serviceTitle = "BIA GIAO THƯƠNG";
+            else if (service == Service.Memorial) serviceTitle = "BIA HỒI HƯƠNG - CỔNG VỀ NHÀ";
             SelectPopupCanvas(service);
-            selected = -1; tab = service == Service.Trade ? 2 : 0; actionUsed = false;
+            selected = -1; tab = 0; actionUsed = false;
             tradeFilter = 0; tradePage = 0; forgePage = 0;
             BindPlayerInventory();
             BindPlayerStats();
@@ -84,6 +85,7 @@ namespace Cainos.PixelArtTopDown_Basic
             if (service == Service.Forge) UpdateForgeLayout();
             if (service == Service.Combat) UpdateCombatLayout();
             if (service == Service.Quest) UpdateQuestLayout();
+            if (service == Service.Memorial) { BindWaystoneLayout(); UpdateWaystoneLayout(); }
             root.transform.SetAsLastSibling();
             Transform closeButton = frame.Find("Close");
             if (closeButton != null) closeButton.SetAsLastSibling();
@@ -327,32 +329,116 @@ namespace Cainos.PixelArtTopDown_Basic
                 }
                 MakePageControls(inventory, false);
             }
+            Transform primaryAction = body.Find("Trade Layout/Trade Details/Primary Action");
+            if (primaryAction != null && primaryAction.GetComponent<Button>() != null)
+            {
+                primaryAction.GetComponent<Button>().onClick.RemoveAllListeners();
+                primaryAction.GetComponent<Button>().onClick.AddListener(ExecuteTradeAction);
+            }
         }
 
-        void UpdateTradeLayout()
+        void ExecuteTradeAction()
+        {
+            if (playerInventory == null || playerInventory.Database == null)
+                return;
+
+            if (tab == 2)
+            {
+                var offers = TradeExchangeCatalog.Offers;
+                if (selected < 0 || selected >= offers.Count) return;
+                TradeExchangeCatalog.TryExchange(offers[selected], playerInventory, out string msg);
+                UpdateTradeLayout(msg);
+                return;
+            }
+
+            if (selected < 0 || selected >= displayedItems.Count)
+                return;
+
+            ItemData item = displayedItems[selected];
+            if (item == null) return;
+
+            if (tab == 0)
+            {
+                if (item.BuyPrice <= 0)
+                {
+                    UpdateTradeLayout("Vật phẩm này không thể mua.");
+                    return;
+                }
+                if (playerInventory.Gold < item.BuyPrice)
+                {
+                    UpdateTradeLayout($"Không đủ Vàng! Cần {item.BuyPrice:N0}, hiện có {playerInventory.Gold:N0}.");
+                    return;
+                }
+                if (!playerInventory.TrySpendGold(item.BuyPrice))
+                {
+                    UpdateTradeLayout("Không thể trừ Vàng.");
+                    return;
+                }
+                if (!playerInventory.AddItem(item, 1))
+                {
+                    playerInventory.AddGold(item.BuyPrice);
+                    UpdateTradeLayout("Túi đồ đã đầy, không thể mua thêm!");
+                    return;
+                }
+                UpdateTradeLayout($"Đã mua 1× {item.ItemName} (-{item.BuyPrice:N0} Vàng).");
+            }
+            else if (tab == 1)
+            {
+                if (item.SellPrice <= 0 || item.Category == ItemCategory.Currency)
+                {
+                    UpdateTradeLayout("Vật phẩm này không thể bán.");
+                    return;
+                }
+                if (!playerInventory.RemoveItem(item.ItemId, 1))
+                {
+                    UpdateTradeLayout("Không tìm thấy vật phẩm để bán.");
+                    return;
+                }
+                playerInventory.AddGold(item.SellPrice);
+                UpdateTradeLayout($"Đã bán 1× {item.ItemName} (+{item.SellPrice:N0} Vàng).");
+            }
+        }
+
+        void UpdateTradeLayout(string overrideStatus = null)
         {
             Transform layout = body != null ? body.Find("Trade Layout") : null;
             if (layout == null) return;
             displayedItems.Clear();
-            if (playerInventory != null)
+
+            var exchangeOffers = TradeExchangeCatalog.Offers;
+            ItemDatabase db = playerInventory != null ? playerInventory.Database : null;
+            int totalEntries = 0;
+
+            if (tab == 2)
             {
-                if (tab == 0 && playerInventory.Database != null)
+                totalEntries = exchangeOffers.Count;
+            }
+            else if (playerInventory != null)
+            {
+                if (tab == 0 && db != null)
                 {
-                    foreach (ItemData item in playerInventory.Database.Items)
+                    foreach (ItemData item in db.Items)
                         if (item != null && item.RuntimeEnabled && !item.IsLegacy && item.IsTradable &&
-                            item.BuyPrice > 0 && MatchesTradeFilter(item)) displayedItems.Add(item);
+                            item.Category != ItemCategory.Currency &&
+                            item.BuyPrice > 0 && MatchesTradeFilter(item))
+                            displayedItems.Add(item);
                 }
-                else if (tab != 0)
+                else if (tab == 1)
                 {
                     foreach (InventoryStack stack in playerInventory.Stacks)
-                        if (stack != null && stack.Item != null && MatchesTradeFilter(stack.Item) && !displayedItems.Contains(stack.Item))
+                        if (stack != null && stack.Item != null &&
+                            stack.Item.Category != ItemCategory.Currency &&
+                            stack.Item.SellPrice > 0 &&
+                            MatchesTradeFilter(stack.Item) && !displayedItems.Contains(stack.Item))
                             displayedItems.Add(stack.Item);
                 }
+                totalEntries = displayedItems.Count;
             }
-            tradePage = Mathf.Clamp(tradePage, 0, Mathf.Max(0, (displayedItems.Count - 1) / 12));
-            if (selected >= displayedItems.Count || selected < tradePage * 12 || selected >= (tradePage + 1) * 12)
-                selected = -1;
-            ItemData selectedItem = selected >= 0 ? displayedItems[selected] : null;
+
+            tradePage = Mathf.Clamp(tradePage, 0, Mathf.Max(0, (totalEntries - 1) / 12));
+            if (selected >= totalEntries || selected < tradePage * 12 || selected >= (tradePage + 1) * 12)
+                selected = totalEntries > 0 ? tradePage * 12 : -1;
+
             string[] labels = { "MUA", "BÁN", "TRAO ĐỔI" };
             for (int i = 0; i < labels.Length; i++)
             {
@@ -362,50 +448,123 @@ namespace Cainos.PixelArtTopDown_Basic
                 Transform text = button.Find("Label");
                 if (text != null) text.GetComponent<TMP_Text>().text = labels[i];
             }
+
             Transform inventoryTitle = layout.Find("Player Inventory/Inventory Heading");
             if (inventoryTitle != null)
-                inventoryTitle.GetComponent<TMP_Text>().text = tab == 0 ? "DANH MỤC THAM KHẢO" : "HÒM ĐỒ CỦA BẠN";
+                inventoryTitle.GetComponent<TMP_Text>().text = tab == 0 ? "CỬA HÀNG GIAO THƯƠNG" : tab == 1 ? "HÒM ĐỒ CỦA BẠN" : "GÓI TRAO ĐỔI THƯƠNG NHÂN";
+
             for (int i = 0; i < 4; i++)
             {
                 Transform filter = layout.Find("Player Inventory/Inventory Filters/Filter " + i);
-                if (filter != null) filter.GetComponent<Image>().sprite = SpriteFor(i == tradeFilter ? "tab_active" : "tab_inactive");
+                if (filter != null)
+                {
+                    filter.gameObject.SetActive(tab != 2);
+                    filter.GetComponent<Image>().sprite = SpriteFor(i == tradeFilter ? "tab_active" : "tab_inactive");
+                }
             }
+
             for (int i = 0; i < 12; i++)
             {
                 Transform slot = layout.Find("Player Inventory/Item Slot " + i);
                 if (slot == null) continue;
                 int index = tradePage * 12 + i;
-                ItemData item = index < displayedItems.Count ? displayedItems[index] : null;
-                slot.GetComponent<Image>().sprite = SpriteFor(item != null && index == selected ? "slot_selected" : "slot_empty");
+                ItemData slotItem = null;
+                int count = 0;
+
+                if (tab == 2)
+                {
+                    if (index < exchangeOffers.Count && db != null)
+                    {
+                        slotItem = db.Get(exchangeOffers[index].outputItemId);
+                        count = exchangeOffers[index].outputQuantity;
+                    }
+                }
+                else if (index < displayedItems.Count)
+                {
+                    slotItem = displayedItems[index];
+                    count = tab == 1 && playerInventory != null ? playerInventory.CountOf(slotItem.ItemId) : 0;
+                }
+
+                slot.GetComponent<Image>().sprite = SpriteFor(slotItem != null && index == selected ? "slot_selected" : "slot_empty");
                 Button button = slot.GetComponent<Button>();
-                if (button != null) button.interactable = item != null;
-                ShowItemIcon(slot, item, tab != 0 && item != null ? playerInventory.CountOf(item.ItemId) : 0);
+                if (button != null) button.interactable = slotItem != null;
+                ShowItemIcon(slot, slotItem, count);
             }
-            UpdatePageLabel(layout.Find("Player Inventory"), tradePage, displayedItems.Count, 12);
+
+            UpdatePageLabel(layout.Find("Player Inventory"), tradePage, totalEntries, 12);
+
             Transform heading = layout.Find("Trade Details/Mode Heading");
-            if (heading != null) heading.GetComponent<TMP_Text>().text = tab == 0 ? "CHI TIẾT VẬT PHẨM" : tab == 1 ? "BÁN VẬT PHẨM" : "CHI TIẾT TRAO ĐỔI";
+            if (heading != null) heading.GetComponent<TMP_Text>().text = tab == 0 ? "MUA VẬT PHẨM" : tab == 1 ? "BÁN VẬT PHẨM" : "TRAO ĐỔI VẬT PHẨM";
+
+            Transform itemSlot = layout.Find("Trade Details/Offered Item Card/Selected Item Slot");
+            Transform itemName = layout.Find("Trade Details/Offered Item Card/Selected Item Name");
+            Transform reqLabel0 = layout.Find("Trade Details/Trade Requirements/Requirement Label 0");
+            Transform reqValue0 = layout.Find("Trade Details/Trade Requirements/Requirement Value 0");
+            Transform reqLabel1 = layout.Find("Trade Details/Trade Requirements/Requirement Label 1");
+            Transform reqValue1 = layout.Find("Trade Details/Trade Requirements/Requirement Value 1");
+            Transform status = layout.Find("Trade Details/Trade Status");
             Transform action = layout.Find("Trade Details/Primary Action");
+
+            int currentGold = playerInventory != null ? playerInventory.Gold : 0;
+            bool canAct = false;
+            string defaultStatus = string.Empty;
+
+            if (tab == 2)
+            {
+                TradeExchangeOffer offer = selected >= 0 && selected < exchangeOffers.Count ? exchangeOffers[selected] : null;
+                ItemData outItem = offer != null && db != null ? db.Get(offer.outputItemId) : null;
+                ItemData inItem = offer != null && db != null ? db.Get(offer.inputItemId) : null;
+                if (itemSlot != null) ShowItemIcon(itemSlot, outItem, offer != null ? offer.outputQuantity : 0);
+                if (itemName != null) itemName.GetComponent<TMP_Text>().text = offer == null ? "Chưa chọn gói trao đổi" :
+                    $"{offer.title}\nNhận: {offer.outputQuantity}× {(outItem != null ? outItem.ItemName : offer.outputItemId)}";
+                if (reqLabel0 != null) reqLabel0.GetComponent<TMP_Text>().text = inItem != null ? inItem.ItemName : "Vật phẩm cần";
+                int ownedIn = offer != null && playerInventory != null ? playerInventory.CountOf(offer.inputItemId) : 0;
+                if (reqValue0 != null) reqValue0.GetComponent<TMP_Text>().text = offer != null ? $"{ownedIn} / {offer.inputQuantity}" : "—";
+                if (reqLabel1 != null) reqLabel1.GetComponent<TMP_Text>().text = "Vàng hiện có";
+                if (reqValue1 != null) reqValue1.GetComponent<TMP_Text>().text = currentGold.ToString("N0");
+
+                string reason = string.Empty;
+                canAct = offer != null && TradeExchangeCatalog.CanExchange(offer, playerInventory, out reason);
+                defaultStatus = offer == null ? "Chọn một gói trao đổi." : (canAct ? "Đủ vật phẩm — bấm TRAO ĐỔI để thực hiện." : reason);
+            }
+            else
+            {
+                ItemData selectedItem = selected >= 0 && selected < displayedItems.Count ? displayedItems[selected] : null;
+                if (itemSlot != null) ShowItemIcon(itemSlot, selectedItem, 0);
+                if (itemName != null) itemName.GetComponent<TMP_Text>().text = selectedItem == null ? "Chưa chọn vật phẩm" :
+                    selectedItem.ItemName + "\n" + selectedItem.ItemId + (tab == 0 ? "" : "  ×" + playerInventory.CountOf(selectedItem.ItemId));
+                if (reqLabel0 != null) reqLabel0.GetComponent<TMP_Text>().text = tab == 0 ? "Giá mua (Vàng)" : "Giá bán (Vàng)";
+                if (reqValue0 != null) reqValue0.GetComponent<TMP_Text>().text = selectedItem == null ? "—" :
+                    (tab == 0 ? selectedItem.BuyPrice : selectedItem.SellPrice).ToString("N0");
+                if (reqLabel1 != null) reqLabel1.GetComponent<TMP_Text>().text = "Vàng hiện có";
+                if (reqValue1 != null) reqValue1.GetComponent<TMP_Text>().text = currentGold.ToString("N0");
+
+                if (selectedItem == null)
+                {
+                    defaultStatus = tab == 0 ? "Chọn một vật phẩm để mua." : "Chọn một vật phẩm trong túi để bán.";
+                }
+                else if (tab == 0)
+                {
+                    canAct = currentGold >= selectedItem.BuyPrice;
+                    defaultStatus = canAct ? "Đủ Vàng — bấm MUA VẬT PHẨM." : $"Không đủ Vàng (cần {selectedItem.BuyPrice:N0}).";
+                }
+                else
+                {
+                    canAct = playerInventory != null && playerInventory.CountOf(selectedItem.ItemId) > 0 && selectedItem.SellPrice > 0;
+                    defaultStatus = canAct ? $"Bán 1× để nhận +{selectedItem.SellPrice:N0} Vàng." : "Không thể bán vật phẩm này.";
+                }
+            }
+
+            if (status != null)
+                status.GetComponent<TMP_Text>().text = !string.IsNullOrEmpty(overrideStatus) ? overrideStatus : defaultStatus;
+
             if (action != null)
             {
                 Transform label = action.Find("Label");
-                if (label != null) label.GetComponent<TMP_Text>().text = tab == 0 ? "MUA VẬT PHẨM" : tab == 1 ? "BÁN VẬT PHẨM" : "ĐĂNG TIN TRAO ĐỔI";
+                if (label != null) label.GetComponent<TMP_Text>().text = tab == 0 ? "MUA VẬT PHẨM" : tab == 1 ? "BÁN VẬT PHẨM" : "TRAO ĐỔI";
                 Button button = action.GetComponent<Button>();
-                if (button != null) button.interactable = false;
+                if (button != null) button.interactable = canAct;
             }
-            Transform itemSlot = layout.Find("Trade Details/Offered Item Card/Selected Item Slot");
-            if (itemSlot != null) ShowItemIcon(itemSlot, selectedItem, 0);
-            Transform itemName = layout.Find("Trade Details/Offered Item Card/Selected Item Name");
-            if (itemName != null) itemName.GetComponent<TMP_Text>().text = selectedItem == null ? "Chưa chọn vật phẩm" :
-                selectedItem.ItemName + "\n" + selectedItem.ItemId + (tab == 0 ? "" : "  ×" + playerInventory.CountOf(selectedItem.ItemId));
-            Transform requirement = layout.Find("Trade Details/Trade Requirements/Requirement Label 0");
-            if (requirement != null) requirement.GetComponent<TMP_Text>().text = tab == 0 ? "Giá mua tham khảo" : tab == 1 ? "Giá bán tham khảo" : "Có thể giao dịch";
-            Transform value = layout.Find("Trade Details/Trade Requirements/Requirement Value 0");
-            if (value != null) value.GetComponent<TMP_Text>().text = selectedItem == null ? "—" :
-                tab == 0 ? selectedItem.BuyPrice.ToString("N0") : tab == 1 ? selectedItem.SellPrice.ToString("N0") : selectedItem.IsTradable ? "Có" : "Không";
-            Transform status = layout.Find("Trade Details/Trade Status");
-            if (status != null) status.GetComponent<TMP_Text>().text = playerInventory == null
-                ? "Không tìm thấy túi đồ của nhân vật."
-                : "Danh sách và giá từ dữ liệu item. Giao dịch chưa khả dụng.";
         }
 
         bool MatchesTradeFilter(ItemData item)
@@ -558,62 +717,223 @@ namespace Cainos.PixelArtTopDown_Basic
             }
             Transform inventory = body.Find("Forge Inventory");
             if (inventory != null) MakePageControls(inventory, true);
+            Transform action = body.Find("Forge Details/Action");
+            if (action != null && action.GetComponent<Button>() != null)
+            {
+                action.GetComponent<Button>().onClick.RemoveAllListeners();
+                action.GetComponent<Button>().onClick.AddListener(CraftSelectedRecipe);
+            }
         }
 
-        void UpdateForgeLayout()
+        void CraftSelectedRecipe()
+        {
+            var recipes = CraftingRecipeCatalog.Recipes;
+            if (selected < 0 || selected >= recipes.Count) return;
+            CraftingRecipeCatalog.TryCraft(recipes[selected], playerInventory, playerQuests, out string msg);
+            UpdateForgeLayout(msg);
+        }
+
+        void UpdateForgeLayout(string overrideStatus = null)
         {
             if (body == null) return;
             Transform inventory = body.Find("Forge Inventory");
             Transform detail = body.Find("Forge Details");
             if (inventory == null || detail == null) return;
-            displayedItems.Clear();
-            if (playerInventory != null)
-            {
-                foreach (InventoryStack stack in playerInventory.Stacks)
-                    if (stack != null && stack.Item != null && stack.Item.Category == ItemCategory.Weapon && !displayedItems.Contains(stack.Item))
-                        displayedItems.Add(stack.Item);
-                ItemData equipped = playerEquipment != null ? playerEquipment.GetEquipped(EquipmentSlot.MainHand) : null;
-                if (equipped != null && equipped.Category == ItemCategory.Weapon && !displayedItems.Contains(equipped))
-                    displayedItems.Add(equipped);
-            }
-            forgePage = Mathf.Clamp(forgePage, 0, Mathf.Max(0, (displayedItems.Count - 1) / 5));
-            if (selected >= displayedItems.Count || selected < forgePage * 5 || selected >= (forgePage + 1) * 5)
-                selected = -1;
-            ItemData chosen = selected >= 0 ? displayedItems[selected] : null;
+
+            var recipes = CraftingRecipeCatalog.Recipes;
+            ItemDatabase db = playerInventory != null ? playerInventory.Database : null;
+            Transform heading = inventory.Find("Inventory Heading");
+            if (heading != null) heading.GetComponent<TMP_Text>().text = "CÔNG THỨC CHẾ TẠO";
+
+            forgePage = Mathf.Clamp(forgePage, 0, Mathf.Max(0, (recipes.Count - 1) / 5));
+            if (selected < 0 && recipes.Count > 0) selected = forgePage * 5;
+            if (selected >= recipes.Count || selected < forgePage * 5 || selected >= (forgePage + 1) * 5)
+                selected = recipes.Count > 0 ? forgePage * 5 : -1;
+
             for (int i = 0; i < 5; i++)
             {
                 Transform row = inventory.Find("Weapon Row " + i);
                 if (row == null) continue;
                 int index = forgePage * 5 + i;
-                ItemData item = index < displayedItems.Count ? displayedItems[index] : null;
+                CraftingRecipe recipe = index < recipes.Count ? recipes[index] : null;
+                ItemData item = recipe != null && db != null ? db.Get(recipe.outputItemId) : null;
                 row.GetComponent<Image>().sprite = SpriteFor(item != null && index == selected ? "row_selected" : "row_normal");
                 Button button = row.GetComponent<Button>();
                 if (button != null) button.interactable = item != null;
                 Transform label = row.Find("Weapon Name");
-                if (label != null) label.GetComponent<TMP_Text>().text = item != null
-                    ? item.ItemName + (playerInventory.CountOf(item.ItemId) == 0 ? " (đang trang bị)" : "") : "—";
+                if (label != null) label.GetComponent<TMP_Text>().text = item != null ? item.ItemName : "—";
                 Transform slot = row.Find("Empty Weapon Slot");
-                if (slot != null) ShowItemIcon(slot, item, item != null ? playerInventory.CountOf(item.ItemId) : 0);
+                if (slot != null) ShowItemIcon(slot, item, item != null && playerInventory != null ? playerInventory.CountOf(item.ItemId) : 0);
             }
-            UpdatePageLabel(inventory, forgePage, displayedItems.Count, 5);
+
+            UpdatePageLabel(inventory, forgePage, recipes.Count, 5);
+
+            CraftingRecipe chosenRecipe = selected >= 0 && selected < recipes.Count ? recipes[selected] : null;
+            ItemData chosen = chosenRecipe != null && db != null ? db.Get(chosenRecipe.outputItemId) : null;
+
             Transform selectedSlot = detail.Find("Empty Selected Item");
             if (selectedSlot != null) ShowItemIcon(selectedSlot, chosen, 0);
             Transform name = detail.Find("Selected Weapon Name");
-            if (name != null) name.GetComponent<TMP_Text>().text = chosen != null ? chosen.ItemName : "Chọn vũ khí trong túi";
+            if (name != null) name.GetComponent<TMP_Text>().text = chosen != null ? chosen.ItemName : "Chọn công thức";
             Transform from = detail.Find("Upgrade From");
             if (from != null) from.GetComponent<TMP_Text>().text = chosen != null ? "Cấp yêu cầu: " + chosen.RequiredLevel : "";
             Transform to = detail.Find("Upgrade To");
-            if (to != null) to.GetComponent<TMP_Text>().text = "";
+            if (to != null) to.GetComponent<TMP_Text>().text = chosen != null ? chosen.Rarity.ToString() : "";
             Transform arrow = detail.Find("Upgrade Arrow");
             if (arrow != null) arrow.gameObject.SetActive(false);
+
             Transform stats = detail.Find("Stats Card/Stats Values");
-            if (stats != null) stats.GetComponent<TMP_Text>().text = chosen != null ? "TẤN CÔNG\n" + chosen.AttackBonus : "—";
+            if (stats != null)
+            {
+                if (chosen == null) stats.GetComponent<TMP_Text>().text = "—";
+                else
+                {
+                    var lines = new List<string>();
+                    if (chosen.AttackBonus != 0) lines.Add("TẤN CÔNG: +" + chosen.AttackBonus);
+                    if (chosen.DefenseBonus != 0) lines.Add("PHÒNG THỦ: +" + chosen.DefenseBonus);
+                    if (chosen.HPBonus != 0) lines.Add("HP: +" + chosen.HPBonus);
+                    if (chosen.ManaBonus != 0) lines.Add("MANA: +" + chosen.ManaBonus);
+                    if (chosen.IsConsumable) lines.Add(chosen.Description);
+                    stats.GetComponent<TMP_Text>().text = lines.Count > 0 ? string.Join("\n", lines) : chosen.Description;
+                }
+            }
+
             Transform materials = detail.Find("Materials Card/Materials Values");
-            if (materials != null) materials.GetComponent<TMP_Text>().text = "Chưa có công thức nâng cấp.";
+            if (materials != null)
+            {
+                if (chosenRecipe == null || playerInventory == null || db == null)
+                    materials.GetComponent<TMP_Text>().text = "Chưa có công thức.";
+                else
+                {
+                    var reqLines = new List<string>();
+                    foreach (CraftingIngredient ing in chosenRecipe.ingredients)
+                    {
+                        ItemData mat = db.Get(ing.itemId);
+                        string matName = mat != null ? mat.ItemName : ing.itemId;
+                        int owned = playerInventory.CountOf(ing.itemId);
+                        reqLines.Add($"{matName}: {owned} / {ing.quantity}");
+                    }
+                    if (chosenRecipe.goldCost > 0)
+                        reqLines.Add($"Vàng: {playerInventory.CountOf(CraftingRecipeCatalog.GoldItemId)} / {chosenRecipe.goldCost}");
+                    materials.GetComponent<TMP_Text>().text = string.Join("\n", reqLines);
+                }
+            }
+
+            string reason = string.Empty;
+            bool canCraft = chosenRecipe != null && CraftingRecipeCatalog.CanCraft(chosenRecipe, playerInventory, out reason);
             Transform status = detail.Find("Status");
-            if (status != null) status.GetComponent<TMP_Text>().text = playerInventory == null ? "Không tìm thấy túi đồ." : "Nâng cấp chưa khả dụng.";
+            if (status != null)
+                status.GetComponent<TMP_Text>().text = !string.IsNullOrEmpty(overrideStatus)
+                    ? overrideStatus
+                    : (chosenRecipe == null ? "Chọn một vật phẩm để chế tạo." : (canCraft ? "Đủ nguyên liệu — sẵn sàng chế tạo!" : reason));
+
             Transform action = detail.Find("Action");
-            if (action != null && action.GetComponent<Button>() != null) action.GetComponent<Button>().interactable = false;
+            if (action != null)
+            {
+                Button btn = action.GetComponent<Button>();
+                if (btn != null) btn.interactable = canCraft;
+                Transform label = action.Find("Label");
+                if (label != null) label.GetComponent<TMP_Text>().text = "CHẾ TẠO";
+            }
+        }
+
+        void BindWaystoneLayout()
+        {
+            Transform layout = body != null ? body.Find("Memorial Layout") : null;
+            if (layout == null || !boundPopupRoots.Add(layout.GetInstanceID())) return;
+            Transform list = layout.Find("Blessings");
+            if (list != null)
+            {
+                for (int i = 0; i < 3; i++)
+                {
+                    int idx = i;
+                    Transform row = list.Find("Blessing Row " + i);
+                    if (row == null) continue;
+                    Button btn = row.GetComponent<Button>();
+                    if (btn == null) btn = row.gameObject.AddComponent<Button>();
+                    btn.targetGraphic = row.GetComponent<Image>();
+                    btn.onClick.RemoveAllListeners();
+                    btn.onClick.AddListener(() => { selected = idx; UpdateWaystoneLayout(); });
+                }
+            }
+            Transform action = layout.Find("Blessing Details/Memorial Action");
+            if (action != null && action.GetComponent<Button>() != null)
+            {
+                action.GetComponent<Button>().onClick.RemoveAllListeners();
+                action.GetComponent<Button>().onClick.AddListener(ApplyWaystoneBlessing);
+            }
+        }
+
+        void UpdateWaystoneLayout(string feedback = null)
+        {
+            Transform layout = body != null ? body.Find("Memorial Layout") : null;
+            if (layout == null) return;
+            if (selected < 0 || selected > 2) selected = 0;
+
+            string[] names = { "HỒI PHỤC HÀNH TRANG", "PHƯỚC LÀNH CHIẾN Ý", "PHƯỚC LÀNH HỘ THÂN" };
+            Transform heading = layout.Find("Blessings/Memorial Heading");
+            if (heading != null) heading.GetComponent<TMP_Text>().text = "CỔNG HỒI HƯƠNG";
+
+            for (int i = 0; i < 3; i++)
+            {
+                Transform row = layout.Find("Blessings/Blessing Row " + i);
+                if (row != null && row.GetComponent<Image>() != null)
+                    row.GetComponent<Image>().sprite = SpriteFor(i == selected ? "row_selected" : "row_normal");
+                Transform label = layout.Find("Blessings/Blessing Name " + i);
+                if (label != null && label.GetComponent<TMP_Text>() != null)
+                    label.GetComponent<TMP_Text>().text = names[i];
+            }
+
+            int cleared = (WorldMapProgress.IsCleared("crypt") ? 1 : 0)
+                + (WorldMapProgress.IsCleared("spider") ? 1 : 0)
+                + (WorldMapProgress.IsCleared("demon") ? 1 : 0)
+                + (WorldMapProgress.IsCleared("moon") ? 1 : 0)
+                + (WorldMapProgress.IsCleared("eye") ? 1 : 0);
+
+            string progressLine = $"TIẾN ĐỘ ĐƯỜNG VỀ NHÀ: {cleared} / 5 HẦM NGỤC\n"
+                + $"• Hầm Mộ Cổ: {(WorldMapProgress.IsCleared("crypt") ? "Đã vượt" : "Chưa vượt")}\n\n";
+
+            string detailDesc = selected == 0
+                ? "HỒI PHỤC HÀNH TRANG\nHồi đầy 100% HP, Mana, Thể lực và sửa độ bền vũ khí đang trang bị."
+                : selected == 1
+                ? "PHƯỚC LÀNH CHIẾN Ý\nTăng +8 Tấn công trong 5 phút để chinh phục hầm ngục."
+                : "PHƯỚC LÀNH HỘ THÂN\nTăng +8 Phòng thủ trong 5 phút để sống sót trước Boss.";
+
+            if (!string.IsNullOrEmpty(feedback))
+                detailDesc += "\n\n" + feedback;
+
+            Transform info = layout.Find("Blessing Details/Memorial Info");
+            if (info != null && info.GetComponent<TMP_Text>() != null)
+                info.GetComponent<TMP_Text>().text = progressLine + detailDesc;
+
+            Transform btnLabel = layout.Find("Blessing Details/Memorial Action/Label");
+            if (btnLabel != null && btnLabel.GetComponent<TMP_Text>() != null)
+                btnLabel.GetComponent<TMP_Text>().text = selected == 0 ? "HỒI ĐẦY HP / MANA" : "NHẬN PHƯỚC LÀNH";
+        }
+
+        void ApplyWaystoneBlessing()
+        {
+            if (playerStats == null) BindPlayerStats();
+            if (playerStats == null) return;
+
+            if (selected == 0)
+            {
+                playerStats.RestoreHealth(playerStats.MaxHealth);
+                playerStats.RestoreMana(playerStats.MaxMana);
+                playerStats.RestoreFullStamina();
+                if (playerEquipment != null) playerEquipment.RepairAllEquippedWeapons();
+                UpdateWaystoneLayout("Đã hồi đầy HP/Mana/Thể lực và sửa độ bền vũ khí!");
+            }
+            else if (selected == 1)
+            {
+                playerStats.AddTimedBuff(ItemEffectType.IncreaseAttack, 8f, 300f);
+                UpdateWaystoneLayout("Đã nhận +8 Tấn công (5 phút)!");
+            }
+            else
+            {
+                playerStats.AddTimedBuff(ItemEffectType.IncreaseDefense, 8f, 300f);
+                UpdateWaystoneLayout("Đã nhận +8 Phòng thủ (5 phút)!");
+            }
         }
 
         void BuildShell()

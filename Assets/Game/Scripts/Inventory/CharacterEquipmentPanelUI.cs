@@ -11,7 +11,7 @@ public sealed class CharacterEquipmentPanelUI : MonoBehaviour
         EquipmentSlot.Helmet, EquipmentSlot.Accessory
     };
     private static readonly string[] Paths = { "Vũ khí", "Tay", "Thân", "Đầu", "Phụ kiện" };
-    private static readonly string[] Titles = { "Vũ khí", "Tay phụ", "Giáp", "Mũ", "Phụ kiện" };
+    private static readonly string[] Titles = { "Vũ khí 1", "Vũ khí 2", "Giáp", "Mũ", "Phụ kiện" };
     private readonly Image[] icons = new Image[5];
     private readonly TMP_Text[] labels = new TMP_Text[5];
     private readonly Button[] buttons = new Button[5];
@@ -63,9 +63,10 @@ public sealed class CharacterEquipmentPanelUI : MonoBehaviour
             icons[i] = image.GetComponent<Image>();
             icons[i].preserveAspect = true; icons[i].raycastTarget = false;
         }
-        Transform unsupported = profile.Find("Equipment Label - Chân");
-        if (unsupported != null && unsupported.GetComponent<TMP_Text>() != null)
-            unsupported.GetComponent<TMP_Text>().text = "Chân\nChưa hỗ trợ";
+        Transform unsupportedLabel = profile.Find("Equipment Label - Chân");
+        if (unsupportedLabel != null) unsupportedLabel.gameObject.SetActive(false);
+        Transform unsupportedSlot = profile.Find("Equipment Slot - Chân");
+        if (unsupportedSlot != null) unsupportedSlot.gameObject.SetActive(false);
         Transform heading = profile.Find("Equipment Heading");
         status = heading != null ? heading.GetComponent<TMP_Text>() : null;
         built = true;

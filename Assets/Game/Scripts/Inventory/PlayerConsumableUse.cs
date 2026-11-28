@@ -7,6 +7,7 @@ public sealed class PlayerConsumableUse : MonoBehaviour
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private DungeonMerchant.Player.PlayerHealth health;
     private PlayerStats stats;
+    private readonly System.Collections.Generic.Dictionary<ItemEffectType, float> effectCooldownUntil = new System.Collections.Generic.Dictionary<ItemEffectType, float>();
 
     public event Action<ItemData> ItemUsed;
     public PlayerInventory Inventory => inventory;
@@ -32,6 +33,8 @@ public sealed class PlayerConsumableUse : MonoBehaviour
             return false;
         if (stats == null || item.RequiredLevel > stats.Level)
             return false;
+        if (item.Cooldown > 0f && effectCooldownUntil.TryGetValue(item.EffectType, out float readyAt) && Time.time < readyAt)
+            return false;
 
         bool applied = ApplyEffect(item);
         if (!applied)
@@ -39,6 +42,9 @@ public sealed class PlayerConsumableUse : MonoBehaviour
 
         if (!inventory.RemoveItem(itemId, 1))
             return false;
+
+        if (item.Cooldown > 0f)
+            effectCooldownUntil[item.EffectType] = Time.time + item.Cooldown;
 
         ItemUsed?.Invoke(item);
         return true;
@@ -62,8 +68,9 @@ public sealed class PlayerConsumableUse : MonoBehaviour
             case ItemEffectType.IncreaseDefense:
             case ItemEffectType.IncreaseMoveSpeed:
             case ItemEffectType.IncreaseCritRate:
-                Debug.LogWarning($"Consumable effect {item.EffectType} is not yet connected to a timed buff system.", this);
-                return false;
+                return stats != null && stats.AddTimedBuff(item.EffectType, item.EffectValue > 0f ? item.EffectValue : value, item.EffectDuration > 0f ? item.EffectDuration : 30f);
+            case ItemEffectType.Teleport:
+                return Cainos.PixelArtTopDown_Basic.WorldMapProgress.ReturnToVillage();
             default:
                 return false;
         }
