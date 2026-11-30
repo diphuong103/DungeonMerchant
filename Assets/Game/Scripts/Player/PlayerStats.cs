@@ -40,11 +40,13 @@ namespace DungeonMerchant.Player
         private int currentHealth;
         private int currentMana;
         private float currentStamina;
+        private float staminaRegenBlockedUntil;
         private bool initialized;
 
         public event Action Changed;
         public event Action<int, int> HealthChanged;
         public event Action<int, int> ManaChanged;
+        public event Action<float, float> StaminaChanged;
         public event Action<int> LevelChanged;
         public event Action<int> ExperienceGained;
 
@@ -72,6 +74,7 @@ namespace DungeonMerchant.Player
         public float CooldownRate => equipment != null ? equipment.CooldownRateBonus : 0f;
         public float Luck => equipment != null ? equipment.LuckBonus : 0f;
         public int MaxStamina => Row.MaxStamina;
+        public float EffectiveMaxStamina => MaxStamina > 0 ? MaxStamina : 100f;
 
         private PlayerProgressionRow Row
         {
@@ -149,11 +152,18 @@ namespace DungeonMerchant.Player
             if (equipment != null) equipment.Changed -= OnEquipmentChanged;
         }
 
+        private const float StaminaRegenPerSecond = 12f;
+
         private void Update()
         {
-            float maxStam = MaxStamina > 0 ? MaxStamina : 100f;
-            if (currentStamina < maxStam && currentHealth > 0)
-                currentStamina = Mathf.Min(maxStam, currentStamina + 22f * Time.deltaTime);
+            float maxStam = EffectiveMaxStamina;
+            if (currentStamina < maxStam && currentHealth > 0 && Time.time >= staminaRegenBlockedUntil)
+            {
+                float prev = currentStamina;
+                currentStamina = Mathf.Min(maxStam, currentStamina + StaminaRegenPerSecond * Time.deltaTime);
+                if (!Mathf.Approximately(prev, currentStamina))
+                    StaminaChanged?.Invoke(currentStamina, maxStam);
+            }
 
             if (activeBuffs.Count == 0) return;
             bool removed = false;
@@ -169,17 +179,28 @@ namespace DungeonMerchant.Player
             if (removed) Changed?.Invoke();
         }
 
-        public bool TrySpendStamina(float amount)
+        public bool HasStamina(float amount)
+        {
+            if (amount <= 0f) return true;
+            return currentHealth > 0 && currentStamina >= amount;
+        }
+
+        public bool TrySpendStamina(float amount, float regenPauseSeconds = 0.45f)
         {
             if (amount <= 0f) return true;
             if (currentHealth <= 0 || currentStamina < amount) return false;
             currentStamina = Mathf.Max(0f, currentStamina - amount);
+            if (regenPauseSeconds > 0f)
+                staminaRegenBlockedUntil = Mathf.Max(staminaRegenBlockedUntil, Time.time + regenPauseSeconds);
+            StaminaChanged?.Invoke(currentStamina, EffectiveMaxStamina);
             return true;
         }
 
         public void RestoreFullStamina()
         {
-            currentStamina = MaxStamina > 0 ? MaxStamina : 100f;
+            currentStamina = EffectiveMaxStamina;
+            staminaRegenBlockedUntil = 0f;
+            StaminaChanged?.Invoke(currentStamina, EffectiveMaxStamina);
         }
 
         public bool AddTimedBuff(ItemEffectType effectType, float value, float durationSeconds)

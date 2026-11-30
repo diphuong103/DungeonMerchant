@@ -1,25 +1,184 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
+
+[Serializable]
+public sealed class SavedItemEnhancement
+{
+    public string itemId;
+    public int level;
+}
+
+[Serializable]
+public sealed class SavedItemDurability
+{
+    public string itemId;
+    public int current;
+    public int max;
+}
 
 public sealed class PlayerEquipment : MonoBehaviour
 {
     private const string DurabilityKeyPrefix = "DungeonMerchant.Durability.";
+    private const string MaxDurabilityKeyPrefix = "DungeonMerchant.MaxDurability.";
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private ItemData[] equippedItems = new ItemData[5];
-    private readonly System.Collections.Generic.Dictionary<string, int> durabilityMap = new System.Collections.Generic.Dictionary<string, int>();
+    private readonly Dictionary<string, int> durabilityMap = new Dictionary<string, int>();
+    private readonly Dictionary<string, int> maxDurabilityMap = new Dictionary<string, int>();
+    private readonly Dictionary<string, int> enhancementMap = new Dictionary<string, int>();
 
     public event Action Changed;
     public PlayerInventory Inventory => inventory;
 
-    public int GetMaxDurability(ItemData item) => item != null && item.Durability > 0 ? item.Durability : 0;
+    public int GetEnhancementLevel(ItemData item) => item != null ? GetEnhancementLevel(item.ItemId) : 0;
+
+    public int GetEnhancementLevel(string itemId)
+    {
+        if (string.IsNullOrEmpty(itemId)) return 0;
+        return enhancementMap.TryGetValue(itemId, out int lvl)
+            ? Mathf.Clamp(lvl, 0, ForgeEnhancementCatalog.MaxEnhancementLevel)
+            : 0;
+    }
+
+    public void SetEnhancementLevel(ItemData item, int level)
+    {
+        if (item == null || string.IsNullOrEmpty(item.ItemId)) return;
+        int clamped = Mathf.Clamp(level, 0, ForgeEnhancementCatalog.MaxEnhancementLevel);
+        if (clamped <= 0) enhancementMap.Remove(item.ItemId);
+        else enhancementMap[item.ItemId] = clamped;
+        Changed?.Invoke();
+    }
+
+    public List<SavedItemEnhancement> CaptureEnhancements()
+    {
+        var list = new List<SavedItemEnhancement>();
+        foreach (var kv in enhancementMap)
+        {
+            if (!string.IsNullOrEmpty(kv.Key) && kv.Value > 0)
+                list.Add(new SavedItemEnhancement { itemId = kv.Key, level = Mathf.Clamp(kv.Value, 1, ForgeEnhancementCatalog.MaxEnhancementLevel) });
+        }
+        return list;
+    }
+
+    public void RestoreEnhancements(List<SavedItemEnhancement> saved)
+    {
+        enhancementMap.Clear();
+        if (saved != null)
+        {
+            for (int i = 0; i < saved.Count; i++)
+            {
+                SavedItemEnhancement entry = saved[i];
+                if (entry == null || string.IsNullOrEmpty(entry.itemId) || entry.level <= 0) continue;
+                enhancementMap[entry.itemId] = Mathf.Clamp(entry.level, 1, ForgeEnhancementCatalog.MaxEnhancementLevel);
+            }
+        }
+        Changed?.Invoke();
+    }
+
+    public bool IsEquipped(ItemData item)
+    {
+        if (item == null || equippedItems == null) return false;
+        for (int i = 0; i < equippedItems.Length; i++)
+            if (equippedItems[i] == item) return true;
+        return false;
+    }
+
+    public bool RepairItem(ItemData item)
+    {
+        if (item == null || item.Durability <= 0) return false;
+        return RepairItem(item, GetMaxDurability(item));
+    }
+
+    public bool RepairItem(ItemData item, int newMaxDurability)
+    {
+        if (item == null || item.Durability <= 0) return false;
+        int minFloor = ForgeEnhancementCatalog.GetMinEffectiveMaxDurability(item);
+        int clampedMax = Mathf.Clamp(newMaxDurability, minFloor, item.Durability);
+        if (GetDurability(item) >= GetMaxDurability(item) && clampedMax == GetMaxDurability(item))
+            return false;
+
+        maxDurabilityMap[item.ItemId] = clampedMax;
+        durabilityMap[item.ItemId] = clampedMax;
+        PlayerPrefs.SetInt(MaxDurabilityKeyPrefix + item.ItemId, clampedMax);
+        PlayerPrefs.SetInt(DurabilityKeyPrefix + item.ItemId, clampedMax);
+        PlayerPrefs.Save();
+        Changed?.Invoke();
+        return true;
+    }
+
+    public void RestoreFullMaxDurability(ItemData item)
+    {
+        if (item == null || item.Durability <= 0) return;
+        maxDurabilityMap[item.ItemId] = item.Durability;
+        durabilityMap[item.ItemId] = item.Durability;
+        PlayerPrefs.SetInt(MaxDurabilityKeyPrefix + item.ItemId, item.Durability);
+        PlayerPrefs.SetInt(DurabilityKeyPrefix + item.ItemId, item.Durability);
+        PlayerPrefs.Save();
+        Changed?.Invoke();
+    }
+
+    public List<SavedItemDurability> CaptureDurabilities()
+    {
+        var list = new List<SavedItemDurability>();
+        var ids = new HashSet<string>(durabilityMap.Keys);
+        foreach (string id in maxDurabilityMap.Keys) ids.Add(id);
+        foreach (string id in ids)
+        {
+            if (string.IsNullOrEmpty(id)) continue;
+            ItemData item = inventory != null && inventory.Database != null ? inventory.Database.Get(id) : null;
+            if (item == null || item.Durability <= 0) continue;
+            list.Add(new SavedItemDurability
+            {
+                itemId = id,
+                current = GetDurability(item),
+                max = GetMaxDurability(item)
+            });
+        }
+        return list;
+    }
+
+    public void RestoreDurabilities(List<SavedItemDurability> saved)
+    {
+        if (saved == null) return;
+        for (int i = 0; i < saved.Count; i++)
+        {
+            SavedItemDurability entry = saved[i];
+            if (entry == null || string.IsNullOrEmpty(entry.itemId)) continue;
+            ItemData item = inventory != null && inventory.Database != null ? inventory.Database.Get(entry.itemId) : null;
+            if (item == null || item.Durability <= 0) continue;
+            int minFloor = ForgeEnhancementCatalog.GetMinEffectiveMaxDurability(item);
+            int max = entry.max > 0 ? Mathf.Clamp(entry.max, minFloor, item.Durability) : item.Durability;
+            int cur = Mathf.Clamp(entry.current, 0, max);
+            maxDurabilityMap[item.ItemId] = max;
+            durabilityMap[item.ItemId] = cur;
+            PlayerPrefs.SetInt(MaxDurabilityKeyPrefix + item.ItemId, max);
+            PlayerPrefs.SetInt(DurabilityKeyPrefix + item.ItemId, cur);
+        }
+        Changed?.Invoke();
+    }
+
+    public int GetBaseMaxDurability(ItemData item) => item != null && item.Durability > 0 ? item.Durability : 0;
+
+    public int GetMaxDurability(ItemData item)
+    {
+        if (item == null || item.Durability <= 0) return 0;
+        int minFloor = ForgeEnhancementCatalog.GetMinEffectiveMaxDurability(item);
+        if (maxDurabilityMap.TryGetValue(item.ItemId, out int val))
+            return Mathf.Clamp(val, minFloor, item.Durability);
+        int saved = PlayerPrefs.GetInt(MaxDurabilityKeyPrefix + item.ItemId, item.Durability);
+        saved = Mathf.Clamp(saved, minFloor, item.Durability);
+        maxDurabilityMap[item.ItemId] = saved;
+        return saved;
+    }
 
     public int GetDurability(ItemData item)
     {
         if (item == null || item.Durability <= 0) return 0;
+        int max = GetMaxDurability(item);
         if (durabilityMap.TryGetValue(item.ItemId, out int val))
-            return Mathf.Clamp(val, 0, item.Durability);
-        int saved = PlayerPrefs.GetInt(DurabilityKeyPrefix + item.ItemId, item.Durability);
-        saved = Mathf.Clamp(saved, 0, item.Durability);
+            return Mathf.Clamp(val, 0, max);
+        int saved = PlayerPrefs.GetInt(DurabilityKeyPrefix + item.ItemId, max);
+        saved = Mathf.Clamp(saved, 0, max);
         durabilityMap[item.ItemId] = saved;
         return saved;
     }
@@ -30,6 +189,11 @@ public sealed class PlayerEquipment : MonoBehaviour
     }
 
     public bool ConsumeWeaponDurability(ItemData item, int amount = 1)
+    {
+        return ConsumeItemDurability(item, amount);
+    }
+
+    public bool ConsumeItemDurability(ItemData item, int amount = 1)
     {
         if (item == null || item.Durability <= 0 || amount <= 0) return true;
         int cur = GetDurability(item);
@@ -42,6 +206,15 @@ public sealed class PlayerEquipment : MonoBehaviour
         return true;
     }
 
+    public void ConsumeArmorDurability(int amount = 1)
+    {
+        if (amount <= 0 || equippedItems == null) return;
+        ItemData armor = GetEquipped(EquipmentSlot.Armor);
+        ItemData helmet = GetEquipped(EquipmentSlot.Helmet);
+        if (armor != null && armor.Durability > 0) ConsumeItemDurability(armor, amount);
+        if (helmet != null && helmet.Durability > 0) ConsumeItemDurability(helmet, amount);
+    }
+
     public void RepairAllEquippedWeapons()
     {
         if (equippedItems == null) return;
@@ -50,10 +223,11 @@ public sealed class PlayerEquipment : MonoBehaviour
         {
             ItemData item = equippedItems[i];
             if (item == null || item.Durability <= 0) continue;
-            if (GetDurability(item) < item.Durability)
+            int max = GetMaxDurability(item);
+            if (GetDurability(item) < max)
             {
-                durabilityMap[item.ItemId] = item.Durability;
-                PlayerPrefs.SetInt(DurabilityKeyPrefix + item.ItemId, item.Durability);
+                durabilityMap[item.ItemId] = max;
+                PlayerPrefs.SetInt(DurabilityKeyPrefix + item.ItemId, max);
                 repaired = true;
             }
         }
@@ -88,12 +262,12 @@ public sealed class PlayerEquipment : MonoBehaviour
         return index >= 0 && index < equippedItems.Length ? equippedItems[index] : null;
     }
 
-    public int AttackBonus => SumInt(item => item.AttackBonus);
-    public int MagicPowerBonus => SumInt(item => item.MagicPowerBonus);
-    public int HPBonus => SumInt(item => item.HPBonus);
-    public int ManaBonus => SumInt(item => item.ManaBonus);
-    public int DefenseBonus => SumInt(item => item.DefenseBonus);
-    public int MagicDefenseBonus => SumInt(item => item.MagicDefenseBonus);
+    public int AttackBonus => SumInt(item => ForgeEnhancementCatalog.GetEnhancedIntStat(item.AttackBonus, GetEnhancementLevel(item)));
+    public int MagicPowerBonus => SumInt(item => ForgeEnhancementCatalog.GetEnhancedIntStat(item.MagicPowerBonus, GetEnhancementLevel(item)));
+    public int HPBonus => SumInt(item => ForgeEnhancementCatalog.GetEnhancedIntStat(item.HPBonus, GetEnhancementLevel(item)));
+    public int ManaBonus => SumInt(item => ForgeEnhancementCatalog.GetEnhancedIntStat(item.ManaBonus, GetEnhancementLevel(item)));
+    public int DefenseBonus => SumInt(item => ForgeEnhancementCatalog.GetEnhancedIntStat(item.DefenseBonus, GetEnhancementLevel(item)));
+    public int MagicDefenseBonus => SumInt(item => ForgeEnhancementCatalog.GetEnhancedIntStat(item.MagicDefenseBonus, GetEnhancementLevel(item)));
     public float CritRateBonus => SumFloat(item => item.CritRateBonus);
     public float CritDamageBonus => SumFloat(item => item.CritDamageBonus);
     public float AttackSpeedBonus => SumFloat(item => item.AttackSpeedBonus);

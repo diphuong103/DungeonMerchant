@@ -18,8 +18,14 @@ namespace DungeonMerchant.Player
         public PlayerWeaponKind weaponKind = PlayerWeaponKind.Sword;
         [Tooltip("16 sprites: 4 rows (Down 0..3, Left 4..7, Right 8..11, Up 12..15).")]
         public Sprite[] walk4Dir;
+        [Tooltip("8 sprites (2 per dir) or 16 sprites (4 per dir): Down, Left, Right, Up.")]
+        public Sprite[] run4Dir;
+        [Tooltip("8 sprites for active sprint/run animation (1-dir right) with this weapon (optional; falls back to baseRun).")]
+        public Sprite[] runSprites;
         [Tooltip("32 sprites (4 dirs x 8 frames) for Sword/4-dir Bow, or 8 sprites (1-dir right) for Bow.")]
         public Sprite[] attackSprites;
+        [Tooltip("8 sprites for 3rd-hit special sword slash animation (slash-sheet).")]
+        public Sprite[] specialAttackSprites;
         [Tooltip("8 sprites for death/fall animation with this weapon.")]
         public Sprite[] fallSprites;
         [Tooltip("8 sprites for jump animation with this weapon (optional).")]
@@ -36,6 +42,10 @@ namespace DungeonMerchant.Player
         [Header("Base (Unarmed) Animations")]
         [Tooltip("16 sprites: Down 0..3, Left 4..7, Right 8..11, Up 12..15.")]
         public Sprite[] baseWalk4Dir;
+        [Tooltip("8 sprites (2 per dir) or 16 sprites (4 per dir): Down, Left, Right, Up.")]
+        public Sprite[] baseRun4Dir;
+        public Sprite[] baseRun;
+        public Sprite[] baseJump;
         public Sprite[] baseIdle;
         public Sprite[] basePunch;
         public Sprite[] baseDodge;

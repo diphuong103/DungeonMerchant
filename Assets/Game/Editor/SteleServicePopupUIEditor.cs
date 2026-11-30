@@ -1,4 +1,4 @@
-﻿using Cainos.PixelArtTopDown_Basic;
+using Cainos.PixelArtTopDown_Basic;
 using UnityEditor;
 using UnityEngine;
 using UnityEditor.SceneManagement;
@@ -32,6 +32,15 @@ public sealed class SteleServicePopupUIEditor : Editor
             Undo.RecordObject(popup, "Hide popup preview");
             popup.HidePopupPreviews();
             EditorSceneManager.MarkSceneDirty(popup.gameObject.scene);
+        }
+
+        EditorGUILayout.Space(6);
+        if (GUILayout.Button("Sync Editable Forge Canvas (Add Tabs/Filters/Buttons)"))
+        {
+            Undo.RecordObject(popup, "Sync Editable Forge Canvas");
+            popup.CreateEditableForgeCanvas();
+            EditorSceneManager.MarkSceneDirty(popup.gameObject.scene);
+            SceneView.RepaintAll();
         }
     }
 

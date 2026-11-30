@@ -15,12 +15,15 @@ namespace Cainos.PixelArtTopDown_Basic
         [Header("Movement")]
         [SerializeField] private float speed = 3f;
         [SerializeField, Min(0f)] private float unarmedSpeedBonus = 0.45f;
+        [SerializeField, Min(1f)] private float sprintSpeedMultiplier = 1.55f;
+        [SerializeField, Min(0f)] private float sprintStaminaPerSecond = 14f;
+        [SerializeField, Min(0f)] private float sprintMinStaminaToStart = 6f;
         [SerializeField] private float dodgeSpeedMultiplier = 2.15f;
         [SerializeField, Min(0.1f)] private float dodgeCooldown = 0.8f;
-        [SerializeField, Min(0f)] private float dodgeStaminaCost = 25f;
+        [SerializeField, Min(0f)] private float dodgeStaminaCost = 20f;
         [SerializeField] private float jumpSpeedMultiplier = 1.15f;
         [SerializeField, Min(0.1f)] private float jumpCooldown = 0.55f;
-        [SerializeField, Min(0f)] private float jumpStaminaCost = 15f;
+        [SerializeField, Min(0f)] private float jumpStaminaCost = 12f;
 
         [Header("Visual Profiles (Base + 4 Swords + 4 Bows)")]
         [SerializeField] private PlayerWeaponVisualDatabase visualDatabase;
@@ -29,6 +32,7 @@ namespace Cainos.PixelArtTopDown_Basic
 
         [Header("Animation Speeds")]
         [SerializeField, Min(1f)] private float walkFramesPerSecond = 8f;
+        [SerializeField, Min(1f)] private float runFramesPerSecond = 12f;
         [SerializeField, Min(1f)] private float idleFramesPerSecond = 6f;
         [SerializeField, Min(1f)] private float attackFramesPerSecond = 14f;
         [SerializeField, Min(1f)] private float bowFramesPerSecond = 12f;
@@ -52,6 +56,21 @@ namespace Cainos.PixelArtTopDown_Basic
         [SerializeField, Min(1f)] private float arrowSpeed = 10f;
         [SerializeField] private PlayerEquipment equipment;
 
+        [Header("3-Hit Combo (Unarmed Cast & Sword Special)")]
+        [SerializeField, Min(2)] private int comboHitsRequired = 3;
+        [SerializeField, Min(0.2f)] private float comboResetWindow = 1.8f;
+        [SerializeField, Range(0, 7)] private int comboCastReleaseFrame = 4;
+        [SerializeField, Min(1f)] private float comboCastDamageMultiplier = 1.35f;
+        [SerializeField, Min(1f)] private float comboCastProjectileSpeed = 8.5f;
+        [SerializeField, Min(0.05f)] private float comboCastLifetime = 0.14f;
+        [SerializeField, Min(0f)] private float comboCastKnockback = 1.8f;
+        [SerializeField, Min(1)] private int comboCastMaxHits = 2;
+        [SerializeField] private Color comboCastTint = new Color(0.35f, 0.85f, 1f, 1f);
+        [SerializeField, Min(1f)] private float swordSpecialDamageMultiplier = 1.45f;
+        [SerializeField, Min(1f)] private float swordSpecialHitDistanceMultiplier = 1.25f;
+        [SerializeField, Min(1f)] private float swordSpecialHitRadiusMultiplier = 1.35f;
+        [SerializeField, Min(0f)] private float swordSpecialKnockback = 2.2f;
+
         private static readonly int WalkDown = Animator.StringToHash("WalkDown");
         private static readonly int WalkUp = Animator.StringToHash("WalkUp");
         private static readonly int WalkLeft = Animator.StringToHash("WalkLeft");
@@ -72,13 +91,17 @@ namespace Cainos.PixelArtTopDown_Basic
         private bool isJumping;
         private bool isHurting;
         private bool isCasting;
+        private bool isSprinting;
         private bool isDead;
         private Vector2 dodgeDirection;
         private Vector2 jumpDirection;
         private float nextDodgeTime;
         private float nextJumpTime;
         private float walkAnimTimer;
+        private float runAnimTimer;
         private float idleAnimTimer;
+        private int normalAttackComboCount;
+        private float lastNormalAttackTime;
         private bool warnedAboutAttackSprites;
         private bool hasMapBounds;
         private Bounds mapBounds;
@@ -87,6 +110,7 @@ namespace Cainos.PixelArtTopDown_Basic
 
         public Vector2 Facing => lastFacing;
         public bool IsDead => isDead;
+        public bool IsSprinting => isSprinting;
         public bool IsBusy => isAttacking || isDodging || isJumping || isHurting || isCasting || isDead;
         private bool UseVisualDatabase => visualDatabase != null;
 
@@ -231,6 +255,7 @@ namespace Cainos.PixelArtTopDown_Basic
             }
 
             activeProfile = mainHand != null ? visualDatabase.FindProfile(mainHand.ItemId) : null;
+            normalAttackComboCount = 0;
             HideDetachedWeaponVisual();
 
             if (!IsBusy)
@@ -312,12 +337,14 @@ namespace Cainos.PixelArtTopDown_Basic
             if (isDead || !Application.isFocused)
             {
                 movement = Vector2.zero;
+                isSprinting = false;
                 return;
             }
 
             if (HubMenuHotkeys.WorldInputBlocked)
             {
                 movement = Vector2.zero;
+                isSprinting = false;
                 if (!UseVisualDatabase && !isAttacking && animator != null)
                     animator.speed = 0f;
                 else if (UseVisualDatabase && !IsBusy)
@@ -331,6 +358,8 @@ namespace Cainos.PixelArtTopDown_Basic
             if (!IsBusy)
             {
                 bool isMoving = movement.sqrMagnitude > 0.0001f;
+                UpdateSprintState(isMoving);
+
                 if (isMoving)
                 {
                     Vector2 facing = Mathf.Abs(movement.x) > Mathf.Abs(movement.y)
@@ -356,7 +385,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 }
                 else if (animator != null)
                 {
-                    animator.speed = isMoving ? stairSpeed : 0f;
+                    animator.speed = isMoving ? stairSpeed * (isSprinting ? sprintSpeedMultiplier : 1f) : 0f;
                 }
 
                 // X or Mouse Wheel = Instant Weapon Swap (Vũ khí 1 <-> Vũ khí 2)
@@ -388,6 +417,35 @@ namespace Cainos.PixelArtTopDown_Basic
                     BeginAttack();
                 }
             }
+            else
+            {
+                isSprinting = false;
+            }
+        }
+
+        private void UpdateSprintState(bool isMoving)
+        {
+            // Active sprint requires holding Ctrl while moving; passive speed buffs from potions never trigger sprint.
+            if (!isMoving || !SprintHeld())
+            {
+                isSprinting = false;
+                return;
+            }
+
+            if (stats == null || sprintStaminaPerSecond <= 0f)
+            {
+                isSprinting = true;
+                return;
+            }
+
+            if (!isSprinting && !stats.HasStamina(sprintMinStaminaToStart))
+            {
+                isSprinting = false;
+                return;
+            }
+
+            float cost = sprintStaminaPerSecond * Time.deltaTime;
+            isSprinting = stats.TrySpendStamina(cost, 0.55f);
         }
 
         private void FixedUpdate()
@@ -423,7 +481,8 @@ namespace Cainos.PixelArtTopDown_Basic
             }
 
             float stairSpeed = DungeonMerchant.World.CryptStairSurface.SpeedMultiplier(body.position, movement, gameObject.scene);
-            body.linearVelocity = movement * (moveSpeed * stairSpeed);
+            float sprintMul = isSprinting ? sprintSpeedMultiplier : 1f;
+            body.linearVelocity = movement * (moveSpeed * sprintMul * stairSpeed);
             ClampInsideMapBounds();
         }
 
@@ -463,6 +522,53 @@ namespace Cainos.PixelArtTopDown_Basic
             if (isMoving)
             {
                 idleAnimTimer = 0f;
+
+                if (isSprinting)
+                {
+                    Sprite[] run4DirSheet = GetActiveRun4Dir();
+                    if (run4DirSheet != null && run4DirSheet.Length >= 8)
+                    {
+                        walkAnimTimer = 0f;
+                        int framesPerDir = run4DirSheet.Length >= 16 ? 4 : 2;
+                        float fps = framesPerDir == 2 ? runFramesPerSecond * 0.65f : runFramesPerSecond;
+                        runAnimTimer += Time.deltaTime * fps * Mathf.Max(0.25f, speedMultiplier);
+                        int frameInDir = Mathf.FloorToInt(runAnimTimer) % framesPerDir;
+                        int dirIndex = GetDirectionIndex(lastFacing);
+                        int idx = dirIndex * framesPerDir + frameInDir;
+                        spriteRenderer.flipX = false;
+                        if (idx >= 0 && idx < run4DirSheet.Length && run4DirSheet[idx] != null)
+                            spriteRenderer.sprite = run4DirSheet[idx];
+                        return;
+                    }
+
+                    bool movingHorizontally = Mathf.Abs(movement.x) >= Mathf.Abs(movement.y);
+                    Sprite[] runSheet = GetActiveRunSprites();
+                    if (movingHorizontally && runSheet != null && runSheet.Length > 0)
+                    {
+                        walkAnimTimer = 0f;
+                        runAnimTimer += Time.deltaTime * runFramesPerSecond * Mathf.Max(0.25f, speedMultiplier);
+                        int runFrame = Mathf.FloorToInt(runAnimTimer) % runSheet.Length;
+                        spriteRenderer.flipX = movement.x < -0.01f;
+                        if (runSheet[runFrame] != null)
+                            spriteRenderer.sprite = runSheet[runFrame];
+                        return;
+                    }
+
+                    // For weapons without a 4-dir run sheet yet, speed up walk4Dir Up/Down when sprinting vertically.
+                    if (!movingHorizontally && walkSheet != null && walkSheet.Length >= 16)
+                    {
+                        runAnimTimer = 0f;
+                        walkAnimTimer += Time.deltaTime * (runFramesPerSecond * 1.1f) * Mathf.Max(0.25f, speedMultiplier);
+                        int frameInRow = Mathf.FloorToInt(walkAnimTimer) % 4;
+                        int dirIndex = GetDirectionIndex(lastFacing);
+                        Sprite frame = walkSheet[dirIndex * 4 + frameInRow];
+                        if (frame != null)
+                            spriteRenderer.sprite = frame;
+                        return;
+                    }
+                }
+
+                runAnimTimer = 0f;
                 if (walkSheet != null && walkSheet.Length >= 16)
                 {
                     walkAnimTimer += Time.deltaTime * walkFramesPerSecond * Mathf.Max(0.25f, speedMultiplier);
@@ -476,6 +582,7 @@ namespace Cainos.PixelArtTopDown_Basic
             }
 
             walkAnimTimer = 0f;
+            runAnimTimer = 0f;
 
             if (activeProfile == null && lastFacing.y < 0f &&
                 visualDatabase.baseIdle != null && visualDatabase.baseIdle.Length > 0)
@@ -504,6 +611,22 @@ namespace Cainos.PixelArtTopDown_Basic
             if (activeProfile != null && activeProfile.walk4Dir != null && activeProfile.walk4Dir.Length >= 16)
                 return activeProfile.walk4Dir;
             return visualDatabase != null ? visualDatabase.baseWalk4Dir : null;
+        }
+
+        private Sprite[] GetActiveRun4Dir()
+        {
+            if (activeProfile != null && activeProfile.run4Dir != null && activeProfile.run4Dir.Length >= 8)
+                return activeProfile.run4Dir;
+            if (activeProfile == null && visualDatabase != null && visualDatabase.baseRun4Dir != null && visualDatabase.baseRun4Dir.Length >= 8)
+                return visualDatabase.baseRun4Dir;
+            return null;
+        }
+
+        private Sprite[] GetActiveRunSprites()
+        {
+            if (activeProfile != null && activeProfile.runSprites != null && activeProfile.runSprites.Length > 0)
+                return activeProfile.runSprites;
+            return visualDatabase != null ? visualDatabase.baseRun : null;
         }
 
         private void HideDetachedWeaponVisual()
@@ -537,7 +660,9 @@ namespace Cainos.PixelArtTopDown_Basic
             jumpDirection = movement.sqrMagnitude > 0.0001f ? movement.normalized : Vector2.zero;
             nextJumpTime = Time.time + jumpCooldown;
 
-            Sprite[] jumpFrames = activeProfile != null ? activeProfile.jumpSprites : null;
+            Sprite[] jumpFrames = activeProfile != null && activeProfile.jumpSprites != null && activeProfile.jumpSprites.Length > 0
+                ? activeProfile.jumpSprites
+                : (visualDatabase != null ? visualDatabase.baseJump : null);
             if (jumpFrames != null && jumpFrames.Length > 0)
             {
                 bool flipLeft = (jumpDirection.x < -0.01f) || (Mathf.Abs(jumpDirection.x) <= 0.01f && lastFacing.x < 0f);
@@ -607,6 +732,11 @@ namespace Cainos.PixelArtTopDown_Basic
                 {
                     if (equippedWeapon != null)
                         equipment.ConsumeWeaponDurability(equippedWeapon, 1);
+                    if (activeProfile.specialAttackSprites != null && activeProfile.specialAttackSprites.Length > 0 && TryAdvanceCombo())
+                    {
+                        StartActionCoroutine(PlaySwordSpecialAttack(activeProfile.specialAttackSprites));
+                        return;
+                    }
                     Sprite[] swordFrames = (activeProfile.attackSprites != null && activeProfile.attackSprites.Length >= 32)
                         ? activeProfile.attackSprites
                         : attackSprites;
@@ -616,6 +746,11 @@ namespace Cainos.PixelArtTopDown_Basic
 
                 if (visualDatabase.basePunch != null && visualDatabase.basePunch.Length > 0)
                 {
+                    if (visualDatabase.baseCast != null && visualDatabase.baseCast.Length > 0 && TryAdvanceCombo())
+                    {
+                        StartActionCoroutine(PlayComboCastAttack());
+                        return;
+                    }
                     StartActionCoroutine(PlayUnarmedPunch(visualDatabase.basePunch));
                     return;
                 }
@@ -686,6 +821,264 @@ namespace Cainos.PixelArtTopDown_Basic
 
             spriteRenderer.flipX = false;
             isAttacking = false;
+            ApplyLocomotionSprite(false, 1f);
+        }
+
+        private bool TryAdvanceCombo()
+        {
+            if (Time.time - lastNormalAttackTime > comboResetWindow)
+                normalAttackComboCount = 0;
+
+            normalAttackComboCount++;
+            lastNormalAttackTime = Time.time;
+
+            if (normalAttackComboCount >= comboHitsRequired)
+            {
+                normalAttackComboCount = 0;
+                return true;
+            }
+
+            return false;
+        }
+
+        private static Sprite slashArcVfxSprite;
+
+        private IEnumerator PlaySwordSpecialAttack(Sprite[] specialFrames)
+        {
+            if (spriteRenderer == null)
+                yield break;
+
+            isAttacking = true;
+            isSprinting = false;
+
+            Vector2 attackFacing = lastFacing;
+            float speedMul = stats != null ? Mathf.Max(0.2f, stats.AttackSpeed) : 1f;
+            float frameDuration = 1f / (attackFramesPerSecond * speedMul);
+
+            bool has4DirSpecial = specialFrames != null && specialFrames.Length >= 32;
+            bool facingVertical = Mathf.Abs(attackFacing.y) > Mathf.Abs(attackFacing.x);
+            Sprite[] sword4Dir = (activeProfile != null && activeProfile.attackSprites != null && activeProfile.attackSprites.Length >= 32)
+                ? activeProfile.attackSprites
+                : attackSprites;
+
+            bool use4DirVerticalWithVfx = !has4DirSpecial && facingVertical && sword4Dir != null && sword4Dir.Length >= 32;
+
+            Sprite[] framesToPlay;
+            int frameOffset;
+            int frameCount;
+            if (has4DirSpecial)
+            {
+                framesToPlay = specialFrames;
+                frameOffset = GetDirectionIndex(attackFacing) * 8;
+                frameCount = 8;
+                spriteRenderer.flipX = false;
+            }
+            else if (use4DirVerticalWithVfx)
+            {
+                framesToPlay = sword4Dir;
+                frameOffset = GetDirectionIndex(attackFacing) * 8;
+                frameCount = 8;
+                spriteRenderer.flipX = false;
+            }
+            else
+            {
+                if (specialFrames == null || specialFrames.Length == 0)
+                {
+                    isAttacking = false;
+                    yield break;
+                }
+                framesToPlay = specialFrames;
+                frameOffset = 0;
+                frameCount = specialFrames.Length;
+                spriteRenderer.flipX = attackFacing.x < -0.01f;
+            }
+
+            int hitIdx = Mathf.Clamp(attackHitFrame, 0, frameCount - 1);
+            int vfxIdx = Mathf.Max(0, hitIdx - 1);
+
+            for (int frame = 0; frame < frameCount; frame++)
+            {
+                SetAttackFrame(framesToPlay[frameOffset + frame]);
+                if (use4DirVerticalWithVfx && frame == vfxIdx && !HubMenuHotkeys.WorldInputBlocked)
+                {
+                    StartCoroutine(PlaySlashArcVfx(attackFacing, GetSwordSpecialColor()));
+                }
+
+                if (frame == hitIdx && !HubMenuHotkeys.WorldInputBlocked)
+                {
+                    ApplyAttackDamage(
+                        attackFacing,
+                        swordSpecialKnockback,
+                        swordSpecialDamageMultiplier,
+                        attackHitDistance * swordSpecialHitDistanceMultiplier,
+                        attackHitRadius * swordSpecialHitRadiusMultiplier);
+                }
+
+                yield return new WaitForSeconds(frameDuration);
+            }
+
+            spriteRenderer.flipX = false;
+            isAttacking = false;
+            ApplyLocomotionSprite(false, 1f);
+        }
+
+        private Color GetSwordSpecialColor()
+        {
+            string id = activeProfile != null ? activeProfile.itemId : string.Empty;
+            if (string.Equals(id, "I111", System.StringComparison.OrdinalIgnoreCase))
+                return new Color(0.32f, 0.86f, 1f, 0.95f);   // Kiếm Linh Mộc - xanh lam
+            if (string.Equals(id, "I112", System.StringComparison.OrdinalIgnoreCase))
+                return new Color(0.75f, 0.45f, 1f, 0.95f);   // Kiếm Huyền Thạch - tím
+            if (string.Equals(id, "I113", System.StringComparison.OrdinalIgnoreCase))
+                return new Color(0.88f, 0.92f, 0.98f, 0.95f); // Kiếm Hắc Thiết - bạc thép
+            if (string.Equals(id, "I114", System.StringComparison.OrdinalIgnoreCase))
+                return new Color(0.22f, 1f, 0.68f, 0.95f);   // Kiếm Hồn Tinh - xanh ngọc
+            return new Color(0.45f, 0.9f, 1f, 0.95f);
+        }
+
+        private IEnumerator PlaySlashArcVfx(Vector2 direction, Color tint)
+        {
+            Vector2 dir = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector2.down;
+            GameObject go = new GameObject("SwordSpecialSlashArc");
+            go.transform.position = transform.position + (Vector3)(dir * (attackHitDistance * 0.95f));
+            float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+            go.transform.rotation = Quaternion.Euler(0f, 0f, angle);
+
+            SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = GetOrCreateSlashArcSprite();
+            sr.color = tint;
+            if (spriteRenderer != null)
+            {
+                sr.sortingLayerID = spriteRenderer.sortingLayerID;
+                sr.sortingOrder = spriteRenderer.sortingOrder + (dir.y > 0f ? -1 : 2);
+            }
+
+            const float duration = 0.2f;
+            float elapsed = 0f;
+            Vector3 startPos = go.transform.position;
+            while (elapsed < duration)
+            {
+                elapsed += Time.deltaTime;
+                float t = Mathf.Clamp01(elapsed / duration);
+                float scale = Mathf.Lerp(0.85f, 1.35f, t);
+                go.transform.localScale = new Vector3(scale, scale, 1f);
+                go.transform.position = startPos + (Vector3)(dir * (0.24f * t));
+                Color c = tint;
+                c.a = tint.a * (1f - t * t);
+                sr.color = c;
+                yield return null;
+            }
+
+            Destroy(go);
+        }
+
+        private static Sprite GetOrCreateSlashArcSprite()
+        {
+            if (slashArcVfxSprite != null)
+                return slashArcVfxSprite;
+
+            const int size = 32;
+            Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, false)
+            {
+                filterMode = FilterMode.Point,
+                wrapMode = TextureWrapMode.Clamp
+            };
+
+            Color[] pixels = new Color[size * size];
+            Vector2 center = new Vector2(size * 0.35f, size * 0.5f);
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    Vector2 p = new Vector2(x + 0.5f, y + 0.5f) - center;
+                    float dist = p.magnitude;
+                    float ang = Mathf.Atan2(p.y, p.x) * Mathf.Rad2Deg;
+                    // Crescent arc facing +X (angle between -75 and +75 degrees)
+                    if (Mathf.Abs(ang) <= 78f && dist >= 7.5f && dist <= 15.5f)
+                    {
+                        float angleFactor = 1f - Mathf.Clamp01(Mathf.Abs(ang) / 78f);
+                        float thickness = Mathf.Lerp(1.2f, 5.2f, angleFactor);
+                        float radialDist = Mathf.Abs(dist - 12.2f);
+                        if (radialDist <= thickness * 0.5f)
+                        {
+                            float core = 1f - (radialDist / (thickness * 0.5f));
+                            float alpha = Mathf.Clamp01(core * 1.4f) * Mathf.Clamp01(angleFactor * 1.6f);
+                            float bright = Mathf.Lerp(0.85f, 1.2f, core);
+                            pixels[y * size + x] = new Color(bright, bright, bright, alpha);
+                            continue;
+                        }
+                    }
+                    pixels[y * size + x] = Color.clear;
+                }
+            }
+
+            tex.SetPixels(pixels);
+            tex.Apply();
+            slashArcVfxSprite = Sprite.Create(tex, new Rect(0f, 0f, size, size), new Vector2(0.5f, 0.5f), 32f);
+            slashArcVfxSprite.name = "SwordSpecialSlashArcSprite";
+            return slashArcVfxSprite;
+        }
+
+        private IEnumerator PlayComboCastAttack()
+        {
+            Sprite[] castFrames = visualDatabase != null ? visualDatabase.baseCast : null;
+            if (castFrames == null || castFrames.Length == 0 || spriteRenderer == null)
+                yield break;
+
+            isAttacking = true;
+            isCasting = true;
+            isSprinting = false;
+
+            Vector2 castDir = GetAimDirection();
+            if (Mathf.Abs(castDir.x) > Mathf.Abs(castDir.y))
+                lastFacing = new Vector2(Mathf.Sign(castDir.x), 0f);
+            else if (Mathf.Abs(castDir.y) > 0.001f)
+                lastFacing = new Vector2(0f, Mathf.Sign(castDir.y));
+
+            float speedMul = stats != null ? Mathf.Max(0.2f, stats.AttackSpeed) : 1f;
+            float frameDuration = 1f / (castFramesPerSecond * speedMul);
+            int releaseIdx = Mathf.Clamp(comboCastReleaseFrame, 0, castFrames.Length - 1);
+            spriteRenderer.flipX = castDir.x < -0.01f || (Mathf.Abs(castDir.x) <= 0.01f && lastFacing.x < 0f);
+
+            for (int frame = 0; frame < castFrames.Length; frame++)
+            {
+                SetAttackFrame(castFrames[frame]);
+                if (frame == releaseIdx && !HubMenuHotkeys.WorldInputBlocked)
+                {
+                    int magicBonus = stats != null ? stats.MagicPower : 0;
+                    int blastDamage = Mathf.Max(1, Mathf.RoundToInt(ComputeAttackDamage() * comboCastDamageMultiplier) + magicBonus);
+                    Vector3 spawnPos = transform.position + (Vector3)(castDir * 0.42f);
+                    int layerId = spriteRenderer.sortingLayerID;
+                    int order = spriteRenderer.sortingOrder;
+
+                    PlayerArrowProjectile wave = PlayerArrowProjectile.Spawn(
+                        spawnPos,
+                        castDir,
+                        comboCastProjectileSpeed,
+                        blastDamage,
+                        comboCastKnockback,
+                        transform,
+                        null,
+                        comboCastTint,
+                        layerId,
+                        order,
+                        comboCastMaxHits,
+                        comboCastLifetime);
+
+                    if (wave != null)
+                        wave.transform.localScale = new Vector3(1.35f, 1.35f, 1f);
+
+                    int meleeHits = ApplyAttackDamage(castDir, comboCastKnockback, comboCastDamageMultiplier);
+                    if (meleeHits > 0 && activeProfile == null && punchManaRestoreOnHit > 0 && stats != null)
+                        stats.RestoreMana(punchManaRestoreOnHit);
+                }
+
+                yield return new WaitForSeconds(frameDuration);
+            }
+
+            spriteRenderer.flipX = false;
+            isAttacking = false;
+            isCasting = false;
             ApplyLocomotionSprite(false, 1f);
         }
 
@@ -841,6 +1234,8 @@ namespace Cainos.PixelArtTopDown_Basic
             isJumping = false;
             isHurting = false;
             isCasting = false;
+            isSprinting = false;
+            normalAttackComboCount = 0;
             body.linearVelocity = Vector2.zero;
 
             Sprite[] fallFrames = (activeProfile != null && activeProfile.fallSprites != null && activeProfile.fallSprites.Length > 0)
@@ -874,10 +1269,17 @@ namespace Cainos.PixelArtTopDown_Basic
             return damage;
         }
 
-        private int ApplyAttackDamage(Vector2 facing, float knockbackOverride = -1f)
+        private int ApplyAttackDamage(
+            Vector2 facing,
+            float knockbackOverride = -1f,
+            float damageMultiplier = 1f,
+            float hitDistanceOverride = -1f,
+            float hitRadiusOverride = -1f)
         {
-            Vector2 hitCenter = (Vector2)transform.position + facing * attackHitDistance;
-            Collider2D[] hits = Physics2D.OverlapCircleAll(hitCenter, attackHitRadius);
+            float dist = hitDistanceOverride >= 0f ? hitDistanceOverride : attackHitDistance;
+            float radius = hitRadiusOverride > 0f ? hitRadiusOverride : attackHitRadius;
+            Vector2 hitCenter = (Vector2)transform.position + facing * dist;
+            Collider2D[] hits = Physics2D.OverlapCircleAll(hitCenter, radius);
             HashSet<int> damagedTargets = new HashSet<int>();
             float kb = knockbackOverride >= 0f ? knockbackOverride : attackKnockback;
 
@@ -893,7 +1295,10 @@ namespace Cainos.PixelArtTopDown_Basic
                         continue;
 
                     if (damagedTargets.Add(behaviour.GetInstanceID()))
-                        damageable.TakeDamage(ComputeAttackDamage(), facing, kb);
+                    {
+                        int dmg = Mathf.Max(1, Mathf.RoundToInt(ComputeAttackDamage() * Mathf.Max(0.1f, damageMultiplier)));
+                        damageable.TakeDamage(dmg, facing, kb);
+                    }
                     break;
                 }
             }
@@ -919,6 +1324,16 @@ namespace Cainos.PixelArtTopDown_Basic
             return Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
 #else
             return Input.GetMouseButtonDown(0);
+#endif
+        }
+
+        private static bool SprintHeld()
+        {
+#if ENABLE_INPUT_SYSTEM
+            return Keyboard.current != null &&
+                   (Keyboard.current.leftCtrlKey.isPressed || Keyboard.current.rightCtrlKey.isPressed);
+#else
+            return Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
 #endif
         }
 

@@ -16,6 +16,7 @@ namespace DungeonMerchant.UI
         private static readonly string[] KeyLabels = { "Q", "E", "R", "T" };
         private static readonly string[] SkillNames = { "HỎA CẦU", "BĂNG TIỄN", "HỘ THÂN", "SÓNG CHẤN" };
         private static readonly int[] ManaCosts = { 15, 12, 20, 25 };
+        private static readonly float[] StaminaCosts = { 30f, 28f, 35f, 40f };
         private static readonly float[] Cooldowns = { 3.0f, 2.5f, 8.0f, 6.0f };
 
         private readonly float[] readyAt = new float[4];
@@ -123,8 +124,12 @@ namespace DungeonMerchant.UI
             if (Time.time < readyAt[index])
                 return;
 
+            if (stats.CurrentMana < ManaCosts[index] || !stats.HasStamina(StaminaCosts[index]))
+                return;
+
             if (!stats.TrySpendMana(ManaCosts[index]))
                 return;
+            stats.TrySpendStamina(StaminaCosts[index], 0.65f);
 
             float cdReduction = Mathf.Clamp(stats.CooldownRate, 0f, 0.5f);
             readyAt[index] = Time.time + Cooldowns[index] * (1f - cdReduction);

@@ -46,9 +46,41 @@ public static class CraftingRecipeCatalog
         cachedRecipes = table != null && table.recipes != null ? table.recipes : Array.Empty<CraftingRecipe>();
     }
 
+    public static int GetMaxCraftable(CraftingRecipe recipe, PlayerInventory inventory)
+    {
+        if (recipe == null || inventory == null || inventory.Database == null)
+            return 0;
+
+        ItemData output = inventory.Database.Get(recipe.outputItemId);
+        if (output == null)
+            return 0;
+
+        int maxTimes = output.IsEquipment ? 10 : 99;
+        if (recipe.goldCost > 0)
+            maxTimes = Mathf.Min(maxTimes, inventory.Gold / recipe.goldCost);
+
+        if (recipe.ingredients != null)
+        {
+            for (int i = 0; i < recipe.ingredients.Length; i++)
+            {
+                CraftingIngredient ing = recipe.ingredients[i];
+                if (ing == null || string.IsNullOrEmpty(ing.itemId) || ing.quantity <= 0)
+                    continue;
+                int owned = inventory.CountOf(ing.itemId);
+                maxTimes = Mathf.Min(maxTimes, owned / ing.quantity);
+            }
+        }
+
+        return Mathf.Max(0, maxTimes);
+    }
+
     public static bool CanCraft(CraftingRecipe recipe, PlayerInventory inventory, out string reason)
+        => CanCraft(recipe, inventory, 1, out reason);
+
+    public static bool CanCraft(CraftingRecipe recipe, PlayerInventory inventory, int times, out string reason)
     {
         reason = string.Empty;
+        times = Mathf.Max(1, times);
         if (recipe == null || inventory == null || inventory.Database == null)
         {
             reason = "Không tìm thấy túi đồ hoặc công thức.";
@@ -62,9 +94,10 @@ public static class CraftingRecipeCatalog
             return false;
         }
 
-        if (recipe.goldCost > 0 && inventory.CountOf(GoldItemId) < recipe.goldCost)
+        int totalGold = recipe.goldCost * times;
+        if (totalGold > 0 && inventory.Gold < totalGold)
         {
-            reason = $"Thiếu Vàng ({inventory.CountOf(GoldItemId)} / {recipe.goldCost}).";
+            reason = $"Thiếu Vàng ({inventory.Gold:N0} / {totalGold:N0}).";
             return false;
         }
 
@@ -75,12 +108,13 @@ public static class CraftingRecipeCatalog
                 CraftingIngredient ing = recipe.ingredients[i];
                 if (ing == null || string.IsNullOrEmpty(ing.itemId) || ing.quantity <= 0)
                     continue;
+                int required = ing.quantity * times;
                 int owned = inventory.CountOf(ing.itemId);
-                if (owned < ing.quantity)
+                if (owned < required)
                 {
                     ItemData mat = inventory.Database.Get(ing.itemId);
                     string matName = mat != null ? mat.ItemName : ing.itemId;
-                    reason = $"Thiếu {matName} ({owned} / {ing.quantity}).";
+                    reason = $"Thiếu {matName} ({owned} / {required}).";
                     return false;
                 }
             }
@@ -90,14 +124,19 @@ public static class CraftingRecipeCatalog
     }
 
     public static bool TryCraft(CraftingRecipe recipe, PlayerInventory inventory, PlayerQuestLog quests, out string message)
+        => TryCraft(recipe, inventory, quests, 1, out message);
+
+    public static bool TryCraft(CraftingRecipe recipe, PlayerInventory inventory, PlayerQuestLog quests, int times, out string message)
     {
-        if (!CanCraft(recipe, inventory, out message))
+        times = Mathf.Max(1, times);
+        if (!CanCraft(recipe, inventory, times, out message))
             return false;
 
         ItemData output = inventory.Database.Get(recipe.outputItemId);
-        int qty = Mathf.Max(1, recipe.outputQuantity);
+        int qty = Mathf.Max(1, recipe.outputQuantity) * times;
+        int totalGold = recipe.goldCost * times;
 
-        if (recipe.goldCost > 0 && !inventory.RemoveItem(GoldItemId, recipe.goldCost))
+        if (totalGold > 0 && !inventory.TrySpendGold(totalGold))
         {
             message = "Không thể trừ Vàng.";
             return false;
@@ -111,34 +150,40 @@ public static class CraftingRecipeCatalog
                 CraftingIngredient ing = recipe.ingredients[i];
                 if (ing == null || string.IsNullOrEmpty(ing.itemId) || ing.quantity <= 0)
                     continue;
-                if (!inventory.RemoveItem(ing.itemId, ing.quantity))
+                int required = ing.quantity * times;
+                if (!inventory.RemoveItem(ing.itemId, required))
                 {
-                    Rollback(inventory, recipe.goldCost, removed);
+                    Rollback(inventory, totalGold, removed);
                     message = "Không thể trừ nguyên liệu.";
                     return false;
                 }
-                removed.Add(ing);
+                removed.Add(new CraftingIngredient { itemId = ing.itemId, quantity = required });
             }
         }
 
         if (!inventory.AddItem(output, qty))
         {
-            Rollback(inventory, recipe.goldCost, removed);
+            Rollback(inventory, totalGold, removed);
             message = "Túi đồ đã đầy, không thể nhận vật phẩm chế tạo.";
             return false;
         }
 
         if (quests != null)
-            quests.NotifyEvent("craft:any");
+        {
+            for (int i = 0; i < times; i++)
+                quests.NotifyEvent("craft:any");
+        }
 
-        message = $"Đã chế tạo thành công: {output.ItemName}!";
+        message = qty > 1
+            ? $"Đã chế tạo thành công: {output.ItemName} ×{qty}!"
+            : $"Đã chế tạo thành công: {output.ItemName}!";
         return true;
     }
 
     private static void Rollback(PlayerInventory inventory, int goldCost, List<CraftingIngredient> removed)
     {
         if (goldCost > 0)
-            inventory.AddItem(GoldItemId, goldCost);
+            inventory.AddGold(goldCost);
         for (int i = 0; i < removed.Count; i++)
             inventory.AddItem(removed[i].itemId, removed[i].quantity);
     }

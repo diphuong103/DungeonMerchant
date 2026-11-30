@@ -210,6 +210,9 @@ public static class PlayerAnimationSetupUtility
 
         // Base (Unarmed)
         db.baseWalk4Dir = LoadSortedSprites($"{AnimationsRoot}/player_base_cast_idle_punch_walk/walk-4dir-sheet.png");
+        db.baseRun4Dir = LoadSortedSprites($"{AnimationsRoot}/player_base_dodge_fall_hurt_run_walk/run-4dir-sheet.png");
+        db.baseRun = LoadSortedSprites($"{AnimationsRoot}/player_base_dodge_fall_hurt_run_walk/run-sheet.png");
+        db.baseJump = LoadSortedSprites($"{AnimationsRoot}/player_base_dodge_fall_hurt_run_walk/jump-sheet.png");
         db.baseIdle = LoadSortedSprites($"{AnimationsRoot}/player_base_cast_idle_punch_walk/idle-sheet.png");
         db.basePunch = LoadSortedSprites($"{AnimationsRoot}/player_base_cast_idle_punch_walk/punch-sheet.png");
         db.baseCast = LoadSortedSprites($"{AnimationsRoot}/player_base_cast_idle_punch_walk/cast-sheet.png");
@@ -223,7 +226,10 @@ public static class PlayerAnimationSetupUtility
             CreateProfile(
                 "I111", "Kiếm Linh Mộc", PlayerWeaponKind.Sword,
                 $"{AnimationsRoot}/player_kiem_linh_moc/walk-4dir-sheet.png",
+                $"{AnimationsRoot}/player_kiem_linh_moc/run-4dir-sheet.png",
+                $"{AnimationsRoot}/player_kiem_linh_moc/run-sheet.png",
                 $"{WeaponsRoot}/player_attack_kiem_linh_moc.png",
+                $"{AnimationsRoot}/player_kiem_linh_moc/slash-sheet.png",
                 $"{AnimationsRoot}/player_kiem_linh_moc_fall/fall-sheet.png",
                 $"{AnimationsRoot}/player_kiem_linh_moc/jump-sheet.png",
                 Color.white, 1),
@@ -231,15 +237,21 @@ public static class PlayerAnimationSetupUtility
             CreateProfile(
                 "I112", "Kiếm Huyền Thạch", PlayerWeaponKind.Sword,
                 $"{AnimationsRoot}/player_kiem_huyen_thach_fall_walk/walk-4dir-sheet.png",
+                $"{AnimationsRoot}/player_kiem_huyen_thach_fall_walk/run-4dir-sheet.png",
+                $"{AnimationsRoot}/player_kiem_huyen_thach_fall_walk/run-sheet.png",
                 $"{WeaponsRoot}/player_attack_kiem_huyen_thach.png",
+                $"{AnimationsRoot}/player_kiem_huyen_thach_fall_walk/slash-sheet.png",
                 $"{AnimationsRoot}/player_kiem_huyen_thach_fall_walk/fall-sheet.png",
-                null,
+                $"{AnimationsRoot}/player_kiem_huyen_thach_fall_walk/jump-sheet.png",
                 Color.white, 1),
 
             CreateProfile(
                 "I113", "Kiếm Hắc Thiết", PlayerWeaponKind.Sword,
                 $"{AnimationsRoot}/player_kiem_hac_thiet/walk-4dir-sheet.png",
+                $"{AnimationsRoot}/player_kiem_hac_thiet/run-4dir-sheet.png",
+                $"{AnimationsRoot}/player_kiem_hac_thiet/run-sheet.png",
                 $"{WeaponsRoot}/player_attack_kiem_hac_thiet.png",
+                $"{AnimationsRoot}/player_kiem_hac_thiet/slash-sheet.png",
                 $"{AnimationsRoot}/player_kiem_hac_thiet_fall/fall-sheet.png",
                 $"{AnimationsRoot}/player_kiem_hac_thiet/jump-sheet.png",
                 Color.white, 1),
@@ -247,7 +259,10 @@ public static class PlayerAnimationSetupUtility
             CreateProfile(
                 "I114", "Kiếm Hồn Tinh", PlayerWeaponKind.Sword,
                 $"{AnimationsRoot}/player_kiem_hon_tinh/walk-4dir-sheet.png",
+                $"{AnimationsRoot}/player_kiem_hon_tinh/run-4dir-sheet.png",
+                $"{AnimationsRoot}/player_kiem_hon_tinh/run-sheet.png",
                 $"{WeaponsRoot}/player_attack_kiem_hon_tinh.png",
+                $"{AnimationsRoot}/player_kiem_hon_tinh/slash-sheet.png",
                 $"{AnimationsRoot}/player_kiem_hon_tinh_fall_walk/fall-sheet.png",
                 $"{AnimationsRoot}/player_kiem_hon_tinh/jump-sheet.png",
                 Color.white, 1),
@@ -255,7 +270,10 @@ public static class PlayerAnimationSetupUtility
             CreateProfile(
                 "I115", "Cung Linh Mộc", PlayerWeaponKind.Bow,
                 $"{AnimationsRoot}/player_cung_linh_moc/walk-4dir-sheet.png",
+                $"{AnimationsRoot}/player_cung_linh_moc/run-4dir-sheet.png",
+                $"{AnimationsRoot}/player_cung_linh_moc/run-sheet.png",
                 $"{AnimationsRoot}/player_cung_linh_moc/shoot-bow-sheet.png",
+                null,
                 $"{AnimationsRoot}/player_cung_linh_moc/fall-sheet.png",
                 $"{AnimationsRoot}/player_cung_linh_moc/jump-sheet.png",
                 new Color(0.45f, 0.9f, 1f, 1f), 1),
@@ -263,7 +281,10 @@ public static class PlayerAnimationSetupUtility
             CreateProfile(
                 "I116", "Cung Huyền Thạch", PlayerWeaponKind.Bow,
                 $"{AnimationsRoot}/player_cung_huyen_thach/walk-4dir-sheet.png",
+                $"{AnimationsRoot}/player_cung_huyen_thach/run-4dir-sheet.png",
+                $"{AnimationsRoot}/player_cung_huyen_thach/run-sheet.png",
                 $"{AnimationsRoot}/player_cung_huyen_thach/shoot-bow-sheet.png",
+                null,
                 $"{AnimationsRoot}/player_cung_huyen_thach/fall-sheet.png",
                 $"{AnimationsRoot}/player_cung_huyen_thach/jump-sheet.png",
                 new Color(0.75f, 0.45f, 1f, 1f), 1),
@@ -271,7 +292,10 @@ public static class PlayerAnimationSetupUtility
             CreateProfile(
                 "I117", "Cung Hắc Thiết", PlayerWeaponKind.Bow,
                 $"{AnimationsRoot}/player_cung_hac_thiet/walk-4dir-sheet.png",
+                $"{AnimationsRoot}/player_cung_hac_thiet/run-4dir-sheet.png",
+                $"{AnimationsRoot}/player_cung_hac_thiet/run-sheet.png",
                 $"{AnimationsRoot}/player_cung_hac_thiet/shoot-bow-sheet.png",
+                null,
                 $"{AnimationsRoot}/player_cung_hac_thiet/fall-down-sheet.png",
                 $"{AnimationsRoot}/player_cung_hac_thiet/jump-sheet.png",
                 new Color(1f, 0.38f, 0.38f, 1f), 1),
@@ -279,7 +303,10 @@ public static class PlayerAnimationSetupUtility
             CreateProfile(
                 "I118", "Cung Hồn Tinh", PlayerWeaponKind.Bow,
                 $"{AnimationsRoot}/player_cung_hon_tinh/walk-4dir-sheet.png",
+                $"{AnimationsRoot}/player_cung_hon_tinh/run-4dir-sheet.png",
+                $"{AnimationsRoot}/player_cung_hon_tinh/run-sheet.png",
                 $"{AnimationsRoot}/player_cung_hon_tinh/shoot-bow-sheet.png",
+                null,
                 $"{AnimationsRoot}/player_cung_hon_tinh/fall-sheet.png",
                 $"{AnimationsRoot}/player_cung_hon_tinh/jump-sheet.png",
                 new Color(0.35f, 1f, 0.72f, 1f), 2)
@@ -287,13 +314,17 @@ public static class PlayerAnimationSetupUtility
 
         EditorUtility.SetDirty(db);
 
+        Debug.Log($"[PlayerAnimationSetup] Base: walk={db.baseWalk4Dir.Length}, run4Dir={db.baseRun4Dir.Length}, run={db.baseRun.Length}, jump={db.baseJump.Length}");
         foreach (WeaponVisualProfile p in db.weaponProfiles)
         {
             int walkCount = p.walk4Dir != null ? p.walk4Dir.Length : 0;
+            int run4Count = p.run4Dir != null ? p.run4Dir.Length : 0;
+            int runCount = p.runSprites != null ? p.runSprites.Length : 0;
             int atkCount = p.attackSprites != null ? p.attackSprites.Length : 0;
+            int specialCount = p.specialAttackSprites != null ? p.specialAttackSprites.Length : 0;
             int fallCount = p.fallSprites != null ? p.fallSprites.Length : 0;
             int jumpCount = p.jumpSprites != null ? p.jumpSprites.Length : 0;
-            Debug.Log($"[PlayerAnimationSetup] {p.itemId} ({p.displayName}): walk={walkCount}, attack={atkCount}, fall={fallCount}, jump={jumpCount}");
+            Debug.Log($"[PlayerAnimationSetup] {p.itemId} ({p.displayName}): walk={walkCount}, run4Dir={run4Count}, run={runCount}, attack={atkCount}, special={specialCount}, fall={fallCount}, jump={jumpCount}");
         }
 
         return db;
@@ -304,7 +335,10 @@ public static class PlayerAnimationSetupUtility
         string displayName,
         PlayerWeaponKind kind,
         string walkPath,
+        string run4DirPath,
+        string runPath,
         string attackPath,
+        string specialAttackPath,
         string fallPath,
         string jumpPath,
         Color arrowTint,
@@ -316,7 +350,10 @@ public static class PlayerAnimationSetupUtility
             displayName = displayName,
             weaponKind = kind,
             walk4Dir = LoadSortedSprites(walkPath),
+            run4Dir = LoadSortedSprites(run4DirPath),
+            runSprites = LoadSortedSprites(runPath),
             attackSprites = kind == PlayerWeaponKind.Sword ? LoadAttack32Sprites(attackPath) : LoadSortedSprites(attackPath),
+            specialAttackSprites = LoadSortedSprites(specialAttackPath),
             fallSprites = LoadSortedSprites(fallPath),
             jumpSprites = LoadSortedSprites(jumpPath),
             arrowTint = arrowTint,

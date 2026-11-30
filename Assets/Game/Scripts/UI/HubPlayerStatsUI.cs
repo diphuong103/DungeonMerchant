@@ -15,6 +15,9 @@ namespace Cainos.PixelArtTopDown_Basic
         private Transform profile;
         private Transform characterPortrait;
         private TMP_Text experienceText;
+        private RectTransform staminaFill;
+        private RectTransform staminaBack;
+        private TMP_Text staminaText;
         private TMP_Text goldText;
         private Image goldIconImage;
         private PlayerQuestLog quests;
@@ -28,6 +31,7 @@ namespace Cainos.PixelArtTopDown_Basic
             if (hud != null)
             {
                 CreateExperienceLabel();
+                CreateStaminaBar();
                 CreateAvatarGoldBadge();
             }
 
@@ -47,12 +51,18 @@ namespace Cainos.PixelArtTopDown_Basic
             stats = FindFirstObjectByType<PlayerStats>();
             if (stats == null) return;
             stats.Changed += Refresh;
+            stats.StaminaChanged += RefreshStamina;
             Refresh();
+            RefreshStamina(stats.CurrentStamina, stats.EffectiveMaxStamina);
         }
 
         private void OnDestroy()
         {
-            if (stats != null) stats.Changed -= Refresh;
+            if (stats != null)
+            {
+                stats.Changed -= Refresh;
+                stats.StaminaChanged -= RefreshStamina;
+            }
             if (inventory != null) inventory.Changed -= RefreshGold;
             if (quests != null) quests.Changed -= RefreshQuest;
         }
@@ -96,7 +106,84 @@ namespace Cainos.PixelArtTopDown_Basic
             SetText(profile, "Value Phòng thủ", stats.Defense.ToString());
             SetText(profile, "Value Tốc độ", stats.MoveSpeed.ToString("0.##"));
             SetText(characterPortrait, "Player Level", "CẤP " + stats.Level);
+            RefreshStamina(stats.CurrentStamina, stats.EffectiveMaxStamina);
             RefreshGold();
+        }
+
+        private void RefreshStamina(float current, float maximum)
+        {
+            if (staminaFill != null && staminaBack != null)
+            {
+                Vector2 size = staminaFill.sizeDelta;
+                size.x = staminaBack.sizeDelta.x * (maximum > 0f ? Mathf.Clamp01(current / maximum) : 0f);
+                staminaFill.sizeDelta = size;
+            }
+
+            if (staminaText != null)
+            {
+                staminaText.text = $"THỂ LỰC  {Mathf.CeilToInt(current)}/{Mathf.CeilToInt(maximum)}";
+            }
+        }
+
+        private void CreateStaminaBar()
+        {
+            Transform existing = hud.Find("Runtime Stamina Bar");
+            if (existing != null)
+            {
+                staminaBack = existing.Find("Stamina Back") as RectTransform;
+                staminaFill = existing.Find("Stamina Fill") as RectTransform;
+                staminaText = existing.Find("Stamina Text")?.GetComponent<TMP_Text>();
+                return;
+            }
+
+            TMP_Text template = hud.Find("HP Text") != null ? hud.Find("HP Text").GetComponent<TMP_Text>() : null;
+            RectTransform mpBack = hud.Find("MP Back") as RectTransform;
+            float width = mpBack != null ? mpBack.sizeDelta.x : 354f;
+
+            GameObject root = new GameObject("Runtime Stamina Bar", typeof(RectTransform));
+            RectTransform rootRect = (RectTransform)root.transform;
+            rootRect.SetParent(hud, false);
+            rootRect.anchorMin = rootRect.anchorMax = new Vector2(0f, 1f);
+            rootRect.pivot = new Vector2(0f, 1f);
+            rootRect.anchoredPosition = new Vector2(148f, -184f);
+            rootRect.sizeDelta = new Vector2(width, 18f);
+
+            GameObject backObj = new GameObject("Stamina Back", typeof(RectTransform), typeof(Image));
+            staminaBack = (RectTransform)backObj.transform;
+            staminaBack.SetParent(rootRect, false);
+            staminaBack.anchorMin = staminaBack.anchorMax = new Vector2(0f, 0.5f);
+            staminaBack.pivot = new Vector2(0f, 0.5f);
+            staminaBack.anchoredPosition = Vector2.zero;
+            staminaBack.sizeDelta = new Vector2(width, 16f);
+            Image backImg = backObj.GetComponent<Image>();
+            backImg.color = new Color(0.08f, 0.11f, 0.14f, 0.88f);
+            backImg.raycastTarget = false;
+
+            GameObject fillObj = new GameObject("Stamina Fill", typeof(RectTransform), typeof(Image));
+            staminaFill = (RectTransform)fillObj.transform;
+            staminaFill.SetParent(rootRect, false);
+            staminaFill.anchorMin = staminaFill.anchorMax = new Vector2(0f, 0.5f);
+            staminaFill.pivot = new Vector2(0f, 0.5f);
+            staminaFill.anchoredPosition = Vector2.zero;
+            staminaFill.sizeDelta = new Vector2(width, 16f);
+            Image fillImg = fillObj.GetComponent<Image>();
+            fillImg.color = new Color(0.24f, 0.80f, 0.44f, 0.95f);
+            fillImg.raycastTarget = false;
+
+            GameObject textObj = new GameObject("Stamina Text", typeof(RectTransform), typeof(TextMeshProUGUI));
+            RectTransform textRect = (RectTransform)textObj.transform;
+            textRect.SetParent(rootRect, false);
+            textRect.anchorMin = Vector2.zero;
+            textRect.anchorMax = Vector2.one;
+            textRect.offsetMin = Vector2.zero;
+            textRect.offsetMax = Vector2.zero;
+            staminaText = textObj.GetComponent<TMP_Text>();
+            if (template != null) staminaText.font = template.font;
+            staminaText.fontSize = 12;
+            staminaText.fontStyle = FontStyles.Bold;
+            staminaText.alignment = TextAlignmentOptions.Center;
+            staminaText.color = Color.white;
+            staminaText.raycastTarget = false;
         }
 
         private void CreateExperienceLabel()

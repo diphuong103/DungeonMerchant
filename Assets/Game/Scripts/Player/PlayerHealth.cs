@@ -10,6 +10,7 @@ namespace DungeonMerchant.Player
         [SerializeField] private float invulnerabilitySeconds = 0.45f;
         [SerializeField] private UnityEvent<int, int> onHealthChanged;
         private PlayerStats stats;
+        private PlayerEquipment equipment;
         private float invulnerableUntil;
         private Rigidbody2D body;
 
@@ -26,6 +27,7 @@ namespace DungeonMerchant.Player
             if (stats == null) stats = gameObject.AddComponent<PlayerStats>();
             stats.Initialize();
             stats.HealthChanged += OnStatsHealthChanged;
+            equipment = GetComponent<PlayerEquipment>();
             body = GetComponent<Rigidbody2D>();
             if (GetComponent<PlayerConsumableUse>() == null) gameObject.AddComponent<PlayerConsumableUse>();
             if (GetComponent<PlayerQuestLog>() == null) gameObject.AddComponent<PlayerQuestLog>();
@@ -48,6 +50,7 @@ namespace DungeonMerchant.Player
         {
             if (IsDead || Time.time < invulnerableUntil || amount <= 0) return;
             stats.ApplyPhysicalDamage(amount);
+            if (equipment != null) equipment.ConsumeArmorDurability(1);
             invulnerableUntil = Time.time + invulnerabilitySeconds;
             if (body != null && knockback > 0f)
                 body.AddForce(hitDirection.normalized * knockback, ForceMode2D.Impulse);

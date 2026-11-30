@@ -82,8 +82,24 @@ public sealed class CharacterEquipmentPanelUI : MonoBehaviour
                 icons[i].sprite = item != null ? item.Icon : null;
                 icons[i].enabled = item != null && item.Icon != null;
             }
-            if (buttons[i] != null) buttons[i].interactable = item != null;
-            if (labels[i] != null) labels[i].text = Titles[i] + "\n" + (item != null ? item.ItemName : "Trống");
+            if (buttons[i] != null)
+            {
+                buttons[i].interactable = item != null;
+                ItemSlotBadgeHelper.Apply(
+                    buttons[i].transform,
+                    item,
+                    equipment,
+                    showEquippedBadge: true,
+                    font: labels[i] != null ? labels[i].font : null);
+            }
+            if (labels[i] != null)
+            {
+                int enhanceLvl = item != null && equipment != null ? equipment.GetEnhancementLevel(item) : 0;
+                string nameText = item != null ? item.ItemName + (enhanceLvl > 0 ? $" +{enhanceLvl}" : "") : "Trống";
+                if (item != null && equipment != null && item.Durability > 0 && equipment.GetDurability(item) <= 0)
+                    nameText += " (HỎNG)";
+                labels[i].text = Titles[i] + "\n" + nameText;
+            }
         }
     }
 

@@ -44,6 +44,7 @@ public sealed class InventoryPanelUI : MonoBehaviour
     {
         ResolveReferences();
         if (inventory != null) inventory.Changed += Refresh;
+        if (equipment != null) equipment.Changed += Refresh;
         if (quickBar != null) quickBar.Changed += RefreshDetails;
         Refresh();
     }
@@ -51,6 +52,7 @@ public sealed class InventoryPanelUI : MonoBehaviour
     private void OnDisable()
     {
         if (inventory != null) inventory.Changed -= Refresh;
+        if (equipment != null) equipment.Changed -= Refresh;
         if (quickBar != null) quickBar.Changed -= RefreshDetails;
     }
 
@@ -90,10 +92,19 @@ public sealed class InventoryPanelUI : MonoBehaviour
             int stackIndex = page * slotCount + i;
             InventoryStack stack = stackIndex < visibleStacks.Count ? visibleStacks[stackIndex] : null;
             if (icons[i] == null) continue;
-            icons[i].sprite = stack != null ? stack.Item.Icon : null;
+            ItemData slotItem = stack != null ? stack.Item : null;
+            icons[i].sprite = slotItem != null ? slotItem.Icon : null;
             icons[i].enabled = icons[i].sprite != null;
             quantities[i].text = stack != null && stack.Quantity > 1 ? stack.Quantity.ToString() : "";
             slotButtons[i].interactable = stack != null;
+            ItemSlotBadgeHelper.Apply(
+                slotButtons[i].transform,
+                slotItem,
+                equipment,
+                showEquippedBadge: false,
+                showOwnedCheck: false,
+                ownedCount: stack != null ? stack.Quantity : 0,
+                font: quantities[i] != null ? quantities[i].font : null);
         }
         if (capacityText != null)
             capacityText.text = inventory == null ? "Không tìm thấy túi đồ" : $"Ô đã dùng: {inventory.UsedItemSlots}/{inventory.Capacity}";
@@ -177,26 +188,47 @@ public sealed class InventoryPanelUI : MonoBehaviour
             return;
         }
 
-        string info = $"<b>{selected.ItemName}</b>\n{selected.ItemId}  •  {selected.Rarity}\n\n{selected.Description}";
-        info += $"\n\nSố lượng: {inventory.CountOf(selected.ItemId)}\nCấp yêu cầu: {selected.RequiredLevel}";
+        int enhanceLvl = selected.IsEquipment && equipment != null ? equipment.GetEnhancementLevel(selected) : 0;
+        string rarityHex = ItemSlotBadgeHelper.GetRarityHex(selected.Rarity);
+        string rarityLabel = ItemSlotBadgeHelper.GetRarityLabel(selected.Rarity);
+        string enhanceSuffix = enhanceLvl > 0 ? $" <color=#FFD36E>+{enhanceLvl}</color>" : "";
+        int ownedCount = inventory != null ? inventory.CountOf(selected.ItemId) : 0;
+
+        string info = $"<b><color={rarityHex}>{selected.ItemName}</color></b>{enhanceSuffix}\n{selected.ItemId}  •  <color={rarityHex}>{rarityLabel}</color>\n\n{selected.Description}";
+        if (selected.IsConsumable)
+            info += $"\n\nSố lần sử dụng còn lại: <b>{ownedCount}</b> lần\nCấp yêu cầu: {selected.RequiredLevel}";
+        else
+            info += $"\n\nSố lượng sở hữu: {ownedCount}\nCấp yêu cầu: {selected.RequiredLevel}";
+
         if (selected.IsEquipment)
         {
             info += $"\nVị trí: {FormatEquipmentSlot(selected.EquipmentSlot)}";
-            if (selected.AttackBonus != 0) info += $"\nTấn công: +{selected.AttackBonus}";
-            if (selected.MagicPowerBonus != 0) info += $"\nPhép thuật: +{selected.MagicPowerBonus}";
-            if (selected.DefenseBonus != 0) info += $"\nPhòng thủ: +{selected.DefenseBonus}";
-            if (selected.HPBonus != 0) info += $"\nHP: +{selected.HPBonus}";
-            if (selected.ManaBonus != 0) info += $"\nMana: +{selected.ManaBonus}";
+            if (enhanceLvl > 0) info += $"\nCường hóa: <color=#FFD36E>+{enhanceLvl} / +{ForgeEnhancementCatalog.MaxEnhancementLevel}</color>";
+            AppendEquipmentStat(ref info, "Tấn công", selected.AttackBonus, enhanceLvl);
+            AppendEquipmentStat(ref info, "Phép thuật", selected.MagicPowerBonus, enhanceLvl);
+            AppendEquipmentStat(ref info, "Phòng thủ", selected.DefenseBonus, enhanceLvl);
+            AppendEquipmentStat(ref info, "Kháng phép", selected.MagicDefenseBonus, enhanceLvl);
+            AppendEquipmentStat(ref info, "HP", selected.HPBonus, enhanceLvl);
+            AppendEquipmentStat(ref info, "Mana", selected.ManaBonus, enhanceLvl);
             if (selected.CritRateBonus > 0f) info += $"\nChí mạng: +{Mathf.RoundToInt(selected.CritRateBonus * 100f)}%";
             if (selected.AttackSpeedBonus > 0f) info += $"\nTốc đánh: +{Mathf.RoundToInt(selected.AttackSpeedBonus * 100f)}%";
             if (selected.Durability > 0 && equipment != null)
             {
                 int curDur = equipment.GetDurability(selected);
-                info += $"\nĐộ bền: {curDur}/{selected.Durability}" + (curDur <= 0 ? " (HỎNG - Sửa tại Bia Hồi Hương)" : "");
+                int effMax = equipment.GetMaxDurability(selected);
+                int pct = effMax > 0 ? Mathf.RoundToInt(100f * curDur / effMax) : 0;
+                string durNote = curDur <= 0
+                    ? " <color=#FF5C5C>(HỎNG - Sửa tại Bia Lò Rèn)</color>"
+                    : (curDur < effMax ? " <color=#FFD36E>(Bị mòn)</color>" : " <color=#5CE07E>(Đầy)</color>");
+                string baseSuffix = effMax < selected.Durability ? $" [gốc {selected.Durability}]" : "";
+                info += $"\nĐộ bền: {curDur}/{effMax}{baseSuffix} ({pct}%){durNote}";
             }
         }
         else if (selected.IsConsumable)
+        {
             info += $"\nHiệu ứng: {FormatEffect(selected.EffectType, selected.EffectValue, selected.EffectDuration)}";
+            if (selected.Cooldown > 0f) info += $"\nHồi chiêu: {selected.Cooldown:0.#} giây";
+        }
         detailText.text = info;
         bool actionable = selected.IsEquipment || selected.IsConsumable;
         actionButton.gameObject.SetActive(actionable);
@@ -208,6 +240,16 @@ public sealed class InventoryPanelUI : MonoBehaviour
                 for (int i = 0; i < ConsumableQuickBarUI.SlotCount; i++)
                     quickLabels[i].text = quickBar.GetAssignment(i) == selected.ItemId ? (i + 1) + " *" : (i + 1).ToString();
         }
+    }
+
+    private static void AppendEquipmentStat(ref string info, string label, int baseValue, int enhanceLevel)
+    {
+        if (baseValue == 0) return;
+        int total = ForgeEnhancementCatalog.GetEnhancedIntStat(baseValue, enhanceLevel);
+        int bonus = total - baseValue;
+        info += bonus > 0
+            ? $"\n{label}: +{total} <color=#FFD36E>(+{baseValue} gốc, +{bonus} cường hóa)</color>"
+            : $"\n{label}: +{total}";
     }
 
     private void RefreshSelectionBorder()

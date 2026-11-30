@@ -31,7 +31,8 @@ namespace DungeonMerchant.Player
             Color tint,
             int sortingLayerId,
             int sortingOrder,
-            int maxHits = 1)
+            int maxHits = 1,
+            float maxLifetime = 3f)
         {
             Vector2 dir = heading.sqrMagnitude > 0.0001f ? heading.normalized : Vector2.right;
             GameObject go = new GameObject("PlayerArrow");
@@ -60,6 +61,7 @@ namespace DungeonMerchant.Player
             proj.damage = Mathf.Max(0, hitDamage);
             proj.knockback = Mathf.Max(0f, hitKnockback);
             proj.remainingHits = Mathf.Max(1, maxHits);
+            proj.lifetime = Mathf.Max(0.05f, maxLifetime);
             proj.owner = shooter;
             return proj;
         }

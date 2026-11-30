@@ -25,6 +25,8 @@ public sealed class PlayerSaveData
     public string[] equipment;
     public string[] quickSlots;
     public List<SavedQuest> quests;
+    public List<SavedItemEnhancement> enhancements;
+    public List<SavedItemDurability> durabilities;
 }
 
 /// <summary>Owns the character save across scene changes and application restarts.</summary>
@@ -131,6 +133,8 @@ public sealed class PlayerSaveAgent : MonoBehaviour
             inventory.EnsureCapacity(data.inventoryCapacity);
             inventory.RestoreStacks(restored);
             equipment.RestoreEquipment(equipped);
+            equipment.RestoreEnhancements(data.enhancements);
+            equipment.RestoreDurabilities(data.durabilities);
             stats.RestoreSavedState(data.totalExperience, data.spentSkillPoints, data.health, data.mana);
             quests.Restore(data.quests);
             quickSlots = (string[])data.quickSlots.Clone();
@@ -196,7 +200,9 @@ public sealed class PlayerSaveAgent : MonoBehaviour
                 spentSkillPoints = stats.SpentSkillPoints, health = stats.CurrentHealth,
                 mana = stats.CurrentMana, inventoryCapacity = inventory.Capacity, inventory = new List<SavedItemStack>(),
                 equipment = new string[EquipmentSlots.Length], quickSlots = (string[])quickSlots.Clone(),
-                quests = quests.Capture()
+                quests = quests.Capture(),
+                enhancements = equipment.CaptureEnhancements(),
+                durabilities = equipment.CaptureDurabilities()
             };
             foreach (InventoryStack stack in inventory.Stacks)
                 data.inventory.Add(new SavedItemStack { itemId = stack.Item != null ? stack.Item.ItemId : null, quantity = stack.Quantity });

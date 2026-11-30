@@ -48,14 +48,22 @@ public sealed class EquipmentPanelUI : MonoBehaviour
             ItemData item = equipment != null ? equipment.GetEquipped(Slots[i]) : null;
             icons[i].sprite = item != null ? item.Icon : null;
             icons[i].enabled = item != null && item.Icon != null;
-            string itemLabel = item != null ? item.ItemName : "Trống";
+            int enhanceLvl = item != null && equipment != null ? equipment.GetEnhancementLevel(item) : 0;
+            string itemLabel = item != null ? item.ItemName + (enhanceLvl > 0 ? $" +{enhanceLvl}" : "") : "Trống";
             if (item != null && equipment != null && item.Durability > 0)
             {
                 int curDur = equipment.GetDurability(item);
-                itemLabel += curDur <= 0 ? " (HỎNG)" : $" ({curDur}/{item.Durability})";
+                int effMax = equipment.GetMaxDurability(item);
+                itemLabel += curDur <= 0 ? " (HỎNG)" : $" ({curDur}/{effMax})";
             }
             labels[i].text = Names[i] + "\n" + itemLabel;
             buttons[i].interactable = item != null;
+            ItemSlotBadgeHelper.Apply(
+                buttons[i].transform,
+                item,
+                equipment,
+                showEquippedBadge: true,
+                font: labels[i] != null ? labels[i].font : null);
         }
     }
 

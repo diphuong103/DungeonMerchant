@@ -25,11 +25,17 @@ namespace Cainos.PixelArtTopDown_Basic
         PlayerQuestLog playerQuests;
         int tradeFilter;
         int tradePage;
+        int forgeFilter;
         int forgePage;
+        int forgeQuantity = 1;
+        string selectedForgeKey;
+        string lastForgeStatus;
         int tradeQuantity = 1;
         string selectedTradeKey;
         string lastTradeStatus;
         readonly List<ItemData> displayedItems = new List<ItemData>();
+        readonly List<CraftingRecipe> filteredForgeRecipes = new List<CraftingRecipe>();
+        readonly List<ItemData> forgeEquipmentItems = new List<ItemData>();
         readonly HashSet<int> boundPopupRoots = new HashSet<int>();
         Service service;
         string serviceTitle;
@@ -72,7 +78,8 @@ namespace Cainos.PixelArtTopDown_Basic
             else if (service == Service.Memorial) serviceTitle = "BIA HỒI HƯƠNG - CỔNG VỀ NHÀ";
             SelectPopupCanvas(service);
             selected = -1; tab = 0; actionUsed = false;
-            tradeFilter = 0; tradePage = 0; forgePage = 0;
+            tradeFilter = 0; tradePage = 0; forgeFilter = 0; forgePage = 0;
+            forgeQuantity = 1; selectedForgeKey = null; lastForgeStatus = null;
             tradeQuantity = 1; selectedTradeKey = null; lastTradeStatus = null;
             BindPlayerInventory();
             BindPlayerStats();
@@ -127,7 +134,7 @@ namespace Cainos.PixelArtTopDown_Basic
         {
             if (!IsOpen) return;
             if (service == Service.Trade) UpdateTradeLayout(lastTradeStatus);
-            else if (service == Service.Forge) UpdateForgeLayout();
+            else if (service == Service.Forge) UpdateForgeLayout(lastForgeStatus);
         }
 
         void BindPlayerStats()
@@ -147,13 +154,16 @@ namespace Cainos.PixelArtTopDown_Basic
         [ContextMenu("Create Editable Forge Popup Canvas")]
         public void CreateEditableForgeCanvas()
         {
-            BuildShell();
+            SelectPopupCanvas(Service.Forge);
+            if (root == null || frame == null || body == null) BuildShell();
             service = Service.Forge;
-            serviceTitle = "LÒ RÈN - NÂNG CẤP VŨ KHÍ";
-            title.text = serviceTitle;
+            serviceTitle = "LÒ RÈN - CHẾ TẠO TRANG BỊ";
+            if (title != null) title.text = serviceTitle;
             selected = 0; actionUsed = false;
             if (body.Find("Forge Inventory") == null) Rebuild();
-            root.SetActive(false);
+            EnsureForgeCanvasHierarchy();
+            SetStaticLayoutVisibility(Service.Forge);
+            root.SetActive(true);
 #if UNITY_EDITOR
             UnityEditor.EditorUtility.SetDirty(this);
             UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(gameObject.scene);
@@ -621,7 +631,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 slot.GetComponent<Image>().sprite = SpriteFor(slotItem != null && index == selected ? "slot_selected" : "slot_empty");
                 Button button = slot.GetComponent<Button>();
                 if (button != null) button.interactable = slotItem != null;
-                ShowItemIcon(slot, slotItem, count);
+                ShowItemIcon(slot, slotItem, count, showBadges: true, showOwnedCheck: tab != 1, isCatalogPreview: tab != 1);
             }
 
             UpdatePageLabel(layout.Find("Player Inventory"), tradePage, totalEntries, 12);
@@ -872,33 +882,440 @@ namespace Cainos.PixelArtTopDown_Basic
         void BindForgeLayout()
         {
             if (!boundPopupRoots.Add(root.GetInstanceID())) return;
+            EnsureForgeCanvasHierarchy();
+
+            // Bind Top Tabs
+            for (int i = 0; i < 3; i++)
+            {
+                int index = i;
+                Transform tabObj = body.Find("Forge Tabs/Tab " + i);
+                Button btn = tabObj != null ? tabObj.GetComponent<Button>() : null;
+                if (btn == null) continue;
+                btn.onClick.RemoveAllListeners();
+                btn.onClick.AddListener(delegate
+                {
+                    tab = index;
+                    forgePage = 0;
+                    selected = -1;
+                    selectedForgeKey = null;
+                    forgeQuantity = 1;
+                    lastForgeStatus = null;
+                    UpdateForgeLayout();
+                });
+            }
+
+            // Bind Category Filters
+            for (int i = 0; i < 4; i++)
+            {
+                int index = i;
+                Transform filterObj = body.Find("Forge Inventory/Forge Filters/Filter " + i);
+                Button btn = filterObj != null ? filterObj.GetComponent<Button>() : null;
+                if (btn == null) continue;
+                btn.onClick.RemoveAllListeners();
+                btn.onClick.AddListener(delegate
+                {
+                    forgeFilter = index;
+                    forgePage = 0;
+                    selected = -1;
+                    selectedForgeKey = null;
+                    forgeQuantity = 1;
+                    lastForgeStatus = null;
+                    UpdateForgeLayout();
+                });
+            }
+
+            // Bind 5 List Rows
             for (int i = 0; i < 5; i++)
             {
                 int index = i;
                 Transform row = body.Find("Forge Inventory/Weapon Row " + i);
-                if (row == null) continue;
-                row.GetComponent<Button>().onClick.AddListener(delegate
+                Button btn = row != null ? row.GetComponent<Button>() : null;
+                if (btn == null) continue;
+                btn.onClick.RemoveAllListeners();
+                btn.onClick.AddListener(delegate
                 {
                     selected = forgePage * 5 + index;
+                    selectedForgeKey = GetForgeKeyAtIndex(selected);
+                    forgeQuantity = 1;
+                    lastForgeStatus = null;
                     UpdateForgeLayout();
                 });
             }
-            Transform inventory = body.Find("Forge Inventory");
-            if (inventory != null) MakePageControls(inventory, true);
-            Transform action = body.Find("Forge Details/Action");
-            if (action != null && action.GetComponent<Button>() != null)
+
+            // Bind Page Controls (works for both baked Canvas buttons and dynamically created ones)
+            Transform prevObj = body.Find("Forge Inventory/Item Pages/Previous");
+            Button prevBtn = prevObj != null ? prevObj.GetComponent<Button>() : null;
+            if (prevBtn != null)
             {
-                action.GetComponent<Button>().onClick.RemoveAllListeners();
-                action.GetComponent<Button>().onClick.AddListener(CraftSelectedRecipe);
+                prevBtn.onClick.RemoveAllListeners();
+                prevBtn.onClick.AddListener(delegate
+                {
+                    forgePage = Mathf.Max(0, forgePage - 1);
+                    selected = -1;
+                    selectedForgeKey = null;
+                    forgeQuantity = 1;
+                    lastForgeStatus = null;
+                    UpdateForgeLayout();
+                });
+            }
+            Transform nextObj = body.Find("Forge Inventory/Item Pages/Next");
+            Button nextBtn = nextObj != null ? nextObj.GetComponent<Button>() : null;
+            if (nextBtn != null)
+            {
+                nextBtn.onClick.RemoveAllListeners();
+                nextBtn.onClick.AddListener(delegate
+                {
+                    forgePage++;
+                    selected = -1;
+                    selectedForgeKey = null;
+                    forgeQuantity = 1;
+                    lastForgeStatus = null;
+                    UpdateForgeLayout();
+                });
+            }
+
+            // Bind Quantity Selector Buttons
+            BindSimpleButton(body.Find("Forge Details/Forge Quantity Bar/Qty Minus"), () => AdjustForgeQuantity(-1));
+            BindSimpleButton(body.Find("Forge Details/Forge Quantity Bar/Qty Plus"), () => AdjustForgeQuantity(1));
+            BindSimpleButton(body.Find("Forge Details/Forge Quantity Bar/Qty Max"), SetForgeQuantityMax);
+
+            // Bind Primary Action Button
+            BindSimpleButton(body.Find("Forge Details/Action"), ExecuteForgeAction);
+        }
+
+        static void BindSimpleButton(Transform target, UnityEngine.Events.UnityAction action)
+        {
+            Button btn = target != null ? target.GetComponent<Button>() : null;
+            if (btn == null) return;
+            btn.onClick.RemoveAllListeners();
+            btn.onClick.AddListener(action);
+        }
+
+        public void EnsureForgeCanvasHierarchy()
+        {
+            if (body == null) return;
+            Transform inventory = body.Find("Forge Inventory");
+            Transform detail = body.Find("Forge Details");
+            if (inventory == null || detail == null) return;
+
+            // 1. Top Tabs: CHẾ TẠO / CƯỜNG HÓA / SỬA CHỮA
+            if (body.Find("Forge Tabs") == null)
+            {
+                if (inventory is RectTransform invRect && invRect.offsetMax.y > -40f)
+                    invRect.offsetMax = new Vector2(invRect.offsetMax.x, -48f);
+                if (detail is RectTransform detRect && detRect.offsetMax.y > -40f)
+                    detRect.offsetMax = new Vector2(detRect.offsetMax.x, -48f);
+
+                RectTransform tabBar = Rect("Forge Tabs", body, new Vector2(0f, 1f), new Vector2(1f, 1f),
+                    new Vector2(0f, -42f), Vector2.zero);
+                string[] tabLabels = { "CHẾ TẠO", "CƯỜNG HÓA", "SỬA CHỮA" };
+                for (int i = 0; i < tabLabels.Length; i++)
+                {
+                    Btn("Tab " + i, tabBar, tabLabels[i], i == 0 ? "tab_active" : "tab_inactive",
+                        new Vector2(i / 3f, 0f), new Vector2((i + 1) / 3f, 1f),
+                        new Vector2(4f, 0f), new Vector2(-4f, 0f), delegate { });
+                }
+            }
+
+            // 2. Category Filters inside Forge Inventory (shown on Craft tab)
+            if (inventory.Find("Forge Filters") == null)
+            {
+                Transform heading = inventory.Find("Inventory Heading");
+                if (heading is RectTransform headRect)
+                {
+                    headRect.offsetMin = new Vector2(0f, -38f);
+                    headRect.offsetMax = new Vector2(0f, -6f);
+                }
+
+                RectTransform filters = Rect("Forge Filters", inventory, new Vector2(0.03f, 1f), new Vector2(0.97f, 1f),
+                    new Vector2(0f, -68f), new Vector2(0f, -40f));
+                string[] filterLabels = { "TẤT CẢ", "VŨ KHÍ", "GIÁP", "THUỐC" };
+                for (int i = 0; i < filterLabels.Length; i++)
+                {
+                    Button fb = Btn("Filter " + i, filters, filterLabels[i], i == 0 ? "tab_active" : "tab_inactive",
+                        new Vector2(i / 4f, 0f), new Vector2((i + 1) / 4f, 1f),
+                        new Vector2(2f, 0f), new Vector2(-2f, 0f), delegate { });
+                    TMP_Text fl = fb.GetComponentInChildren<TMP_Text>();
+                    if (fl != null) fl.fontSize = 11;
+                }
+
+                // Set clean default spacing for the 5 rows once (user can customize freely in Scene afterwards)
+                for (int i = 0; i < 5; i++)
+                {
+                    Transform row = inventory.Find("Weapon Row " + i);
+                    if (row is RectTransform rrt)
+                    {
+                        float top = -74f - i * 58f;
+                        rrt.offsetMin = new Vector2(0f, top - 52f);
+                        rrt.offsetMax = new Vector2(0f, top);
+                    }
+                    Transform slot = row != null ? row.Find("Empty Weapon Slot") : null;
+                    if (slot is RectTransform srt) srt.sizeDelta = new Vector2(42f, 42f);
+                }
+            }
+
+            // 3. Page Controls inside Forge Inventory
+            MakePageControls(inventory, true);
+
+            // 4. Quantity selector bar for Crafting (placed in detail header area)
+            if (detail.Find("Forge Quantity Bar") == null)
+            {
+                RectTransform bar = Rect("Forge Quantity Bar", detail, new Vector2(0.30f, 0.61f), new Vector2(0.96f, 0.72f),
+                    Vector2.zero, Vector2.zero);
+                Txt("Qty Title", bar, "Số lượng:", 14, new Color(0.86f, 0.88f, 0.92f),
+                    new Vector2(0f, 0f), new Vector2(0.30f, 1f), Vector2.zero, Vector2.zero, TextAlignmentOptions.MidlineLeft);
+                Btn("Qty Minus", bar, "-", "tab_inactive", new Vector2(0.31f, 0.06f), new Vector2(0.45f, 0.94f),
+                    Vector2.zero, Vector2.zero, delegate { });
+                Txt("Qty Value", bar, "×1", 15, Gold, new Vector2(0.46f, 0f), new Vector2(0.64f, 1f),
+                    Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
+                Btn("Qty Plus", bar, "+", "tab_inactive", new Vector2(0.65f, 0.06f), new Vector2(0.79f, 0.94f),
+                    Vector2.zero, Vector2.zero, delegate { });
+                Btn("Qty Max", bar, "MAX", "tab_inactive", new Vector2(0.81f, 0.06f), new Vector2(1f, 0.94f),
+                    Vector2.zero, Vector2.zero, delegate { });
+            }
+
+            // 5. Icon-based requirement rows inside Materials Card
+            Transform materialsCard = detail.Find("Materials Card");
+            if (materialsCard != null && materialsCard.Find("Materials List") == null)
+            {
+                RectTransform list = Rect("Materials List", materialsCard, new Vector2(0.05f, 0.08f), new Vector2(0.95f, 0.74f),
+                    Vector2.zero, Vector2.zero);
+                for (int i = 0; i < 4; i++)
+                {
+                    float yMax = 1f - i * 0.25f;
+                    float yMin = yMax - 0.23f;
+                    RectTransform row = Rect("Mat Row " + i, list, new Vector2(0f, yMin), new Vector2(1f, yMax),
+                        Vector2.zero, Vector2.zero);
+                    Img("Mat Slot", row, "slot_empty", new Vector2(0f, 0.5f), new Vector2(0f, 0.5f),
+                        new Vector2(16f, 0f), new Vector2(28f, 28f));
+                    Txt("Mat Text", row, "Nguyên liệu " + (i + 1), 14, Color.white, new Vector2(0f, 0f), new Vector2(1f, 1f),
+                        new Vector2(36f, 0f), new Vector2(-4f, 0f), TextAlignmentOptions.MidlineLeft);
+                }
             }
         }
 
-        void CraftSelectedRecipe()
+        void AdjustForgeQuantity(int delta)
         {
-            var recipes = CraftingRecipeCatalog.Recipes;
-            if (selected < 0 || selected >= recipes.Count) return;
-            CraftingRecipeCatalog.TryCraft(recipes[selected], playerInventory, playerQuests, out string msg);
-            UpdateForgeLayout(msg);
+            int maxQty = GetCurrentMaxForgeQuantity();
+            forgeQuantity = Mathf.Clamp(forgeQuantity + delta, 1, Mathf.Max(1, maxQty));
+            lastForgeStatus = null;
+            UpdateForgeLayout();
+        }
+
+        void SetForgeQuantityMax()
+        {
+            forgeQuantity = Mathf.Max(1, GetCurrentMaxForgeQuantity());
+            lastForgeStatus = null;
+            UpdateForgeLayout();
+        }
+
+        int GetCurrentMaxForgeQuantity()
+        {
+            if (tab != 0 || playerInventory == null) return 1;
+            if (selected < 0 || selected >= filteredForgeRecipes.Count) return 1;
+            return Mathf.Clamp(CraftingRecipeCatalog.GetMaxCraftable(filteredForgeRecipes[selected], playerInventory), 1, 99);
+        }
+
+        string GetForgeKeyAtIndex(int index)
+        {
+            if (tab == 0)
+                return index >= 0 && index < filteredForgeRecipes.Count ? filteredForgeRecipes[index].outputItemId : null;
+            return index >= 0 && index < forgeEquipmentItems.Count && forgeEquipmentItems[index] != null
+                ? forgeEquipmentItems[index].ItemId : null;
+        }
+
+        int FindForgeIndexByKey(string key)
+        {
+            if (string.IsNullOrEmpty(key)) return -1;
+            if (tab == 0)
+            {
+                for (int i = 0; i < filteredForgeRecipes.Count; i++)
+                    if (filteredForgeRecipes[i].outputItemId == key) return i;
+                return -1;
+            }
+            for (int i = 0; i < forgeEquipmentItems.Count; i++)
+                if (forgeEquipmentItems[i] != null && forgeEquipmentItems[i].ItemId == key) return i;
+            return -1;
+        }
+
+        void RebuildForgeDataLists(ItemDatabase db)
+        {
+            filteredForgeRecipes.Clear();
+            forgeEquipmentItems.Clear();
+
+            if (tab == 0)
+            {
+                var allRecipes = CraftingRecipeCatalog.Recipes;
+                for (int i = 0; i < allRecipes.Count; i++)
+                {
+                    CraftingRecipe r = allRecipes[i];
+                    ItemData output = db != null ? db.Get(r.outputItemId) : null;
+                    if (output == null) continue;
+                    if (MatchesForgeFilter(output, forgeFilter))
+                        filteredForgeRecipes.Add(r);
+                }
+                return;
+            }
+
+            var seen = new HashSet<string>();
+            if (playerEquipment != null)
+            {
+                EquipmentSlot[] slots = { EquipmentSlot.MainHand, EquipmentSlot.OffHand, EquipmentSlot.Armor, EquipmentSlot.Helmet, EquipmentSlot.Accessory };
+                for (int i = 0; i < slots.Length; i++)
+                {
+                    ItemData eq = playerEquipment.GetEquipped(slots[i]);
+                    if (eq == null || !eq.IsEquipment) continue;
+                    if (tab == 2 && eq.Durability <= 0) continue;
+                    if (seen.Add(eq.ItemId))
+                        forgeEquipmentItems.Add(eq);
+                }
+            }
+            if (playerInventory != null)
+            {
+                foreach (InventoryStack stack in playerInventory.Stacks)
+                {
+                    ItemData item = stack != null ? stack.Item : null;
+                    if (item == null || !item.IsEquipment) continue;
+                    if (tab == 2 && item.Durability <= 0) continue;
+                    if (seen.Add(item.ItemId))
+                        forgeEquipmentItems.Add(item);
+                }
+            }
+        }
+
+        static bool MatchesForgeFilter(ItemData item, int filter)
+        {
+            if (filter == 0 || item == null) return true;
+            if (filter == 1) return item.Category == ItemCategory.Weapon;
+            if (filter == 2) return item.Category == ItemCategory.Armor || item.Category == ItemCategory.Helmet || item.Category == ItemCategory.Accessory;
+            return item.Category == ItemCategory.Consumable;
+        }
+
+        void ExecuteForgeAction()
+        {
+            if (playerInventory == null) return;
+
+            if (tab == 0)
+            {
+                if (selected < 0 || selected >= filteredForgeRecipes.Count) return;
+                CraftingRecipe recipe = filteredForgeRecipes[selected];
+                selectedForgeKey = recipe.outputItemId;
+                CraftingRecipeCatalog.TryCraft(recipe, playerInventory, playerQuests, Mathf.Max(1, forgeQuantity), out string msg);
+                lastForgeStatus = msg;
+                UpdateForgeLayout(msg);
+                return;
+            }
+
+            if (selected < 0 || selected >= forgeEquipmentItems.Count) return;
+            ItemData item = forgeEquipmentItems[selected];
+            if (item == null) return;
+            selectedForgeKey = item.ItemId;
+
+            if (tab == 1)
+            {
+                ForgeEnhancementCatalog.TryEnhance(item, playerInventory, playerEquipment, playerQuests, out string msg);
+                lastForgeStatus = msg;
+                UpdateForgeLayout(msg);
+            }
+            else
+            {
+                ForgeEnhancementCatalog.TryRepair(item, playerInventory, playerEquipment, out string msg);
+                lastForgeStatus = msg;
+                UpdateForgeLayout(msg);
+            }
+        }
+
+        void SetForgeMaterialRow(Transform list, int rowIndex, ItemData iconItem, string text, bool sufficient)
+        {
+            if (list == null) return;
+            Transform row = list.Find("Mat Row " + rowIndex);
+            if (row == null) return;
+            row.gameObject.SetActive(true);
+            Transform slot = row.Find("Mat Slot");
+            if (slot != null)
+            {
+                slot.gameObject.SetActive(iconItem != null);
+                if (iconItem != null) ShowItemIcon(slot, iconItem, 0, showBadges: false);
+            }
+            Transform label = row.Find("Mat Text");
+            if (label != null)
+            {
+                TMP_Text tmp = label.GetComponent<TMP_Text>();
+                tmp.text = text;
+                tmp.color = sufficient ? new Color(0.56f, 0.94f, 0.65f) : new Color(1f, 0.48f, 0.48f);
+                if (label is RectTransform lrt)
+                    lrt.offsetMin = new Vector2(iconItem != null ? 36f : 4f, 0f);
+            }
+        }
+
+        void HideUnusedForgeMaterialRows(Transform list, int usedCount)
+        {
+            if (list == null) return;
+            for (int i = usedCount; i < 4; i++)
+            {
+                Transform row = list.Find("Mat Row " + i);
+                if (row != null) row.gameObject.SetActive(false);
+            }
+        }
+
+        static string FormatItemFullStats(ItemData item, int enhanceLevel = 0)
+        {
+            if (item == null) return "—";
+            var lines = new List<string>();
+            int atk = ForgeEnhancementCatalog.GetEnhancedIntStat(item.AttackBonus, enhanceLevel);
+            int mag = ForgeEnhancementCatalog.GetEnhancedIntStat(item.MagicPowerBonus, enhanceLevel);
+            int def = ForgeEnhancementCatalog.GetEnhancedIntStat(item.DefenseBonus, enhanceLevel);
+            int mdef = ForgeEnhancementCatalog.GetEnhancedIntStat(item.MagicDefenseBonus, enhanceLevel);
+            int hp = ForgeEnhancementCatalog.GetEnhancedIntStat(item.HPBonus, enhanceLevel);
+            int mp = ForgeEnhancementCatalog.GetEnhancedIntStat(item.ManaBonus, enhanceLevel);
+
+            if (atk != 0) lines.Add("Tấn công: +" + atk);
+            if (mag != 0) lines.Add("Phép thuật: +" + mag);
+            if (def != 0) lines.Add("Phòng thủ: +" + def);
+            if (mdef != 0) lines.Add("Kháng phép: +" + mdef);
+            if (hp != 0) lines.Add("HP tối đa: +" + hp);
+            if (mp != 0) lines.Add("Mana tối đa: +" + mp);
+            if (item.CritRateBonus > 0f) lines.Add($"Chí mạng: +{item.CritRateBonus * 100f:0.#}%");
+            if (item.CritDamageBonus > 0f) lines.Add($"ST chí mạng: +{item.CritDamageBonus * 100f:0.#}%");
+            if (item.AttackSpeedBonus > 0f) lines.Add($"Tốc đánh: +{item.AttackSpeedBonus * 100f:0.#}%");
+            if (item.MoveSpeedBonus > 0f) lines.Add($"Tốc chạy: +{item.MoveSpeedBonus:0.##}");
+            if (item.Durability > 0) lines.Add("Độ bền tối đa: " + item.Durability);
+            if (item.IsConsumable)
+            {
+                if (!string.IsNullOrEmpty(item.Description)) lines.Add(item.Description);
+                if (item.EffectDuration > 0f) lines.Add($"Hiệu lực: {item.EffectDuration:0.#} giây");
+                if (item.Cooldown > 0f) lines.Add($"Hồi chiêu: {item.Cooldown:0.#} giây");
+            }
+            return lines.Count > 0 ? string.Join("\n", lines) : (string.IsNullOrEmpty(item.Description) ? "—" : item.Description);
+        }
+
+        static string FormatEnhancementPreviewStats(ItemData item, int curLevel, int nextLevel)
+        {
+            if (item == null) return "—";
+            var lines = new List<string>();
+            AppendEnhancedStatLine(lines, "Tấn công", item.AttackBonus, curLevel, nextLevel);
+            AppendEnhancedStatLine(lines, "Phép thuật", item.MagicPowerBonus, curLevel, nextLevel);
+            AppendEnhancedStatLine(lines, "Phòng thủ", item.DefenseBonus, curLevel, nextLevel);
+            AppendEnhancedStatLine(lines, "Kháng phép", item.MagicDefenseBonus, curLevel, nextLevel);
+            AppendEnhancedStatLine(lines, "HP tối đa", item.HPBonus, curLevel, nextLevel);
+            AppendEnhancedStatLine(lines, "Mana tối đa", item.ManaBonus, curLevel, nextLevel);
+            if (lines.Count == 0)
+                return FormatItemFullStats(item, curLevel);
+            return string.Join("\n", lines);
+        }
+
+        static void AppendEnhancedStatLine(List<string> lines, string label, int baseVal, int curLevel, int nextLevel)
+        {
+            if (baseVal <= 0) return;
+            int cur = ForgeEnhancementCatalog.GetEnhancedIntStat(baseVal, curLevel);
+            if (nextLevel <= curLevel)
+            {
+                lines.Add($"{label}: +{cur}");
+                return;
+            }
+            int next = ForgeEnhancementCatalog.GetEnhancedIntStat(baseVal, nextLevel);
+            int delta = next - cur;
+            lines.Add($"{label}: {cur}  →  {next} (+{delta})");
         }
 
         void UpdateForgeLayout(string overrideStatus = null)
@@ -908,100 +1325,340 @@ namespace Cainos.PixelArtTopDown_Basic
             Transform detail = body.Find("Forge Details");
             if (inventory == null || detail == null) return;
 
-            var recipes = CraftingRecipeCatalog.Recipes;
             ItemDatabase db = playerInventory != null ? playerInventory.Database : null;
+            ItemData goldItem = db != null ? db.Get(PlayerInventory.GoldItemId) : null;
+
+            // Update popup title & top tabs
+            if (title != null)
+            {
+                title.text = tab == 0 ? "LÒ RÈN - CHẾ TẠO TRANG BỊ"
+                    : tab == 1 ? "LÒ RÈN - CƯỜNG HÓA TRANG BỊ"
+                    : "LÒ RÈN - SỬA CHỮA ĐỘ BỀN";
+            }
+            for (int i = 0; i < 3; i++)
+            {
+                Transform t = body.Find("Forge Tabs/Tab " + i);
+                if (t != null) t.GetComponent<Image>().sprite = SpriteFor(i == tab ? "tab_active" : "tab_inactive");
+            }
+
+            // Update inventory heading & category filters
             Transform heading = inventory.Find("Inventory Heading");
-            if (heading != null) heading.GetComponent<TMP_Text>().text = "CÔNG THỨC CHẾ TẠO";
+            if (heading != null)
+            {
+                heading.GetComponent<TMP_Text>().text = tab == 0 ? "CÔNG THỨC CHẾ TẠO"
+                    : tab == 1 ? "TRANG BỊ SỞ HỮU"
+                    : "VŨ KHÍ / TRANG BỊ";
+            }
 
-            forgePage = Mathf.Clamp(forgePage, 0, Mathf.Max(0, (recipes.Count - 1) / 5));
-            if (selected < 0 && recipes.Count > 0) selected = forgePage * 5;
-            if (selected >= recipes.Count || selected < forgePage * 5 || selected >= (forgePage + 1) * 5)
-                selected = recipes.Count > 0 ? forgePage * 5 : -1;
+            Transform filtersRoot = inventory.Find("Forge Filters");
+            if (filtersRoot != null)
+            {
+                filtersRoot.gameObject.SetActive(tab == 0);
+                for (int i = 0; i < 4; i++)
+                {
+                    Transform f = filtersRoot.Find("Filter " + i);
+                    if (f != null) f.GetComponent<Image>().sprite = SpriteFor(i == forgeFilter ? "tab_active" : "tab_inactive");
+                }
+            }
 
+            RebuildForgeDataLists(db);
+            int totalEntries = tab == 0 ? filteredForgeRecipes.Count : forgeEquipmentItems.Count;
+
+            // Restore selection by key so crafting/enhancing/repairing does not jump selection
+            if (!string.IsNullOrEmpty(selectedForgeKey))
+            {
+                int found = FindForgeIndexByKey(selectedForgeKey);
+                if (found >= 0)
+                {
+                    selected = found;
+                    forgePage = found / 5;
+                }
+                else
+                {
+                    selectedForgeKey = null;
+                }
+            }
+
+            forgePage = Mathf.Clamp(forgePage, 0, Mathf.Max(0, (totalEntries - 1) / 5));
+            if (selected < 0 && totalEntries > 0) selected = forgePage * 5;
+            if (selected >= totalEntries || selected < forgePage * 5 || selected >= (forgePage + 1) * 5)
+                selected = totalEntries > 0 ? forgePage * 5 : -1;
+            selectedForgeKey = GetForgeKeyAtIndex(selected);
+
+            // Populate 5 rows (preserving user-edited RectTransforms in Scene Canvas)
             for (int i = 0; i < 5; i++)
             {
                 Transform row = inventory.Find("Weapon Row " + i);
                 if (row == null) continue;
+
                 int index = forgePage * 5 + i;
-                CraftingRecipe recipe = index < recipes.Count ? recipes[index] : null;
-                ItemData item = recipe != null && db != null ? db.Get(recipe.outputItemId) : null;
+                ItemData item = null;
+                string displayName = "—";
+                int badgeCount = 0;
+
+                if (tab == 0 && index < filteredForgeRecipes.Count)
+                {
+                    CraftingRecipe r = filteredForgeRecipes[index];
+                    item = db != null ? db.Get(r.outputItemId) : null;
+                    if (item != null)
+                    {
+                        displayName = item.ItemName;
+                        badgeCount = playerInventory != null ? playerInventory.CountOf(item.ItemId) : 0;
+                    }
+                }
+                else if (tab != 0 && index < forgeEquipmentItems.Count)
+                {
+                    item = forgeEquipmentItems[index];
+                    if (item != null)
+                    {
+                        int lvl = playerEquipment != null ? playerEquipment.GetEnhancementLevel(item) : 0;
+                        bool equipped = playerEquipment != null && playerEquipment.IsEquipped(item);
+                        if (tab == 1)
+                        {
+                            string lvlTag = lvl > 0 ? $" +{lvl}" : "";
+                            string eqTag = equipped ? "\n<size=11><color=#FFD36E>[ĐANG MẶC]</color></size>" : "";
+                            displayName = item.ItemName + lvlTag + eqTag;
+                        }
+                        else
+                        {
+                            int curDur = playerEquipment != null ? playerEquipment.GetDurability(item) : item.Durability;
+                            int effMax = playerEquipment != null ? playerEquipment.GetMaxDurability(item) : item.Durability;
+                            string durColor = curDur <= 0 ? "#FF6666" : (curDur < effMax ? "#FFD36E" : "#80E89B");
+                            displayName = $"{item.ItemName}\n<size=12><color={durColor}>Độ bền: {curDur}/{effMax}</color></size>";
+                        }
+                    }
+                }
+
                 row.GetComponent<Image>().sprite = SpriteFor(item != null && index == selected ? "row_selected" : "row_normal");
                 Button button = row.GetComponent<Button>();
                 if (button != null) button.interactable = item != null;
                 Transform label = row.Find("Weapon Name");
-                if (label != null) label.GetComponent<TMP_Text>().text = item != null ? item.ItemName : "—";
+                if (label != null) label.GetComponent<TMP_Text>().text = displayName;
                 Transform slot = row.Find("Empty Weapon Slot");
-                if (slot != null) ShowItemIcon(slot, item, item != null && playerInventory != null ? playerInventory.CountOf(item.ItemId) : 0);
+                if (slot != null) ShowItemIcon(slot, item, badgeCount, showBadges: true, showOwnedCheck: tab == 0, isCatalogPreview: tab == 0);
             }
 
-            UpdatePageLabel(inventory, forgePage, recipes.Count, 5);
+            UpdatePageLabel(inventory, forgePage, totalEntries, 5);
 
-            CraftingRecipe chosenRecipe = selected >= 0 && selected < recipes.Count ? recipes[selected] : null;
-            ItemData chosen = chosenRecipe != null && db != null ? db.Get(chosenRecipe.outputItemId) : null;
-
+            // Populate Details Panel
             Transform selectedSlot = detail.Find("Empty Selected Item");
-            if (selectedSlot != null) ShowItemIcon(selectedSlot, chosen, 0);
-            Transform name = detail.Find("Selected Weapon Name");
-            if (name != null) name.GetComponent<TMP_Text>().text = chosen != null ? chosen.ItemName : "Chọn công thức";
-            Transform from = detail.Find("Upgrade From");
-            if (from != null) from.GetComponent<TMP_Text>().text = chosen != null ? "Cấp yêu cầu: " + chosen.RequiredLevel : "";
-            Transform to = detail.Find("Upgrade To");
-            if (to != null) to.GetComponent<TMP_Text>().text = chosen != null ? chosen.Rarity.ToString() : "";
-            Transform arrow = detail.Find("Upgrade Arrow");
-            if (arrow != null) arrow.gameObject.SetActive(false);
+            Transform nameObj = detail.Find("Selected Weapon Name");
+            Transform fromObj = detail.Find("Upgrade From");
+            Transform toObj = detail.Find("Upgrade To");
+            Transform arrowObj = detail.Find("Upgrade Arrow");
+            Transform qtyBar = detail.Find("Forge Quantity Bar");
+            Transform statsHeading = detail.Find("Stats Card/Stats Heading");
+            Transform statsObj = detail.Find("Stats Card/Stats Values");
+            Transform matHeading = detail.Find("Materials Card/Materials Heading");
+            Transform matPlainObj = detail.Find("Materials Card/Materials Values");
+            Transform matList = detail.Find("Materials Card/Materials List");
+            Transform statusObj = detail.Find("Status");
+            Transform actionObj = detail.Find("Action");
 
-            Transform stats = detail.Find("Stats Card/Stats Values");
-            if (stats != null)
+            if (matPlainObj != null) matPlainObj.gameObject.SetActive(false);
+
+            bool canAct = false;
+            string defaultStatus = string.Empty;
+            string actionLabel = tab == 0 ? "CHẾ TẠO" : tab == 1 ? "CƯỜNG HÓA" : "SỬA CHỮA";
+
+            if (tab == 0)
             {
-                if (chosen == null) stats.GetComponent<TMP_Text>().text = "—";
-                else
+                CraftingRecipe chosenRecipe = selected >= 0 && selected < filteredForgeRecipes.Count ? filteredForgeRecipes[selected] : null;
+                ItemData chosen = chosenRecipe != null && db != null ? db.Get(chosenRecipe.outputItemId) : null;
+                int maxCraft = chosenRecipe != null ? CraftingRecipeCatalog.GetMaxCraftable(chosenRecipe, playerInventory) : 1;
+                forgeQuantity = Mathf.Clamp(forgeQuantity, 1, Mathf.Max(1, maxCraft));
+
+                if (selectedSlot != null) ShowItemIcon(selectedSlot, chosen, 0, showBadges: true, showOwnedCheck: true, isCatalogPreview: true);
+                if (nameObj != null)
                 {
-                    var lines = new List<string>();
-                    if (chosen.AttackBonus != 0) lines.Add("TẤN CÔNG: +" + chosen.AttackBonus);
-                    if (chosen.DefenseBonus != 0) lines.Add("PHÒNG THỦ: +" + chosen.DefenseBonus);
-                    if (chosen.HPBonus != 0) lines.Add("HP: +" + chosen.HPBonus);
-                    if (chosen.ManaBonus != 0) lines.Add("MANA: +" + chosen.ManaBonus);
-                    if (chosen.IsConsumable) lines.Add(chosen.Description);
-                    stats.GetComponent<TMP_Text>().text = lines.Count > 0 ? string.Join("\n", lines) : chosen.Description;
+                    int owned = chosen != null && playerInventory != null ? playerInventory.CountOf(chosen.ItemId) : 0;
+                    nameObj.GetComponent<TMP_Text>().text = chosen != null
+                        ? $"{chosen.ItemName}\n<size=13><color=#C8D2E0>Cấp yêu cầu: {chosen.RequiredLevel}  •  {chosen.Rarity}  •  Đang có: {owned}</color></size>"
+                        : "Chọn công thức";
                 }
-            }
-
-            Transform materials = detail.Find("Materials Card/Materials Values");
-            if (materials != null)
-            {
-                if (chosenRecipe == null || playerInventory == null || db == null)
-                    materials.GetComponent<TMP_Text>().text = "Chưa có công thức.";
-                else
+                if (fromObj != null) fromObj.gameObject.SetActive(false);
+                if (toObj != null) toObj.gameObject.SetActive(false);
+                if (arrowObj != null) arrowObj.gameObject.SetActive(false);
+                if (qtyBar != null)
                 {
-                    var reqLines = new List<string>();
-                    foreach (CraftingIngredient ing in chosenRecipe.ingredients)
+                    qtyBar.gameObject.SetActive(chosenRecipe != null);
+                    Transform qv = qtyBar.Find("Qty Value");
+                    if (qv != null) qv.GetComponent<TMP_Text>().text = "×" + forgeQuantity;
+                }
+
+                if (statsHeading != null) statsHeading.GetComponent<TMP_Text>().text = "CHỈ SỐ VẬT PHẨM";
+                if (statsObj != null) statsObj.GetComponent<TMP_Text>().text = FormatItemFullStats(chosen);
+
+                if (matHeading != null) matHeading.GetComponent<TMP_Text>().text = "NGUYÊN LIỆU CẦN THIẾT";
+                int rowIdx = 0;
+                if (chosenRecipe != null && playerInventory != null && db != null)
+                {
+                    for (int i = 0; i < chosenRecipe.ingredients.Length && rowIdx < 3; i++)
                     {
+                        CraftingIngredient ing = chosenRecipe.ingredients[i];
+                        if (ing == null || string.IsNullOrEmpty(ing.itemId) || ing.quantity <= 0) continue;
                         ItemData mat = db.Get(ing.itemId);
-                        string matName = mat != null ? mat.ItemName : ing.itemId;
+                        int need = ing.quantity * forgeQuantity;
                         int owned = playerInventory.CountOf(ing.itemId);
-                        reqLines.Add($"{matName}: {owned} / {ing.quantity}");
+                        string matName = mat != null ? mat.ItemName : ing.itemId;
+                        SetForgeMaterialRow(matList, rowIdx++, mat, $"{matName}: {owned} / {need}", owned >= need);
                     }
-                    if (chosenRecipe.goldCost > 0)
-                        reqLines.Add($"Vàng: {playerInventory.CountOf(CraftingRecipeCatalog.GoldItemId)} / {chosenRecipe.goldCost}");
-                    materials.GetComponent<TMP_Text>().text = string.Join("\n", reqLines);
+                    int totalGold = chosenRecipe.goldCost * forgeQuantity;
+                    if (totalGold > 0 && rowIdx < 4)
+                    {
+                        int ownedGold = playerInventory.Gold;
+                        SetForgeMaterialRow(matList, rowIdx++, goldItem, $"Vàng: {ownedGold:N0} / {totalGold:N0}", ownedGold >= totalGold);
+                    }
                 }
+                HideUnusedForgeMaterialRows(matList, rowIdx);
+
+                string reason = string.Empty;
+                canAct = chosenRecipe != null && CraftingRecipeCatalog.CanCraft(chosenRecipe, playerInventory, forgeQuantity, out reason);
+                defaultStatus = chosenRecipe == null ? "Chọn một vật phẩm để chế tạo."
+                    : (canAct ? "Đủ nguyên liệu — sẵn sàng chế tạo!" : reason);
+                actionLabel = forgeQuantity > 1 ? $"CHẾ TẠO (×{forgeQuantity})" : "CHẾ TẠO";
+            }
+            else if (tab == 1)
+            {
+                ItemData chosen = selected >= 0 && selected < forgeEquipmentItems.Count ? forgeEquipmentItems[selected] : null;
+                int curLevel = chosen != null && playerEquipment != null ? playerEquipment.GetEnhancementLevel(chosen) : 0;
+                bool isMax = curLevel >= ForgeEnhancementCatalog.MaxEnhancementLevel;
+                int nextLevel = isMax ? curLevel : curLevel + 1;
+                bool equipped = chosen != null && playerEquipment != null && playerEquipment.IsEquipped(chosen);
+
+                if (selectedSlot != null) ShowItemIcon(selectedSlot, chosen, 0, showBadges: true, showOwnedCheck: false, isCatalogPreview: false);
+                if (nameObj != null)
+                {
+                    string eqText = equipped ? "  <size=13><color=#FFD36E>[ĐANG MẶC]</color></size>" : "  <size=13><color=#9AA6B8>[TRONG TÚI]</color></size>";
+                    nameObj.GetComponent<TMP_Text>().text = chosen != null ? chosen.ItemName + eqText : "Chưa có trang bị";
+                }
+                if (qtyBar != null) qtyBar.gameObject.SetActive(false);
+                if (fromObj != null)
+                {
+                    fromObj.gameObject.SetActive(chosen != null);
+                    fromObj.GetComponent<TMP_Text>().text = $"CẤP +{curLevel}";
+                }
+                if (arrowObj != null) arrowObj.gameObject.SetActive(chosen != null && !isMax);
+                if (toObj != null)
+                {
+                    toObj.gameObject.SetActive(chosen != null);
+                    toObj.GetComponent<TMP_Text>().text = isMax ? "TỐI ĐA" : $"+{nextLevel}";
+                }
+
+                if (statsHeading != null) statsHeading.GetComponent<TMP_Text>().text = isMax ? "CHỈ SỐ TỐI ĐA" : "CHỈ SỐ SAU CƯỜNG HÓA";
+                if (statsObj != null) statsObj.GetComponent<TMP_Text>().text = FormatEnhancementPreviewStats(chosen, curLevel, nextLevel);
+
+                if (matHeading != null) matHeading.GetComponent<TMP_Text>().text = "CHI PHÍ CƯỜNG HÓA";
+                int rowIdx = 0;
+                if (chosen != null && !isMax && playerInventory != null && db != null)
+                {
+                    ForgeEnhancementCost cost = ForgeEnhancementCatalog.GetEnhancementCost(chosen, curLevel);
+                    ItemData mat = db.Get(cost.MaterialItemId);
+                    int ownedMat = playerInventory.CountOf(cost.MaterialItemId);
+                    string matName = mat != null ? mat.ItemName : cost.MaterialItemId;
+                    SetForgeMaterialRow(matList, rowIdx++, mat, $"{matName}: {ownedMat} / {cost.MaterialQuantity}", ownedMat >= cost.MaterialQuantity);
+                    int ownedGold = playerInventory.Gold;
+                    SetForgeMaterialRow(matList, rowIdx++, goldItem, $"Vàng: {ownedGold:N0} / {cost.GoldCost:N0}", ownedGold >= cost.GoldCost);
+                }
+                else if (chosen != null && isMax)
+                {
+                    SetForgeMaterialRow(matList, rowIdx++, null, $"Đã đạt cấp tối đa (+{ForgeEnhancementCatalog.MaxEnhancementLevel}).", true);
+                }
+                HideUnusedForgeMaterialRows(matList, rowIdx);
+
+                string reason = string.Empty;
+                canAct = chosen != null && ForgeEnhancementCatalog.CanEnhance(chosen, curLevel, playerInventory, out reason);
+                defaultStatus = chosen == null ? "Không có trang bị nào để cường hóa."
+                    : (canAct ? $"Sẵn sàng cường hóa lên +{nextLevel} (tỷ lệ 100%)." : reason);
+                actionLabel = isMax ? "ĐÃ TỐI ĐA" : $"CƯỜNG HÓA (+{nextLevel})";
+            }
+            else
+            {
+                ItemData chosen = selected >= 0 && selected < forgeEquipmentItems.Count ? forgeEquipmentItems[selected] : null;
+                ForgeRepairPreview preview = chosen != null && playerEquipment != null
+                    ? ForgeEnhancementCatalog.GetRepairPreview(chosen, playerEquipment)
+                    : default;
+                int curDur = preview.CurrentDurability;
+                int curMax = preview.CurrentMaxDurability;
+                int baseMax = preview.BaseMaxDurability;
+                bool needsRepair = chosen != null && curDur < curMax;
+                bool equipped = chosen != null && playerEquipment != null && playerEquipment.IsEquipped(chosen);
+
+                if (selectedSlot != null) ShowItemIcon(selectedSlot, chosen, 0, showBadges: true, showOwnedCheck: false, isCatalogPreview: false);
+                if (nameObj != null)
+                {
+                    string eqText = equipped ? "  <size=13><color=#FFD36E>[ĐANG MẶC]</color></size>" : "  <size=13><color=#9AA6B8>[TRONG TÚI]</color></size>";
+                    nameObj.GetComponent<TMP_Text>().text = chosen != null ? chosen.ItemName + eqText : "Chưa có trang bị";
+                }
+                if (qtyBar != null) qtyBar.gameObject.SetActive(false);
+                if (fromObj != null)
+                {
+                    fromObj.gameObject.SetActive(chosen != null);
+                    fromObj.GetComponent<TMP_Text>().text = chosen != null ? $"{curDur}/{curMax}" : "";
+                }
+                if (arrowObj != null) arrowObj.gameObject.SetActive(needsRepair);
+                if (toObj != null)
+                {
+                    toObj.gameObject.SetActive(chosen != null);
+                    toObj.GetComponent<TMP_Text>().text = needsRepair ? $"{preview.NewMaxDurability}/{preview.NewMaxDurability}" : "100%";
+                }
+
+                if (statsHeading != null) statsHeading.GetComponent<TMP_Text>().text = "TRẠNG THÁI ĐỘ BỀN";
+                if (statsObj != null)
+                {
+                    TMP_Text st = statsObj.GetComponent<TMP_Text>();
+                    if (chosen == null) st.text = "—";
+                    else
+                    {
+                        int pct = curMax > 0 ? Mathf.RoundToInt(100f * curDur / curMax) : 100;
+                        string cond = curDur <= 0 ? "<color=#FF6666>ĐÃ HỎNG (Cần sửa để dùng)</color>"
+                            : (needsRepair ? "<color=#FFD36E>Bị mòn</color>" : "<color=#80E89B>Đầy độ bền hiện tại</color>");
+                        string maxInfo = curMax < baseMax
+                            ? $"Độ bền: {curDur}/{curMax} (gốc {baseMax}) · {pct}%"
+                            : $"Độ bền: {curDur}/{curMax} ({pct}%)";
+                        string lossPreview = needsRepair && preview.MaxDurabilityLoss > 0
+                            ? $"\nSau sửa: <color=#FFD36E>{preview.NewMaxDurability}/{preview.NewMaxDurability}</color> <color=#FF9966>(-{preview.MaxDurabilityLoss} tối đa)</color>"
+                            : (preview.AtMinimumCap ? "\n<color=#FF9966>Đã chạm ngưỡng cũ — cường hóa để hồi 100% gốc</color>" : "");
+                        int lvl = playerEquipment != null ? playerEquipment.GetEnhancementLevel(chosen) : 0;
+                        st.text = $"{maxInfo}\nTình trạng: {cond}{lossPreview}\n" + FormatItemFullStats(chosen, lvl);
+                    }
+                }
+
+                if (matHeading != null) matHeading.GetComponent<TMP_Text>().text = "CHI PHÍ SỬA CHỮA";
+                int rowIdx = 0;
+                int repairCost = 0;
+                string reason = string.Empty;
+                canAct = chosen != null && ForgeEnhancementCatalog.CanRepair(chosen, playerEquipment, playerInventory, out repairCost, out reason);
+                if (chosen != null)
+                {
+                    if (needsRepair)
+                    {
+                        int ownedGold = playerInventory != null ? playerInventory.Gold : 0;
+                        SetForgeMaterialRow(matList, rowIdx++, goldItem, $"Phí sửa: {ownedGold:N0} / {repairCost:N0} Vàng", ownedGold >= repairCost);
+                        if (preview.MaxDurabilityLoss > 0)
+                            SetForgeMaterialRow(matList, rowIdx++, null, $"Hao hụt tối đa: -{preview.MaxDurabilityLoss} ({curMax} → {preview.NewMaxDurability})", true);
+                    }
+                    else
+                    {
+                        SetForgeMaterialRow(matList, rowIdx++, null, "Độ bền hiện tại đã đầy — không cần sửa.", true);
+                    }
+                }
+                HideUnusedForgeMaterialRows(matList, rowIdx);
+
+                defaultStatus = chosen == null ? "Không có trang bị nào có độ bền."
+                    : (canAct ? $"Sửa về {preview.NewMaxDurability}/{preview.NewMaxDurability} với {repairCost:N0} Vàng." : reason);
+                actionLabel = needsRepair ? $"SỬA ({repairCost:N0} VÀNG)" : "ĐỘ BỀN ĐẦY";
             }
 
-            string reason = string.Empty;
-            bool canCraft = chosenRecipe != null && CraftingRecipeCatalog.CanCraft(chosenRecipe, playerInventory, out reason);
-            Transform status = detail.Find("Status");
-            if (status != null)
-                status.GetComponent<TMP_Text>().text = !string.IsNullOrEmpty(overrideStatus)
-                    ? overrideStatus
-                    : (chosenRecipe == null ? "Chọn một vật phẩm để chế tạo." : (canCraft ? "Đủ nguyên liệu — sẵn sàng chế tạo!" : reason));
+            if (statusObj != null)
+                statusObj.GetComponent<TMP_Text>().text = !string.IsNullOrEmpty(overrideStatus) ? overrideStatus : defaultStatus;
 
-            Transform action = detail.Find("Action");
-            if (action != null)
+            if (actionObj != null)
             {
-                Button btn = action.GetComponent<Button>();
-                if (btn != null) btn.interactable = canCraft;
-                Transform label = action.Find("Label");
-                if (label != null) label.GetComponent<TMP_Text>().text = "CHẾ TẠO";
+                Button btn = actionObj.GetComponent<Button>();
+                if (btn != null) btn.interactable = canAct;
+                Transform label = actionObj.Find("Label");
+                if (label != null) label.GetComponent<TMP_Text>().text = actionLabel;
             }
         }
 
@@ -1247,7 +1904,7 @@ namespace Cainos.PixelArtTopDown_Basic
             Btn("Previous", pages, "‹", "tab_inactive", new Vector2(0, 0), new Vector2(.24f, 1),
                 Vector2.zero, Vector2.zero, delegate
                 {
-                    if (forge) { forgePage = Mathf.Max(0, forgePage - 1); selected = -1; UpdateForgeLayout(); }
+                    if (forge) { forgePage = Mathf.Max(0, forgePage - 1); selected = -1; selectedForgeKey = null; forgeQuantity = 1; lastForgeStatus = null; UpdateForgeLayout(); }
                     else { tradePage = Mathf.Max(0, tradePage - 1); selected = -1; UpdateTradeLayout(); }
                 });
             Txt("Page Label", pages, "1 / 1", 15, Color.white, new Vector2(.25f, 0), new Vector2(.75f, 1),
@@ -1255,7 +1912,7 @@ namespace Cainos.PixelArtTopDown_Basic
             Btn("Next", pages, "›", "tab_inactive", new Vector2(.76f, 0), new Vector2(1, 1),
                 Vector2.zero, Vector2.zero, delegate
                 {
-                    if (forge) { forgePage++; selected = -1; UpdateForgeLayout(); }
+                    if (forge) { forgePage++; selected = -1; selectedForgeKey = null; forgeQuantity = 1; lastForgeStatus = null; UpdateForgeLayout(); }
                     else { tradePage++; selected = -1; UpdateTradeLayout(); }
                 });
         }
@@ -1267,7 +1924,7 @@ namespace Cainos.PixelArtTopDown_Basic
             if (label != null) label.GetComponent<TMP_Text>().text = (page + 1) + " / " + Mathf.Max(1, (count + pageSize - 1) / pageSize);
         }
 
-        void ShowItemIcon(Transform slot, ItemData item, int count)
+        void ShowItemIcon(Transform slot, ItemData item, int count, bool showBadges = true, bool showOwnedCheck = false, bool isCatalogPreview = false)
         {
             Transform iconTransform = slot.Find("Runtime Item Icon");
             Image icon;
@@ -1292,11 +1949,30 @@ namespace Cainos.PixelArtTopDown_Basic
                 Txt("Runtime Item Count", slot, "", 15, Color.white, Vector2.zero, Vector2.one,
                     new Vector2(2, 2), new Vector2(-4, -2), TextAlignmentOptions.BottomRight);
             quantity.text = count > 1 ? count.ToString() : "";
+
+            if (showBadges)
+            {
+                int owned = item != null && playerInventory != null ? playerInventory.CountOf(item.ItemId) : 0;
+                ItemSlotBadgeHelper.Apply(
+                    slot,
+                    item,
+                    playerEquipment,
+                    showEquippedBadge: !isCatalogPreview,
+                    showOwnedCheck: showOwnedCheck,
+                    ownedCount: owned,
+                    font: quantity.font,
+                    isCatalogPreview: isCatalogPreview);
+            }
+            else
+            {
+                ItemSlotBadgeHelper.Apply(slot, null);
+            }
         }
 
         void SetStaticLayoutVisibility(Service show)
         {
             Transform magic = body.Find("Magic Layout");
+            Transform forgeTabs = body.Find("Forge Tabs");
             Transform forgeInventory = body.Find("Forge Inventory");
             Transform forgeDetails = body.Find("Forge Details");
             Transform trade = body.Find("Trade Layout");
@@ -1304,6 +1980,7 @@ namespace Cainos.PixelArtTopDown_Basic
             Transform combat = body.Find("Combat Layout");
             Transform memorial = body.Find("Memorial Layout");
             if (magic != null) magic.gameObject.SetActive(show == Service.Magic);
+            if (forgeTabs != null) forgeTabs.gameObject.SetActive(show == Service.Forge);
             if (forgeInventory != null) forgeInventory.gameObject.SetActive(show == Service.Forge);
             if (forgeDetails != null) forgeDetails.gameObject.SetActive(show == Service.Forge);
             if (trade != null) trade.gameObject.SetActive(show == Service.Trade);
