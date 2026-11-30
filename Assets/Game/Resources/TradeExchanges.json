@@ -5,6 +5,7 @@
       "title": "Đổi Thỏi Bạc Cổ lấy Vàng",
       "inputItemId": "I013",
       "inputQuantity": 1,
+      "goldFee": 0,
       "outputItemId": "I017",
       "outputQuantity": 120
     },
@@ -13,6 +14,7 @@
       "title": "Linh Mộc → Huyền Thạch",
       "inputItemId": "I101",
       "inputQuantity": 3,
+      "goldFee": 10,
       "outputItemId": "I102",
       "outputQuantity": 1
     },
@@ -21,6 +23,7 @@
       "title": "Huyền Thạch → Hắc Thiết",
       "inputItemId": "I102",
       "inputQuantity": 3,
+      "goldFee": 25,
       "outputItemId": "I104",
       "outputQuantity": 1
     },
@@ -29,6 +32,7 @@
       "title": "Hắc Thiết → Tinh Hồn Thạch",
       "inputItemId": "I104",
       "inputQuantity": 3,
+      "goldFee": 50,
       "outputItemId": "I106",
       "outputQuantity": 1
     },
@@ -37,6 +41,7 @@
       "title": "Vân Tơ → Thanh Đồng Cổ",
       "inputItemId": "I105",
       "inputQuantity": 3,
+      "goldFee": 15,
       "outputItemId": "I103",
       "outputQuantity": 1
     },
@@ -45,6 +50,7 @@
       "title": "Huyết Thảo → Bình Huyết Nguyên I",
       "inputItemId": "I107",
       "inputQuantity": 2,
+      "goldFee": 5,
       "outputItemId": "I127",
       "outputQuantity": 1
     },
@@ -53,6 +59,7 @@
       "title": "Nguyệt Lộ Thảo → Bình Nguyệt Hoa I",
       "inputItemId": "I108",
       "inputQuantity": 2,
+      "goldFee": 5,
       "outputItemId": "I130",
       "outputQuantity": 1
     },
@@ -61,6 +68,7 @@
       "title": "Phong Diệp → Bình Phong Hành I",
       "inputItemId": "I109",
       "inputQuantity": 2,
+      "goldFee": 5,
       "outputItemId": "I133",
       "outputQuantity": 1
     }

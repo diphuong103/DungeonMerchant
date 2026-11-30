@@ -26,6 +26,9 @@ namespace Cainos.PixelArtTopDown_Basic
         int tradeFilter;
         int tradePage;
         int forgePage;
+        int tradeQuantity = 1;
+        string selectedTradeKey;
+        string lastTradeStatus;
         readonly List<ItemData> displayedItems = new List<ItemData>();
         readonly HashSet<int> boundPopupRoots = new HashSet<int>();
         Service service;
@@ -70,6 +73,7 @@ namespace Cainos.PixelArtTopDown_Basic
             SelectPopupCanvas(service);
             selected = -1; tab = 0; actionUsed = false;
             tradeFilter = 0; tradePage = 0; forgePage = 0;
+            tradeQuantity = 1; selectedTradeKey = null; lastTradeStatus = null;
             BindPlayerInventory();
             BindPlayerStats();
             BindPlayerQuests();
@@ -122,8 +126,7 @@ namespace Cainos.PixelArtTopDown_Basic
         void OnInventoryChanged()
         {
             if (!IsOpen) return;
-            selected = -1;
-            if (service == Service.Trade) UpdateTradeLayout();
+            if (service == Service.Trade) UpdateTradeLayout(lastTradeStatus);
             else if (service == Service.Forge) UpdateForgeLayout();
         }
 
@@ -298,7 +301,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 Transform tradeTab = body.Find("Trade Layout/Trade Tabs/Tab " + i);
                 if (tradeTab != null) tradeTab.GetComponent<Button>().onClick.AddListener(delegate
                 {
-                    tab = index; selected = -1; tradePage = 0; actionUsed = false; UpdateTradeLayout();
+                    tab = index; selected = -1; selectedTradeKey = null; tradePage = 0; tradeQuantity = 1; lastTradeStatus = null; actionUsed = false; UpdateTradeLayout();
                 });
             }
             for (int i = 0; i < 4; i++)
@@ -307,7 +310,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 Transform filter = body.Find("Trade Layout/Player Inventory/Inventory Filters/Filter " + i);
                 if (filter != null) filter.GetComponent<Button>().onClick.AddListener(delegate
                 {
-                    tradeFilter = index; tradePage = 0; selected = -1; UpdateTradeLayout();
+                    tradeFilter = index; tradePage = 0; selected = -1; selectedTradeKey = null; tradeQuantity = 1; lastTradeStatus = null; UpdateTradeLayout();
                 });
             }
             for (int i = 0; i < 12; i++)
@@ -316,7 +319,11 @@ namespace Cainos.PixelArtTopDown_Basic
                 Transform slot = body.Find("Trade Layout/Player Inventory/Item Slot " + i);
                 if (slot != null) slot.GetComponent<Button>().onClick.AddListener(delegate
                 {
-                    selected = tradePage * 12 + index; UpdateTradeLayout();
+                    selected = tradePage * 12 + index;
+                    selectedTradeKey = GetTradeKeyAtIndex(selected);
+                    tradeQuantity = 1;
+                    lastTradeStatus = null;
+                    UpdateTradeLayout();
                 });
             }
             Transform inventory = body.Find("Trade Layout/Player Inventory");
@@ -329,6 +336,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 }
                 MakePageControls(inventory, false);
             }
+            BuildTradeQuantityBar();
             Transform primaryAction = body.Find("Trade Layout/Trade Details/Primary Action");
             if (primaryAction != null && primaryAction.GetComponent<Button>() != null)
             {
@@ -337,16 +345,100 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        void BuildTradeQuantityBar()
+        {
+            Transform card = body != null ? body.Find("Trade Layout/Trade Details/Offered Item Card") : null;
+            if (card == null || card.Find("Trade Quantity Bar") != null) return;
+
+            // Keep Selected Item Name in the upper portion so quantity bar fits cleanly at the bottom-right
+            Transform nameObj = card.Find("Selected Item Name");
+            if (nameObj is RectTransform nameRect)
+                nameRect.anchorMin = new Vector2(nameRect.anchorMin.x, 0.38f);
+
+            RectTransform bar = Rect("Trade Quantity Bar", card, new Vector2(0.24f, 0.06f), new Vector2(0.95f, 0.36f), Vector2.zero, Vector2.zero);
+            Txt("Qty Title", bar, "Số lượng:", 13, new Color(0.86f, 0.88f, 0.92f), new Vector2(0f, 0f), new Vector2(0.32f, 1f), Vector2.zero, Vector2.zero, TextAlignmentOptions.MidlineLeft);
+            Btn("Qty Minus", bar, "-", "tab_inactive", new Vector2(0.33f, 0.05f), new Vector2(0.47f, 0.95f), Vector2.zero, Vector2.zero, () => AdjustTradeQuantity(-1));
+            Txt("Qty Value", bar, "1", 15, Gold, new Vector2(0.48f, 0f), new Vector2(0.66f, 1f), Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
+            Btn("Qty Plus", bar, "+", "tab_inactive", new Vector2(0.67f, 0.05f), new Vector2(0.81f, 0.95f), Vector2.zero, Vector2.zero, () => AdjustTradeQuantity(1));
+            Btn("Qty Max", bar, "MAX", "tab_inactive", new Vector2(0.82f, 0.05f), new Vector2(1f, 0.95f), Vector2.zero, Vector2.zero, () => SetTradeQuantityMax());
+        }
+
+        void AdjustTradeQuantity(int delta)
+        {
+            int maxQty = GetCurrentMaxTradeQuantity();
+            tradeQuantity = Mathf.Clamp(tradeQuantity + delta, 1, Mathf.Max(1, maxQty));
+            lastTradeStatus = null;
+            UpdateTradeLayout();
+        }
+
+        void SetTradeQuantityMax()
+        {
+            tradeQuantity = Mathf.Max(1, GetCurrentMaxTradeQuantity());
+            lastTradeStatus = null;
+            UpdateTradeLayout();
+        }
+
+        int GetCurrentMaxTradeQuantity()
+        {
+            if (playerInventory == null) return 1;
+            if (tab == 2)
+            {
+                var offers = TradeExchangeCatalog.Offers;
+                if (selected < 0 || selected >= offers.Count) return 1;
+                return Mathf.Clamp(TradeExchangeCatalog.GetMaxExchangeCount(offers[selected], playerInventory), 1, 99);
+            }
+            if (selected < 0 || selected >= displayedItems.Count) return 1;
+            ItemData item = displayedItems[selected];
+            if (item == null) return 1;
+            if (tab == 0)
+            {
+                if (item.BuyPrice <= 0) return 1;
+                int affordable = playerInventory.Gold / item.BuyPrice;
+                int cap = item.IsEquipment ? 10 : 99;
+                return Mathf.Clamp(affordable, 1, cap);
+            }
+            return Mathf.Clamp(playerInventory.CountOf(item.ItemId), 1, 99);
+        }
+
+        string GetTradeKeyAtIndex(int index)
+        {
+            if (tab == 2)
+            {
+                var offers = TradeExchangeCatalog.Offers;
+                return index >= 0 && index < offers.Count ? offers[index].id : null;
+            }
+            return index >= 0 && index < displayedItems.Count && displayedItems[index] != null ? displayedItems[index].ItemId : null;
+        }
+
+        int FindTradeIndexByKey(string key)
+        {
+            if (string.IsNullOrEmpty(key)) return -1;
+            if (tab == 2)
+            {
+                var offers = TradeExchangeCatalog.Offers;
+                for (int i = 0; i < offers.Count; i++)
+                    if (offers[i].id == key) return i;
+                return -1;
+            }
+            for (int i = 0; i < displayedItems.Count; i++)
+                if (displayedItems[i] != null && displayedItems[i].ItemId == key) return i;
+            return -1;
+        }
+
         void ExecuteTradeAction()
         {
             if (playerInventory == null || playerInventory.Database == null)
                 return;
 
+            int qty = Mathf.Max(1, tradeQuantity);
+
             if (tab == 2)
             {
                 var offers = TradeExchangeCatalog.Offers;
                 if (selected < 0 || selected >= offers.Count) return;
-                TradeExchangeCatalog.TryExchange(offers[selected], playerInventory, out string msg);
+                selectedTradeKey = offers[selected].id;
+                TradeExchangeCatalog.TryExchange(offers[selected], playerInventory, qty, out string msg);
+                lastTradeStatus = msg;
                 UpdateTradeLayout(msg);
                 return;
             }
@@ -356,46 +448,59 @@ namespace Cainos.PixelArtTopDown_Basic
 
             ItemData item = displayedItems[selected];
             if (item == null) return;
+            selectedTradeKey = item.ItemId;
 
             if (tab == 0)
             {
+                int totalCost = item.BuyPrice * qty;
                 if (item.BuyPrice <= 0)
                 {
-                    UpdateTradeLayout("Vật phẩm này không thể mua.");
+                    lastTradeStatus = "Vật phẩm này không thể mua.";
+                    UpdateTradeLayout(lastTradeStatus);
                     return;
                 }
-                if (playerInventory.Gold < item.BuyPrice)
+                if (playerInventory.Gold < totalCost)
                 {
-                    UpdateTradeLayout($"Không đủ Vàng! Cần {item.BuyPrice:N0}, hiện có {playerInventory.Gold:N0}.");
+                    lastTradeStatus = $"Không đủ Vàng! Cần {totalCost:N0}, hiện có {playerInventory.Gold:N0}.";
+                    UpdateTradeLayout(lastTradeStatus);
                     return;
                 }
-                if (!playerInventory.TrySpendGold(item.BuyPrice))
+                if (!playerInventory.TrySpendGold(totalCost))
                 {
-                    UpdateTradeLayout("Không thể trừ Vàng.");
+                    lastTradeStatus = "Không thể trừ Vàng.";
+                    UpdateTradeLayout(lastTradeStatus);
                     return;
                 }
-                if (!playerInventory.AddItem(item, 1))
+                if (!playerInventory.AddItem(item, qty))
                 {
-                    playerInventory.AddGold(item.BuyPrice);
-                    UpdateTradeLayout("Túi đồ đã đầy, không thể mua thêm!");
+                    playerInventory.AddGold(totalCost);
+                    lastTradeStatus = "Túi đồ đã đầy, không thể mua thêm!";
+                    UpdateTradeLayout(lastTradeStatus);
                     return;
                 }
-                UpdateTradeLayout($"Đã mua 1× {item.ItemName} (-{item.BuyPrice:N0} Vàng).");
+                lastTradeStatus = $"Đã mua {qty}× {item.ItemName} (-{totalCost:N0} Vàng).";
+                UpdateTradeLayout(lastTradeStatus);
             }
             else if (tab == 1)
             {
-                if (item.SellPrice <= 0 || item.Category == ItemCategory.Currency)
+                int owned = playerInventory.CountOf(item.ItemId);
+                int sellQty = Mathf.Min(qty, owned);
+                if (item.SellPrice <= 0 || item.Category == ItemCategory.Currency || sellQty <= 0)
                 {
-                    UpdateTradeLayout("Vật phẩm này không thể bán.");
+                    lastTradeStatus = "Vật phẩm này không thể bán.";
+                    UpdateTradeLayout(lastTradeStatus);
                     return;
                 }
-                if (!playerInventory.RemoveItem(item.ItemId, 1))
+                if (!playerInventory.RemoveItem(item.ItemId, sellQty))
                 {
-                    UpdateTradeLayout("Không tìm thấy vật phẩm để bán.");
+                    lastTradeStatus = "Không tìm thấy vật phẩm để bán.";
+                    UpdateTradeLayout(lastTradeStatus);
                     return;
                 }
-                playerInventory.AddGold(item.SellPrice);
-                UpdateTradeLayout($"Đã bán 1× {item.ItemName} (+{item.SellPrice:N0} Vàng).");
+                int gainGold = item.SellPrice * sellQty;
+                playerInventory.AddGold(gainGold);
+                lastTradeStatus = $"Đã bán {sellQty}× {item.ItemName} (+{gainGold:N0} Vàng).";
+                UpdateTradeLayout(lastTradeStatus);
             }
         }
 
@@ -407,6 +512,7 @@ namespace Cainos.PixelArtTopDown_Basic
 
             var exchangeOffers = TradeExchangeCatalog.Offers;
             ItemDatabase db = playerInventory != null ? playerInventory.Database : null;
+            ItemData goldItem = db != null ? db.Get(PlayerInventory.GoldItemId) : null;
             int totalEntries = 0;
 
             if (tab == 2)
@@ -435,9 +541,36 @@ namespace Cainos.PixelArtTopDown_Basic
                 totalEntries = displayedItems.Count;
             }
 
+            // Preserve selected item across Buy / Sell / Exchange refreshes
+            if (!string.IsNullOrEmpty(selectedTradeKey))
+            {
+                int foundIdx = FindTradeIndexByKey(selectedTradeKey);
+                if (foundIdx >= 0)
+                {
+                    selected = foundIdx;
+                    tradePage = selected / 12;
+                }
+                else
+                {
+                    selectedTradeKey = null;
+                    selected = totalEntries > 0 ? Mathf.Clamp(selected, 0, totalEntries - 1) : -1;
+                }
+            }
+
             tradePage = Mathf.Clamp(tradePage, 0, Mathf.Max(0, (totalEntries - 1) / 12));
-            if (selected >= totalEntries || selected < tradePage * 12 || selected >= (tradePage + 1) * 12)
+            if (selected < 0 && totalEntries > 0)
+            {
+                selected = tradePage * 12;
+                selectedTradeKey = GetTradeKeyAtIndex(selected);
+            }
+            else if (selected >= totalEntries || selected < tradePage * 12 || selected >= (tradePage + 1) * 12)
+            {
                 selected = totalEntries > 0 ? tradePage * 12 : -1;
+                selectedTradeKey = GetTradeKeyAtIndex(selected);
+            }
+
+            int maxQty = GetCurrentMaxTradeQuantity();
+            tradeQuantity = Mathf.Clamp(tradeQuantity, 1, Mathf.Max(1, maxQty));
 
             string[] labels = { "MUA", "BÁN", "TRAO ĐỔI" };
             for (int i = 0; i < labels.Length; i++)
@@ -496,8 +629,14 @@ namespace Cainos.PixelArtTopDown_Basic
             Transform heading = layout.Find("Trade Details/Mode Heading");
             if (heading != null) heading.GetComponent<TMP_Text>().text = tab == 0 ? "MUA VẬT PHẨM" : tab == 1 ? "BÁN VẬT PHẨM" : "TRAO ĐỔI VẬT PHẨM";
 
+            Transform qtyValue = layout.Find("Trade Details/Offered Item Card/Trade Quantity Bar/Qty Value");
+            if (qtyValue != null) qtyValue.GetComponent<TMP_Text>().text = "×" + tradeQuantity;
+
             Transform itemSlot = layout.Find("Trade Details/Offered Item Card/Selected Item Slot");
             Transform itemName = layout.Find("Trade Details/Offered Item Card/Selected Item Name");
+            Transform reqHeading = layout.Find("Trade Details/Trade Requirements/Requirements Heading");
+            Transform reqSlot0 = layout.Find("Trade Details/Trade Requirements/Requirement Slot 0");
+            Transform reqSlot1 = layout.Find("Trade Details/Trade Requirements/Requirement Slot 1");
             Transform reqLabel0 = layout.Find("Trade Details/Trade Requirements/Requirement Label 0");
             Transform reqValue0 = layout.Find("Trade Details/Trade Requirements/Requirement Value 0");
             Transform reqLabel1 = layout.Find("Trade Details/Trade Requirements/Requirement Label 1");
@@ -509,49 +648,78 @@ namespace Cainos.PixelArtTopDown_Basic
             bool canAct = false;
             string defaultStatus = string.Empty;
 
+            if (reqHeading != null)
+                reqHeading.GetComponent<TMP_Text>().text = tab == 0 ? "CHI TIẾT MUA" : tab == 1 ? "CHI TIẾT BÁN" : "TRAO ĐỔI YÊU CẦU";
+
             if (tab == 2)
             {
                 TradeExchangeOffer offer = selected >= 0 && selected < exchangeOffers.Count ? exchangeOffers[selected] : null;
                 ItemData outItem = offer != null && db != null ? db.Get(offer.outputItemId) : null;
                 ItemData inItem = offer != null && db != null ? db.Get(offer.inputItemId) : null;
-                if (itemSlot != null) ShowItemIcon(itemSlot, outItem, offer != null ? offer.outputQuantity : 0);
+
+                if (itemSlot != null) ShowItemIcon(itemSlot, outItem, offer != null ? offer.outputQuantity * tradeQuantity : 0);
                 if (itemName != null) itemName.GetComponent<TMP_Text>().text = offer == null ? "Chưa chọn gói trao đổi" :
-                    $"{offer.title}\nNhận: {offer.outputQuantity}× {(outItem != null ? outItem.ItemName : offer.outputItemId)}";
-                if (reqLabel0 != null) reqLabel0.GetComponent<TMP_Text>().text = inItem != null ? inItem.ItemName : "Vật phẩm cần";
+                    $"{offer.title}\nNhận: {offer.outputQuantity * tradeQuantity}× {(outItem != null ? outItem.ItemName : offer.outputItemId)}";
+
+                if (reqSlot0 != null) ShowItemIcon(reqSlot0, inItem, 0);
+                if (reqSlot1 != null) ShowItemIcon(reqSlot1, goldItem, 0);
+
                 int ownedIn = offer != null && playerInventory != null ? playerInventory.CountOf(offer.inputItemId) : 0;
-                if (reqValue0 != null) reqValue0.GetComponent<TMP_Text>().text = offer != null ? $"{ownedIn} / {offer.inputQuantity}" : "—";
-                if (reqLabel1 != null) reqLabel1.GetComponent<TMP_Text>().text = "Vàng hiện có";
-                if (reqValue1 != null) reqValue1.GetComponent<TMP_Text>().text = currentGold.ToString("N0");
+                int needIn = offer != null ? offer.inputQuantity * tradeQuantity : 0;
+                int needGold = offer != null ? offer.goldFee * tradeQuantity : 0;
+
+                if (reqLabel0 != null) reqLabel0.GetComponent<TMP_Text>().text = inItem != null ? inItem.ItemName : "Vật phẩm cần";
+                if (reqValue0 != null) reqValue0.GetComponent<TMP_Text>().text = offer != null ? $"{ownedIn} / {needIn}" : "—";
+                if (reqLabel1 != null) reqLabel1.GetComponent<TMP_Text>().text = "Phí Vàng yêu cầu";
+                if (reqValue1 != null) reqValue1.GetComponent<TMP_Text>().text = offer == null ? "—" : (needGold > 0 ? needGold.ToString("N0") : "Miễn phí");
 
                 string reason = string.Empty;
-                canAct = offer != null && TradeExchangeCatalog.CanExchange(offer, playerInventory, out reason);
-                defaultStatus = offer == null ? "Chọn một gói trao đổi." : (canAct ? "Đủ vật phẩm — bấm TRAO ĐỔI để thực hiện." : reason);
+                canAct = offer != null && TradeExchangeCatalog.CanExchange(offer, playerInventory, tradeQuantity, out reason);
+                defaultStatus = offer == null ? "Chọn một gói trao đổi." : (canAct ? $"Sẵn sàng trao đổi ×{tradeQuantity}." : reason);
             }
             else
             {
                 ItemData selectedItem = selected >= 0 && selected < displayedItems.Count ? displayedItems[selected] : null;
+                int ownedCount = selectedItem != null && playerInventory != null ? playerInventory.CountOf(selectedItem.ItemId) : 0;
+
                 if (itemSlot != null) ShowItemIcon(itemSlot, selectedItem, 0);
                 if (itemName != null) itemName.GetComponent<TMP_Text>().text = selectedItem == null ? "Chưa chọn vật phẩm" :
-                    selectedItem.ItemName + "\n" + selectedItem.ItemId + (tab == 0 ? "" : "  ×" + playerInventory.CountOf(selectedItem.ItemId));
-                if (reqLabel0 != null) reqLabel0.GetComponent<TMP_Text>().text = tab == 0 ? "Giá mua (Vàng)" : "Giá bán (Vàng)";
-                if (reqValue0 != null) reqValue0.GetComponent<TMP_Text>().text = selectedItem == null ? "—" :
-                    (tab == 0 ? selectedItem.BuyPrice : selectedItem.SellPrice).ToString("N0");
-                if (reqLabel1 != null) reqLabel1.GetComponent<TMP_Text>().text = "Vàng hiện có";
-                if (reqValue1 != null) reqValue1.GetComponent<TMP_Text>().text = currentGold.ToString("N0");
+                    selectedItem.ItemName + "\n" + selectedItem.ItemId + $"  (Đang có: {ownedCount})";
 
-                if (selectedItem == null)
+                if (reqSlot0 != null) ShowItemIcon(reqSlot0, goldItem, 0);
+                if (reqSlot1 != null) ShowItemIcon(reqSlot1, selectedItem, 0);
+
+                if (tab == 0)
                 {
-                    defaultStatus = tab == 0 ? "Chọn một vật phẩm để mua." : "Chọn một vật phẩm trong túi để bán.";
-                }
-                else if (tab == 0)
-                {
-                    canAct = currentGold >= selectedItem.BuyPrice;
-                    defaultStatus = canAct ? "Đủ Vàng — bấm MUA VẬT PHẨM." : $"Không đủ Vàng (cần {selectedItem.BuyPrice:N0}).";
+                    int totalPrice = selectedItem != null ? selectedItem.BuyPrice * tradeQuantity : 0;
+                    if (reqLabel0 != null) reqLabel0.GetComponent<TMP_Text>().text = "Tổng Vàng cần";
+                    if (reqValue0 != null) reqValue0.GetComponent<TMP_Text>().text = selectedItem == null ? "—" : totalPrice.ToString("N0");
+                    if (reqLabel1 != null) reqLabel1.GetComponent<TMP_Text>().text = "Đang có trong túi";
+                    if (reqValue1 != null) reqValue1.GetComponent<TMP_Text>().text = selectedItem == null ? "—" : ownedCount.ToString("N0");
+
+                    if (selectedItem == null)
+                        defaultStatus = "Chọn một vật phẩm để mua.";
+                    else
+                    {
+                        canAct = currentGold >= totalPrice;
+                        defaultStatus = canAct ? $"Mua {tradeQuantity}× với giá {totalPrice:N0} Vàng." : $"Không đủ Vàng (cần {totalPrice:N0}).";
+                    }
                 }
                 else
                 {
-                    canAct = playerInventory != null && playerInventory.CountOf(selectedItem.ItemId) > 0 && selectedItem.SellPrice > 0;
-                    defaultStatus = canAct ? $"Bán 1× để nhận +{selectedItem.SellPrice:N0} Vàng." : "Không thể bán vật phẩm này.";
+                    int totalGain = selectedItem != null ? selectedItem.SellPrice * tradeQuantity : 0;
+                    if (reqLabel0 != null) reqLabel0.GetComponent<TMP_Text>().text = "Vàng nhận được";
+                    if (reqValue0 != null) reqValue0.GetComponent<TMP_Text>().text = selectedItem == null ? "—" : "+" + totalGain.ToString("N0");
+                    if (reqLabel1 != null) reqLabel1.GetComponent<TMP_Text>().text = "Đang có trong túi";
+                    if (reqValue1 != null) reqValue1.GetComponent<TMP_Text>().text = selectedItem == null ? "—" : ownedCount.ToString("N0");
+
+                    if (selectedItem == null)
+                        defaultStatus = "Chọn một vật phẩm trong túi để bán.";
+                    else
+                    {
+                        canAct = ownedCount >= tradeQuantity && selectedItem.SellPrice > 0;
+                        defaultStatus = canAct ? $"Bán {tradeQuantity}× nhận +{totalGain:N0} Vàng." : "Không đủ số lượng để bán.";
+                    }
                 }
             }
 
@@ -561,7 +729,7 @@ namespace Cainos.PixelArtTopDown_Basic
             if (action != null)
             {
                 Transform label = action.Find("Label");
-                if (label != null) label.GetComponent<TMP_Text>().text = tab == 0 ? "MUA VẬT PHẨM" : tab == 1 ? "BÁN VẬT PHẨM" : "TRAO ĐỔI";
+                if (label != null) label.GetComponent<TMP_Text>().text = tab == 0 ? $"MUA (×{tradeQuantity})" : tab == 1 ? $"BÁN (×{tradeQuantity})" : $"TRAO ĐỔI (×{tradeQuantity})";
                 Button button = action.GetComponent<Button>();
                 if (button != null) button.interactable = canAct;
             }

@@ -17,9 +17,10 @@ public static class PlayerAnimationSetupUtility
     private const string WeaponsRoot = "Assets/Game/Art/Weapons";
     private const string DatabasePath = "Assets/Game/Resources/PlayerWeaponVisualDatabase.asset";
     private const string PlayerPrefabPath = "Assets/Game/Prefabs/Characters/Player.prefab";
-    // Matches the original hooded_walk character body height (~54px at 100 PPU = 0.54 world units)
-    private const float TargetWorldHeight = 0.54f;
-    // Sword attack sheets have ~63px body height; walk-4dir body is ~0.44u -> 63 / 145 = 0.434u (exact match)
+    // All generated sheets in PlayerAnimations share the exact same ~275px character model scale
+    // (jump/dodge/fall just have taller transparent headroom), so use uniform PPU=530.
+    private const float GeneratedSheetPpu = 530f;
+    // Sword attack sheets have ~63px body height -> 63 / 145 = 0.434u (exact match)
     private const float SwordAttackSheetPpu = 145f;
 
     [Serializable]
@@ -128,15 +129,12 @@ public static class PlayerAnimationSetupUtility
             if (importer == null)
                 continue;
 
-            float frameH = meta.frameHeight > 0 ? meta.frameHeight : 280f;
-            float normalizedPpu = Mathf.Clamp(Mathf.Round(frameH / TargetWorldHeight), 460f, 1300f);
-
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = SpriteImportMode.Multiple;
             importer.filterMode = FilterMode.Point;
             importer.textureCompression = TextureImporterCompression.Uncompressed;
             importer.mipmapEnabled = false;
-            importer.spritePixelsPerUnit = normalizedPpu;
+            importer.spritePixelsPerUnit = assetPath.EndsWith("dodge-sheet.png", StringComparison.OrdinalIgnoreCase) ? 640f : GeneratedSheetPpu;
             importer.maxTextureSize = 4096;
 
             importer.GetSourceTextureWidthAndHeight(out int texWidth, out int texHeight);
@@ -194,7 +192,7 @@ public static class PlayerAnimationSetupUtility
             normalized++;
         }
 
-        Debug.Log($"[PlayerAnimationSetup] Normalized {normalized} weapon attack sheet(s) in '{WeaponsRoot}' to PPU={SwordAttackSheetPpu} (world height ≈ {TargetWorldHeight:0.00}u).");
+        Debug.Log($"[PlayerAnimationSetup] Normalized {normalized} weapon attack sheet(s) in '{WeaponsRoot}' to PPU={SwordAttackSheetPpu}.");
     }
 
     private static PlayerWeaponVisualDatabase BuildOrUpdateDatabase()
