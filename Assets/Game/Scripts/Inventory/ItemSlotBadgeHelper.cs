@@ -63,6 +63,18 @@ public static class ItemSlotBadgeHelper
         int curDur = hasDurability ? (isCatalogPreview ? maxDur : equipment.GetDurability(item)) : 0;
         bool isBroken = hasDurability && curDur <= 0;
 
+        // 0. Hover tooltip with item name (+ enhancement level) across Inventory, Equipment, Trade & Forge
+        if (hasItem)
+        {
+            string tipTitle = enhanceLevel > 0 ? $"{item.ItemName} +{enhanceLevel}" : item.ItemName;
+            string tipSub = isBroken ? "Đã hỏng (0 độ bền)" : null;
+            DungeonMerchant.UI.UIHoverTooltipTrigger.Set(slot, tipTitle, tipSub);
+        }
+        else
+        {
+            DungeonMerchant.UI.UIHoverTooltipTrigger.Set(slot, null);
+        }
+
         // 1. Subtle rarity accent strip along the top edge
         Image rarityStrip = GetOrCreateImage(slot, "Runtime Rarity Accent",
             new Vector2(0.08f, 1f), new Vector2(0.92f, 1f), new Vector2(0f, -3f), new Vector2(0f, 0f));

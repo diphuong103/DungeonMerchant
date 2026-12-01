@@ -27,6 +27,9 @@ public sealed class PlayerSaveData
     public List<SavedQuest> quests;
     public List<SavedItemEnhancement> enhancements;
     public List<SavedItemDurability> durabilities;
+    public List<SavedSpellProgress> spells;
+    public string[] equippedSpells;
+    public int[] statAllocations;
 }
 
 /// <summary>Owns the character save across scene changes and application restarts.</summary>
@@ -42,6 +45,7 @@ public sealed class PlayerSaveAgent : MonoBehaviour
     private PlayerEquipment equipment;
     private PlayerStats stats;
     private PlayerQuestLog quests;
+    private PlayerSpellbook spellbook;
     private ConsumableQuickBarUI quickBar;
     private string[] quickSlots = new string[QuickSlotBindings.Capacity];
     private bool dirty;
@@ -58,6 +62,8 @@ public sealed class PlayerSaveAgent : MonoBehaviour
         equipment = GetComponent<PlayerEquipment>();
         stats = GetComponent<PlayerStats>();
         quests = GetComponent<PlayerQuestLog>();
+        spellbook = GetComponent<PlayerSpellbook>();
+        if (spellbook == null) spellbook = gameObject.AddComponent<PlayerSpellbook>();
         if (inventory == null || equipment == null || stats == null || quests == null || inventory.Database == null)
         {
             loadFailed = true;
@@ -65,11 +71,13 @@ public sealed class PlayerSaveAgent : MonoBehaviour
             return;
         }
         inventory.Initialize();
+        spellbook.Initialize();
         Load();
         inventory.Changed += MarkDirty;
         equipment.Changed += MarkDirty;
         stats.Changed += MarkDirty;
         quests.Changed += MarkDirty;
+        spellbook.Changed += MarkDirty;
         if (!loadFailed) dirty = true;
     }
 
@@ -79,6 +87,7 @@ public sealed class PlayerSaveAgent : MonoBehaviour
         if (equipment != null) equipment.Changed -= MarkDirty;
         if (stats != null) stats.Changed -= MarkDirty;
         if (quests != null) quests.Changed -= MarkDirty;
+        if (spellbook != null) spellbook.Changed -= MarkDirty;
         if (quickBar != null) quickBar.Changed -= CaptureQuickBar;
     }
 
@@ -136,7 +145,10 @@ public sealed class PlayerSaveAgent : MonoBehaviour
             equipment.RestoreEnhancements(data.enhancements);
             equipment.RestoreDurabilities(data.durabilities);
             stats.RestoreSavedState(data.totalExperience, data.spentSkillPoints, data.health, data.mana);
+            stats.RestoreStatAllocations(data.statAllocations);
             quests.Restore(data.quests);
+            if (spellbook != null && (data.spells != null || data.equippedSpells != null))
+                spellbook.Restore(data.spells, data.equippedSpells);
             quickSlots = (string[])data.quickSlots.Clone();
             HasSavedQuickSlots = true;
         }
@@ -202,7 +214,10 @@ public sealed class PlayerSaveAgent : MonoBehaviour
                 equipment = new string[EquipmentSlots.Length], quickSlots = (string[])quickSlots.Clone(),
                 quests = quests.Capture(),
                 enhancements = equipment.CaptureEnhancements(),
-                durabilities = equipment.CaptureDurabilities()
+                durabilities = equipment.CaptureDurabilities(),
+                spells = spellbook != null ? spellbook.CaptureSpells() : null,
+                equippedSpells = spellbook != null ? spellbook.CaptureEquippedSlots() : null,
+                statAllocations = stats.CaptureStatAllocations()
             };
             foreach (InventoryStack stack in inventory.Stacks)
                 data.inventory.Add(new SavedItemStack { itemId = stack.Item != null ? stack.Item.ItemId : null, quantity = stack.Quantity });

@@ -114,6 +114,84 @@ namespace Cainos.PixelArtTopDown_Basic
         public bool IsBusy => isAttacking || isDodging || isJumping || isHurting || isCasting || isDead;
         private bool UseVisualDatabase => visualDatabase != null;
 
+        public ItemData EquippedWeaponItem
+        {
+            get
+            {
+                if (equipment == null) return null;
+                ItemData mainHand = equipment.GetEquipped(EquipmentSlot.MainHand);
+                if (mainHand == null)
+                {
+                    ItemData offHand = equipment.GetEquipped(EquipmentSlot.OffHand);
+                    if (offHand != null && offHand.Category == ItemCategory.Weapon)
+                        mainHand = offHand;
+                }
+                return mainHand;
+            }
+        }
+
+        public bool IsEquippedWeaponBroken
+        {
+            get
+            {
+                ItemData w = EquippedWeaponItem;
+                return w != null && equipment != null && equipment.IsWeaponBroken(w);
+            }
+        }
+
+        public PlayerWeaponKind CurrentWeaponKind
+        {
+            get
+            {
+                if (IsEquippedWeaponBroken || activeProfile == null)
+                    return PlayerWeaponKind.Unarmed;
+                return activeProfile.weaponKind;
+            }
+        }
+
+        public int CurrentWeaponRarity
+        {
+            get
+            {
+                ItemData w = EquippedWeaponItem;
+                if (w == null || IsEquippedWeaponBroken) return -1;
+                return (int)w.Rarity;
+            }
+        }
+
+        public bool CanUseSkillWithCurrentWeapon(SpellDefinition def, out string reason)
+        {
+            reason = string.Empty;
+            if (def == null || (!def.RequiresSword && !def.RequiresBow))
+                return true;
+
+            if (IsEquippedWeaponBroken)
+            {
+                reason = "Vũ khí đã hỏng, cần sửa tại Lò Rèn.";
+                return false;
+            }
+
+            if (def.RequiresSword && CurrentWeaponKind != PlayerWeaponKind.Sword)
+            {
+                reason = $"Cần trang bị {SpellCatalog.GetWeaponRequirementLabel(def)}.";
+                return false;
+            }
+
+            if (def.RequiresBow && CurrentWeaponKind != PlayerWeaponKind.Bow)
+            {
+                reason = $"Cần trang bị {SpellCatalog.GetWeaponRequirementLabel(def)}.";
+                return false;
+            }
+
+            if (CurrentWeaponRarity < def.minWeaponRarity)
+            {
+                reason = $"Vũ khí hiện tại chưa đủ bậc. Cần: {SpellCatalog.GetWeaponRequirementLabel(def)}.";
+                return false;
+            }
+
+            return true;
+        }
+
         private void Awake()
         {
             body = GetComponent<Rigidbody2D>();
@@ -306,9 +384,14 @@ namespace Cainos.PixelArtTopDown_Basic
                 maxHits);
         }
 
-        public void DealAreaSkillDamage(float radius, int damage, float knockback)
+        public int DealAreaSkillDamage(float radius, int damage, float knockback)
         {
-            Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, radius);
+            return DealAreaSkillDamageAt(transform.position, radius, damage, knockback);
+        }
+
+        public int DealAreaSkillDamageAt(Vector2 center, float radius, int damage, float knockback)
+        {
+            Collider2D[] hits = Physics2D.OverlapCircleAll(center, radius);
             HashSet<int> damagedTargets = new HashSet<int>();
             foreach (Collider2D hit in hits)
             {
@@ -323,12 +406,196 @@ namespace Cainos.PixelArtTopDown_Basic
 
                     if (damagedTargets.Add(behaviour.GetInstanceID()))
                     {
-                        Vector2 push = ((Vector2)(hit.transform.position - transform.position)).normalized;
+                        Vector2 push = ((Vector2)hit.transform.position - center).normalized;
                         if (push.sqrMagnitude < 0.001f) push = lastFacing;
                         damageable.TakeDamage(damage, push, knockback);
                     }
                     break;
                 }
+            }
+            return damagedTargets.Count;
+        }
+
+        public Vector2 GetAimWorldPoint(float maxRange = 6.5f)
+        {
+            Camera cam = Camera.main;
+            if (cam != null)
+            {
+                Vector3 mouseWorld = cam.ScreenToWorldPoint(GetMouseScreenPosition());
+                Vector2 delta = (Vector2)mouseWorld - (Vector2)transform.position;
+                if (delta.sqrMagnitude > 0.01f)
+                {
+                    if (delta.magnitude > maxRange)
+                        delta = delta.normalized * maxRange;
+                    return (Vector2)transform.position + delta;
+                }
+            }
+            Vector2 dir = lastFacing.sqrMagnitude > 0.0001f ? lastFacing.normalized : Vector2.down;
+            return (Vector2)transform.position + dir * Mathf.Min(3.5f, maxRange);
+        }
+
+        public void SpawnWeaponArrowProjectile(Vector2 direction, float projectileSpeed, int damage, float knockback, Color tint, int maxHits = 1)
+        {
+            Vector2 dir = direction.sqrMagnitude > 0.0001f ? direction.normalized : lastFacing;
+            Vector3 spawnPos = transform.position + (Vector3)(dir * 0.4f);
+            int layerId = spriteRenderer != null ? spriteRenderer.sortingLayerID : 0;
+            int order = spriteRenderer != null ? spriteRenderer.sortingOrder : 0;
+            Sprite arrowSprite = activeProfile != null ? activeProfile.customArrowSprite : null;
+
+            PlayerArrowProjectile.Spawn(
+                spawnPos,
+                dir,
+                projectileSpeed,
+                damage,
+                knockback,
+                transform,
+                arrowSprite,
+                tint,
+                layerId,
+                order,
+                Mathf.Max(1, maxHits));
+        }
+
+        public void ExecuteSwordArcSlash(Vector2 direction, float radius, int damage, float knockback)
+        {
+            Vector2 dir = direction.sqrMagnitude > 0.0001f ? direction.normalized : lastFacing;
+            lastFacing = dir;
+            Vector2 center = (Vector2)transform.position + dir * (radius * 0.55f);
+            DealAreaSkillDamageAt(center, radius, damage, knockback);
+            if (UseVisualDatabase && activeProfile != null && activeProfile.specialAttackSprites != null && activeProfile.specialAttackSprites.Length > 0)
+                StartActionCoroutine(PlayOneShotSequence(activeProfile.specialAttackSprites, attackFramesPerSecond * 1.15f, dir.x < 0f, () => isAttacking = true, () => isAttacking = false));
+            else
+                PlayCastAnimation();
+        }
+
+        public void ExecuteSwordDashStrike(Vector2 direction, float dashDistance, float hitRadius, int damage, float knockback)
+        {
+            Vector2 dir = direction.sqrMagnitude > 0.0001f ? direction.normalized : lastFacing;
+            lastFacing = dir;
+            StartActionCoroutine(PlaySwordDashCoroutine(dir, dashDistance, hitRadius, damage, knockback));
+        }
+
+        private IEnumerator PlaySwordDashCoroutine(Vector2 dir, float dashDistance, float hitRadius, int damage, float knockback)
+        {
+            isAttacking = true;
+            isSprinting = false;
+            const float duration = 0.22f;
+            float elapsed = 0f;
+            float stepSpeed = dashDistance / duration;
+            var hitIds = new HashSet<int>();
+
+            while (elapsed < duration)
+            {
+                float dt = Time.deltaTime;
+                elapsed += dt;
+                Vector2 nextPos = (Vector2)transform.position + dir * (stepSpeed * dt);
+                if (hasMapBounds)
+                {
+                    nextPos.x = Mathf.Clamp(nextPos.x, mapBounds.min.x + mapEdgePadding, mapBounds.max.x - mapEdgePadding);
+                    nextPos.y = Mathf.Clamp(nextPos.y, mapBounds.min.y + mapBottomPadding, mapBounds.max.y - mapEdgePadding);
+                }
+                if (body != null) body.MovePosition(nextPos);
+                else transform.position = new Vector3(nextPos.x, nextPos.y, transform.position.z);
+
+                Collider2D[] hits = Physics2D.OverlapCircleAll(nextPos, hitRadius);
+                foreach (Collider2D hit in hits)
+                {
+                    if (hit == null || hit.transform == transform || hit.transform.IsChildOf(transform))
+                        continue;
+                    MonoBehaviour[] behaviours = hit.GetComponentsInParent<MonoBehaviour>();
+                    foreach (MonoBehaviour behaviour in behaviours)
+                    {
+                        if (!(behaviour is IDamageable damageable)) continue;
+                        if (hitIds.Add(behaviour.GetInstanceID()))
+                            damageable.TakeDamage(damage, dir, knockback);
+                        break;
+                    }
+                }
+                yield return null;
+            }
+
+            isAttacking = false;
+            ApplyLocomotionSprite(false, 1f);
+        }
+
+        public void ExecuteSwordWhirlwind(int hitsCount, float radius, int damagePerHit, float knockback)
+        {
+            StartActionCoroutine(PlaySwordWhirlwindCoroutine(Mathf.Max(1, hitsCount), radius, damagePerHit, knockback));
+        }
+
+        private IEnumerator PlaySwordWhirlwindCoroutine(int hitsCount, float radius, int damagePerHit, float knockback)
+        {
+            isAttacking = true;
+            isSprinting = false;
+            for (int i = 0; i < hitsCount; i++)
+            {
+                if (spriteRenderer != null)
+                    spriteRenderer.flipX = (i % 2 == 1);
+                DealAreaSkillDamageAt(transform.position, radius, damagePerHit, knockback);
+                yield return new WaitForSeconds(0.16f);
+            }
+            if (spriteRenderer != null)
+                spriteRenderer.flipX = false;
+            isAttacking = false;
+            ApplyLocomotionSprite(false, 1f);
+        }
+
+        public void ExecuteBowBackstepShot(Vector2 aimDir, float projectileSpeed, int damage, float knockback, Color tint)
+        {
+            Vector2 dir = aimDir.sqrMagnitude > 0.0001f ? aimDir.normalized : lastFacing;
+            lastFacing = dir;
+            SpawnWeaponArrowProjectile(dir, projectileSpeed, damage, knockback, tint, 1);
+            StartActionCoroutine(PlayBackstepCoroutine(-dir, 1.85f));
+        }
+
+        private IEnumerator PlayBackstepCoroutine(Vector2 backDir, float distance)
+        {
+            isDodging = true;
+            const float duration = 0.18f;
+            float elapsed = 0f;
+            float moveSpeed = distance / duration;
+            while (elapsed < duration)
+            {
+                float dt = Time.deltaTime;
+                elapsed += dt;
+                Vector2 nextPos = (Vector2)transform.position + backDir * (moveSpeed * dt);
+                if (hasMapBounds)
+                {
+                    nextPos.x = Mathf.Clamp(nextPos.x, mapBounds.min.x + mapEdgePadding, mapBounds.max.x - mapEdgePadding);
+                    nextPos.y = Mathf.Clamp(nextPos.y, mapBounds.min.y + mapBottomPadding, mapBounds.max.y - mapEdgePadding);
+                }
+                if (body != null) body.MovePosition(nextPos);
+                else transform.position = new Vector3(nextPos.x, nextPos.y, transform.position.z);
+                yield return null;
+            }
+            isDodging = false;
+            ApplyLocomotionSprite(false, 1f);
+        }
+
+        public void ExecuteBowArrowRain(Vector2 targetCenter, int waves, float radius, int damagePerWave, float knockback, Color tint)
+        {
+            PlayCastAnimation();
+            StartCoroutine(PlayBowArrowRainCoroutine(targetCenter, Mathf.Max(1, waves), radius, damagePerWave, knockback, tint));
+        }
+
+        private IEnumerator PlayBowArrowRainCoroutine(Vector2 targetCenter, int waves, float radius, int damagePerWave, float knockback, Color tint)
+        {
+            int layerId = spriteRenderer != null ? spriteRenderer.sortingLayerID : 0;
+            int order = spriteRenderer != null ? spriteRenderer.sortingOrder + 2 : 2;
+            Sprite arrowSprite = activeProfile != null ? activeProfile.customArrowSprite : null;
+
+            for (int w = 0; w < waves; w++)
+            {
+                for (int a = 0; a < 4; a++)
+                {
+                    Vector2 offset = Random.insideUnitCircle * (radius * 0.75f);
+                    Vector2 impact = targetCenter + offset;
+                    Vector3 spawnPos = new Vector3(impact.x - 0.6f, impact.y + 2.6f, 0f);
+                    Vector2 fallDir = (impact - (Vector2)spawnPos).normalized;
+                    PlayerArrowProjectile.Spawn(spawnPos, fallDir, 15f, 0, 0f, transform, arrowSprite, tint, layerId, order, 1, 0.22f);
+                }
+                DealAreaSkillDamageAt(targetCenter, radius, damagePerWave, knockback);
+                yield return new WaitForSeconds(0.28f);
             }
         }
 

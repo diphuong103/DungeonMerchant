@@ -42,6 +42,13 @@ public sealed class SteleServicePopupUIEditor : Editor
             EditorSceneManager.MarkSceneDirty(popup.gameObject.scene);
             SceneView.RepaintAll();
         }
+        if (GUILayout.Button("Sync Editable Magic Canvas (Bake Icons & Equip Bar)"))
+        {
+            Undo.RecordObject(popup, "Sync Editable Magic Canvas");
+            popup.CreateEditableWizardLayout();
+            EditorSceneManager.MarkSceneDirty(popup.gameObject.scene);
+            SceneView.RepaintAll();
+        }
     }
 
     static void Preview(SteleServicePopupUI popup, string service)

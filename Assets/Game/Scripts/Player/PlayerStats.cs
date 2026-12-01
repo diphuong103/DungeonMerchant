@@ -23,6 +23,32 @@ namespace DungeonMerchant.Player
     {
         private const string ExperienceKey = "DungeonMerchant.Player.TotalExperience.v1";
         private const string SpentSkillPointsKey = "DungeonMerchant.Player.SpentSkillPoints.v1";
+        private const string StatAllocationsKey = "DungeonMerchant.Player.StatAllocations.v1";
+        public const int StatAxisCount = 6;
+        public const int MaxRadarDisplayPoints = 20;
+        public const int StatResetGoldCost = 50;
+
+        // 0: Tấn Công | 1: Chí Mạng | 2: Nhanh Nhẹn | 3: Sinh Lực | 4: Phòng Thủ | 5: Tinh Thần
+        public static readonly string[] StatAxisNames =
+        {
+            "TẤN CÔNG",
+            "CHÍ MẠNG",
+            "NHANH NHẸN",
+            "SINH LỰC",
+            "PHÒNG THỦ",
+            "TINH THẦN"
+        };
+
+        public static readonly string[] StatAxisBonusDescriptions =
+        {
+            "+2 Tấn Công / điểm",
+            "+1.5% Chí Mạng, +5% ST Chí Mạng / điểm",
+            "+4% Tốc Đánh, +0.08 Tốc Chạy, +4 Thể Lực / điểm",
+            "+18 Sinh Lực tối đa / điểm",
+            "+2 Phòng Thủ, +1 Kháng Phép / điểm",
+            "+2 Phép Thuật, +10 Năng Lượng / điểm"
+        };
+
         private static PlayerProgressionRow[] progression;
 
         private sealed class TimedBuff
@@ -33,6 +59,7 @@ namespace DungeonMerchant.Player
         }
 
         private readonly System.Collections.Generic.List<TimedBuff> activeBuffs = new System.Collections.Generic.List<TimedBuff>();
+        private readonly int[] statAllocations = new int[StatAxisCount];
         private PlayerEquipment equipment;
         private int levelIndex;
         private int totalExperience;
@@ -57,23 +84,23 @@ namespace DungeonMerchant.Player
         public int ExperienceInLevel => totalExperience - Row.TotalEXP;
         public int ExperienceToNextLevel => Row.RequiredEXP;
         public int SkillPoints => Mathf.Max(0, EarnedSkillPoints - spentSkillPoints);
-        public int MaxHealth => Mathf.Max(1, Row.MaxHP + (equipment != null ? equipment.HPBonus : 0));
-        public int MaxMana => Mathf.Max(0, Row.MaxMana + (equipment != null ? equipment.ManaBonus : 0));
+        public int MaxHealth => Mathf.Max(1, Row.MaxHP + statAllocations[3] * 18 + (equipment != null ? equipment.HPBonus : 0));
+        public int MaxMana => Mathf.Max(0, Row.MaxMana + statAllocations[5] * 10 + (equipment != null ? equipment.ManaBonus : 0));
         public int CurrentHealth => currentHealth;
         public int CurrentMana => currentMana;
         public float CurrentStamina => currentStamina;
-        public int Attack => Mathf.Max(0, Row.Attack + (equipment != null ? equipment.AttackBonus : 0) + Mathf.RoundToInt(GetBuffSum(ItemEffectType.IncreaseAttack)));
-        public int MagicPower => Mathf.Max(0, Row.MagicPower + (equipment != null ? equipment.MagicPowerBonus : 0));
-        public int Defense => Mathf.Max(0, Row.Defense + (equipment != null ? equipment.DefenseBonus : 0) + Mathf.RoundToInt(GetBuffSum(ItemEffectType.IncreaseDefense)));
-        public int MagicDefense => Mathf.Max(0, Row.MagicDefense + (equipment != null ? equipment.MagicDefenseBonus : 0));
-        public float CritRate => Mathf.Clamp01(Row.CritRate + (equipment != null ? equipment.CritRateBonus : 0) + GetBuffSum(ItemEffectType.IncreaseCritRate));
-        public float CritDamage => Mathf.Max(1f, Row.CritDamage + (equipment != null ? equipment.CritDamageBonus : 0));
-        public float AttackSpeed => Mathf.Max(0.01f, Row.AttackSpeed + (equipment != null ? equipment.AttackSpeedBonus : 0));
+        public int Attack => Mathf.Max(0, Row.Attack + statAllocations[0] * 2 + (equipment != null ? equipment.AttackBonus : 0) + Mathf.RoundToInt(GetBuffSum(ItemEffectType.IncreaseAttack)));
+        public int MagicPower => Mathf.Max(0, Row.MagicPower + statAllocations[5] * 2 + (equipment != null ? equipment.MagicPowerBonus : 0));
+        public int Defense => Mathf.Max(0, Row.Defense + statAllocations[4] * 2 + (equipment != null ? equipment.DefenseBonus : 0) + Mathf.RoundToInt(GetBuffSum(ItemEffectType.IncreaseDefense)));
+        public int MagicDefense => Mathf.Max(0, Row.MagicDefense + statAllocations[4] * 1 + (equipment != null ? equipment.MagicDefenseBonus : 0));
+        public float CritRate => Mathf.Clamp01(Row.CritRate + statAllocations[1] * 0.015f + (equipment != null ? equipment.CritRateBonus : 0) + GetBuffSum(ItemEffectType.IncreaseCritRate));
+        public float CritDamage => Mathf.Max(1f, Row.CritDamage + statAllocations[1] * 0.05f + (equipment != null ? equipment.CritDamageBonus : 0));
+        public float AttackSpeed => Mathf.Max(0.01f, Row.AttackSpeed + statAllocations[2] * 0.04f + (equipment != null ? equipment.AttackSpeedBonus : 0));
         public float BaseMoveSpeed => Row.MoveSpeed;
-        public float MoveSpeed => Mathf.Max(0f, Row.MoveSpeed + (equipment != null ? equipment.MoveSpeedBonus : 0) + GetBuffSum(ItemEffectType.IncreaseMoveSpeed));
+        public float MoveSpeed => Mathf.Max(0f, Row.MoveSpeed + statAllocations[2] * 0.08f + (equipment != null ? equipment.MoveSpeedBonus : 0) + GetBuffSum(ItemEffectType.IncreaseMoveSpeed));
         public float CooldownRate => equipment != null ? equipment.CooldownRateBonus : 0f;
         public float Luck => equipment != null ? equipment.LuckBonus : 0f;
-        public int MaxStamina => Row.MaxStamina;
+        public int MaxStamina => Row.MaxStamina + statAllocations[2] * 4;
         public float EffectiveMaxStamina => MaxStamina > 0 ? MaxStamina : 100f;
 
         private PlayerProgressionRow Row
@@ -110,10 +137,172 @@ namespace DungeonMerchant.Player
             while (levelIndex + 1 < progression.Length && totalExperience >= progression[levelIndex + 1].TotalEXP)
                 levelIndex++;
             spentSkillPoints = Mathf.Clamp(PlayerPrefs.GetInt(SpentSkillPointsKey, 0), 0, EarnedSkillPoints);
+            LoadStatAllocationsFromPrefs();
             currentHealth = MaxHealth;
             currentMana = MaxMana;
             currentStamina = MaxStamina > 0 ? MaxStamina : 100f;
             initialized = true;
+        }
+
+        public int GetAllocatedPoints(int axisIndex)
+        {
+            if (axisIndex < 0 || axisIndex >= StatAxisCount) return 0;
+            return statAllocations[axisIndex];
+        }
+
+        public int GetTotalAllocatedPoints()
+        {
+            int sum = 0;
+            for (int i = 0; i < StatAxisCount; i++) sum += statAllocations[i];
+            return sum;
+        }
+
+        public int[] CaptureStatAllocations()
+        {
+            var copy = new int[StatAxisCount];
+            Array.Copy(statAllocations, copy, StatAxisCount);
+            return copy;
+        }
+
+        public void RestoreStatAllocations(int[] saved)
+        {
+            Array.Clear(statAllocations, 0, StatAxisCount);
+            if (saved != null)
+            {
+                int count = Mathf.Min(saved.Length, StatAxisCount);
+                int runningTotal = 0;
+                for (int i = 0; i < count; i++)
+                {
+                    int val = Mathf.Max(0, saved[i]);
+                    if (runningTotal + val > spentSkillPoints)
+                        val = Mathf.Max(0, spentSkillPoints - runningTotal);
+                    statAllocations[i] = val;
+                    runningTotal += val;
+                }
+            }
+            SaveStatAllocationsToPrefs();
+            currentHealth = Mathf.Min(currentHealth, MaxHealth);
+            currentMana = Mathf.Min(currentMana, MaxMana);
+            PublishChanges();
+        }
+
+        public bool TryCommitStatAllocations(int[] deltaPoints, out string message)
+        {
+            message = string.Empty;
+            if (deltaPoints == null || deltaPoints.Length != StatAxisCount)
+            {
+                message = "Dữ liệu phân bổ không hợp lệ.";
+                return false;
+            }
+
+            int totalDelta = 0;
+            for (int i = 0; i < StatAxisCount; i++)
+            {
+                if (deltaPoints[i] < 0)
+                {
+                    message = "Không thể trừ điểm đã xác nhận. Hãy dùng Tẩy Điểm.";
+                    return false;
+                }
+                totalDelta += deltaPoints[i];
+            }
+
+            if (totalDelta <= 0)
+            {
+                message = "Chưa có điểm mới nào được chọn.";
+                return false;
+            }
+
+            if (totalDelta > SkillPoints)
+            {
+                message = $"Không đủ Điểm Kỹ Năng (cần {totalDelta}, hiện có {SkillPoints}).";
+                return false;
+            }
+
+            int prevMaxHp = MaxHealth;
+            int prevMaxMp = MaxMana;
+            for (int i = 0; i < StatAxisCount; i++)
+                statAllocations[i] += deltaPoints[i];
+
+            spentSkillPoints += totalDelta;
+            PlayerPrefs.SetInt(SpentSkillPointsKey, spentSkillPoints);
+            SaveStatAllocationsToPrefs();
+            PlayerPrefs.Save();
+
+            int hpGain = Mathf.Max(0, MaxHealth - prevMaxHp);
+            int mpGain = Mathf.Max(0, MaxMana - prevMaxMp);
+            if (hpGain > 0 && currentHealth > 0)
+                currentHealth = Mathf.Min(MaxHealth, currentHealth + hpGain);
+            if (mpGain > 0)
+                currentMana = Mathf.Min(MaxMana, currentMana + mpGain);
+
+            PublishChanges();
+            message = $"Đã phân bổ thành công +{totalDelta} điểm chỉ số!";
+            return true;
+        }
+
+        public bool TryResetStatAllocations(PlayerInventory inventory, int goldCost, out string message)
+        {
+            int allocated = GetTotalAllocatedPoints();
+            if (allocated <= 0)
+            {
+                message = "Chưa có điểm chỉ số nào để tẩy.";
+                return false;
+            }
+
+            if (goldCost > 0)
+            {
+                if (inventory == null || inventory.Gold < goldCost)
+                {
+                    int curGold = inventory != null ? inventory.Gold : 0;
+                    message = $"Không đủ Vàng để tẩy điểm (cần {goldCost:N0}, hiện có {curGold:N0}).";
+                    return false;
+                }
+                if (!inventory.TrySpendGold(goldCost))
+                {
+                    message = "Không thể trừ Vàng.";
+                    return false;
+                }
+            }
+
+            Array.Clear(statAllocations, 0, StatAxisCount);
+            spentSkillPoints = Mathf.Max(0, spentSkillPoints - allocated);
+            PlayerPrefs.SetInt(SpentSkillPointsKey, spentSkillPoints);
+            SaveStatAllocationsToPrefs();
+            PlayerPrefs.Save();
+
+            currentHealth = Mathf.Min(currentHealth, MaxHealth);
+            currentMana = Mathf.Min(currentMana, MaxMana);
+            currentStamina = Mathf.Min(currentStamina, EffectiveMaxStamina);
+            PublishChanges();
+
+            message = goldCost > 0
+                ? $"Đã hoàn trả {allocated} điểm kỹ năng (-{goldCost:N0} Vàng)."
+                : $"Đã hoàn trả {allocated} điểm kỹ năng.";
+            return true;
+        }
+
+        private void SaveStatAllocationsToPrefs()
+        {
+            PlayerPrefs.SetString(StatAllocationsKey, string.Join(",", statAllocations));
+        }
+
+        private void LoadStatAllocationsFromPrefs()
+        {
+            Array.Clear(statAllocations, 0, StatAxisCount);
+            string raw = PlayerPrefs.GetString(StatAllocationsKey, string.Empty);
+            if (string.IsNullOrEmpty(raw)) return;
+            string[] parts = raw.Split(',');
+            int runningTotal = 0;
+            for (int i = 0; i < Mathf.Min(parts.Length, StatAxisCount); i++)
+            {
+                if (int.TryParse(parts[i], out int val) && val > 0)
+                {
+                    if (runningTotal + val > spentSkillPoints)
+                        val = Mathf.Max(0, spentSkillPoints - runningTotal);
+                    statAllocations[i] = val;
+                    runningTotal += val;
+                }
+            }
         }
 
         public bool CanRestoreProgress(int experience, int spent)

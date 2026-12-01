@@ -31,6 +31,7 @@ namespace DungeonMerchant.Player
             body = GetComponent<Rigidbody2D>();
             if (GetComponent<PlayerConsumableUse>() == null) gameObject.AddComponent<PlayerConsumableUse>();
             if (GetComponent<PlayerQuestLog>() == null) gameObject.AddComponent<PlayerQuestLog>();
+            if (GetComponent<PlayerSpellbook>() == null) gameObject.AddComponent<PlayerSpellbook>();
             if (GetComponent<PlayerSaveAgent>() == null) gameObject.AddComponent<PlayerSaveAgent>();
             OnStatsHealthChanged(CurrentHealth, MaxHealth);
         }

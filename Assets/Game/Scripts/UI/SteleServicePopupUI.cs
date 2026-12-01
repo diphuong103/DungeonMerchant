@@ -23,16 +23,24 @@ namespace Cainos.PixelArtTopDown_Basic
         PlayerEquipment playerEquipment;
         DungeonMerchant.Player.PlayerStats playerStats;
         PlayerQuestLog playerQuests;
+        PlayerSpellbook playerSpellbook;
         int tradeFilter;
         int tradePage;
         int forgeFilter;
         int forgePage;
+        int magicPage;
         int forgeQuantity = 1;
         string selectedForgeKey;
         string lastForgeStatus;
         int tradeQuantity = 1;
         string selectedTradeKey;
         string lastTradeStatus;
+        string selectedMagicId;
+        string lastMagicStatus;
+        int combatWeaponFilter;
+        string selectedCombatSkillId;
+        string lastCombatStatus;
+        readonly int[] pendingStatDeltas = new int[DungeonMerchant.Player.PlayerStats.StatAxisCount];
         readonly List<ItemData> displayedItems = new List<ItemData>();
         readonly List<CraftingRecipe> filteredForgeRecipes = new List<CraftingRecipe>();
         readonly List<ItemData> forgeEquipmentItems = new List<ItemData>();
@@ -57,10 +65,48 @@ namespace Cainos.PixelArtTopDown_Basic
             if (playerEquipment != null) playerEquipment.Changed -= OnInventoryChanged;
             if (playerStats != null) playerStats.Changed -= OnStatsChanged;
             if (playerQuests != null) playerQuests.Changed -= OnQuestChanged;
+            if (playerSpellbook != null) playerSpellbook.Changed -= OnSpellbookChanged;
             if (Instance == this) Instance = null;
         }
-        void Update() { if (!HubMenuHotkeys.IsActive && IsOpen && Input.GetKeyDown(KeyCode.Escape)) Close(); }
-        public void Close() { if (root != null) root.SetActive(false); }
+        void Update()
+        {
+            if (!HubMenuHotkeys.IsActive && IsOpen && Input.GetKeyDown(KeyCode.Escape))
+            {
+                Close();
+                return;
+            }
+            if (IsOpen && service == Service.Magic)
+                HandleMagicQuickBindKeys();
+            else if (IsOpen && service == Service.Combat && tab == 0)
+                HandleCombatQuickBindKeys();
+        }
+
+        void HandleCombatQuickBindKeys()
+        {
+            int keySlot = -1;
+            if (Input.GetKeyDown(KeyCode.Q)) keySlot = 0;
+            else if (Input.GetKeyDown(KeyCode.E)) keySlot = 1;
+            else if (Input.GetKeyDown(KeyCode.R)) keySlot = 2;
+            else if (Input.GetKeyDown(KeyCode.T)) keySlot = 3;
+            if (keySlot >= 0)
+                ExecuteCombatEquip(keySlot);
+        }
+
+        void HandleMagicQuickBindKeys()
+        {
+            int keySlot = -1;
+            if (Input.GetKeyDown(KeyCode.Q)) keySlot = 0;
+            else if (Input.GetKeyDown(KeyCode.E)) keySlot = 1;
+            else if (Input.GetKeyDown(KeyCode.R)) keySlot = 2;
+            else if (Input.GetKeyDown(KeyCode.T)) keySlot = 3;
+            if (keySlot >= 0)
+                ExecuteMagicEquip(keySlot);
+        }
+        public void Close()
+        {
+            DungeonMerchant.UI.UIHoverTooltip.Hide();
+            if (root != null) root.SetActive(false);
+        }
 
         public void OpenFor(string value)
         {
@@ -69,21 +115,25 @@ namespace Cainos.PixelArtTopDown_Basic
             service = text.Contains("LÒ RÈN") ? Service.Forge :
                 text.Contains("GIAO THƯƠNG") ? Service.Trade :
                 text.Contains("NHIỆM VỤ") ? Service.Quest :
-                text.Contains("PHÉP THUẬT") ? Service.Magic :
+                text.Contains("PHÉP THUẬT") || text.Contains("PHÙ THỦY") ? Service.Magic :
                 text.Contains("CHIẾN LƯỢC") || text.Contains("CHIẾN ĐẤU") ? Service.Combat : Service.Memorial;
-            if (service == Service.Combat) serviceTitle = "BIA CHIẾN ĐẤU";
+            if (service == Service.Combat) serviceTitle = "BIA CHIẾN LƯỢC";
             else if (service == Service.Magic) serviceTitle = "BIA PHÙ THỦY";
             else if (service == Service.Forge) serviceTitle = "LÒ RÈN - CHẾ TẠO TRANG BỊ";
             else if (service == Service.Trade) serviceTitle = "BIA GIAO THƯƠNG";
             else if (service == Service.Memorial) serviceTitle = "BIA HỒI HƯƠNG - CỔNG VỀ NHÀ";
             SelectPopupCanvas(service);
             selected = -1; tab = 0; actionUsed = false;
-            tradeFilter = 0; tradePage = 0; forgeFilter = 0; forgePage = 0;
+            tradeFilter = 0; tradePage = 0; forgeFilter = 0; forgePage = 0; magicPage = 0;
             forgeQuantity = 1; selectedForgeKey = null; lastForgeStatus = null;
             tradeQuantity = 1; selectedTradeKey = null; lastTradeStatus = null;
+            selectedMagicId = null; lastMagicStatus = null;
+            combatWeaponFilter = 0; selectedCombatSkillId = null; lastCombatStatus = null;
+            System.Array.Clear(pendingStatDeltas, 0, pendingStatDeltas.Length);
             BindPlayerInventory();
             BindPlayerStats();
             BindPlayerQuests();
+            BindPlayerSpellbook();
             title.text = serviceTitle;
             Rebuild();
             BindCloseForCurrentPopup();
@@ -94,6 +144,7 @@ namespace Cainos.PixelArtTopDown_Basic
             if (service == Service.Combat && body.Find("Combat Layout") != null) BindCombatLayout();
             if (service == Service.Trade) UpdateTradeLayout();
             if (service == Service.Forge) UpdateForgeLayout();
+            if (service == Service.Magic) UpdateMagicLayout();
             if (service == Service.Combat) UpdateCombatLayout();
             if (service == Service.Quest) UpdateQuestLayout();
             if (service == Service.Memorial) { BindWaystoneLayout(); UpdateWaystoneLayout(); }
@@ -118,6 +169,27 @@ namespace Cainos.PixelArtTopDown_Basic
             if (IsOpen && service == Service.Quest) UpdateQuestLayout();
         }
 
+        void BindPlayerSpellbook()
+        {
+            PlayerSpellbook current = FindFirstObjectByType<PlayerSpellbook>();
+            if (current == null && playerInventory != null)
+                current = playerInventory.gameObject.AddComponent<PlayerSpellbook>();
+            if (current == playerSpellbook) return;
+            if (playerSpellbook != null) playerSpellbook.Changed -= OnSpellbookChanged;
+            playerSpellbook = current;
+            if (playerSpellbook != null)
+            {
+                playerSpellbook.Initialize();
+                playerSpellbook.Changed += OnSpellbookChanged;
+            }
+        }
+
+        void OnSpellbookChanged()
+        {
+            if (IsOpen && service == Service.Magic) UpdateMagicLayout(lastMagicStatus);
+            else if (IsOpen && service == Service.Combat) UpdateCombatLayout(lastCombatStatus);
+        }
+
         void BindPlayerInventory()
         {
             PlayerInventory current = FindFirstObjectByType<PlayerInventory>();
@@ -135,6 +207,8 @@ namespace Cainos.PixelArtTopDown_Basic
             if (!IsOpen) return;
             if (service == Service.Trade) UpdateTradeLayout(lastTradeStatus);
             else if (service == Service.Forge) UpdateForgeLayout(lastForgeStatus);
+            else if (service == Service.Magic) UpdateMagicLayout(lastMagicStatus);
+            else if (service == Service.Combat) UpdateCombatLayout(lastCombatStatus);
         }
 
         void BindPlayerStats()
@@ -148,7 +222,9 @@ namespace Cainos.PixelArtTopDown_Basic
 
         void OnStatsChanged()
         {
-            if (IsOpen && service == Service.Combat) UpdateCombatLayout();
+            if (!IsOpen) return;
+            if (service == Service.Combat) UpdateCombatLayout();
+            else if (service == Service.Magic) UpdateMagicLayout(lastMagicStatus);
         }
 
         [ContextMenu("Create Editable Forge Popup Canvas")]
@@ -173,13 +249,16 @@ namespace Cainos.PixelArtTopDown_Basic
         [ContextMenu("Create Editable Wizard Popup Layout")]
         public void CreateEditableWizardLayout()
         {
-            BuildShell();
+            SelectPopupCanvas(Service.Magic);
+            if (root == null || frame == null || body == null) BuildShell();
             service = Service.Magic;
             serviceTitle = "BIA PHÙ THỦY";
-            title.text = serviceTitle;
-            selected = 0; tab = service == Service.Trade ? 2 : 0; actionUsed = false;
+            if (title != null) title.text = serviceTitle;
+            selected = 0; tab = 0; magicPage = 0; selectedMagicId = null; lastMagicStatus = null; actionUsed = false;
             if (body.Find("Magic Layout") == null) Magic();
+            EnsureMagicCanvasHierarchy();
             SetStaticLayoutVisibility(Service.Magic);
+            UpdateMagicLayout();
             root.SetActive(true);
 #if UNITY_EDITOR
             UnityEditor.EditorUtility.SetDirty(this);
@@ -223,18 +302,40 @@ namespace Cainos.PixelArtTopDown_Basic
 #endif
         }
 
-        [ContextMenu("Create Editable Combat Popup Layout")]
+        [ContextMenu("Create Editable Combat Popup Canvas")]
         public void CreateEditableCombatLayout()
         {
-            BuildShell();
+            SelectPopupCanvas(Service.Combat);
+            if (root == null || frame == null || body == null) BuildShell();
+            if (root != null) root.name = "Popup Canvas - Combat";
             service = Service.Combat;
-            serviceTitle = "BIA CHIEN DAU";
-            title.text = serviceTitle;
-            selected = 0; actionUsed = false;
-            if (body.Find("Combat Layout") == null) Combat();
+            serviceTitle = "BIA CHIẾN LƯỢC";
+            if (title != null) title.text = serviceTitle;
+            selected = 0; tab = 0; combatWeaponFilter = 0; selectedCombatSkillId = null; lastCombatStatus = null; actionUsed = false;
+            System.Array.Clear(pendingStatDeltas, 0, pendingStatDeltas.Length);
+
+            // Replace legacy Combat Layout if it lacks the new 2-tab hierarchy
+            Transform existing = body.Find("Combat Layout");
+            if (existing != null && existing.Find("Combat Tabs") == null)
+            {
+                if (Application.isPlaying) Destroy(existing.gameObject);
+                else DestroyImmediate(existing.gameObject);
+                existing = null;
+            }
+            if (existing == null) Combat();
+
+            // Pre-populate sample radar values in Edit Mode so the spider-web polygon is visible when editing
+            Transform chartObj = body.Find("Combat Layout/Radar Tab Content/Radar Panel/Radar Chart");
+            if (chartObj != null)
+            {
+                var chart = chartObj.GetComponent<DungeonMerchant.UI.RadarChartGraphic>();
+                if (chart != null)
+                    chart.SetValues(new[] { 0.55f, 0.35f, 0.45f, 0.60f, 0.40f, 0.30f }, new[] { 0.75f, 0.35f, 0.55f, 0.60f, 0.40f, 0.30f }, true);
+            }
+
             SetStaticLayoutVisibility(Service.Combat);
             UpdateCombatLayout();
-            root.SetActive(true);
+            if (root != null) root.SetActive(true);
 #if UNITY_EDITOR
             UnityEditor.EditorUtility.SetDirty(this);
             UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(gameObject.scene);
@@ -243,63 +344,779 @@ namespace Cainos.PixelArtTopDown_Basic
 
         void BindCombatLayout()
         {
+            if (body == null) return;
+            Transform layout = body.Find("Combat Layout");
+            if (layout == null || layout.Find("Combat Tabs") == null) return;
             if (!boundPopupRoots.Add(root.GetInstanceID())) return;
+
+            for (int i = 0; i < 2; i++)
+            {
+                int tabIdx = i;
+                Transform tabBtn = layout.Find("Combat Tabs/Tab " + i);
+                if (tabBtn != null && tabBtn.GetComponent<Button>() != null)
+                {
+                    tabBtn.GetComponent<Button>().onClick.RemoveAllListeners();
+                    tabBtn.GetComponent<Button>().onClick.AddListener(delegate
+                    {
+                        tab = tabIdx;
+                        lastCombatStatus = null;
+                        UpdateCombatLayout();
+                    });
+                }
+            }
+
+            // Tab 0: Weapon filters
+            for (int i = 0; i < 3; i++)
+            {
+                int filterIdx = i;
+                Transform fBtn = layout.Find("Skills Tab Content/Skill List Panel/Weapon Filters/Filter " + i);
+                if (fBtn != null && fBtn.GetComponent<Button>() != null)
+                {
+                    fBtn.GetComponent<Button>().onClick.RemoveAllListeners();
+                    fBtn.GetComponent<Button>().onClick.AddListener(delegate
+                    {
+                        combatWeaponFilter = filterIdx;
+                        selectedCombatSkillId = null;
+                        lastCombatStatus = null;
+                        UpdateCombatLayout();
+                    });
+                }
+            }
+
+            // Tab 0: 8 Skill slots
+            for (int i = 0; i < 8; i++)
+            {
+                int slotIdx = i;
+                Transform slot = layout.Find("Skills Tab Content/Skill List Panel/Skill Slot " + i);
+                if (slot != null && slot.GetComponent<Button>() != null)
+                {
+                    slot.GetComponent<Button>().onClick.RemoveAllListeners();
+                    slot.GetComponent<Button>().onClick.AddListener(delegate
+                    {
+                        var skills = GetFilteredCombatSkills();
+                        if (slotIdx < 0 || slotIdx >= skills.Count) return;
+                        selectedCombatSkillId = skills[slotIdx].id;
+                        lastCombatStatus = null;
+                        UpdateCombatLayout();
+                    });
+                }
+            }
+
+            // Tab 0: Learn / Upgrade button
+            Transform learnBtn = layout.Find("Skills Tab Content/Skill Details Panel/Learn Action");
+            if (learnBtn != null && learnBtn.GetComponent<Button>() != null)
+            {
+                learnBtn.GetComponent<Button>().onClick.RemoveAllListeners();
+                learnBtn.GetComponent<Button>().onClick.AddListener(ExecuteCombatLearnOrUpgrade);
+            }
+
+            // Tab 0: Quick-equip bar Q/E/R/T
+            for (int i = 0; i < SpellCatalog.SkillBarSlotCount; i++)
+            {
+                int slotIdx = i;
+                Transform eqBtn = layout.Find("Skills Tab Content/Combat Equip Bar/Equip Slot " + i);
+                if (eqBtn != null && eqBtn.GetComponent<Button>() != null)
+                {
+                    eqBtn.GetComponent<Button>().onClick.RemoveAllListeners();
+                    eqBtn.GetComponent<Button>().onClick.AddListener(delegate { ExecuteCombatEquip(slotIdx); });
+                }
+            }
+
+            // Tab 1: 6 Stat allocation +/- buttons
+            for (int i = 0; i < DungeonMerchant.Player.PlayerStats.StatAxisCount; i++)
+            {
+                int axisIdx = i;
+                Transform minusBtn = layout.Find($"Radar Tab Content/Allocation Panel/Stat Row {i}/Minus Button");
+                Transform plusBtn = layout.Find($"Radar Tab Content/Allocation Panel/Stat Row {i}/Plus Button");
+                if (minusBtn != null && minusBtn.GetComponent<Button>() != null)
+                {
+                    minusBtn.GetComponent<Button>().onClick.RemoveAllListeners();
+                    minusBtn.GetComponent<Button>().onClick.AddListener(delegate { AdjustPendingStat(axisIdx, -1); });
+                }
+                if (plusBtn != null && plusBtn.GetComponent<Button>() != null)
+                {
+                    plusBtn.GetComponent<Button>().onClick.RemoveAllListeners();
+                    plusBtn.GetComponent<Button>().onClick.AddListener(delegate { AdjustPendingStat(axisIdx, 1); });
+                }
+            }
+
+            Transform confirmBtn = layout.Find("Radar Tab Content/Allocation Panel/Confirm Allocation");
+            if (confirmBtn != null && confirmBtn.GetComponent<Button>() != null)
+            {
+                confirmBtn.GetComponent<Button>().onClick.RemoveAllListeners();
+                confirmBtn.GetComponent<Button>().onClick.AddListener(ExecuteConfirmStatAllocations);
+            }
+
+            Transform resetBtn = layout.Find("Radar Tab Content/Allocation Panel/Reset Allocation");
+            if (resetBtn != null && resetBtn.GetComponent<Button>() != null)
+            {
+                resetBtn.GetComponent<Button>().onClick.RemoveAllListeners();
+                resetBtn.GetComponent<Button>().onClick.AddListener(ExecuteResetStatAllocations);
+            }
         }
 
-        void UpdateCombatLayout()
+        List<SpellDefinition> GetFilteredCombatSkills()
+        {
+            string filter = combatWeaponFilter == 1 ? "Sword" : (combatWeaponFilter == 2 ? "Bow" : "All");
+            return SpellCatalog.GetPhysicalSpells(filter);
+        }
+
+        void ExecuteCombatLearnOrUpgrade()
+        {
+            BindPlayerSpellbook();
+            BindPlayerInventory();
+            BindPlayerStats();
+            BindPlayerQuests();
+            if (playerSpellbook == null || string.IsNullOrEmpty(selectedCombatSkillId)) return;
+
+            playerSpellbook.TryLearnOrUpgrade(selectedCombatSkillId, playerInventory, playerStats, playerQuests, out string msg);
+            lastCombatStatus = msg;
+            UpdateCombatLayout(lastCombatStatus);
+        }
+
+        void ExecuteCombatEquip(int slotIndex)
+        {
+            BindPlayerSpellbook();
+            if (playerSpellbook == null || string.IsNullOrEmpty(selectedCombatSkillId)) return;
+
+            SpellDefinition def = SpellCatalog.Get(selectedCombatSkillId);
+            if (def == null) return;
+
+            string[] keys = { "Q", "E", "R", "T" };
+            if (playerSpellbook.EquipSpell(slotIndex, def.id))
+                lastCombatStatus = $"Đã gắn {def.name} vào phím [{keys[slotIndex]}].";
+            else
+                lastCombatStatus = "Hãy học võ kỹ này trước khi trang bị.";
+
+            UpdateCombatLayout(lastCombatStatus);
+        }
+
+        int GetPendingDeltaSum()
+        {
+            int sum = 0;
+            for (int i = 0; i < pendingStatDeltas.Length; i++) sum += pendingStatDeltas[i];
+            return sum;
+        }
+
+        void AdjustPendingStat(int axisIndex, int delta)
+        {
+            BindPlayerStats();
+            if (playerStats == null || axisIndex < 0 || axisIndex >= pendingStatDeltas.Length) return;
+
+            if (delta > 0)
+            {
+                int remaining = playerStats.SkillPoints - GetPendingDeltaSum();
+                if (remaining <= 0) return;
+                pendingStatDeltas[axisIndex]++;
+            }
+            else if (delta < 0)
+            {
+                if (pendingStatDeltas[axisIndex] <= 0) return;
+                pendingStatDeltas[axisIndex]--;
+            }
+
+            lastCombatStatus = null;
+            UpdateCombatLayout();
+        }
+
+        void ExecuteConfirmStatAllocations()
+        {
+            BindPlayerStats();
+            if (playerStats == null) return;
+
+            if (playerStats.TryCommitStatAllocations(pendingStatDeltas, out string msg))
+                System.Array.Clear(pendingStatDeltas, 0, pendingStatDeltas.Length);
+
+            lastCombatStatus = msg;
+            UpdateCombatLayout(lastCombatStatus);
+        }
+
+        void ExecuteResetStatAllocations()
+        {
+            BindPlayerStats();
+            BindPlayerInventory();
+            if (playerStats == null) return;
+
+            System.Array.Clear(pendingStatDeltas, 0, pendingStatDeltas.Length);
+            playerStats.TryResetStatAllocations(playerInventory, DungeonMerchant.Player.PlayerStats.StatResetGoldCost, out string msg);
+            lastCombatStatus = msg;
+            UpdateCombatLayout(lastCombatStatus);
+        }
+
+        void UpdateCombatLayout(string overrideStatus = null)
         {
             Transform layout = body != null ? body.Find("Combat Layout") : null;
             if (layout == null) return;
-            var stats = playerStats != null ? playerStats : FindFirstObjectByType<DungeonMerchant.Player.PlayerStats>();
-            string[] names = { "TẤN CÔNG", "PHÒNG THỦ", "SINH LỰC", "NĂNG LƯỢNG", "CHÍ MẠNG" };
-            string[] values = stats != null
-                ? new[] { stats.Attack.ToString(), stats.Defense.ToString(), stats.MaxHealth.ToString(),
-                    stats.MaxMana.ToString(), (stats.CritRate * 100f).ToString("0.#") + "%" }
-                : new[] { "—", "—", "—", "—", "—" };
-            Transform points = layout.Find("Points Value");
-            if (points != null) points.GetComponent<TMP_Text>().text = stats != null ? stats.SkillPoints.ToString("N0") : "—";
-            Transform note = layout.Find("Combat Note");
-            if (note != null) note.GetComponent<TMP_Text>().text = "Chỉ số hiện tại của nhân vật. Phân bổ nâng cấp chưa khả dụng.";
-            Transform source = layout.Find("Points Source");
-            if (source != null) source.GetComponent<TMP_Text>().text = "Điểm kỹ năng\nnhận khi lên cấp";
-            for (int i = 0; i < names.Length; i++)
+
+            BindPlayerSpellbook();
+            BindPlayerInventory();
+            BindPlayerStats();
+
+            Transform skillsTab = layout.Find("Skills Tab Content");
+            Transform radarTab = layout.Find("Radar Tab Content");
+            if (skillsTab == null || radarTab == null) return;
+
+            for (int i = 0; i < 2; i++)
             {
-                Transform row = layout.Find("Upgrade List/Upgrade Row " + i);
-                if (row == null) continue;
-                Transform label = row.Find("Stat Name");
-                if (label != null) label.GetComponent<TMP_Text>().text = names[i];
-                Transform value = row.Find("Stat Value");
-                if (value != null) value.GetComponent<TMP_Text>().text = "Hiện tại: " + values[i];
-                Transform button = row.Find("Upgrade Action/Label");
-                if (button != null) button.GetComponent<TMP_Text>().text = "CHƯA KHẢ DỤNG";
-                Button action = row.Find("Upgrade Action") != null ? row.Find("Upgrade Action").GetComponent<Button>() : null;
-                if (action != null) action.interactable = false;
+                Transform tabObj = layout.Find("Combat Tabs/Tab " + i);
+                if (tabObj == null) continue;
+                Image img = tabObj.GetComponent<Image>();
+                if (img != null) img.sprite = SpriteFor(tab == i ? "tab_active" : "tab_inactive");
             }
+
+            skillsTab.gameObject.SetActive(tab == 0);
+            radarTab.gameObject.SetActive(tab == 1);
+
+            if (tab == 0) UpdateCombatSkillsTab(skillsTab, overrideStatus);
+            else UpdateCombatRadarTab(radarTab, overrideStatus);
+        }
+
+        void UpdateCombatSkillsTab(Transform skillsTab, string overrideStatus)
+        {
+            Transform listPanel = skillsTab.Find("Skill List Panel");
+            Transform details = skillsTab.Find("Skill Details Panel");
+            Transform equipBar = skillsTab.Find("Combat Equip Bar");
+            if (listPanel == null || details == null) return;
+
+            for (int i = 0; i < 3; i++)
+            {
+                Transform fBtn = listPanel.Find("Weapon Filters/Filter " + i);
+                if (fBtn == null) continue;
+                Image fImg = fBtn.GetComponent<Image>();
+                if (fImg != null) fImg.sprite = SpriteFor(combatWeaponFilter == i ? "tab_active" : "tab_inactive");
+            }
+
+            List<SpellDefinition> skills = GetFilteredCombatSkills();
+            SpellDefinition selectedDef = null;
+            for (int i = 0; i < skills.Count; i++)
+            {
+                if (string.Equals(skills[i].id, selectedCombatSkillId, System.StringComparison.OrdinalIgnoreCase))
+                {
+                    selectedDef = skills[i];
+                    break;
+                }
+            }
+            if (selectedDef == null && skills.Count > 0)
+            {
+                selectedDef = skills[0];
+                selectedCombatSkillId = selectedDef.id;
+            }
+
+            string[] hotkeyLabels = { "Q", "E", "R", "T" };
+            for (int i = 0; i < 8; i++)
+            {
+                Transform slot = listPanel.Find("Skill Slot " + i);
+                if (slot == null) continue;
+                bool hasSkill = i < skills.Count;
+                Button btn = slot.GetComponent<Button>();
+                Image bg = slot.GetComponent<Image>();
+                EnsureMagicSlotChrome(slot, out Image accentBar, out Image iconImg, out TMP_Text nameText, out TMP_Text lvText, out TMP_Text keyText);
+
+                if (!hasSkill)
+                {
+                    if (btn != null) btn.interactable = false;
+                    if (bg != null) { bg.sprite = SpriteFor("slot_locked"); bg.color = new Color(0.65f, 0.65f, 0.7f, 0.55f); }
+                    if (accentBar != null) accentBar.gameObject.SetActive(false);
+                    if (iconImg != null) iconImg.gameObject.SetActive(false);
+                    if (nameText != null) nameText.text = "";
+                    if (lvText != null) lvText.text = "";
+                    if (keyText != null) keyText.text = "";
+                    DungeonMerchant.UI.UIHoverTooltipTrigger.Set(slot, null);
+                    continue;
+                }
+
+                SpellDefinition def = skills[i];
+                int lv = playerSpellbook != null ? playerSpellbook.GetSpellLevel(def.id) : 0;
+                bool learned = lv > 0;
+                bool isSel = selectedDef != null && string.Equals(def.id, selectedDef.id, System.StringComparison.OrdinalIgnoreCase);
+                int equippedIdx = playerSpellbook != null ? playerSpellbook.FindEquippedSlot(def.id) : -1;
+
+                if (btn != null) btn.interactable = true;
+                if (bg != null)
+                {
+                    bg.sprite = SpriteFor(isSel ? "slot_selected" : (learned ? "slot_filled" : "slot_empty"));
+                    bg.color = learned ? Color.white : new Color(0.75f, 0.78f, 0.85f, 0.92f);
+                }
+                if (accentBar != null)
+                {
+                    accentBar.gameObject.SetActive(true);
+                    accentBar.color = def.GetAccentColor();
+                }
+
+                Sprite icon = SpellCatalog.GetIcon(def.id);
+                if (iconImg != null)
+                {
+                    iconImg.gameObject.SetActive(icon != null);
+                    iconImg.sprite = icon;
+                    iconImg.color = learned ? Color.white : new Color(0.55f, 0.58f, 0.65f, 0.85f);
+                }
+
+                if (nameText != null)
+                {
+                    nameText.text = def.shortName;
+                    nameText.color = learned ? Color.white : new Color(0.72f, 0.76f, 0.84f);
+                }
+                if (lvText != null)
+                {
+                    lvText.text = learned ? $"Lv.{lv}" : $"B{def.minWeaponRarity + 1}";
+                    lvText.color = learned ? Gold : new Color(0.72f, 0.80f, 0.90f);
+                }
+                if (keyText != null)
+                    keyText.text = equippedIdx >= 0 ? $"[{hotkeyLabels[equippedIdx]}]" : "";
+
+                string reqLabel = SpellCatalog.GetWeaponRequirementLabel(def);
+                DungeonMerchant.UI.UIHoverTooltipTrigger.Set(slot, def.name,
+                    (learned ? $"Cấp {lv}/{def.GetEffectiveMaxLevel()} • " : "Chưa học • ") + reqLabel);
+            }
+
+            // Right details panel
+            if (selectedDef != null)
+            {
+                int lv = playerSpellbook != null ? playerSpellbook.GetSpellLevel(selectedDef.id) : 0;
+                bool learned = lv > 0;
+                int maxLv = selectedDef.GetEffectiveMaxLevel();
+                bool isMax = lv >= maxLv;
+
+                Transform selIconObj = details.Find("Selected Skill Slot/Selected Skill Icon");
+                if (selIconObj != null)
+                {
+                    Image selIcon = selIconObj.GetComponent<Image>();
+                    Sprite sp = SpellCatalog.GetIcon(selectedDef.id);
+                    if (selIcon != null)
+                    {
+                        selIcon.gameObject.SetActive(sp != null);
+                        selIcon.sprite = sp;
+                    }
+                }
+
+                SetChildText(details, "Skill Name", $"{selectedDef.name}  " + (learned ? $"(Cấp {lv}/{maxLv})" : "(Chưa học)"));
+
+                var controller = FindFirstObjectByType<TopDownCharacterController>();
+                bool meetsWeapon = controller != null && controller.CanUseSkillWithCurrentWeapon(selectedDef, out _);
+                string reqColor = meetsWeapon ? "#6EE7B7" : "#FCA5A5";
+                SetChildText(details, "Weapon Req", $"<color={reqColor}>Yêu cầu vũ khí: {SpellCatalog.GetWeaponRequirementLabel(selectedDef)}</color>");
+
+                SetChildText(details, "Skill Description", selectedDef.description);
+
+                int atk = playerStats != null ? playerStats.Attack : 10;
+                int mag = playerStats != null ? playerStats.MagicPower : 5;
+                SetChildText(details, "Skill Stats", SpellCatalog.BuildStatSummary(selectedDef, lv, atk, mag));
+
+                if (isMax)
+                {
+                    SetChildText(details, "Skill Cost", "Đã đạt cấp tối đa.");
+                }
+                else
+                {
+                    SpellActionCost cost = SpellCatalog.GetLearnOrUpgradeCost(selectedDef, lv);
+                    int pLv = playerStats != null ? playerStats.Level : 1;
+                    int gold = playerInventory != null ? playerInventory.Gold : 0;
+                    var sb = new System.Text.StringBuilder();
+                    sb.Append(pLv >= cost.RequiredPlayerLevel
+                        ? $"<color=#A7F3D0>Cấp nhân vật: {cost.RequiredPlayerLevel}</color>"
+                        : $"<color=#FCA5A5>Cấp nhân vật: {pLv}/{cost.RequiredPlayerLevel}</color>");
+                    if (cost.GoldCost > 0)
+                    {
+                        sb.Append("  |  ");
+                        sb.Append(gold >= cost.GoldCost
+                            ? $"<color=#FDE68A>Vàng: {cost.GoldCost:N0}</color>"
+                            : $"<color=#FCA5A5>Vàng: {gold:N0}/{cost.GoldCost:N0}</color>");
+                    }
+                    ItemDatabase db = playerInventory != null ? playerInventory.Database : null;
+                    if (!string.IsNullOrEmpty(cost.Material1Id) && cost.Material1Qty > 0)
+                    {
+                        int own1 = playerInventory != null ? playerInventory.CountOf(cost.Material1Id) : 0;
+                        ItemData m1 = db != null ? db.Get(cost.Material1Id) : null;
+                        string n1 = m1 != null ? m1.ItemName : cost.Material1Id;
+                        sb.Append($"\n{(own1 >= cost.Material1Qty ? "<color=#A7F3D0>" : "<color=#FCA5A5>")}{n1}: {own1}/{cost.Material1Qty}</color>");
+                    }
+                    if (!string.IsNullOrEmpty(cost.Material2Id) && cost.Material2Qty > 0)
+                    {
+                        int own2 = playerInventory != null ? playerInventory.CountOf(cost.Material2Id) : 0;
+                        ItemData m2 = db != null ? db.Get(cost.Material2Id) : null;
+                        string n2 = m2 != null ? m2.ItemName : cost.Material2Id;
+                        sb.Append($"   {(own2 >= cost.Material2Qty ? "<color=#A7F3D0>" : "<color=#FCA5A5>")}{n2}: {own2}/{cost.Material2Qty}</color>");
+                    }
+                    SetChildText(details, "Skill Cost", sb.ToString());
+                }
+
+                bool canDo = !isMax && playerSpellbook != null && playerSpellbook.CanLearnOrUpgrade(selectedDef.id, playerInventory, playerStats, out string cantReason);
+                string statusMsg = !string.IsNullOrEmpty(overrideStatus)
+                    ? overrideStatus
+                    : (isMax ? "Kỹ năng đã đạt cảnh giới tối đa." : (canDo ? "Đủ điều kiện học / nâng cấp." : ""));
+                SetChildText(details, "Skill Status", statusMsg);
+
+                Transform learnAction = details.Find("Learn Action");
+                if (learnAction != null)
+                {
+                    Button btn = learnAction.GetComponent<Button>();
+                    if (btn != null) btn.interactable = canDo;
+                    SetChildText(learnAction, "Label", isMax ? "ĐÃ TỐI ĐA" : (learned ? $"NÂNG CẤP (Lv.{lv + 1})" : "HỌC VÕ KỸ"));
+                }
+            }
+
+            // Bottom quick-equip bar Q/E/R/T
+            if (equipBar != null)
+            {
+                for (int i = 0; i < SpellCatalog.SkillBarSlotCount; i++)
+                {
+                    Transform eqSlot = equipBar.Find("Equip Slot " + i);
+                    if (eqSlot == null) continue;
+                    SpellDefinition eqDef = playerSpellbook != null ? playerSpellbook.GetEquippedSpell(i) : null;
+                    Image bg = eqSlot.GetComponent<Image>();
+                    if (bg != null)
+                        bg.sprite = SpriteFor(eqDef != null ? "slot_filled" : "slot_empty");
+                    Transform iconT = eqSlot.Find("Slot Icon");
+                    if (iconT != null)
+                    {
+                        Image img = iconT.GetComponent<Image>();
+                        Sprite sp = eqDef != null ? SpellCatalog.GetIcon(eqDef.id) : null;
+                        if (img != null)
+                        {
+                            img.gameObject.SetActive(sp != null);
+                            img.sprite = sp;
+                        }
+                    }
+                    DungeonMerchant.UI.UIHoverTooltipTrigger.Set(eqSlot,
+                        eqDef != null ? $"[{hotkeyLabels[i]}] {eqDef.name}" : $"Ô phím [{hotkeyLabels[i]}] trống",
+                        "Click hoặc nhấn phím để gắn võ kỹ đang chọn.");
+                }
+            }
+        }
+
+        void UpdateCombatRadarTab(Transform radarTab, string overrideStatus)
+        {
+            Transform radarPanel = radarTab.Find("Radar Panel");
+            Transform allocPanel = radarTab.Find("Allocation Panel");
+            if (radarPanel == null || allocPanel == null) return;
+
+            int count = DungeonMerchant.Player.PlayerStats.StatAxisCount;
+            float maxPts = DungeonMerchant.Player.PlayerStats.MaxRadarDisplayPoints;
+            float[] normCur = new float[count];
+            float[] normPre = new float[count];
+
+            int pendingSum = GetPendingDeltaSum();
+            int availPoints = playerStats != null ? playerStats.SkillPoints : 0;
+            int remainingPoints = Mathf.Max(0, availPoints - pendingSum);
+
+            for (int i = 0; i < count; i++)
+            {
+                int cur = playerStats != null ? playerStats.GetAllocatedPoints(i) : 0;
+                int pre = cur + pendingStatDeltas[i];
+                normCur[i] = Mathf.Clamp01(cur / maxPts);
+                normPre[i] = Mathf.Clamp01(pre / maxPts);
+
+                string labelText = pendingStatDeltas[i] > 0
+                    ? $"{DungeonMerchant.Player.PlayerStats.StatAxisNames[i]}\n<color=#7DD3FC>{cur}</color> <color=#FDE047>(+{pendingStatDeltas[i]})</color>"
+                    : $"{DungeonMerchant.Player.PlayerStats.StatAxisNames[i]}\n<color=#7DD3FC>{cur}</color>";
+                SetChildText(radarPanel, "Axis Label " + i, labelText);
+            }
+
+            Transform chartObj = radarPanel.Find("Radar Chart");
+            if (chartObj != null)
+            {
+                var chart = chartObj.GetComponent<DungeonMerchant.UI.RadarChartGraphic>();
+                if (chart != null) chart.SetValues(normCur, normPre);
+            }
+
+            SetChildText(allocPanel, "Points Header",
+                $"ĐIỂM KỸ NĂNG CÒN LẠI:  <color=#FDE047>{remainingPoints}</color>" +
+                (pendingSum > 0 ? $"  <size=13><color=#94A3B8>(đang chọn +{pendingSum})</color></size>" : ""));
+
+            for (int i = 0; i < count; i++)
+            {
+                Transform row = allocPanel.Find("Stat Row " + i);
+                if (row == null) continue;
+                int curPts = playerStats != null ? playerStats.GetAllocatedPoints(i) : 0;
+                int delta = pendingStatDeltas[i];
+
+                SetChildText(row, "Stat Name", DungeonMerchant.Player.PlayerStats.StatAxisNames[i]);
+                SetChildText(row, "Stat Preview", FormatAxisStatPreview(i, delta));
+                SetChildText(row, "Point Count", delta > 0 ? $"{curPts}<color=#FDE047>+{delta}</color>" : curPts.ToString());
+
+                Transform minusT = row.Find("Minus Button");
+                if (minusT != null && minusT.GetComponent<Button>() != null)
+                    minusT.GetComponent<Button>().interactable = delta > 0;
+
+                Transform plusT = row.Find("Plus Button");
+                if (plusT != null && plusT.GetComponent<Button>() != null)
+                    plusT.GetComponent<Button>().interactable = remainingPoints > 0;
+
+                DungeonMerchant.UI.UIHoverTooltipTrigger.Set(row,
+                    DungeonMerchant.Player.PlayerStats.StatAxisNames[i],
+                    DungeonMerchant.Player.PlayerStats.StatAxisBonusDescriptions[i]);
+            }
+
+            int totalAllocated = playerStats != null ? playerStats.GetTotalAllocatedPoints() : 0;
+            int resetCost = DungeonMerchant.Player.PlayerStats.StatResetGoldCost;
+            bool canReset = totalAllocated > 0 && playerInventory != null && playerInventory.Gold >= resetCost;
+
+            Transform confirmBtn = allocPanel.Find("Confirm Allocation");
+            if (confirmBtn != null && confirmBtn.GetComponent<Button>() != null)
+                confirmBtn.GetComponent<Button>().interactable = pendingSum > 0;
+
+            Transform resetBtn = allocPanel.Find("Reset Allocation");
+            if (resetBtn != null && resetBtn.GetComponent<Button>() != null)
+                resetBtn.GetComponent<Button>().interactable = canReset;
+
+            string status = !string.IsNullOrEmpty(overrideStatus)
+                ? overrideStatus
+                : (pendingSum > 0
+                    ? "Nhấn XÁC NHẬN để chốt chỉ số mới trên lưới mạng nhện."
+                    : "Bấm [+] để xem trước hình dáng mạng nhện, lên cấp để nhận thêm điểm.");
+            SetChildText(allocPanel, "Allocation Status", status);
+        }
+
+        string FormatAxisStatPreview(int axisIndex, int delta)
+        {
+            if (playerStats == null) return "—";
+            switch (axisIndex)
+            {
+                case 0:
+                {
+                    int cur = playerStats.Attack;
+                    return delta > 0 ? $"ATK {cur} → <color=#FDE047>{cur + delta * 2}</color>" : $"ATK {cur}";
+                }
+                case 1:
+                {
+                    float cur = playerStats.CritRate * 100f;
+                    float next = Mathf.Min(100f, cur + delta * 1.5f);
+                    return delta > 0 ? $"CRIT {cur:0.#}% → <color=#FDE047>{next:0.#}%</color>" : $"CRIT {cur:0.#}%";
+                }
+                case 2:
+                {
+                    float spd = playerStats.AttackSpeed;
+                    float next = spd + delta * 0.04f;
+                    return delta > 0 ? $"Tốc {spd:0.##} → <color=#FDE047>{next:0.##}</color> (+{delta * 4} TL)" : $"Tốc {spd:0.##}  |  TL {playerStats.MaxStamina}";
+                }
+                case 3:
+                {
+                    int cur = playerStats.MaxHealth;
+                    return delta > 0 ? $"HP {cur} → <color=#FDE047>{cur + delta * 18}</color>" : $"HP {cur}";
+                }
+                case 4:
+                {
+                    int cur = playerStats.Defense;
+                    return delta > 0 ? $"DEF {cur} → <color=#FDE047>{cur + delta * 2}</color>" : $"DEF {cur}  |  MDEF {playerStats.MagicDefense}";
+                }
+                case 5:
+                {
+                    int mp = playerStats.MaxMana;
+                    int mag = playerStats.MagicPower;
+                    return delta > 0 ? $"MAG {mag}→<color=#FDE047>{mag + delta * 2}</color>  MP {mp}→<color=#FDE047>{mp + delta * 10}</color>" : $"MAG {mag}  |  MP {mp}";
+                }
+                default: return "—";
+            }
+        }
+
+        static void SetChildText(Transform parent, string childPath, string value)
+        {
+            if (parent == null) return;
+            Transform t = parent.Find(childPath);
+            if (t == null) return;
+            TMP_Text txt = t.GetComponent<TMP_Text>();
+            if (txt != null) txt.text = value;
         }
 
         void BindMagicLayout()
         {
             if (!boundPopupRoots.Add(root.GetInstanceID())) return;
+            EnsureMagicCanvasHierarchy();
             for (int i = 0; i < 12; i++)
             {
                 Transform spell = body.Find("Magic Layout/Spell Grid/Spell Slot " + i);
-                if (spell == null || !spell.gameObject.activeSelf) continue;
-                int index = i;
-                spell.GetComponent<Button>().onClick.AddListener(delegate
+                if (spell == null) continue;
+                int slotIndex = i;
+                Button btn = spell.GetComponent<Button>();
+                if (btn != null)
                 {
-                    if (index >= 8) return;
-                    selected = index;
-                    UpdateMagicSelection();
-                });
+                    btn.onClick.RemoveAllListeners();
+                    btn.onClick.AddListener(delegate
+                    {
+                        var spells = SpellCatalog.MagicSpells;
+                        int absolute = magicPage * 12 + slotIndex;
+                        if (absolute < 0 || absolute >= spells.Count) return;
+                        selected = absolute;
+                        selectedMagicId = spells[absolute].id;
+                        lastMagicStatus = null;
+                        UpdateMagicLayout();
+                    });
+                }
             }
             Transform previous = body.Find("Magic Layout/Spell Grid/Page Previous");
             Transform next = body.Find("Magic Layout/Spell Grid/Page Next");
-            if (previous != null) previous.GetComponent<Button>().onClick.AddListener(delegate { UpdateMagicPage(false); });
-            if (next != null) next.GetComponent<Button>().onClick.AddListener(delegate { UpdateMagicPage(true); });
+            if (previous != null && previous.GetComponent<Button>() != null)
+            {
+                previous.GetComponent<Button>().onClick.RemoveAllListeners();
+                previous.GetComponent<Button>().onClick.AddListener(delegate { UpdateMagicPage(false); });
+            }
+            if (next != null && next.GetComponent<Button>() != null)
+            {
+                next.GetComponent<Button>().onClick.RemoveAllListeners();
+                next.GetComponent<Button>().onClick.AddListener(delegate { UpdateMagicPage(true); });
+            }
             Transform upgrade = body.Find("Magic Layout/Spell Details/Upgrade Action");
+            if (upgrade != null && upgrade.GetComponent<Button>() != null)
+            {
+                upgrade.GetComponent<Button>().onClick.RemoveAllListeners();
+                upgrade.GetComponent<Button>().onClick.AddListener(ExecuteMagicLearnOrUpgrade);
+            }
             Transform learn = body.Find("Magic Layout/Spell Details/Learn Action");
-            if (upgrade != null) upgrade.GetComponent<Button>().onClick.AddListener(delegate { UpdateMagicStatus("Đã xác nhận nâng cấp minh họa."); });
-            if (learn != null) learn.GetComponent<Button>().onClick.AddListener(delegate { UpdateMagicStatus("Đã xác nhận học phép minh họa."); });
+            if (learn != null && learn.GetComponent<Button>() != null)
+            {
+                learn.GetComponent<Button>().onClick.RemoveAllListeners();
+                learn.GetComponent<Button>().onClick.AddListener(ExecuteMagicLearnOrUpgrade);
+            }
+            BindMagicEquipBarButtons();
+        }
+
+        Transform FindMagicEquipBar()
+        {
+            if (body == null) return null;
+            Transform layout = body.Find("Magic Layout");
+            if (layout == null) return null;
+            Transform direct = layout.Find("Magic Equip Bar");
+            if (direct != null) return direct;
+            Transform details = layout.Find("Spell Details");
+            return details != null ? details.Find("Magic Equip Bar") : null;
+        }
+
+        public void EnsureMagicCanvasHierarchy()
+        {
+            if (body == null) return;
+            Transform layout = body.Find("Magic Layout");
+            if (layout == null) return;
+            Transform grid = layout.Find("Spell Grid");
+            Transform details = layout.Find("Spell Details");
+
+            // Bake slot icons & badges on all 12 slots so they are editable in Scene View
+            if (grid != null)
+            {
+                for (int i = 0; i < 12; i++)
+                {
+                    Transform slot = grid.Find("Spell Slot " + i);
+                    if (slot != null)
+                        EnsureMagicSlotChrome(slot, out _, out _, out _, out _, out _);
+                }
+            }
+
+            // Bake Selected Spell Icon inside Selected Spell Slot
+            if (details != null)
+            {
+                Transform selSlot = details.Find("Selected Spell Slot");
+                if (selSlot != null && selSlot.Find("Selected Spell Icon") == null)
+                {
+                    var go = new GameObject("Selected Spell Icon", typeof(RectTransform), typeof(Image));
+                    go.transform.SetParent(selSlot, false);
+                    go.transform.SetAsFirstSibling();
+                    RectTransform r = (RectTransform)go.transform;
+                    r.anchorMin = new Vector2(0.10f, 0.10f);
+                    r.anchorMax = new Vector2(0.90f, 0.90f);
+                    r.offsetMin = Vector2.zero;
+                    r.offsetMax = Vector2.zero;
+                    Image img = go.GetComponent<Image>();
+                    img.preserveAspect = true;
+                    img.raycastTarget = false;
+                }
+            }
+
+            // Bake Magic Equip Bar as a real editable Canvas panel (with 4 icon slots Q/E/R/T)
+            EnsureMagicEquipBar();
+        }
+
+        void EnsureMagicEquipBar()
+        {
+            Transform layout = body != null ? body.Find("Magic Layout") : null;
+            if (layout == null) return;
+
+            Transform existing = FindMagicEquipBar();
+            if (existing != null) return;
+
+            // Lift Spell Grid and Spell Details so the bottom full-width Magic Equip Bar never overlaps them
+            Transform grid = layout.Find("Spell Grid");
+            Transform details = layout.Find("Spell Details");
+            if (grid is RectTransform gridRect && gridRect.offsetMin.y < 60f)
+                gridRect.offsetMin = new Vector2(gridRect.offsetMin.x, 64f);
+            if (details is RectTransform detRect && detRect.offsetMin.y < 60f)
+                detRect.offsetMin = new Vector2(detRect.offsetMin.x, 64f);
+
+            RectTransform bar = Panel("Magic Equip Bar", layout, "panel_inset_dark",
+                new Vector2(0f, 0f), new Vector2(1f, 0f),
+                new Vector2(0f, 0f), new Vector2(0f, 58f));
+
+            Txt("Equip Title", bar, "GẮN PHÍM NHANH (nhấn Q / E / R / T):", 14, new Color(0.88f, 0.92f, 0.98f),
+                new Vector2(0.02f, 0f), new Vector2(0.44f, 1f), Vector2.zero, Vector2.zero, TextAlignmentOptions.MidlineLeft);
+
+            string[] keys = { "Q", "E", "R", "T" };
+            for (int i = 0; i < keys.Length; i++)
+            {
+                int slotIdx = i;
+                float x0 = 0.46f + i * 0.132f;
+                float x1 = x0 + 0.120f;
+                Button slotBtn = Btn("Equip Slot " + i, bar, "", "slot_empty",
+                    new Vector2(x0, 0.08f), new Vector2(x1, 0.92f), Vector2.zero, Vector2.zero,
+                    delegate { ExecuteMagicEquip(slotIdx); });
+
+                var iconGo = new GameObject("Slot Icon", typeof(RectTransform), typeof(Image));
+                iconGo.transform.SetParent(slotBtn.transform, false);
+                iconGo.transform.SetAsFirstSibling();
+                RectTransform ir = (RectTransform)iconGo.transform;
+                ir.anchorMin = new Vector2(0.08f, 0.08f);
+                ir.anchorMax = new Vector2(0.56f, 0.92f);
+                ir.offsetMin = Vector2.zero;
+                ir.offsetMax = Vector2.zero;
+                Image iconImg = iconGo.GetComponent<Image>();
+                iconImg.preserveAspect = true;
+                iconImg.raycastTarget = false;
+
+                Txt("Key Label", slotBtn.transform, keys[i], 16, Gold,
+                    new Vector2(0.56f, 0f), new Vector2(0.95f, 1f), Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
+            }
+        }
+
+        void BindMagicEquipBarButtons()
+        {
+            Transform bar = FindMagicEquipBar();
+            if (bar == null) return;
+            for (int i = 0; i < SpellCatalog.SkillBarSlotCount; i++)
+            {
+                int slotIdx = i;
+                Transform btnT = bar.Find("Equip Slot " + i);
+                Button btn = btnT != null ? btnT.GetComponent<Button>() : null;
+                if (btn == null) continue;
+                btn.onClick.RemoveAllListeners();
+                btn.onClick.AddListener(delegate { ExecuteMagicEquip(slotIdx); });
+            }
+        }
+
+        void ExecuteMagicLearnOrUpgrade()
+        {
+            BindPlayerSpellbook();
+            BindPlayerInventory();
+            BindPlayerStats();
+            BindPlayerQuests();
+            if (playerSpellbook == null || string.IsNullOrEmpty(selectedMagicId)) return;
+
+            playerSpellbook.TryLearnOrUpgrade(selectedMagicId, playerInventory, playerStats, playerQuests, out string msg);
+            lastMagicStatus = msg;
+            UpdateMagicLayout(lastMagicStatus);
+        }
+
+        void ExecuteMagicEquip(int slotIndex)
+        {
+            BindPlayerSpellbook();
+            if (playerSpellbook == null || string.IsNullOrEmpty(selectedMagicId)) return;
+
+            SpellDefinition def = SpellCatalog.Get(selectedMagicId);
+            if (def == null) return;
+
+            string[] keys = { "Q", "E", "R", "T" };
+            if (playerSpellbook.EquipSpell(slotIndex, def.id))
+                lastMagicStatus = $"Đã gắn {def.name} vào phím [{keys[slotIndex]}].";
+            else
+                lastMagicStatus = "Hãy học phép này trước khi trang bị.";
+
+            UpdateMagicLayout(lastMagicStatus);
         }
 
         void BindTradeLayout()
@@ -847,36 +1664,484 @@ namespace Cainos.PixelArtTopDown_Basic
                 questState == 3 ? "Đã nhận phần thưởng." : "Nhận nhiệm vụ để bắt đầu theo dõi.";
         }
 
-        void UpdateMagicSelection()
+        void UpdateMagicLayout(string statusOverride = null)
         {
-            Transform grid = body.Find("Magic Layout/Spell Grid");
-            if (grid == null) return;
-            for (int i = 0; i < 8; i++)
+            Transform layout = body != null ? body.Find("Magic Layout") : null;
+            if (layout == null) return;
+
+            BindPlayerSpellbook();
+            BindPlayerInventory();
+            BindPlayerStats();
+            EnsureMagicEquipBar();
+
+            Transform grid = layout.Find("Spell Grid");
+            Transform details = layout.Find("Spell Details");
+            if (grid == null || details == null) return;
+
+            var spells = SpellCatalog.MagicSpells;
+            int totalSpells = spells.Count;
+            int pageCount = Mathf.Max(1, Mathf.CeilToInt(totalSpells / 12f));
+            magicPage = Mathf.Clamp(magicPage, 0, pageCount - 1);
+
+            // Resolve selection (preserve selectedMagicId across actions)
+            int resolvedIndex = -1;
+            if (!string.IsNullOrEmpty(selectedMagicId))
+            {
+                for (int i = 0; i < totalSpells; i++)
+                {
+                    if (string.Equals(spells[i].id, selectedMagicId, System.StringComparison.OrdinalIgnoreCase))
+                    {
+                        resolvedIndex = i;
+                        break;
+                    }
+                }
+            }
+            if (resolvedIndex < 0 && totalSpells > 0)
+            {
+                resolvedIndex = Mathf.Clamp(selected >= 0 ? selected : 0, 0, totalSpells - 1);
+                selectedMagicId = spells[resolvedIndex].id;
+            }
+            selected = resolvedIndex;
+
+            string[] hotkeyLabels = { "Q", "E", "R", "T" };
+
+            Transform heading = grid.Find("Spell Heading");
+            if (heading != null && heading.GetComponent<TMP_Text>() != null)
+                heading.GetComponent<TMP_Text>().text = "SÁCH PHÉP THUẬT";
+
+            for (int i = 0; i < 12; i++)
             {
                 Transform slot = grid.Find("Spell Slot " + i);
-                if (slot != null) slot.GetComponent<Image>().sprite = SpriteFor(i == selected ? "slot_selected" : "slot_empty");
+                if (slot == null) continue;
+                int idx = magicPage * 12 + i;
+                bool hasSpell = idx >= 0 && idx < totalSpells;
+                Button btn = slot.GetComponent<Button>();
+                Image bg = slot.GetComponent<Image>();
+
+                EnsureMagicSlotChrome(slot, out Image accentBar, out Image iconImg, out TMP_Text nameText, out TMP_Text lvText, out TMP_Text keyText);
+
+                if (!hasSpell)
+                {
+                    if (btn != null) btn.interactable = false;
+                    if (bg != null) { bg.sprite = SpriteFor("slot_locked"); bg.color = new Color(0.65f, 0.65f, 0.7f, 0.75f); }
+                    if (accentBar != null) accentBar.gameObject.SetActive(false);
+                    if (iconImg != null) iconImg.gameObject.SetActive(false);
+                    if (nameText != null) nameText.text = "";
+                    if (lvText != null) lvText.text = "";
+                    if (keyText != null) keyText.text = "";
+                    DungeonMerchant.UI.UIHoverTooltipTrigger.Set(slot, null);
+                    continue;
+                }
+
+                SpellDefinition def = spells[idx];
+                int lv = playerSpellbook != null ? playerSpellbook.GetSpellLevel(def.id) : (def.unlockedByDefault ? 1 : 0);
+                bool learned = lv > 0;
+                bool isSelected = idx == selected;
+                int equippedIdx = playerSpellbook != null ? playerSpellbook.FindEquippedSlot(def.id) : -1;
+
+                DungeonMerchant.UI.UIHoverTooltipTrigger.Set(slot, def.name,
+                    learned ? $"Cấp {lv}/{def.GetEffectiveMaxLevel()}" + (equippedIdx >= 0 ? $" • Phím [{hotkeyLabels[equippedIdx]}]" : "") : "Chưa học");
+
+                if (btn != null) btn.interactable = true;
+                if (bg != null)
+                {
+                    bg.sprite = SpriteFor(isSelected ? "slot_selected" : (learned ? "slot_empty" : "slot_locked"));
+                    bg.color = learned ? Color.white : new Color(0.72f, 0.72f, 0.80f, 0.92f);
+                }
+                if (accentBar != null)
+                {
+                    accentBar.gameObject.SetActive(true);
+                    Color c = def.GetAccentColor();
+                    accentBar.color = learned ? c : new Color(c.r * 0.55f, c.g * 0.55f, c.b * 0.55f, 0.7f);
+                }
+                if (iconImg != null)
+                {
+                    Sprite sp = SpellCatalog.GetIcon(def.id);
+                    iconImg.gameObject.SetActive(sp != null);
+                    iconImg.sprite = sp;
+                    iconImg.color = learned ? Color.white : new Color(0.55f, 0.55f, 0.62f, 0.85f);
+                }
+                if (nameText != null)
+                {
+                    nameText.text = def.shortName;
+                    nameText.color = learned ? Color.white : new Color(0.75f, 0.78f, 0.85f);
+                }
+                if (lvText != null)
+                {
+                    lvText.text = learned ? ("C" + lv) : "KHÓA";
+                    lvText.color = learned ? (lv >= def.GetEffectiveMaxLevel() ? Gold : new Color(0.52f, 0.92f, 1f)) : new Color(0.85f, 0.55f, 0.55f);
+                }
+                if (keyText != null)
+                {
+                    keyText.text = equippedIdx >= 0 && equippedIdx < hotkeyLabels.Length ? hotkeyLabels[equippedIdx] : "";
+                    keyText.color = Gold;
+                }
             }
-            Transform spellTitle = body.Find("Magic Layout/Spell Details/Spell Name");
-            if (spellTitle != null) spellTitle.GetComponent<TMP_Text>().text = SpellName(selected) + " - CẤP 5";
+
+            Transform pageLabel = grid.Find("Page Label");
+            if (pageLabel != null && pageLabel.GetComponent<TMP_Text>() != null)
+                pageLabel.GetComponent<TMP_Text>().text = $"{magicPage + 1} / {pageCount}";
+
+            Transform prevBtn = grid.Find("Page Previous");
+            Transform nextBtn = grid.Find("Page Next");
+            if (prevBtn != null && prevBtn.GetComponent<Button>() != null) prevBtn.GetComponent<Button>().interactable = magicPage > 0;
+            if (nextBtn != null && nextBtn.GetComponent<Button>() != null) nextBtn.GetComponent<Button>().interactable = magicPage + 1 < pageCount;
+
+            if (selected < 0 || selected >= totalSpells) return;
+
+            SpellDefinition sel = spells[selected];
+            int currentLv = playerSpellbook != null ? playerSpellbook.GetSpellLevel(sel.id) : (sel.unlockedByDefault ? 1 : 0);
+            int maxLv = sel.GetEffectiveMaxLevel();
+            bool isLearned = currentLv > 0;
+            bool isMax = currentLv >= maxLv;
+            int attack = playerStats != null ? playerStats.Attack : 10;
+            int magicPower = playerStats != null ? playerStats.MagicPower : 5;
+            int playerLevel = playerStats != null ? playerStats.Level : 1;
+
+            Transform selSlot = details.Find("Selected Spell Slot");
+            if (selSlot != null)
+            {
+                Image selImg = selSlot.GetComponent<Image>();
+                Sprite selIcon = SpellCatalog.GetIcon(sel.id);
+                if (selImg != null)
+                {
+                    selImg.sprite = SpriteFor(isLearned ? "slot_selected" : "slot_locked");
+                    selImg.color = Color.white;
+                }
+
+                Transform selIconT = selSlot.Find("Selected Spell Icon");
+                Image selIconImg;
+                if (selIconT == null)
+                {
+                    var go = new GameObject("Selected Spell Icon", typeof(RectTransform), typeof(Image));
+                    go.transform.SetParent(selSlot, false);
+                    go.transform.SetAsFirstSibling();
+                    RectTransform r = (RectTransform)go.transform;
+                    r.anchorMin = new Vector2(0.10f, 0.10f);
+                    r.anchorMax = new Vector2(0.90f, 0.90f);
+                    r.offsetMin = Vector2.zero;
+                    r.offsetMax = Vector2.zero;
+                    selIconImg = go.GetComponent<Image>();
+                    selIconImg.preserveAspect = true;
+                    selIconImg.raycastTarget = false;
+                }
+                else selIconImg = selIconT.GetComponent<Image>();
+
+                if (selIconImg != null)
+                {
+                    selIconImg.gameObject.SetActive(selIcon != null);
+                    selIconImg.sprite = selIcon;
+                    selIconImg.color = isLearned ? Color.white : new Color(0.6f, 0.6f, 0.68f, 0.88f);
+                }
+
+                TMP_Text badge = selSlot.Find("Selected Level Badge") != null
+                    ? selSlot.Find("Selected Level Badge").GetComponent<TMP_Text>()
+                    : Txt("Selected Level Badge", selSlot, "", 12, Gold, new Vector2(0.04f, 0.02f), new Vector2(0.96f, 0.36f), Vector2.zero, Vector2.zero, TextAlignmentOptions.BottomRight);
+                badge.text = isLearned ? $"C{currentLv}" : "KHÓA";
+                badge.color = isLearned ? Gold : new Color(0.95f, 0.55f, 0.55f);
+                DungeonMerchant.UI.UIHoverTooltipTrigger.Set(selSlot, sel.name, isLearned ? $"Cấp {currentLv}/{maxLv}" : "Chưa học");
+            }
+
+            Transform spellTitle = details.Find("Spell Name");
+            if (spellTitle != null && spellTitle.GetComponent<TMP_Text>() != null)
+            {
+                spellTitle.GetComponent<TMP_Text>().text = isLearned
+                    ? $"{sel.name.ToUpperInvariant()} - CẤP {currentLv}/{maxLv}"
+                    : $"{sel.name.ToUpperInvariant()} - CHƯA HỌC";
+            }
+
+            Transform spellDesc = details.Find("Spell Description");
+            if (spellDesc != null && spellDesc.GetComponent<TMP_Text>() != null)
+                spellDesc.GetComponent<TMP_Text>().text = sel.description;
+
+            Transform spellStats = details.Find("Spell Stats");
+            if (spellStats != null && spellStats.GetComponent<TMP_Text>() != null)
+                spellStats.GetComponent<TMP_Text>().text = SpellCatalog.BuildStatSummary(sel, currentLv, attack, magicPower);
+
+            Transform upgHeading = details.Find("Upgrade Heading");
+            SpellActionCost cost = SpellCatalog.GetLearnOrUpgradeCost(sel, currentLv);
+            if (upgHeading != null && upgHeading.GetComponent<TMP_Text>() != null)
+            {
+                upgHeading.GetComponent<TMP_Text>().text = isMax
+                    ? "ĐÃ ĐẠT CẤP TỐI ĐA"
+                    : (isLearned ? $"YÊU CẦU NÂNG CẤP (LÊN CẤP {cost.TargetLevel})" : "YÊU CẦU HỌC PHÉP");
+            }
+
+            // Requirements 0 & 1 = materials, Requirement 2 = required player level
+            UpdateMagicRequirementSlot(details, 0, isMax ? null : cost.Material1Id, isMax ? 0 : cost.Material1Qty);
+            UpdateMagicRequirementSlot(details, 1, isMax ? null : cost.Material2Id, isMax ? 0 : cost.Material2Qty);
+
+            Transform req2ImgT = details.Find("Requirement 2");
+            Transform req2CntT = details.Find("Requirement Count 2");
+            if (req2ImgT != null)
+            {
+                req2ImgT.gameObject.SetActive(!isMax);
+                Image r2 = req2ImgT.GetComponent<Image>();
+                if (r2 != null)
+                {
+                    r2.sprite = SpriteFor("slot_empty");
+                    r2.color = playerLevel >= cost.RequiredPlayerLevel ? new Color(0.65f, 0.95f, 0.78f) : new Color(0.95f, 0.55f, 0.55f);
+                }
+                TMP_Text lvInner = req2ImgT.Find("Req Level Label") != null
+                    ? req2ImgT.Find("Req Level Label").GetComponent<TMP_Text>()
+                    : Txt("Req Level Label", req2ImgT, "", 13, Color.white, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
+                if (lvInner.transform is RectTransform lvRect)
+                {
+                    lvRect.anchorMin = Vector2.zero;
+                    lvRect.anchorMax = Vector2.one;
+                    lvRect.offsetMin = Vector2.zero;
+                    lvRect.offsetMax = Vector2.zero;
+                }
+                lvInner.alignment = TextAlignmentOptions.Center;
+                lvInner.text = isMax ? "" : $"Lv.{cost.RequiredPlayerLevel}";
+                lvInner.color = playerLevel >= cost.RequiredPlayerLevel ? new Color(0.55f, 0.98f, 0.68f) : new Color(1f, 0.48f, 0.48f);
+                DungeonMerchant.UI.UIHoverTooltipTrigger.Set(req2ImgT, isMax ? null : $"Yêu cầu Cấp {cost.RequiredPlayerLevel}", $"Nhân vật hiện tại: Cấp {playerLevel}");
+            }
+            if (req2CntT != null)
+            {
+                req2CntT.gameObject.SetActive(!isMax);
+                TMP_Text t2 = req2CntT.GetComponent<TMP_Text>();
+                if (t2 != null)
+                {
+                    t2.text = isMax ? "" : $"({playerLevel})";
+                    t2.color = playerLevel >= cost.RequiredPlayerLevel ? new Color(0.75f, 0.95f, 0.80f) : new Color(1f, 0.55f, 0.55f);
+                    t2.textWrappingMode = TextWrappingModes.NoWrap;
+                }
+            }
+
+            Transform goldIcon = details.Find("Gold Icon");
+            Transform goldReq = details.Find("Gold Requirement");
+            if (goldIcon != null)
+            {
+                goldIcon.gameObject.SetActive(!isMax);
+                int playerGoldHover = playerInventory != null ? playerInventory.Gold : 0;
+                DungeonMerchant.UI.UIHoverTooltipTrigger.Set(goldIcon, isMax ? null : "Vàng", $"Đang có: {playerGoldHover:N0} / Cần: {cost.GoldCost:N0}");
+            }
+            if (goldReq != null)
+            {
+                goldReq.gameObject.SetActive(!isMax);
+                TMP_Text gt = goldReq.GetComponent<TMP_Text>();
+                if (gt != null)
+                {
+                    int playerGold = playerInventory != null ? playerInventory.Gold : 0;
+                    gt.text = cost.GoldCost > 0 ? $"{cost.GoldCost:N0}\nVÀNG" : "MIỄN\nPHÍ";
+                    gt.color = playerGold >= cost.GoldCost ? Gold : new Color(1f, 0.45f, 0.45f);
+                }
+            }
+
+            string blockReason = "Đang khởi tạo sách phép...";
+            bool canAct = playerSpellbook != null && playerSpellbook.CanLearnOrUpgrade(sel.id, playerInventory, playerStats, out blockReason);
+
+            Transform statusT = details.Find("Status");
+            if (statusT != null && statusT.GetComponent<TMP_Text>() != null)
+            {
+                TMP_Text st = statusT.GetComponent<TMP_Text>();
+                if (!string.IsNullOrEmpty(statusOverride))
+                {
+                    st.text = statusOverride;
+                    st.color = new Color(0.65f, 0.96f, 0.74f);
+                }
+                else if (isMax)
+                {
+                    st.text = "Phép đã đạt cấp tối đa. Chọn phím Q / E / R / T để trang bị.";
+                    st.color = Gold;
+                }
+                else if (!canAct)
+                {
+                    st.text = blockReason;
+                    st.color = new Color(1f, 0.55f, 0.50f);
+                }
+                else
+                {
+                    st.text = isLearned
+                        ? $"Đủ điều kiện nâng cấp lên Cấp {cost.TargetLevel}."
+                        : "Đủ điều kiện học phép thuật mới!";
+                    st.color = new Color(0.68f, 0.95f, 0.78f);
+                }
+            }
+
+            Transform equipBar = FindMagicEquipBar();
+            Transform upgradeBtnT = details.Find("Upgrade Action");
+            if (upgradeBtnT != null)
+            {
+                Button upgBtn = upgradeBtnT.GetComponent<Button>();
+                TMP_Text upgLbl = upgradeBtnT.Find("Label") != null ? upgradeBtnT.Find("Label").GetComponent<TMP_Text>() : null;
+                if (upgBtn != null) upgBtn.interactable = !isMax && canAct;
+                if (upgLbl != null)
+                {
+                    upgLbl.text = !isLearned ? "HỌC PHÉP"
+                        : (isMax ? "ĐÃ TỐI ĐA" : $"NÂNG CẤP (CẤP {cost.TargetLevel})");
+                }
+            }
+
+            // Hide legacy Learn Action when Magic Equip Bar is present (Upgrade Action handles Learn + Upgrade cleanly)
+            Transform learnBtnT = details.Find("Learn Action");
+            if (learnBtnT != null)
+                learnBtnT.gameObject.SetActive(equipBar == null && !isLearned);
+
+            if (equipBar != null)
+            {
+                equipBar.gameObject.SetActive(true);
+                int equippedSlot = playerSpellbook != null ? playerSpellbook.FindEquippedSlot(sel.id) : -1;
+                for (int s = 0; s < SpellCatalog.SkillBarSlotCount; s++)
+                {
+                    Transform btnT = equipBar.Find("Equip Slot " + s);
+                    if (btnT == null) continue;
+                    bool isHere = isLearned && equippedSlot == s;
+                    Button slotBtn = btnT.GetComponent<Button>();
+                    if (slotBtn != null) slotBtn.interactable = isLearned;
+
+                    Image btnImg = btnT.GetComponent<Image>();
+                    if (btnImg != null)
+                    {
+                        btnImg.sprite = SpriteFor(isHere ? "slot_selected" : "slot_empty");
+                        btnImg.color = isLearned ? Color.white : new Color(0.65f, 0.65f, 0.72f, 0.80f);
+                    }
+
+                    SpellDefinition slotSpell = playerSpellbook != null
+                        ? playerSpellbook.GetEquippedSpell(s)
+                        : (s < PlayerSpellbook.DefaultSlotIds.Length ? SpellCatalog.Get(PlayerSpellbook.DefaultSlotIds[s]) : null);
+
+                    Transform iconT = btnT.Find("Slot Icon");
+                    if (iconT != null)
+                    {
+                        Image iconImg = iconT.GetComponent<Image>();
+                        Sprite icon = slotSpell != null ? SpellCatalog.GetIcon(slotSpell.id) : null;
+                        if (iconImg != null)
+                        {
+                            iconImg.gameObject.SetActive(icon != null);
+                            iconImg.sprite = icon;
+                            iconImg.color = isLearned ? Color.white : new Color(0.65f, 0.65f, 0.72f, 0.78f);
+                        }
+                    }
+
+                    Transform keyT = btnT.Find("Key Label") ?? btnT.Find("Label");
+                    TMP_Text lbl = keyT != null ? keyT.GetComponent<TMP_Text>() : null;
+                    if (lbl != null)
+                    {
+                        lbl.text = hotkeyLabels[s];
+                        lbl.color = isHere ? Gold : new Color(0.95f, 0.96f, 1f);
+                    }
+
+                    string slotTipTitle = slotSpell != null ? slotSpell.name : $"Ô phím [{hotkeyLabels[s]}] (Trống)";
+                    string slotTipSub = isLearned
+                        ? $"Click hoặc nhấn [{hotkeyLabels[s]}] để gắn {sel.name}"
+                        : "Học phép này để gắn vào thanh chiêu thức";
+                    DungeonMerchant.UI.UIHoverTooltipTrigger.Set(btnT, slotTipTitle, slotTipSub);
+                }
+            }
+        }
+
+        void EnsureMagicSlotChrome(Transform slot, out Image accentBar, out Image iconImg, out TMP_Text nameText, out TMP_Text lvText, out TMP_Text keyText)
+        {
+            Transform iconT = slot.Find("Spell Icon");
+            if (iconT == null)
+            {
+                var go = new GameObject("Spell Icon", typeof(RectTransform), typeof(Image));
+                go.transform.SetParent(slot, false);
+                go.transform.SetAsFirstSibling();
+                RectTransform r = (RectTransform)go.transform;
+                r.anchorMin = new Vector2(0.16f, 0.30f);
+                r.anchorMax = new Vector2(0.84f, 0.86f);
+                r.offsetMin = Vector2.zero;
+                r.offsetMax = Vector2.zero;
+                iconImg = go.GetComponent<Image>();
+                iconImg.preserveAspect = true;
+                iconImg.raycastTarget = false;
+            }
+            else iconImg = iconT.GetComponent<Image>();
+
+            Transform accentT = slot.Find("Spell Accent");
+            if (accentT == null)
+            {
+                var go = new GameObject("Spell Accent", typeof(RectTransform), typeof(Image));
+                go.transform.SetParent(slot, false);
+                RectTransform r = (RectTransform)go.transform;
+                r.anchorMin = new Vector2(0.08f, 0.88f);
+                r.anchorMax = new Vector2(0.92f, 0.95f);
+                r.offsetMin = Vector2.zero;
+                r.offsetMax = Vector2.zero;
+                accentBar = go.GetComponent<Image>();
+                accentBar.raycastTarget = false;
+            }
+            else accentBar = accentT.GetComponent<Image>();
+
+            Transform lblT = slot.Find("Spell Label");
+            if (lblT == null)
+            {
+                nameText = Txt("Spell Label", slot, "", 10, Color.white,
+                    new Vector2(0.03f, 0.04f), new Vector2(0.97f, 0.36f), Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
+            }
+            else nameText = lblT.GetComponent<TMP_Text>();
+
+            Transform lvT = slot.Find("Spell Level Badge");
+            if (lvT == null)
+            {
+                lvText = Txt("Spell Level Badge", slot, "", 11, new Color(0.55f, 0.92f, 1f),
+                    new Vector2(0.45f, 0.58f), new Vector2(0.94f, 0.86f), Vector2.zero, Vector2.zero, TextAlignmentOptions.TopRight);
+            }
+            else lvText = lvT.GetComponent<TMP_Text>();
+
+            Transform keyT = slot.Find("Spell Hotkey Badge");
+            if (keyT == null)
+            {
+                keyText = Txt("Spell Hotkey Badge", slot, "", 12, Gold,
+                    new Vector2(0.06f, 0.58f), new Vector2(0.45f, 0.86f), Vector2.zero, Vector2.zero, TextAlignmentOptions.TopLeft);
+            }
+            else keyText = keyT.GetComponent<TMP_Text>();
+        }
+
+        void UpdateMagicRequirementSlot(Transform details, int slotIndex, string itemId, int requiredQty)
+        {
+            Transform imgT = details.Find("Requirement " + slotIndex);
+            Transform cntT = details.Find("Requirement Count " + slotIndex);
+            bool active = !string.IsNullOrEmpty(itemId) && requiredQty > 0;
+            if (imgT != null) imgT.gameObject.SetActive(active);
+            if (cntT != null) cntT.gameObject.SetActive(active);
+            if (!active) return;
+
+            ItemData item = playerInventory != null && playerInventory.Database != null
+                ? playerInventory.Database.Get(itemId)
+                : null;
+            int owned = playerInventory != null ? playerInventory.CountOf(itemId) : 0;
+            bool enough = owned >= requiredQty;
+
+            if (imgT != null)
+            {
+                Image img = imgT.GetComponent<Image>();
+                if (img != null)
+                {
+                    img.sprite = item != null && item.Icon != null ? item.Icon : SpriteFor("slot_empty");
+                    img.color = enough ? Color.white : new Color(0.85f, 0.55f, 0.55f, 0.95f);
+                }
+                string matName = item != null ? item.ItemName : itemId;
+                DungeonMerchant.UI.UIHoverTooltipTrigger.Set(imgT, matName, $"Đang có: {owned} / Cần: {requiredQty}");
+            }
+            if (cntT != null)
+            {
+                TMP_Text cnt = cntT.GetComponent<TMP_Text>();
+                if (cnt != null)
+                {
+                    cnt.text = $"{owned}/{requiredQty}";
+                    cnt.color = enough ? new Color(0.55f, 0.98f, 0.68f) : new Color(1f, 0.48f, 0.48f);
+                    cnt.textWrappingMode = TextWrappingModes.NoWrap;
+                }
+            }
         }
 
         void UpdateMagicPage(bool forward)
         {
-            Transform page = body.Find("Magic Layout/Spell Grid/Page Label");
-            if (page != null) page.GetComponent<TMP_Text>().text = forward ? "5: 2/2" : "5: 1/2";
-            UpdateMagicStatus("Danh sách phép minh họa.");
-        }
-
-        void UpdateMagicStatus(string message)
-        {
-            Transform status = body.Find("Magic Layout/Spell Details/Status");
-            if (status != null) status.GetComponent<TMP_Text>().text = message;
+            int pageCount = Mathf.Max(1, Mathf.CeilToInt(SpellCatalog.MagicSpells.Count / 12f));
+            magicPage = Mathf.Clamp(magicPage + (forward ? 1 : -1), 0, pageCount - 1);
+            lastMagicStatus = null;
+            UpdateMagicLayout();
         }
 
         static string SpellName(int index)
         {
-            string[] names = { "HỎA CẦU", "BĂNG TIỄN", "HỒ CHÂN", "ĐỘI THÁP", "HỖN PHÁP", "HỎA CẦU", "TRẬY SẤU", "CHẤT PHÚC" };
-            return names[Mathf.Clamp(index, 0, names.Length - 1)];
+            var spells = SpellCatalog.MagicSpells;
+            if (spells.Count == 0) return "PHÉP THUẬT";
+            return spells[Mathf.Clamp(index, 0, spells.Count - 1)].shortName;
         }
 
         void BindForgeLayout()
@@ -1794,11 +3059,24 @@ namespace Cainos.PixelArtTopDown_Basic
 
         void SelectPopupCanvas(Service selectedService)
         {
+            foreach (Transform child in transform)
+                if (child.name.StartsWith("Popup Canvas - ") || child.name == "Stele Service Popup Canvas")
+                    child.gameObject.SetActive(false);
+
             string canvasName = "Popup Canvas - " + selectedService;
             Transform selectedCanvas = transform.Find(canvasName);
-            if (selectedCanvas == null) return;
-            foreach (Transform child in transform)
-                if (child.name.StartsWith("Popup Canvas - ")) child.gameObject.SetActive(false);
+            if (selectedCanvas == null)
+            {
+                // Ensure a dedicated canvas exists for this service (e.g. Memorial) so it never overlaps another stele's layout.
+                root = null;
+                frame = null;
+                body = null;
+                title = null;
+                BuildShell();
+                if (root != null)
+                    root.name = canvasName;
+                return;
+            }
             root = selectedCanvas.gameObject;
             frame = selectedCanvas.Find("Popup Frame") as RectTransform;
             body = frame != null ? frame.Find("Popup Body") as RectTransform : null;
@@ -1872,8 +3150,23 @@ namespace Cainos.PixelArtTopDown_Basic
                 UpdateQuestLayout();
                 return;
             }
+            if (service == Service.Combat && body.Find("Combat Layout/Combat Tabs") != null)
+            {
+                SetStaticLayoutVisibility(Service.Combat);
+                UpdateCombatLayout();
+                return;
+            }
             if (service == Service.Combat && body.Find("Combat Layout") != null)
             {
+                // Upgrade legacy single-tab Combat Layout in-place to the new 2-tab Strategy Stele layout
+                Transform legacyCombat = body.Find("Combat Layout");
+                if (legacyCombat != null)
+                {
+                    if (Application.isPlaying) Destroy(legacyCombat.gameObject);
+                    else DestroyImmediate(legacyCombat.gameObject);
+                }
+                if (root != null) boundPopupRoots.Remove(root.GetInstanceID());
+                Combat();
                 SetStaticLayoutVisibility(Service.Combat);
                 UpdateCombatLayout();
                 return;
@@ -1926,6 +3219,11 @@ namespace Cainos.PixelArtTopDown_Basic
 
         void ShowItemIcon(Transform slot, ItemData item, int count, bool showBadges = true, bool showOwnedCheck = false, bool isCatalogPreview = false)
         {
+            if (slot == null) return;
+            if (!showBadges)
+            {
+                DungeonMerchant.UI.UIHoverTooltipTrigger.Set(slot, item != null ? item.ItemName : null);
+            }
             Transform iconTransform = slot.Find("Runtime Item Icon");
             Image icon;
             if (iconTransform == null)
@@ -1993,24 +3291,210 @@ namespace Cainos.PixelArtTopDown_Basic
         {
             SetFrame("popup_frame_steel_cyan");
             RectTransform layout = Rect("Combat Layout", body, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-            RectTransform profile = Panel("Combat Summary", layout, "panel_inset_dark", new Vector2(0,0), new Vector2(.30f,1), new Vector2(0,0), new Vector2(-10,0));
-            RectTransform upgrades = Panel("Upgrade List", layout, "panel_inset_dark", new Vector2(.30f,0), Vector2.one, new Vector2(8,0), Vector2.zero);
-            Txt("Summary Heading", profile, "DIEM NANG CAP", 18, Gold, new Vector2(.05f,1), new Vector2(.95f,1), new Vector2(0,-48), new Vector2(0,-12), TextAlignmentOptions.Center);
-            Txt("Points Value", profile, "—", 38, Color.white, new Vector2(.05f,.64f), new Vector2(.95f,.84f), Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
-            Txt("Points Source", profile, "Diem nhan khi hoan thanh\nham nguc", 17, Color.white, new Vector2(.08f,.48f), new Vector2(.92f,.64f), Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
-            Img("Points Divider", profile, "divider_ornate", new Vector2(.08f,.42f), new Vector2(.92f,.46f), Vector2.zero, Vector2.zero);
-            Txt("Combat Note", profile, "Moi lan nang cap ton 250 diem.\n\nDu lieu hien tai la minh hoa.", 15, new Color(.78f,.84f,.92f), new Vector2(.09f,.17f), new Vector2(.91f,.40f), Vector2.zero, Vector2.zero, TextAlignmentOptions.TopLeft);
-            Txt("Upgrade Heading", upgrades, "NANG CAP THUOC TINH", 20, Gold, new Vector2(.04f,1), new Vector2(.96f,1), new Vector2(0,-40), new Vector2(0,-8), TextAlignmentOptions.Center);
-            string[] names = { "TAN CONG", "PHONG THU", "SINH LUC", "NANG LUONG", "CHI MANG" };
-            string[] values = { "Cap 15  |  +10 sat thuong", "Cap 15  |  +8 giap", "Cap 15  |  +50 HP toi da", "Cap 15  |  +20 Mana toi da", "Cap 15  |  +2%" };
-            for (int i = 0; i < names.Length; i++)
+
+            // Top 2-Tab Bar
+            RectTransform tabs = Rect("Combat Tabs", layout, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0f, -44f), Vector2.zero);
+            string[] tabLabels = { "VÕ KỸ (KIẾM & CUNG)", "CHỈ SỐ MẠNG NHỆN" };
+            for (int i = 0; i < tabLabels.Length; i++)
             {
-                float top = -48 - i * 76;
-                RectTransform row = Panel("Upgrade Row " + i, upgrades, i == 0 ? "row_selected" : "row_normal", new Vector2(.035f,1), new Vector2(.965f,1), new Vector2(0,top-68), new Vector2(0,top));
-                Txt("Stat Name", row, names[i], 17, Gold, new Vector2(.04f,.52f), new Vector2(.53f,.95f), Vector2.zero, Vector2.zero, TextAlignmentOptions.MidlineLeft);
-                Txt("Stat Value", row, values[i], 14, Color.white, new Vector2(.04f,.12f), new Vector2(.56f,.52f), Vector2.zero, Vector2.zero, TextAlignmentOptions.MidlineLeft);
-                Btn("Upgrade Action", row, "NANG CAP (250)", "btn_ornate_teal", new Vector2(.59f,.17f), new Vector2(.98f,.83f), Vector2.zero, Vector2.zero, delegate { });
+                int tabIdx = i;
+                Btn("Tab " + i, tabs, tabLabels[i], i == tab ? "tab_active" : "tab_inactive",
+                    new Vector2(i * 0.5f, 0f), new Vector2((i + 1) * 0.5f, 1f), new Vector2(4f, 1f), new Vector2(-4f, -1f),
+                    delegate { tab = tabIdx; lastCombatStatus = null; UpdateCombatLayout(); });
             }
+
+            // =========================================================================
+            // TAB 0: VÕ KỸ (KIẾM & CUNG)
+            // =========================================================================
+            RectTransform skillsTab = Rect("Skills Tab Content", layout, Vector2.zero, Vector2.one, Vector2.zero, new Vector2(0f, -52f));
+
+            // Left: Skill List Panel (above bottom equip bar)
+            RectTransform listPanel = Panel("Skill List Panel", skillsTab, "panel_inset_dark",
+                new Vector2(0f, 0f), new Vector2(0.49f, 1f), new Vector2(0f, 64f), new Vector2(-6f, 0f));
+
+            RectTransform filters = Rect("Weapon Filters", listPanel, new Vector2(0.03f, 1f), new Vector2(0.97f, 1f), new Vector2(0f, -40f), new Vector2(0f, -8f));
+            string[] filterLabels = { "TẤT CẢ", "KIẾM", "CUNG" };
+            for (int i = 0; i < filterLabels.Length; i++)
+            {
+                int fIdx = i;
+                float x0 = i / 3f;
+                float x1 = (i + 1) / 3f;
+                Btn("Filter " + i, filters, filterLabels[i], i == combatWeaponFilter ? "tab_active" : "tab_inactive",
+                    new Vector2(x0, 0f), new Vector2(x1, 1f), new Vector2(3f, 0f), new Vector2(-3f, 0f),
+                    delegate { combatWeaponFilter = fIdx; selectedCombatSkillId = null; lastCombatStatus = null; UpdateCombatLayout(); });
+            }
+
+            // 8 Skill Slots (2 columns x 4 rows or 4 columns x 2 rows -> 2 rows x 4 cols for crisp big icons)
+            for (int i = 0; i < 8; i++)
+            {
+                int slotIdx = i;
+                int col = i % 4;
+                int row = i / 4;
+                float x0 = 0.03f + col * 0.24f;
+                float x1 = x0 + 0.22f;
+                float y1 = 0.85f - row * 0.42f;
+                float y0 = y1 - 0.38f;
+                Button slotBtn = Btn("Skill Slot " + i, listPanel, "", "slot_empty",
+                    new Vector2(x0, y0), new Vector2(x1, y1), Vector2.zero, Vector2.zero,
+                    delegate
+                    {
+                        var skills = GetFilteredCombatSkills();
+                        if (slotIdx < 0 || slotIdx >= skills.Count) return;
+                        selectedCombatSkillId = skills[slotIdx].id;
+                        lastCombatStatus = null;
+                        UpdateCombatLayout();
+                    });
+                EnsureMagicSlotChrome(slotBtn.transform, out _, out _, out _, out _, out _);
+            }
+
+            // Right: Skill Details Panel
+            RectTransform detailsPanel = Panel("Skill Details Panel", skillsTab, "panel_inset_dark",
+                new Vector2(0.50f, 0f), new Vector2(1f, 1f), new Vector2(6f, 64f), Vector2.zero);
+
+            RectTransform selSlot = Panel("Selected Skill Slot", detailsPanel, "slot_selected",
+                new Vector2(0.04f, 0.74f), new Vector2(0.22f, 0.96f), Vector2.zero, Vector2.zero);
+            var selIconGo = new GameObject("Selected Skill Icon", typeof(RectTransform), typeof(Image));
+            selIconGo.transform.SetParent(selSlot, false);
+            RectTransform selIconRect = (RectTransform)selIconGo.transform;
+            selIconRect.anchorMin = new Vector2(0.10f, 0.10f);
+            selIconRect.anchorMax = new Vector2(0.90f, 0.90f);
+            selIconRect.offsetMin = Vector2.zero;
+            selIconRect.offsetMax = Vector2.zero;
+            Image selIconImg = selIconGo.GetComponent<Image>();
+            selIconImg.preserveAspect = true;
+            selIconImg.raycastTarget = false;
+
+            Txt("Skill Name", detailsPanel, "CHỌN VÕ KỸ", 18, Gold,
+                new Vector2(0.25f, 0.84f), new Vector2(0.96f, 0.96f), Vector2.zero, Vector2.zero, TextAlignmentOptions.MidlineLeft);
+            Txt("Weapon Req", detailsPanel, "", 13, Color.white,
+                new Vector2(0.25f, 0.73f), new Vector2(0.96f, 0.84f), Vector2.zero, Vector2.zero, TextAlignmentOptions.MidlineLeft);
+            Txt("Skill Description", detailsPanel, "", 13, new Color(0.86f, 0.90f, 0.96f),
+                new Vector2(0.04f, 0.54f), new Vector2(0.96f, 0.72f), Vector2.zero, Vector2.zero, TextAlignmentOptions.TopLeft);
+            Txt("Skill Stats", detailsPanel, "", 13, new Color(0.56f, 0.90f, 1f),
+                new Vector2(0.04f, 0.38f), new Vector2(0.96f, 0.53f), Vector2.zero, Vector2.zero, TextAlignmentOptions.TopLeft);
+            Txt("Skill Cost", detailsPanel, "", 13, Color.white,
+                new Vector2(0.04f, 0.22f), new Vector2(0.96f, 0.37f), Vector2.zero, Vector2.zero, TextAlignmentOptions.TopLeft);
+            Txt("Skill Status", detailsPanel, "", 12, Gold,
+                new Vector2(0.04f, 0.15f), new Vector2(0.96f, 0.22f), Vector2.zero, Vector2.zero, TextAlignmentOptions.MidlineLeft);
+
+            Btn("Learn Action", detailsPanel, "HỌC VÕ KỸ", "btn_ornate_teal",
+                new Vector2(0.06f, 0.03f), new Vector2(0.94f, 0.14f), Vector2.zero, Vector2.zero, ExecuteCombatLearnOrUpgrade);
+
+            // Bottom Full-Width Quick-Equip Bar (Q / E / R / T)
+            RectTransform equipBar = Panel("Combat Equip Bar", skillsTab, "panel_inset_dark",
+                new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0f, 0f), new Vector2(0f, 58f));
+            Txt("Equip Title", equipBar, "GẮN PHÍM NHANH (nhấn Q / E / R / T):", 14, new Color(0.88f, 0.92f, 0.98f),
+                new Vector2(0.02f, 0f), new Vector2(0.44f, 1f), Vector2.zero, Vector2.zero, TextAlignmentOptions.MidlineLeft);
+
+            string[] keys = { "Q", "E", "R", "T" };
+            for (int i = 0; i < keys.Length; i++)
+            {
+                int slotIdx = i;
+                float x0 = 0.46f + i * 0.132f;
+                float x1 = x0 + 0.120f;
+                Button eqBtn = Btn("Equip Slot " + i, equipBar, "", "slot_empty",
+                    new Vector2(x0, 0.08f), new Vector2(x1, 0.92f), Vector2.zero, Vector2.zero,
+                    delegate { ExecuteCombatEquip(slotIdx); });
+
+                var iconGo = new GameObject("Slot Icon", typeof(RectTransform), typeof(Image));
+                iconGo.transform.SetParent(eqBtn.transform, false);
+                iconGo.transform.SetAsFirstSibling();
+                RectTransform ir = (RectTransform)iconGo.transform;
+                ir.anchorMin = new Vector2(0.08f, 0.08f);
+                ir.anchorMax = new Vector2(0.56f, 0.92f);
+                ir.offsetMin = Vector2.zero;
+                ir.offsetMax = Vector2.zero;
+                Image iconImg = iconGo.GetComponent<Image>();
+                iconImg.preserveAspect = true;
+                iconImg.raycastTarget = false;
+
+                Txt("Key Label", eqBtn.transform, keys[i], 16, Gold,
+                    new Vector2(0.56f, 0f), new Vector2(0.95f, 1f), Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
+            }
+
+            // =========================================================================
+            // TAB 1: CHỈ SỐ MẠNG NHỆN (HEXAGONAL RADAR CHART)
+            // =========================================================================
+            RectTransform radarTab = Rect("Radar Tab Content", layout, Vector2.zero, Vector2.one, Vector2.zero, new Vector2(0f, -52f));
+
+            // Left: Spider-Web Radar Chart Panel
+            RectTransform radarPanel = Panel("Radar Panel", radarTab, "panel_inset_dark",
+                new Vector2(0f, 0f), new Vector2(0.53f, 1f), Vector2.zero, new Vector2(-6f, 0f));
+
+            Txt("Radar Heading", radarPanel, "LƯỚI CHỈ SỐ CHIẾN LƯỢC", 16, Gold,
+                new Vector2(0.04f, 1f), new Vector2(0.96f, 1f), new Vector2(0f, -34f), new Vector2(0f, -6f), TextAlignmentOptions.Center);
+
+            var chartGo = new GameObject("Radar Chart", typeof(RectTransform), typeof(DungeonMerchant.UI.RadarChartGraphic));
+            chartGo.transform.SetParent(radarPanel, false);
+            RectTransform chartRect = (RectTransform)chartGo.transform;
+            chartRect.anchorMin = new Vector2(0.16f, 0.18f);
+            chartRect.anchorMax = new Vector2(0.84f, 0.84f);
+            chartRect.offsetMin = Vector2.zero;
+            chartRect.offsetMax = Vector2.zero;
+            var chartGraphic = chartGo.GetComponent<DungeonMerchant.UI.RadarChartGraphic>();
+            chartGraphic.raycastTarget = false;
+
+            // 6 Axis Vertex Labels around the hexagon
+            Vector2[] labelAnchors =
+            {
+                new Vector2(0.50f, 0.90f), // 0: Top (Tấn Công)
+                new Vector2(0.88f, 0.70f), // 1: Top-Right (Chí Mạng)
+                new Vector2(0.88f, 0.30f), // 2: Bottom-Right (Nhanh Nhẹn)
+                new Vector2(0.50f, 0.11f), // 3: Bottom (Sinh Lực)
+                new Vector2(0.12f, 0.30f), // 4: Bottom-Left (Phòng Thủ)
+                new Vector2(0.12f, 0.70f)  // 5: Top-Left (Tinh Thần)
+            };
+            for (int i = 0; i < DungeonMerchant.Player.PlayerStats.StatAxisCount; i++)
+            {
+                Vector2 a = labelAnchors[i];
+                Txt("Axis Label " + i, radarPanel, DungeonMerchant.Player.PlayerStats.StatAxisNames[i], 12, Color.white,
+                    new Vector2(Mathf.Clamp01(a.x - 0.14f), Mathf.Clamp01(a.y - 0.06f)),
+                    new Vector2(Mathf.Clamp01(a.x + 0.14f), Mathf.Clamp01(a.y + 0.06f)),
+                    Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
+            }
+
+            Txt("Radar Legend", radarPanel, "<color=#38BDF8>■ Hiện tại</color>     <color=#FBBF24>■ Xem trước</color>", 12, Color.white,
+                new Vector2(0.05f, 0.01f), new Vector2(0.95f, 0.06f), Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
+
+            // Right: Stat Allocation Controls Panel
+            RectTransform allocPanel = Panel("Allocation Panel", radarTab, "panel_inset_dark",
+                new Vector2(0.54f, 0f), new Vector2(1f, 1f), new Vector2(6f, 0f), Vector2.zero);
+
+            Txt("Points Header", allocPanel, "ĐIỂM KỸ NĂNG CÒN LẠI: 0", 16, Gold,
+                new Vector2(0.04f, 1f), new Vector2(0.96f, 1f), new Vector2(0f, -38f), new Vector2(0f, -8f), TextAlignmentOptions.Center);
+
+            for (int i = 0; i < DungeonMerchant.Player.PlayerStats.StatAxisCount; i++)
+            {
+                int axisIdx = i;
+                float top = -44f - i * 54f;
+                RectTransform row = Panel("Stat Row " + i, allocPanel, "row_normal",
+                    new Vector2(0.03f, 1f), new Vector2(0.97f, 1f), new Vector2(0f, top - 48f), new Vector2(0f, top));
+
+                Txt("Stat Name", row, DungeonMerchant.Player.PlayerStats.StatAxisNames[i], 14, Gold,
+                    new Vector2(0.03f, 0.50f), new Vector2(0.62f, 0.96f), Vector2.zero, Vector2.zero, TextAlignmentOptions.MidlineLeft);
+                Txt("Stat Preview", row, "—", 12, new Color(0.86f, 0.91f, 0.97f),
+                    new Vector2(0.03f, 0.06f), new Vector2(0.64f, 0.50f), Vector2.zero, Vector2.zero, TextAlignmentOptions.MidlineLeft);
+
+                Btn("Minus Button", row, "-", "tab_inactive",
+                    new Vector2(0.65f, 0.14f), new Vector2(0.75f, 0.86f), Vector2.zero, Vector2.zero,
+                    delegate { AdjustPendingStat(axisIdx, -1); });
+                Txt("Point Count", row, "0", 14, Color.white,
+                    new Vector2(0.75f, 0f), new Vector2(0.87f, 1f), Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
+                Btn("Plus Button", row, "+", "tab_inactive",
+                    new Vector2(0.87f, 0.14f), new Vector2(0.97f, 0.86f), Vector2.zero, Vector2.zero,
+                    delegate { AdjustPendingStat(axisIdx, 1); });
+            }
+
+            Txt("Allocation Status", allocPanel, "", 12, new Color(0.84f, 0.90f, 0.96f),
+                new Vector2(0.04f, 0.14f), new Vector2(0.96f, 0.22f), Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
+
+            Btn("Confirm Allocation", allocPanel, "XÁC NHẬN", "btn_ornate_teal",
+                new Vector2(0.04f, 0.02f), new Vector2(0.56f, 0.13f), Vector2.zero, Vector2.zero, ExecuteConfirmStatAllocations);
+            Btn("Reset Allocation", allocPanel, $"TẨY ĐIỂM ({DungeonMerchant.Player.PlayerStats.StatResetGoldCost}V)", "tab_inactive",
+                new Vector2(0.59f, 0.02f), new Vector2(0.96f, 0.13f), Vector2.zero, Vector2.zero, ExecuteResetStatAllocations);
+
+            radarTab.gameObject.SetActive(tab == 1);
+            skillsTab.gameObject.SetActive(tab == 0);
         }
 
         void Quest()

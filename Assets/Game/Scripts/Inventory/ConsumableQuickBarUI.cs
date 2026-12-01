@@ -158,6 +158,8 @@ public sealed class ConsumableQuickBarUI : MonoBehaviour
             icons[i].sprite = item != null ? item.Icon : null;
             icons[i].enabled = item != null && item.Icon != null;
             icons[i].color = amount > 0 ? Color.white : new Color(1, 1, 1, .35f);
+            DungeonMerchant.UI.UIHoverTooltipTrigger.Set(icons[i].transform.parent, item != null ? item.ItemName : null,
+                item != null ? $"Phím [{i + 1}] • Còn: {amount}" : null);
             counts[i].text = item != null ? amount.ToString() : "";
             if (emptyLabels[i] != null) emptyLabels[i].gameObject.SetActive(item == null);
             if (buttons[i] != null) buttons[i].interactable = item != null;
