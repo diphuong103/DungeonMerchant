@@ -49,6 +49,13 @@ public sealed class SteleServicePopupUIEditor : Editor
             EditorSceneManager.MarkSceneDirty(popup.gameObject.scene);
             SceneView.RepaintAll();
         }
+        if (GUILayout.Button("Sync Editable Quest Canvas (3 Tabs, Pagination & Rewards)"))
+        {
+            Undo.RecordObject(popup, "Sync Editable Quest Canvas");
+            popup.CreateEditableQuestLayout();
+            EditorSceneManager.MarkSceneDirty(popup.gameObject.scene);
+            SceneView.RepaintAll();
+        }
     }
 
     static void Preview(SteleServicePopupUI popup, string service)

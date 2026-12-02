@@ -1,0 +1,250 @@
+fileFormatVersion: 2
+guid: 1e76f2e13547d9440bdb25ee606d6f20
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4327932082698036460
+    second: fx_sword_dash_afterimage_0
+  - first:
+      213: 1866111156584111231
+    second: fx_sword_dash_afterimage_1
+  - first:
+      213: 5877912424563322683
+    second: fx_sword_dash_afterimage_2
+  - first:
+      213: -8556886318003737293
+    second: fx_sword_dash_afterimage_3
+  - first:
+      213: 8569318096375181882
+    second: fx_sword_dash_afterimage_4
+  - first:
+      213: -3944873630942896614
+    second: fx_sword_dash_afterimage_5
+  - first:
+      213: -809715608764003821
+    second: fx_sword_dash_afterimage_6
+  - first:
+      213: -2051900354904171962
+    second: fx_sword_dash_afterimage_7
+  - first:
+      213: -2135843312432199192
+    second: fx_sword_dash_afterimage_8
+  - first:
+      213: -7124572896937406698
+    second: fx_sword_dash_afterimage_9
+  - first:
+      213: 7767709839043807766
+    second: fx_sword_dash_afterimage_10
+  - first:
+      213: 724101167231117144
+    second: fx_sword_dash_afterimage_11
+  - first:
+      213: -2878766540245310068
+    second: fx_sword_dash_afterimage_12
+  - first:
+      213: 1503716951156296390
+    second: fx_sword_dash_afterimage_13
+  - first:
+      213: -7319503241587107336
+    second: fx_sword_dash_afterimage_14
+  - first:
+      213: -4115173054863981657
+    second: fx_sword_dash_afterimage_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 66
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fx_sword_dash_afterimage_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.34375, y: 0.36979166}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d263f510dcb06fe4a8ab4a85ace671c9
+      internalID: -829012074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_sword_dash_afterimage_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.34375, y: 0.36979166}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b984648d37b254e4896c7be9153a36d2
+      internalID: 611500204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_sword_dash_afterimage_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.34375, y: 0.36979166}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b68adf9cd90dbf146a84fb9eb8eb3e46
+      internalID: 86196052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 1cc2a6c41ae81214da96d8e7a7d7da78
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      fx_sword_dash_afterimage_0: -4327932082698036460
+      fx_sword_dash_afterimage_00: -829012074
+      fx_sword_dash_afterimage_01: 611500204
+      fx_sword_dash_afterimage_02: 86196052
+      fx_sword_dash_afterimage_1: 1866111156584111231
+      fx_sword_dash_afterimage_10: 7767709839043807766
+      fx_sword_dash_afterimage_11: 724101167231117144
+      fx_sword_dash_afterimage_12: -2878766540245310068
+      fx_sword_dash_afterimage_13: 1503716951156296390
+      fx_sword_dash_afterimage_14: -7319503241587107336
+      fx_sword_dash_afterimage_15: -4115173054863981657
+      fx_sword_dash_afterimage_2: 5877912424563322683
+      fx_sword_dash_afterimage_3: -8556886318003737293
+      fx_sword_dash_afterimage_4: 8569318096375181882
+      fx_sword_dash_afterimage_5: -3944873630942896614
+      fx_sword_dash_afterimage_6: -809715608764003821
+      fx_sword_dash_afterimage_7: -2051900354904171962
+      fx_sword_dash_afterimage_8: -2135843312432199192
+      fx_sword_dash_afterimage_9: -7124572896937406698
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

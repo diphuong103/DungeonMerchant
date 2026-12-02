@@ -259,6 +259,10 @@ namespace DungeonMerchant.UI
                 return;
             stats.TrySpendStamina(def.staminaCost, 0.65f);
 
+            PlayerQuestLog quests = controller.GetComponent<PlayerQuestLog>();
+            if (quests != null)
+                quests.NotifyEvent("combat:cast_skill");
+
             float cdReduction = Mathf.Clamp(stats.CooldownRate, 0f, 0.5f);
             float baseCd = SpellCatalog.GetCooldown(def, level);
             readyAt[index] = Time.time + baseCd * (1f - cdReduction);
@@ -275,10 +279,17 @@ namespace DungeonMerchant.UI
             switch (def.castType)
             {
                 case "SingleProjectile":
+                {
+                    int maxHits = SpellCatalog.GetMaxHits(def, level);
+                    controller.SpawnAnimatedSkillProjectile(aim, def.projectileSpeed, dmg, def.knockback, tint, maxHits,
+                        "SpellFX/fireball_projectile", 12f, "SpellFX/fireball_impact", 16f);
+                    break;
+                }
                 case "PiercingProjectile":
                 {
                     int maxHits = SpellCatalog.GetMaxHits(def, level);
-                    controller.SpawnSkillProjectile(aim, def.projectileSpeed, dmg, tint, maxHits);
+                    controller.SpawnAnimatedSkillProjectile(aim, def.projectileSpeed, dmg, def.knockback, tint, maxHits,
+                        "SpellFX/shadow_bolt_projectile", 12f, "SpellFX/shadow_bolt_impact", 14f);
                     break;
                 }
                 case "FanProjectile":
@@ -291,19 +302,22 @@ namespace DungeonMerchant.UI
                         float t = count > 1 ? (float)a / (count - 1) : 0.5f;
                         float angle = Mathf.Lerp(-spread, spread, t);
                         Vector2 dir = Rotate(aim, angle);
-                        controller.SpawnSkillProjectile(dir, def.projectileSpeed, shardDmg, tint, SpellCatalog.GetMaxHits(def, level));
+                        controller.SpawnAnimatedSkillProjectile(dir, def.projectileSpeed, shardDmg, def.knockback, tint, SpellCatalog.GetMaxHits(def, level),
+                            "SpellFX/ice_shard_projectile", 12f, "SpellFX/ice_shard_impact", 14f);
                     }
                     break;
                 }
                 case "RadialNova":
                 {
+                    controller.SpawnVfxAtPlayer("SpellFX/flame_nova_burst", 14f, 1, false);
                     int count = Mathf.Max(6, SpellCatalog.GetProjectileCount(def, level));
                     int orbDmg = Mathf.Max(4, dmg);
                     for (int a = 0; a < count; a++)
                     {
                         float angle = (360f / count) * a;
                         Vector2 dir = Rotate(aim, angle);
-                        controller.SpawnSkillProjectile(dir, def.projectileSpeed, orbDmg, tint, 1);
+                        controller.SpawnAnimatedSkillProjectile(dir, def.projectileSpeed, orbDmg, def.knockback, tint, 1,
+                            "SpellFX/flame_nova_ball", 12f, "SpellFX/flame_nova_ball_impact", 14f);
                     }
                     break;
                 }
@@ -314,6 +328,11 @@ namespace DungeonMerchant.UI
                     float duration = SpellCatalog.GetBuffDuration(def, level);
                     stats.RestoreHealth(heal);
                     stats.AddTimedBuff(ItemEffectType.IncreaseDefense, defBuff, duration);
+                    controller.SpawnPhasedAuraAtPlayer(
+                        "SpellFX/arcane_barrier_cast", 14f,
+                        "SpellFX/arcane_barrier_loop", 10f,
+                        "SpellFX/arcane_barrier_break", 12f,
+                        Mathf.Min(duration, 6f), 2, true);
                     break;
                 }
                 case "WindBuff":
@@ -323,17 +342,28 @@ namespace DungeonMerchant.UI
                     stats.AddTimedBuff(ItemEffectType.IncreaseAttack, atkBuff, duration);
                     stats.AddTimedBuff(ItemEffectType.IncreaseMoveSpeed, 1.0f + 0.12f * (level - 1), duration);
                     stats.AddTimedBuff(ItemEffectType.IncreaseCritRate, 0.10f + 0.02f * (level - 1), duration);
+                    controller.SpawnPhasedAuraAtPlayer(
+                        "SpellFX/wind_haste_cast", 14f,
+                        "SpellFX/wind_haste_loop", 12f,
+                        null, 10f,
+                        Mathf.Min(duration, 6f), 2, true);
                     break;
                 }
                 case "AreaShockwave":
                 {
                     float radius = SpellCatalog.GetAreaRadius(def, level);
+                    controller.SpawnVfxAtPlayer("SpellFX/shockwave_burst", 16f, 2, false);
                     controller.DealAreaSkillDamage(radius, dmg, def.knockback);
                     break;
                 }
                 case "SoulVortex":
                 {
                     float radius = SpellCatalog.GetAreaRadius(def, level);
+                    controller.SpawnPhasedAuraAtPlayer(
+                        "SpellFX/soul_vortex_start", 12f,
+                        "SpellFX/soul_vortex_loop", 10f,
+                        "SpellFX/soul_vortex_end", 10f,
+                        1.1f, -1, false);
                     int hitCount = controller.DealAreaSkillDamage(radius, dmg, def.knockback);
                     int baseHeal = SpellCatalog.GetHealAmount(def, level, stats.MagicPower);
                     int totalHeal = baseHeal + hitCount * (4 + level * 2);
@@ -362,25 +392,29 @@ namespace DungeonMerchant.UI
                 }
                 case "SwordWaveProjectile":
                 {
-                    controller.PlayCastAnimation();
+                    controller.PlaySkillCharacterAnimation("sword_soul_wave", aim, 13f);
                     int maxHits = SpellCatalog.GetMaxHits(def, level);
-                    controller.SpawnSkillProjectile(aim, def.projectileSpeed, dmg, tint, maxHits);
+                    controller.SpawnAnimatedSkillProjectile(aim, def.projectileSpeed, dmg, def.knockback, tint, maxHits,
+                        "SkillFX/FX/fx_sword_soul_wave_proj", 12f, null, 14f);
                     int heal = SpellCatalog.GetHealAmount(def, level, stats.MagicPower);
                     if (heal > 0) stats.RestoreHealth(heal);
                     break;
                 }
                 case "BowFanVolley":
                 {
-                    controller.PlayCastAnimation();
+                    controller.PlaySkillCharacterAnimation("bow_multishot", aim, 13f);
                     int count = Mathf.Max(3, SpellCatalog.GetProjectileCount(def, level));
                     float spread = count >= 5 ? 24f : 14f;
                     int arrowDmg = Mathf.Max(4, dmg);
+                    int mid = count / 2;
                     for (int a = 0; a < count; a++)
                     {
                         float t = count > 1 ? (float)a / (count - 1) : 0.5f;
                         float angle = Mathf.Lerp(-spread, spread, t);
                         Vector2 dir = Rotate(aim, angle);
-                        controller.SpawnWeaponArrowProjectile(dir, def.projectileSpeed, arrowDmg, def.knockback, tint, SpellCatalog.GetMaxHits(def, level));
+                        string arrowFx = (a == mid) ? "SkillFX/FX/fx_bow_multishot_arrow_cream" : "SkillFX/FX/fx_bow_multishot_arrow_green";
+                        controller.SpawnAnimatedSkillProjectile(dir, def.projectileSpeed, arrowDmg, def.knockback, tint, SpellCatalog.GetMaxHits(def, level),
+                            arrowFx, 12f, null, 14f);
                     }
                     break;
                 }
@@ -391,9 +425,10 @@ namespace DungeonMerchant.UI
                 }
                 case "BowPiercingShot":
                 {
-                    controller.PlayCastAnimation();
+                    controller.PlaySkillCharacterAnimation("bow_pierce", aim, 13f);
                     int maxHits = SpellCatalog.GetMaxHits(def, level);
-                    controller.SpawnWeaponArrowProjectile(aim, def.projectileSpeed, dmg, def.knockback, tint, maxHits);
+                    controller.SpawnAnimatedSkillProjectile(aim, def.projectileSpeed, dmg, def.knockback, tint, maxHits,
+                        "SkillFX/FX/fx_bow_pierce_arrow", 12f, "SkillFX/FX/fx_bow_pierce_ring", 14f);
                     break;
                 }
                 case "BowArrowRain":

@@ -28,6 +28,7 @@ public sealed class PlayerEquipment : MonoBehaviour
     private readonly Dictionary<string, int> enhancementMap = new Dictionary<string, int>();
 
     public event Action Changed;
+    public event Action<ItemData> ItemDestroyed;
     public PlayerInventory Inventory => inventory;
 
     public int GetEnhancementLevel(ItemData item) => item != null ? GetEnhancementLevel(item.ItemId) : 0;
@@ -149,6 +150,11 @@ public sealed class PlayerEquipment : MonoBehaviour
             int minFloor = ForgeEnhancementCatalog.GetMinEffectiveMaxDurability(item);
             int max = entry.max > 0 ? Mathf.Clamp(entry.max, minFloor, item.Durability) : item.Durability;
             int cur = Mathf.Clamp(entry.current, 0, max);
+            if (item.Category == ItemCategory.Weapon && cur <= 0)
+            {
+                DestroyBrokenWeapon(item, notify: false);
+                continue;
+            }
             maxDurabilityMap[item.ItemId] = max;
             durabilityMap[item.ItemId] = cur;
             PlayerPrefs.SetInt(MaxDurabilityKeyPrefix + item.ItemId, max);
@@ -197,13 +203,57 @@ public sealed class PlayerEquipment : MonoBehaviour
     {
         if (item == null || item.Durability <= 0 || amount <= 0) return true;
         int cur = GetDurability(item);
-        if (cur <= 0) return false;
+        if (cur <= 0)
+        {
+            if (item.Category == ItemCategory.Weapon)
+                DestroyBrokenWeapon(item, notify: true);
+            return false;
+        }
         int next = Mathf.Max(0, cur - amount);
+        if (next <= 0 && item.Category == ItemCategory.Weapon)
+        {
+            DestroyBrokenWeapon(item, notify: true);
+            return true;
+        }
         durabilityMap[item.ItemId] = next;
         PlayerPrefs.SetInt(DurabilityKeyPrefix + item.ItemId, next);
         if (next == 0 || next % 10 == 0)
             Changed?.Invoke();
         return true;
+    }
+
+    private void DestroyBrokenWeapon(ItemData item, bool notify)
+    {
+        if (item == null) return;
+        bool removedFromEquipped = false;
+        if (equippedItems != null)
+        {
+            for (int i = 0; i < equippedItems.Length; i++)
+            {
+                if (equippedItems[i] == item)
+                {
+                    equippedItems[i] = null;
+                    removedFromEquipped = true;
+                    break;
+                }
+            }
+        }
+        if (!removedFromEquipped && inventory != null)
+            inventory.RemoveItem(item, 1);
+
+        // Reset stored durability/enhancement for this itemId so a newly crafted/bought copy starts fresh
+        durabilityMap.Remove(item.ItemId);
+        maxDurabilityMap.Remove(item.ItemId);
+        enhancementMap.Remove(item.ItemId);
+        PlayerPrefs.DeleteKey(DurabilityKeyPrefix + item.ItemId);
+        PlayerPrefs.DeleteKey(MaxDurabilityKeyPrefix + item.ItemId);
+        PlayerPrefs.Save();
+
+        if (notify)
+        {
+            ItemDestroyed?.Invoke(item);
+            Changed?.Invoke();
+        }
     }
 
     public void ConsumeArmorDurability(int amount = 1)
@@ -223,8 +273,9 @@ public sealed class PlayerEquipment : MonoBehaviour
         {
             ItemData item = equippedItems[i];
             if (item == null || item.Durability <= 0) continue;
+            int cur = GetDurability(item);
             int max = GetMaxDurability(item);
-            if (GetDurability(item) < max)
+            if (cur >= 1 && cur < max)
             {
                 durabilityMap[item.ItemId] = max;
                 PlayerPrefs.SetInt(DurabilityKeyPrefix + item.ItemId, max);

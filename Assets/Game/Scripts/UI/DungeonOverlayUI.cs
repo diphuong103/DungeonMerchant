@@ -1,4 +1,4 @@
-﻿using TMPro;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -123,8 +123,14 @@ namespace DungeonMerchant.UI
         public void CompleteAndReturnToVillage()
         {
             string dungeonId = Cainos.PixelArtTopDown_Basic.WorldMapProgress.GetCurrentDungeonId();
-            Cainos.PixelArtTopDown_Basic.WorldMapProgress.MarkDungeonCleared(
-                string.IsNullOrWhiteSpace(dungeonId) ? "crypt" : dungeonId);
+            string resolvedId = string.IsNullOrWhiteSpace(dungeonId) ? "crypt" : dungeonId;
+            Cainos.PixelArtTopDown_Basic.WorldMapProgress.MarkDungeonCleared(resolvedId);
+            PlayerQuestLog quests = FindFirstObjectByType<PlayerQuestLog>();
+            if (quests != null)
+            {
+                quests.NotifyEvent("dungeon:clear:any");
+                quests.NotifyEvent("dungeon:clear:" + resolvedId);
+            }
             ReturnToVillage();
         }
 

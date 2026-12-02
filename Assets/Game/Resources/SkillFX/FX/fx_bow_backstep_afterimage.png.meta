@@ -1,0 +1,250 @@
+fileFormatVersion: 2
+guid: 5710daba46628a047b2f0556fb2b0ba4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7880338846610510322
+    second: fx_bow_backstep_afterimage_0
+  - first:
+      213: 424385951142629083
+    second: fx_bow_backstep_afterimage_1
+  - first:
+      213: 8839585797588485357
+    second: fx_bow_backstep_afterimage_2
+  - first:
+      213: 4920200531187531832
+    second: fx_bow_backstep_afterimage_3
+  - first:
+      213: 3114416686210765684
+    second: fx_bow_backstep_afterimage_4
+  - first:
+      213: -8137138317495483052
+    second: fx_bow_backstep_afterimage_5
+  - first:
+      213: 6923709444245226275
+    second: fx_bow_backstep_afterimage_6
+  - first:
+      213: -5482215640943788855
+    second: fx_bow_backstep_afterimage_7
+  - first:
+      213: 1608626915034127320
+    second: fx_bow_backstep_afterimage_8
+  - first:
+      213: -3178188837964679511
+    second: fx_bow_backstep_afterimage_9
+  - first:
+      213: -253591787362192426
+    second: fx_bow_backstep_afterimage_10
+  - first:
+      213: -1642508144081001566
+    second: fx_bow_backstep_afterimage_11
+  - first:
+      213: -2875127334901055078
+    second: fx_bow_backstep_afterimage_12
+  - first:
+      213: -1765389579043408575
+    second: fx_bow_backstep_afterimage_13
+  - first:
+      213: 9173113651572069392
+    second: fx_bow_backstep_afterimage_14
+  - first:
+      213: 1547962853792843071
+    second: fx_bow_backstep_afterimage_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 66
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fx_bow_backstep_afterimage_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.34375, y: 0.36979166}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f5710baf9783c941bf67737ae1c288c
+      internalID: -1316016106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_bow_backstep_afterimage_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.34375, y: 0.36979166}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0f06f1c9ee14c04a93b5903ae40ff64
+      internalID: 189295744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_bow_backstep_afterimage_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.34375, y: 0.36979166}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 280cbfc1386a47740ba5f24d83f18f36
+      internalID: 1194237271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 41d034ee2cd967c4da912a4fbcb8d6df
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      fx_bow_backstep_afterimage_0: -7880338846610510322
+      fx_bow_backstep_afterimage_00: -1316016106
+      fx_bow_backstep_afterimage_01: 189295744
+      fx_bow_backstep_afterimage_02: 1194237271
+      fx_bow_backstep_afterimage_1: 424385951142629083
+      fx_bow_backstep_afterimage_10: -253591787362192426
+      fx_bow_backstep_afterimage_11: -1642508144081001566
+      fx_bow_backstep_afterimage_12: -2875127334901055078
+      fx_bow_backstep_afterimage_13: -1765389579043408575
+      fx_bow_backstep_afterimage_14: 9173113651572069392
+      fx_bow_backstep_afterimage_15: 1547962853792843071
+      fx_bow_backstep_afterimage_2: 8839585797588485357
+      fx_bow_backstep_afterimage_3: 4920200531187531832
+      fx_bow_backstep_afterimage_4: 3114416686210765684
+      fx_bow_backstep_afterimage_5: -8137138317495483052
+      fx_bow_backstep_afterimage_6: 6923709444245226275
+      fx_bow_backstep_afterimage_7: -5482215640943788855
+      fx_bow_backstep_afterimage_8: 1608626915034127320
+      fx_bow_backstep_afterimage_9: -3178188837964679511
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

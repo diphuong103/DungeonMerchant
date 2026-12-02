@@ -47,6 +47,9 @@ public sealed class PlayerConsumableUse : MonoBehaviour
             effectCooldownUntil[item.EffectType] = Time.time + item.Cooldown;
 
         ItemUsed?.Invoke(item);
+        PlayerQuestLog quests = GetComponent<PlayerQuestLog>();
+        if (quests != null)
+            quests.NotifyEvent("consumable:use");
         return true;
     }
 

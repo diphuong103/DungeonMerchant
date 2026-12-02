@@ -270,10 +270,14 @@ namespace DungeonMerchant.Enemies
                     inv.AddItem(dropId, IsBoss ? 2 : 1);
                 }
 
-                if (IsBoss)
+                PlayerQuestLog quests = player.GetComponent<PlayerQuestLog>();
+                if (quests != null)
                 {
-                    PlayerQuestLog quests = player.GetComponent<PlayerQuestLog>();
-                    if (quests != null) quests.NotifyEvent("boss:" + enemyId);
+                    quests.NotifyEvent("kill:any");
+                    if (!string.IsNullOrEmpty(enemyId))
+                        quests.NotifyEvent("kill:" + enemyId);
+                    if (IsBoss)
+                        quests.NotifyEvent("boss:" + enemyId);
                 }
             }
             if (deathEffectPrefab != null) Instantiate(deathEffectPrefab, transform.position, Quaternion.identity);

@@ -25,6 +25,7 @@ public sealed class PlayerSaveData
     public string[] equipment;
     public string[] quickSlots;
     public List<SavedQuest> quests;
+    public string trackedQuestId;
     public List<SavedItemEnhancement> enhancements;
     public List<SavedItemDurability> durabilities;
     public List<SavedSpellProgress> spells;
@@ -146,7 +147,7 @@ public sealed class PlayerSaveAgent : MonoBehaviour
             equipment.RestoreDurabilities(data.durabilities);
             stats.RestoreSavedState(data.totalExperience, data.spentSkillPoints, data.health, data.mana);
             stats.RestoreStatAllocations(data.statAllocations);
-            quests.Restore(data.quests);
+            quests.Restore(data.quests, data.trackedQuestId);
             if (spellbook != null && (data.spells != null || data.equippedSpells != null))
                 spellbook.Restore(data.spells, data.equippedSpells);
             quickSlots = (string[])data.quickSlots.Clone();
@@ -213,6 +214,7 @@ public sealed class PlayerSaveAgent : MonoBehaviour
                 mana = stats.CurrentMana, inventoryCapacity = inventory.Capacity, inventory = new List<SavedItemStack>(),
                 equipment = new string[EquipmentSlots.Length], quickSlots = (string[])quickSlots.Clone(),
                 quests = quests.Capture(),
+                trackedQuestId = quests.TrackedQuestId,
                 enhancements = equipment.CaptureEnhancements(),
                 durabilities = equipment.CaptureDurabilities(),
                 spells = spellbook != null ? spellbook.CaptureSpells() : null,

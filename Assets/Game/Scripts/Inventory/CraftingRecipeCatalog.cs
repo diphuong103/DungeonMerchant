@@ -170,8 +170,17 @@ public static class CraftingRecipeCatalog
 
         if (quests != null)
         {
-            for (int i = 0; i < times; i++)
-                quests.NotifyEvent("craft:any");
+            quests.NotifyEvent("craft:any", times);
+            if (output != null)
+            {
+                quests.NotifyEvent("craft:" + output.ItemId, times);
+                if (output.IsConsumable)
+                    quests.NotifyEvent("craft:consumable", times);
+                else if (output.Category == ItemCategory.Weapon)
+                    quests.NotifyEvent("craft:weapon", times);
+                else if (output.Category == ItemCategory.Armor || output.Category == ItemCategory.Helmet)
+                    quests.NotifyEvent("craft:armor", times);
+            }
         }
 
         message = qty > 1

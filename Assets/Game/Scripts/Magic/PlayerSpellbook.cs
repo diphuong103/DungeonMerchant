@@ -241,7 +241,11 @@ public sealed class PlayerSpellbook : MonoBehaviour
         Changed?.Invoke();
 
         if (quests != null)
+        {
             quests.NotifyEvent(cost.IsLearn ? "spell:learn" : "spell:upgrade");
+            quests.NotifyEvent(def.IsPhysical ? "skill:physical_progress" : "spell:magic_progress");
+            quests.NotifyEvent("growth:any");
+        }
 
         message = cost.IsLearn
             ? $"Đã học phép {def.name} (Cấp 1)! Chọn ô Q/E/R/T bên dưới để trang bị."

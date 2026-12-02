@@ -40,6 +40,9 @@ namespace Cainos.PixelArtTopDown_Basic
         int combatWeaponFilter;
         string selectedCombatSkillId;
         string lastCombatStatus;
+        int questPage;
+        string selectedQuestId;
+        string lastQuestStatus;
         readonly int[] pendingStatDeltas = new int[DungeonMerchant.Player.PlayerStats.StatAxisCount];
         readonly List<ItemData> displayedItems = new List<ItemData>();
         readonly List<CraftingRecipe> filteredForgeRecipes = new List<CraftingRecipe>();
@@ -129,6 +132,7 @@ namespace Cainos.PixelArtTopDown_Basic
             tradeQuantity = 1; selectedTradeKey = null; lastTradeStatus = null;
             selectedMagicId = null; lastMagicStatus = null;
             combatWeaponFilter = 0; selectedCombatSkillId = null; lastCombatStatus = null;
+            questPage = 0; selectedQuestId = null; lastQuestStatus = null;
             System.Array.Clear(pendingStatDeltas, 0, pendingStatDeltas.Length);
             BindPlayerInventory();
             BindPlayerStats();
@@ -140,7 +144,7 @@ namespace Cainos.PixelArtTopDown_Basic
             if (service == Service.Forge && body.Find("Forge Inventory") != null) BindForgeLayout();
             if (service == Service.Magic && body.Find("Magic Layout") != null) BindMagicLayout();
             if (service == Service.Trade && body.Find("Trade Layout") != null) BindTradeLayout();
-            if (service == Service.Quest && body.Find("Quest Layout") != null) BindQuestLayout();
+            if (service == Service.Quest && body.Find("Quest Layout") != null) { EnsureQuestCanvasHierarchy(); BindQuestLayout(); }
             if (service == Service.Combat && body.Find("Combat Layout") != null) BindCombatLayout();
             if (service == Service.Trade) UpdateTradeLayout();
             if (service == Service.Forge) UpdateForgeLayout();
@@ -152,7 +156,8 @@ namespace Cainos.PixelArtTopDown_Basic
             Transform closeButton = frame.Find("Close");
             if (closeButton != null) closeButton.SetAsLastSibling();
             root.SetActive(true);
-            if (service == Service.Combat && playerQuests != null) playerQuests.NotifyEvent("service:Combat");
+            if (playerQuests != null)
+                playerQuests.NotifyEvent("service:" + service);
         }
 
         void BindPlayerQuests()
@@ -287,15 +292,18 @@ namespace Cainos.PixelArtTopDown_Basic
         [ContextMenu("Create Editable Quest Popup Layout")]
         public void CreateEditableQuestLayout()
         {
-            BuildShell();
+            SelectPopupCanvas(Service.Quest);
+            if (root == null || frame == null || body == null) BuildShell();
+            if (root != null) root.name = "Popup Canvas - Quest";
             service = Service.Quest;
             serviceTitle = "BIA NHIỆM VỤ";
-            title.text = serviceTitle;
-            selected = 0; tab = 0; actionUsed = false;
+            if (title != null) title.text = serviceTitle;
+            selected = 0; tab = 0; questPage = 0; selectedQuestId = null; lastQuestStatus = null; actionUsed = false;
             if (body.Find("Quest Layout") == null) Quest();
+            EnsureQuestCanvasHierarchy();
             SetStaticLayoutVisibility(Service.Quest);
             UpdateQuestLayout();
-            root.SetActive(true);
+            if (root != null) root.SetActive(true);
 #if UNITY_EDITOR
             UnityEditor.EditorUtility.SetDirty(this);
             UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(gameObject.scene);
@@ -524,8 +532,18 @@ namespace Cainos.PixelArtTopDown_Basic
             BindPlayerStats();
             if (playerStats == null) return;
 
+            int totalAdded = 0;
+            for (int i = 0; i < pendingStatDeltas.Length; i++) totalAdded += Mathf.Max(0, pendingStatDeltas[i]);
+
             if (playerStats.TryCommitStatAllocations(pendingStatDeltas, out string msg))
+            {
                 System.Array.Clear(pendingStatDeltas, 0, pendingStatDeltas.Length);
+                if (playerQuests != null && totalAdded > 0)
+                {
+                    playerQuests.NotifyEvent("stat:allocate", totalAdded);
+                    playerQuests.NotifyEvent("growth:any", totalAdded);
+                }
+            }
 
             lastCombatStatus = msg;
             UpdateCombatLayout(lastCombatStatus);
@@ -634,7 +652,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 if (btn != null) btn.interactable = true;
                 if (bg != null)
                 {
-                    bg.sprite = SpriteFor(isSel ? "slot_selected" : (learned ? "slot_filled" : "slot_empty"));
+                    bg.sprite = SpriteFor(isSel ? "slot_selected" : (learned ? "slot_empty" : "slot_locked"));
                     bg.color = learned ? Color.white : new Color(0.75f, 0.78f, 0.85f, 0.92f);
                 }
                 if (accentBar != null)
@@ -763,9 +781,11 @@ namespace Cainos.PixelArtTopDown_Basic
                     Transform eqSlot = equipBar.Find("Equip Slot " + i);
                     if (eqSlot == null) continue;
                     SpellDefinition eqDef = playerSpellbook != null ? playerSpellbook.GetEquippedSpell(i) : null;
+                    bool isSelectedHere = selectedDef != null && eqDef != null &&
+                        string.Equals(selectedDef.id, eqDef.id, System.StringComparison.OrdinalIgnoreCase);
                     Image bg = eqSlot.GetComponent<Image>();
                     if (bg != null)
-                        bg.sprite = SpriteFor(eqDef != null ? "slot_filled" : "slot_empty");
+                        bg.sprite = SpriteFor(isSelectedHere ? "slot_selected" : "slot_empty");
                     Transform iconT = eqSlot.Find("Slot Icon");
                     if (iconT != null)
                     {
@@ -1264,7 +1284,14 @@ namespace Cainos.PixelArtTopDown_Basic
                 var offers = TradeExchangeCatalog.Offers;
                 if (selected < 0 || selected >= offers.Count) return;
                 selectedTradeKey = offers[selected].id;
-                TradeExchangeCatalog.TryExchange(offers[selected], playerInventory, qty, out string msg);
+                if (TradeExchangeCatalog.TryExchange(offers[selected], playerInventory, qty, out string msg))
+                {
+                    if (playerQuests != null)
+                    {
+                        playerQuests.NotifyEvent("trade:exchange", qty);
+                        playerQuests.NotifyEvent("trade:any", qty);
+                    }
+                }
                 lastTradeStatus = msg;
                 UpdateTradeLayout(msg);
                 return;
@@ -1305,6 +1332,11 @@ namespace Cainos.PixelArtTopDown_Basic
                     UpdateTradeLayout(lastTradeStatus);
                     return;
                 }
+                if (playerQuests != null)
+                {
+                    playerQuests.NotifyEvent("trade:buy", qty);
+                    playerQuests.NotifyEvent("trade:any", qty);
+                }
                 lastTradeStatus = $"Đã mua {qty}× {item.ItemName} (-{totalCost:N0} Vàng).";
                 UpdateTradeLayout(lastTradeStatus);
             }
@@ -1326,6 +1358,11 @@ namespace Cainos.PixelArtTopDown_Basic
                 }
                 int gainGold = item.SellPrice * sellQty;
                 playerInventory.AddGold(gainGold);
+                if (playerQuests != null)
+                {
+                    playerQuests.NotifyEvent("trade:sell", sellQty);
+                    playerQuests.NotifyEvent("trade:any", sellQty);
+                }
                 lastTradeStatus = $"Đã bán {sellQty}× {item.ItemName} (+{gainGold:N0} Vàng).";
                 UpdateTradeLayout(lastTradeStatus);
             }
@@ -1568,45 +1605,286 @@ namespace Cainos.PixelArtTopDown_Basic
                 (tradeFilter == 2 && item.IsConsumable) || (tradeFilter == 3 && item.Category == ItemCategory.Material);
         }
 
+        void EnsureQuestCanvasHierarchy()
+        {
+            if (body == null) return;
+            Transform layout = body.Find("Quest Layout");
+            if (layout == null) return;
+
+            // 1. Ensure 3 Quest Tabs (Main, Side, Bounty) without overwriting already-baked Canvas transforms
+            Transform tabs = layout.Find("Quest Tabs");
+            if (tabs != null)
+            {
+                bool upgradingFromLegacyTwoTabs = tabs.Find("Tab 2") == null;
+                string[] labels = { "CHÍNH TUYẾN", "NHIỆM VỤ PHỤ", "SĂN THƯỞNG" };
+                for (int i = 0; i < 3; i++)
+                {
+                    Transform t = tabs.Find("Tab " + i);
+                    if (t == null)
+                    {
+                        Btn("Tab " + i, (RectTransform)tabs, labels[i], i == tab ? "tab_active" : "tab_inactive",
+                            new Vector2(i / 3f, 0f), new Vector2((i + 1) / 3f, 1f), new Vector2(4, 1), new Vector2(-4, -1), delegate { });
+                    }
+                    else if (upgradingFromLegacyTwoTabs)
+                    {
+                        // One-time re-anchor into 3 equal columns when upgrading a legacy 2-tab canvas
+                        RectTransform rt = (RectTransform)t;
+                        rt.anchorMin = new Vector2(i / 3f, 0f);
+                        rt.anchorMax = new Vector2((i + 1) / 3f, 1f);
+                        rt.offsetMin = new Vector2(4, 1);
+                        rt.offsetMax = new Vector2(-4, -1);
+                    }
+                }
+            }
+
+            // 2. Ensure Pagination Bar inside Quest List
+            Transform list = layout.Find("Quest List");
+            if (list != null && list.Find("Quest Pages") == null)
+            {
+                RectTransform pages = Rect("Quest Pages", (RectTransform)list,
+                    new Vector2(.05f, 0f), new Vector2(.95f, 0f), new Vector2(0, 8), new Vector2(0, 42));
+                Btn("Previous", pages, "‹", "tab_inactive",
+                    new Vector2(0f, 0f), new Vector2(.26f, 1f), Vector2.zero, Vector2.zero, delegate { });
+                Txt("Page Label", pages, "1 / 1", 14, Gold,
+                    new Vector2(.28f, 0f), new Vector2(.72f, 1f), Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
+                Btn("Next", pages, "›", "tab_inactive",
+                    new Vector2(.74f, 0f), new Vector2(1f, 1f), Vector2.zero, Vector2.zero, delegate { });
+                pages.SetAsLastSibling();
+            }
+
+            // 3. Ensure Quest Meta, Reward Bar & Track Action inside Quest Details
+            Transform detail = layout.Find("Quest Details");
+            if (detail != null)
+            {
+                RectTransform dRect = (RectTransform)detail;
+                if (detail.Find("Quest Meta") == null)
+                {
+                    Txt("Quest Meta", dRect, "", 12, new Color(.44f, .29f, .16f),
+                        new Vector2(.06f, .81f), new Vector2(.94f, .87f), Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
+                }
+
+                if (detail.Find("Quest Reward Bar") == null)
+                {
+                    RectTransform rewardBar = Rect("Quest Reward Bar", dRect,
+                        new Vector2(.06f, .19f), new Vector2(.94f, .31f), Vector2.zero, Vector2.zero);
+                    Txt("Reward Summary", rewardBar, "", 14, new Color(.22f, .17f, .12f),
+                        new Vector2(0f, 0f), new Vector2(.62f, 1f), Vector2.zero, Vector2.zero, TextAlignmentOptions.MidlineLeft);
+
+                    for (int i = 0; i < 2; i++)
+                    {
+                        float xMin = 0.64f + i * 0.18f;
+                        RectTransform slot = Rect("Reward Slot " + i, rewardBar,
+                            new Vector2(xMin, .06f), new Vector2(xMin + 0.16f, .94f), Vector2.zero, Vector2.zero);
+                        Image bg = slot.gameObject.AddComponent<Image>();
+                        bg.sprite = SpriteFor("slot_empty");
+                        bg.type = Image.Type.Sliced;
+                    }
+                }
+
+                if (detail.Find("Track Action") == null)
+                {
+                    // Adjust Accept Action slightly left and add Track Action on the right
+                    Transform accept = detail.Find("Accept Action");
+                    if (accept is RectTransform aRect)
+                    {
+                        aRect.anchorMin = new Vector2(.06f, 0f);
+                        aRect.anchorMax = new Vector2(.62f, 0f);
+                        aRect.offsetMin = new Vector2(0, 8);
+                        aRect.offsetMax = new Vector2(-4, 54);
+                    }
+                    Btn("Track Action", dRect, "THEO DÕI", "tab_inactive",
+                        new Vector2(.64f, 0f), new Vector2(.94f, 0f), new Vector2(4, 8), new Vector2(0, 54), delegate { });
+                }
+            }
+        }
+
         void BindQuestLayout()
         {
-            if (!boundPopupRoots.Add(root.GetInstanceID())) return;
-            for (int i = 0; i < 2; i++)
+            if (body == null) return;
+            Transform layout = body.Find("Quest Layout");
+            if (layout == null) return;
+            if (!boundPopupRoots.Add(layout.GetInstanceID())) return;
+
+            for (int i = 0; i < 3; i++)
             {
                 int index = i;
-                Transform questTab = body.Find("Quest Layout/Quest Tabs/Tab " + i);
-                if (questTab != null) questTab.GetComponent<Button>().onClick.AddListener(delegate
+                Transform questTab = layout.Find("Quest Tabs/Tab " + i);
+                if (questTab != null && questTab.GetComponent<Button>() != null)
                 {
-                    tab = index; selected = 0; actionUsed = false; UpdateQuestLayout();
-                });
+                    questTab.GetComponent<Button>().onClick.RemoveAllListeners();
+                    questTab.GetComponent<Button>().onClick.AddListener(delegate
+                    {
+                        tab = index; questPage = 0; selected = 0; selectedQuestId = null; lastQuestStatus = null; actionUsed = false;
+                        UpdateQuestLayout();
+                    });
+                }
             }
+
             for (int i = 0; i < 5; i++)
             {
-                int index = i;
-                Transform row = body.Find("Quest Layout/Quest List/Quest Row " + i);
-                if (row != null) row.GetComponent<Button>().onClick.AddListener(delegate
+                int rowIndex = i;
+                Transform row = layout.Find("Quest List/Quest Row " + i);
+                if (row != null && row.GetComponent<Button>() != null)
                 {
-                    selected = index; actionUsed = false; UpdateQuestLayout();
+                    row.GetComponent<Button>().onClick.RemoveAllListeners();
+                    row.GetComponent<Button>().onClick.AddListener(delegate
+                    {
+                        List<QuestDefinition> entries = VisibleQuests();
+                        int entryIndex = questPage * 5 + rowIndex;
+                        if (entryIndex < 0 || entryIndex >= entries.Count) return;
+                        selected = entryIndex;
+                        selectedQuestId = entries[entryIndex].id;
+                        lastQuestStatus = null;
+                        actionUsed = false;
+                        UpdateQuestLayout();
+                    });
+                }
+            }
+
+            Transform prevBtn = layout.Find("Quest List/Quest Pages/Previous");
+            if (prevBtn != null && prevBtn.GetComponent<Button>() != null)
+            {
+                prevBtn.GetComponent<Button>().onClick.RemoveAllListeners();
+                prevBtn.GetComponent<Button>().onClick.AddListener(delegate
+                {
+                    if (questPage <= 0) return;
+                    questPage--;
+                    List<QuestDefinition> entries = VisibleQuests();
+                    int firstIdx = questPage * 5;
+                    if (firstIdx >= 0 && firstIdx < entries.Count)
+                    {
+                        selected = firstIdx;
+                        selectedQuestId = entries[firstIdx].id;
+                    }
+                    lastQuestStatus = null;
+                    UpdateQuestLayout();
                 });
             }
-            Transform action = body.Find("Quest Layout/Quest Details/Accept Action");
-            if (action != null) action.GetComponent<Button>().onClick.AddListener(delegate
+
+            Transform nextBtn = layout.Find("Quest List/Quest Pages/Next");
+            if (nextBtn != null && nextBtn.GetComponent<Button>() != null)
             {
-                List<QuestDefinition> entries = VisibleQuests();
-                if (playerQuests == null || selected < 0 || selected >= entries.Count) return;
-                string id = entries[selected].id;
-                if (playerQuests.GetState(id) == 0) playerQuests.Accept(id);
-                else if (playerQuests.GetState(id) == 2) playerQuests.Claim(id);
-                UpdateQuestLayout();
-            });
+                nextBtn.GetComponent<Button>().onClick.RemoveAllListeners();
+                nextBtn.GetComponent<Button>().onClick.AddListener(delegate
+                {
+                    List<QuestDefinition> entries = VisibleQuests();
+                    int totalPages = Mathf.Max(1, Mathf.CeilToInt(entries.Count / 5f));
+                    if (questPage + 1 >= totalPages) return;
+                    questPage++;
+                    int firstIdx = questPage * 5;
+                    if (firstIdx >= 0 && firstIdx < entries.Count)
+                    {
+                        selected = firstIdx;
+                        selectedQuestId = entries[firstIdx].id;
+                    }
+                    lastQuestStatus = null;
+                    UpdateQuestLayout();
+                });
+            }
+
+            Transform action = layout.Find("Quest Details/Accept Action");
+            if (action != null && action.GetComponent<Button>() != null)
+            {
+                action.GetComponent<Button>().onClick.RemoveAllListeners();
+                action.GetComponent<Button>().onClick.AddListener(ExecuteQuestPrimaryAction);
+            }
+
+            Transform track = layout.Find("Quest Details/Track Action");
+            if (track != null && track.GetComponent<Button>() != null)
+            {
+                track.GetComponent<Button>().onClick.RemoveAllListeners();
+                track.GetComponent<Button>().onClick.AddListener(ExecuteQuestTrackAction);
+            }
+        }
+
+        void ExecuteQuestPrimaryAction()
+        {
+            List<QuestDefinition> entries = VisibleQuests();
+            if (playerQuests == null || selected < 0 || selected >= entries.Count) return;
+
+            QuestDefinition q = entries[selected];
+            selectedQuestId = q.id;
+            int st = playerQuests.GetState(q.id);
+
+            if (st == 0)
+            {
+                if (!playerQuests.IsUnlocked(q, out string lockReason))
+                {
+                    lastQuestStatus = lockReason;
+                }
+                else if (playerQuests.Accept(q.id))
+                {
+                    lastQuestStatus = $"Đã nhận nhiệm vụ: {q.title}!";
+                }
+            }
+            else if (st == 2)
+            {
+                playerQuests.TryClaim(q.id, out string claimMsg);
+                lastQuestStatus = claimMsg;
+            }
+
+            UpdateQuestLayout();
+        }
+
+        void ExecuteQuestTrackAction()
+        {
+            List<QuestDefinition> entries = VisibleQuests();
+            if (playerQuests == null || selected < 0 || selected >= entries.Count) return;
+
+            QuestDefinition q = entries[selected];
+            int st = playerQuests.GetState(q.id);
+            if (st != 1 && st != 2) return;
+
+            selectedQuestId = q.id;
+            if (playerQuests.TrackedQuestId == q.id)
+            {
+                playerQuests.SetTrackedQuest(null);
+                lastQuestStatus = "Đã bỏ ghim theo dõi nhiệm vụ.";
+            }
+            else
+            {
+                playerQuests.SetTrackedQuest(q.id);
+                lastQuestStatus = $"Đang theo dõi trên HUD: {q.title}";
+            }
+            UpdateQuestLayout();
+        }
+
+        string QuestCategoryForTab(int tabIndex)
+        {
+            if (tabIndex == 1) return "Side";
+            if (tabIndex == 2) return "Bounty";
+            return "Main";
+        }
+
+        int QuestSortBucket(QuestDefinition q)
+        {
+            if (playerQuests == null || q == null) return 9;
+            int st = playerQuests.GetState(q.id);
+            if (st == 2) return 0; // Ready to claim
+            if (st == 1) return 1; // In progress
+            if (st == 0) return playerQuests.IsUnlocked(q, out _) ? 2 : 3; // Available vs Locked
+            return 4; // Completed
         }
 
         List<QuestDefinition> VisibleQuests()
         {
             var entries = new List<QuestDefinition>();
-            if (playerQuests != null)
-                foreach (QuestDefinition q in playerQuests.Definitions)
-                    if (q.category == (tab == 0 ? "Main" : "Side")) entries.Add(q);
+            if (playerQuests == null) return entries;
+            string cat = QuestCategoryForTab(tab);
+            for (int i = 0; i < playerQuests.Definitions.Count; i++)
+            {
+                QuestDefinition q = playerQuests.Definitions[i];
+                if (q != null && q.category == cat)
+                    entries.Add(q);
+            }
+            // Stable sort by priority bucket while keeping JSON order inside each bucket
+            entries.Sort((a, b) =>
+            {
+                int ba = QuestSortBucket(a);
+                int bb = QuestSortBucket(b);
+                if (ba != bb) return ba.CompareTo(bb);
+                return 0;
+            });
             return entries;
         }
 
@@ -1614,54 +1892,250 @@ namespace Cainos.PixelArtTopDown_Basic
         {
             Transform layout = body != null ? body.Find("Quest Layout") : null;
             if (layout == null) return;
+            EnsureQuestCanvasHierarchy();
+
             List<QuestDefinition> entries = VisibleQuests();
-            selected = entries.Count == 0 ? -1 : Mathf.Clamp(selected, 0, Mathf.Min(entries.Count, 5) - 1);
-            for (int i = 0; i < 2; i++)
+
+            // Resolve stable selection by selectedQuestId
+            int resolvedIdx = -1;
+            if (!string.IsNullOrEmpty(selectedQuestId))
+            {
+                for (int i = 0; i < entries.Count; i++)
+                {
+                    if (entries[i].id == selectedQuestId) { resolvedIdx = i; break; }
+                }
+            }
+            if (resolvedIdx < 0 && entries.Count > 0)
+            {
+                resolvedIdx = Mathf.Clamp(selected < 0 ? 0 : selected, 0, entries.Count - 1);
+                selectedQuestId = entries[resolvedIdx].id;
+            }
+            selected = resolvedIdx;
+
+            int totalPages = Mathf.Max(1, Mathf.CeilToInt(entries.Count / 5f));
+            questPage = Mathf.Clamp(questPage, 0, totalPages - 1);
+
+            // Update 3 Tabs + Ready-to-Claim indicator
+            string[] tabBaseNames = { "CHÍNH TUYẾN", "NHIỆM VỤ PHỤ", "SĂN THƯỞNG" };
+            for (int i = 0; i < 3; i++)
             {
                 Transform button = layout.Find("Quest Tabs/Tab " + i);
                 if (button == null) continue;
-                button.GetComponent<Image>().sprite = SpriteFor(i == tab ? "tab_active" : "tab_inactive");
+                Image tabImg = button.GetComponent<Image>();
+                if (tabImg != null) tabImg.sprite = SpriteFor(i == tab ? "tab_active" : "tab_inactive");
                 Transform label = button.Find("Label");
-                if (label != null) label.GetComponent<TMP_Text>().text = i == 0 ? "NHIỆM VỤ CHÍNH" : "NHIỆM VỤ PHỤ";
+                if (label != null)
+                {
+                    int readyCount = playerQuests != null ? playerQuests.CountReadyToClaim(QuestCategoryForTab(i)) : 0;
+                    label.GetComponent<TMP_Text>().text = readyCount > 0
+                        ? $"{tabBaseNames[i]} ({readyCount}!)"
+                        : tabBaseNames[i];
+                }
             }
+
+            // Update 5 List Rows for current page
+            int pageStart = questPage * 5;
             for (int i = 0; i < 5; i++)
             {
                 Transform row = layout.Find("Quest List/Quest Row " + i);
                 if (row == null) continue;
-                row.gameObject.SetActive(i < entries.Count);
-                if (i >= entries.Count) continue;
-                row.GetComponent<Image>().sprite = SpriteFor(i == selected ? "row_selected" : "row_normal");
+                int entryIdx = pageStart + i;
+                bool visible = entryIdx < entries.Count;
+                row.gameObject.SetActive(visible);
+                if (!visible) continue;
+
+                QuestDefinition q = entries[entryIdx];
+                Image rowImg = row.GetComponent<Image>();
+                if (rowImg != null) rowImg.sprite = SpriteFor(entryIdx == selected ? "row_selected" : "row_normal");
+
                 Transform label = row.Find("Quest Name");
-                int state = playerQuests.GetState(entries[i].id);
-                if (label != null) label.GetComponent<TMP_Text>().text = entries[i].title +
-                    (state == 1 ? "  • ĐANG LÀM" : state == 2 ? "  • NHẬN THƯỞNG" : state == 3 ? "  • HOÀN THÀNH" : "");
+                if (label != null && playerQuests != null)
+                {
+                    int state = playerQuests.GetState(q.id);
+                    bool unlocked = playerQuests.IsUnlocked(q, out _);
+                    bool isTracked = playerQuests.TrackedQuestId == q.id && (state == 1 || state == 2);
+                    int doneCount = playerQuests.GetCompletedCount(q.id);
+
+                    string tag;
+                    if (state == 2) tag = "  <color=#FFD25C>★ NHẬN THƯỞNG</color>";
+                    else if (state == 1) tag = isTracked ? "  <color=#6EE0FF>★ THEO DÕI</color>" : "  <color=#8BE9FD>• ĐANG LÀM</color>";
+                    else if (state == 3) tag = "  <color=#7CE89A>✓ XONG</color>";
+                    else if (!unlocked) tag = "  <color=#999999>[KHÓA]</color>";
+                    else if (q.repeatable && doneCount > 0) tag = $"  <color=#B8E986>↻ ×{doneCount}</color>";
+                    else tag = "  <color=#F8D57E>• MỚI</color>";
+
+                    TMP_Text rowTxt = label.GetComponent<TMP_Text>();
+                    rowTxt.color = unlocked || state > 0 ? Gold : new Color(.62f, .60f, .58f);
+                    rowTxt.text = q.title + tag;
+                }
             }
+
+            // Update Pagination Controls (always visible on baked Canvas; buttons disable at bounds)
+            Transform pagesBar = layout.Find("Quest List/Quest Pages");
+            if (pagesBar != null)
+            {
+                pagesBar.gameObject.SetActive(true);
+                Transform pageLabel = pagesBar.Find("Page Label");
+                if (pageLabel != null) pageLabel.GetComponent<TMP_Text>().text = $"{questPage + 1} / {totalPages}";
+                Transform prev = pagesBar.Find("Previous");
+                if (prev != null && prev.GetComponent<Button>() != null) prev.GetComponent<Button>().interactable = questPage > 0;
+                Transform next = pagesBar.Find("Next");
+                if (next != null && next.GetComponent<Button>() != null) next.GetComponent<Button>().interactable = questPage + 1 < totalPages;
+            }
+
+            // Update Quest Details Panel
             Transform details = layout.Find("Quest Details");
             if (details == null) return;
+
             QuestDefinition quest = selected >= 0 && selected < entries.Count ? entries[selected] : null;
-            int questState = quest != null ? playerQuests.GetState(quest.id) : 0;
+            int questState = quest != null && playerQuests != null ? playerQuests.GetState(quest.id) : 0;
+            string lockReason = string.Empty;
+            bool questUnlocked = quest != null && playerQuests != null && playerQuests.IsUnlocked(quest, out lockReason);
+
             Transform name = details.Find("Quest Name");
             if (name != null) name.GetComponent<TMP_Text>().text = quest != null ? quest.title : "CHƯA CÓ NHIỆM VỤ";
+
+            Transform meta = details.Find("Quest Meta");
+            if (meta != null)
+            {
+                if (quest == null)
+                {
+                    meta.GetComponent<TMP_Text>().text = "";
+                }
+                else
+                {
+                    int done = playerQuests != null ? playerQuests.GetCompletedCount(quest.id) : 0;
+                    string hint = !string.IsNullOrEmpty(quest.giverHint) ? quest.giverHint : "";
+                    if (quest.repeatable && done > 0)
+                        hint = string.IsNullOrEmpty(hint) ? $"Đã hoàn thành: {done} lần" : $"{hint}  ·  Đã xong: {done} lần";
+                    meta.GetComponent<TMP_Text>().text = hint;
+                }
+            }
+
             Transform description = details.Find("Quest Description");
             if (description != null) description.GetComponent<TMP_Text>().text = quest != null ? quest.description : "";
+
             Transform objectives = details.Find("Quest Objectives");
-            if (objectives != null) objectives.GetComponent<TMP_Text>().text = quest != null
-                ? "• " + quest.objective + (questState >= 2 ? "  (1/1)" : "  (0/1)") : "";
-            Transform rewards = details.Find("Quest Rewards");
-            if (rewards != null) rewards.GetComponent<TMP_Text>().text = quest != null ? quest.experienceReward + " EXP" : "";
+            if (objectives != null)
+            {
+                if (quest == null || playerQuests == null)
+                {
+                    objectives.GetComponent<TMP_Text>().text = "";
+                }
+                else
+                {
+                    var sb = new System.Text.StringBuilder();
+                    QuestObjectiveDefinition[] objs = quest.GetObjectives();
+                    for (int i = 0; i < objs.Length; i++)
+                    {
+                        if (i > 0) sb.Append('\n');
+                        int cur = playerQuests.GetObjectiveProgress(quest.id, i);
+                        int target = objs[i].EffectiveTarget;
+                        bool done = cur >= target;
+                        string prefix = done ? "<color=#1F7A3E>✓</color> " : "• ";
+                        string deliveryTag = objs[i].consumeOnClaim ? " [Giao nộp]" : "";
+                        sb.Append(prefix).Append(objs[i].description).Append(deliveryTag)
+                          .Append("  (").Append(cur).Append('/').Append(target).Append(')');
+                    }
+                    objectives.GetComponent<TMP_Text>().text = sb.ToString();
+                }
+            }
+
+            // Legacy Quest Rewards text (hide if new Quest Reward Bar exists)
+            Transform legacyRewards = details.Find("Quest Rewards");
+            Transform rewardBar = details.Find("Quest Reward Bar");
+            if (legacyRewards != null) legacyRewards.gameObject.SetActive(rewardBar == null);
+
+            if (rewardBar != null)
+            {
+                Transform summary = rewardBar.Find("Reward Summary");
+                if (summary != null)
+                {
+                    if (quest == null)
+                    {
+                        summary.GetComponent<TMP_Text>().text = "";
+                    }
+                    else
+                    {
+                        var rParts = new List<string>();
+                        if (quest.experienceReward > 0) rParts.Add($"<b>+{quest.experienceReward} EXP</b>");
+                        if (quest.goldReward > 0) rParts.Add($"<b>+{quest.goldReward:N0} Vàng</b>");
+                        summary.GetComponent<TMP_Text>().text = string.Join("\n", rParts);
+                    }
+                }
+
+                for (int i = 0; i < 2; i++)
+                {
+                    Transform slot = rewardBar.Find("Reward Slot " + i);
+                    if (slot == null) continue;
+                    QuestRewardItem rw = quest != null && quest.itemRewards != null && i < quest.itemRewards.Length
+                        ? quest.itemRewards[i] : null;
+                    ItemData rwItem = rw != null && playerInventory != null && playerInventory.Database != null
+                        ? playerInventory.Database.Get(rw.itemId) : null;
+
+                    slot.gameObject.SetActive(rwItem != null);
+                    if (rwItem != null)
+                    {
+                        ShowItemIcon(slot, rwItem, rw.quantity, showBadges: true, isCatalogPreview: true);
+                        DungeonMerchant.UI.UIHoverTooltipTrigger.Set(slot, $"{rwItem.ItemName} (×{rw.quantity})", rwItem.Description);
+                    }
+                    else
+                    {
+                        DungeonMerchant.UI.UIHoverTooltipTrigger.Set(slot, null);
+                    }
+                }
+            }
+            else if (legacyRewards != null)
+            {
+                legacyRewards.GetComponent<TMP_Text>().text = quest != null
+                    ? $"+{quest.experienceReward} EXP  ·  +{quest.goldReward:N0} Vàng"
+                    : "";
+            }
+
+            // Primary Action button
             Transform action = details.Find("Accept Action");
             if (action != null)
             {
                 Transform label = action.Find("Label");
                 Button button = action.GetComponent<Button>();
-                if (button != null) button.interactable = quest != null && (questState == 0 || questState == 2);
-                if (label != null) label.GetComponent<TMP_Text>().text = questState == 1 ? "ĐANG THỰC HIỆN" :
-                    questState == 2 ? "NHẬN THƯỞNG" : questState == 3 ? "ĐÃ HOÀN THÀNH" : "NHẬN NHIỆM VỤ";
+                bool canAct = quest != null && ((questState == 0 && questUnlocked) || questState == 2);
+                if (button != null) button.interactable = canAct;
+                if (label != null)
+                {
+                    label.GetComponent<TMP_Text>().text =
+                        quest == null ? "KHÔNG CÓ" :
+                        questState == 2 ? "NHẬN THƯỞNG" :
+                        questState == 1 ? "ĐANG THỰC HIỆN" :
+                        questState == 3 ? "ĐÃ HOÀN THÀNH" :
+                        !questUnlocked ? "CHƯA MỞ KHÓA" : "NHẬN NHIỆM VỤ";
+                }
             }
+
+            // Track Action button
+            Transform track = details.Find("Track Action");
+            if (track != null)
+            {
+                bool canTrack = quest != null && (questState == 1 || questState == 2);
+                Button trackBtn = track.GetComponent<Button>();
+                if (trackBtn != null) trackBtn.interactable = canTrack;
+                bool isTracked = canTrack && playerQuests != null && playerQuests.TrackedQuestId == quest.id;
+                Image trackImg = track.GetComponent<Image>();
+                if (trackImg != null) trackImg.sprite = SpriteFor(isTracked ? "tab_active" : "tab_inactive");
+                Transform tLabel = track.Find("Label");
+                if (tLabel != null) tLabel.GetComponent<TMP_Text>().text = isTracked ? "★ ĐANG THEO DÕI" : "THEO DÕI";
+            }
+
+            // Status footer
             Transform status = details.Find("Quest Status");
-            if (status != null) status.GetComponent<TMP_Text>().text = quest == null ? "Chưa có nhiệm vụ trong mục này." :
-                questState == 1 ? "Hãy hoàn thành mục tiêu." : questState == 2 ? "Mục tiêu hoàn tất, hãy nhận thưởng." :
-                questState == 3 ? "Đã nhận phần thưởng." : "Nhận nhiệm vụ để bắt đầu theo dõi.";
+            if (status != null)
+            {
+                string defaultStatus = quest == null ? "Chưa có nhiệm vụ trong mục này." :
+                    questState == 2 ? "★ Đã đủ điều kiện — bấm NHẬN THƯỞNG ngay!" :
+                    questState == 1 ? "Hãy hoàn thành các mục tiêu phía trên." :
+                    questState == 3 ? "Đã hoàn thành và nhận toàn bộ phần thưởng." :
+                    !questUnlocked ? lockReason : "Bấm NHẬN NHIỆM VỤ để bắt đầu theo dõi.";
+                status.GetComponent<TMP_Text>().text = !string.IsNullOrEmpty(lastQuestStatus) ? lastQuestStatus : defaultStatus;
+            }
         }
 
         void UpdateMagicLayout(string statusOverride = null)
@@ -2430,7 +2904,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 {
                     ItemData eq = playerEquipment.GetEquipped(slots[i]);
                     if (eq == null || !eq.IsEquipment) continue;
-                    if (tab == 2 && eq.Durability <= 0) continue;
+                    if (tab == 2 && (eq.Durability <= 0 || playerEquipment.GetDurability(eq) < 1)) continue;
                     if (seen.Add(eq.ItemId))
                         forgeEquipmentItems.Add(eq);
                 }
@@ -2441,7 +2915,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 {
                     ItemData item = stack != null ? stack.Item : null;
                     if (item == null || !item.IsEquipment) continue;
-                    if (tab == 2 && item.Durability <= 0) continue;
+                    if (tab == 2 && (item.Durability <= 0 || (playerEquipment != null && playerEquipment.GetDurability(item) < 1))) continue;
                     if (seen.Add(item.ItemId))
                         forgeEquipmentItems.Add(item);
                 }
@@ -2484,7 +2958,7 @@ namespace Cainos.PixelArtTopDown_Basic
             }
             else
             {
-                ForgeEnhancementCatalog.TryRepair(item, playerInventory, playerEquipment, out string msg);
+                ForgeEnhancementCatalog.TryRepair(item, playerInventory, playerEquipment, out string msg, playerQuests);
                 lastForgeStatus = msg;
                 UpdateForgeLayout(msg);
             }
@@ -3012,16 +3486,31 @@ namespace Cainos.PixelArtTopDown_Basic
                 playerStats.RestoreMana(playerStats.MaxMana);
                 playerStats.RestoreFullStamina();
                 if (playerEquipment != null) playerEquipment.RepairAllEquippedWeapons();
+                if (playerQuests != null)
+                {
+                    playerQuests.NotifyEvent("memorial:restore");
+                    playerQuests.NotifyEvent("memorial:any");
+                }
                 UpdateWaystoneLayout("Đã hồi đầy HP/Mana/Thể lực và sửa độ bền vũ khí!");
             }
             else if (selected == 1)
             {
                 playerStats.AddTimedBuff(ItemEffectType.IncreaseAttack, 8f, 300f);
+                if (playerQuests != null)
+                {
+                    playerQuests.NotifyEvent("memorial:blessing");
+                    playerQuests.NotifyEvent("memorial:any");
+                }
                 UpdateWaystoneLayout("Đã nhận +8 Tấn công (5 phút)!");
             }
             else
             {
                 playerStats.AddTimedBuff(ItemEffectType.IncreaseDefense, 8f, 300f);
+                if (playerQuests != null)
+                {
+                    playerQuests.NotifyEvent("memorial:blessing");
+                    playerQuests.NotifyEvent("memorial:any");
+                }
                 UpdateWaystoneLayout("Đã nhận +8 Phòng thủ (5 phút)!");
             }
         }
@@ -3191,23 +3680,63 @@ namespace Cainos.PixelArtTopDown_Basic
 
         void MakePageControls(Transform parent, bool forge)
         {
-            if (parent.Find("Item Pages") != null) return;
-            RectTransform pages = Rect("Item Pages", parent, new Vector2(0, 0), new Vector2(1, 0),
-                new Vector2(12, 4), new Vector2(-12, 38));
-            Btn("Previous", pages, "‹", "tab_inactive", new Vector2(0, 0), new Vector2(.24f, 1),
-                Vector2.zero, Vector2.zero, delegate
+            Transform pagesT = parent.Find("Item Pages");
+            if (pagesT == null)
+            {
+                RectTransform pages = Rect("Item Pages", parent, new Vector2(0, 0), new Vector2(1, 0),
+                    new Vector2(12, 4), new Vector2(-12, 38));
+                Btn("Previous", pages, "‹", "tab_inactive", new Vector2(0, 0), new Vector2(.24f, 1),
+                    Vector2.zero, Vector2.zero, delegate { });
+                Txt("Page Label", pages, "1 / 1", 15, Color.white, new Vector2(.25f, 0), new Vector2(.75f, 1),
+                    Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
+                Btn("Next", pages, "›", "tab_inactive", new Vector2(.76f, 0), new Vector2(1, 1),
+                    Vector2.zero, Vector2.zero, delegate { });
+                pagesT = pages;
+            }
+
+            Transform prevT = pagesT.Find("Previous");
+            if (prevT != null && prevT.GetComponent<Button>() != null)
+            {
+                Button prevBtn = prevT.GetComponent<Button>();
+                prevBtn.onClick.RemoveAllListeners();
+                prevBtn.onClick.AddListener(delegate
                 {
-                    if (forge) { forgePage = Mathf.Max(0, forgePage - 1); selected = -1; selectedForgeKey = null; forgeQuantity = 1; lastForgeStatus = null; UpdateForgeLayout(); }
-                    else { tradePage = Mathf.Max(0, tradePage - 1); selected = -1; UpdateTradeLayout(); }
+                    if (forge)
+                    {
+                        forgePage = Mathf.Max(0, forgePage - 1);
+                        selected = -1; selectedForgeKey = null; forgeQuantity = 1; lastForgeStatus = null;
+                        UpdateForgeLayout();
+                    }
+                    else
+                    {
+                        tradePage = Mathf.Max(0, tradePage - 1);
+                        selected = -1; selectedTradeKey = null; tradeQuantity = 1; lastTradeStatus = null;
+                        UpdateTradeLayout();
+                    }
                 });
-            Txt("Page Label", pages, "1 / 1", 15, Color.white, new Vector2(.25f, 0), new Vector2(.75f, 1),
-                Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
-            Btn("Next", pages, "›", "tab_inactive", new Vector2(.76f, 0), new Vector2(1, 1),
-                Vector2.zero, Vector2.zero, delegate
+            }
+
+            Transform nextT = pagesT.Find("Next");
+            if (nextT != null && nextT.GetComponent<Button>() != null)
+            {
+                Button nextBtn = nextT.GetComponent<Button>();
+                nextBtn.onClick.RemoveAllListeners();
+                nextBtn.onClick.AddListener(delegate
                 {
-                    if (forge) { forgePage++; selected = -1; selectedForgeKey = null; forgeQuantity = 1; lastForgeStatus = null; UpdateForgeLayout(); }
-                    else { tradePage++; selected = -1; UpdateTradeLayout(); }
+                    if (forge)
+                    {
+                        forgePage++;
+                        selected = -1; selectedForgeKey = null; forgeQuantity = 1; lastForgeStatus = null;
+                        UpdateForgeLayout();
+                    }
+                    else
+                    {
+                        tradePage++;
+                        selected = -1; selectedTradeKey = null; tradeQuantity = 1; lastTradeStatus = null;
+                        UpdateTradeLayout();
+                    }
                 });
+            }
         }
 
         void UpdatePageLabel(Transform parent, int page, int count, int pageSize)
@@ -3502,10 +4031,10 @@ namespace Cainos.PixelArtTopDown_Basic
             SetFrame("popup_frame_brass");
             RectTransform layout = Rect("Quest Layout", body, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             RectTransform tabs = Rect("Quest Tabs", layout, new Vector2(0, 1), new Vector2(1, 1), new Vector2(0, -44), Vector2.zero);
-            string[] tabLabels = { "NHIỆM VỤ CHÍNH", "NHIỆM VỤ PHỤ" };
+            string[] tabLabels = { "CHÍNH TUYẾN", "NHIỆM VỤ PHỤ", "SĂN THƯỞNG" };
             for (int i = 0; i < tabLabels.Length; i++)
                 Btn("Tab " + i, tabs, tabLabels[i], i == tab ? "tab_active" : "tab_inactive",
-                    new Vector2(i * .5f, 0), new Vector2((i + 1) * .5f, 1), new Vector2(4, 1), new Vector2(-4, -1), delegate { });
+                    new Vector2(i / 3f, 0), new Vector2((i + 1) / 3f, 1), new Vector2(4, 1), new Vector2(-4, -1), delegate { });
 
             RectTransform list = Panel("Quest List", layout, "panel_inset_dark",
                 new Vector2(0, 0), new Vector2(.44f, 1), Vector2.zero, new Vector2(-10, -56));
@@ -3514,44 +4043,65 @@ namespace Cainos.PixelArtTopDown_Basic
             Txt("List Heading", list, "DANH SÁCH NHIỆM VỤ", 16, Gold,
                 new Vector2(.04f, 1), new Vector2(.96f, 1), new Vector2(0, -34), new Vector2(0, -6), TextAlignmentOptions.Center);
 
-            string[][] questNames =
-            {
-                new[] { "GIẢI CỨU LÀNG", "KHÁM PHÁ HANG ĐỘNG", "TÌM DẤU VẾT", "DỌN SẠCH QUÁI VẬT", "ĐƯA HÀNG ĐẾN LÀNG" },
-                new[] { "THU THẬP DƯỢC THẢO", "SĂN SÓI ĐỒNG", "TÌM NGƯỜI MẤT TÍCH", "GIAO HÀNG", "TÌM DI VẬT CỔ" }
-            };
             for (int i = 0; i < 5; i++)
             {
-                float top = -48 - i * 72;
+                float top = -44 - i * 64;
                 RectTransform row = Rect("Quest Row " + i, list,
-                    new Vector2(.035f, 1), new Vector2(.965f, 1), new Vector2(0, top - 62), new Vector2(0, top));
+                    new Vector2(.035f, 1), new Vector2(.965f, 1), new Vector2(0, top - 56), new Vector2(0, top));
                 Image background = row.gameObject.AddComponent<Image>();
                 background.sprite = SpriteFor(i == selected ? "row_selected" : "row_normal");
                 background.type = Image.Type.Sliced;
                 Button button = row.gameObject.AddComponent<Button>();
                 button.targetGraphic = background;
                 button.transition = Selectable.Transition.None;
-                Txt("Quest Name", row, questNames[tab][i], 15, Gold,
-                    new Vector2(.06f, 0), new Vector2(.95f, 1), Vector2.zero, Vector2.zero, TextAlignmentOptions.MidlineLeft);
+                Txt("Quest Name", row, "NHIỆM VỤ " + (i + 1), 14, Gold,
+                    new Vector2(.05f, 0), new Vector2(.96f, 1), Vector2.zero, Vector2.zero, TextAlignmentOptions.MidlineLeft);
             }
 
-            Txt("Quest Name", detail, questNames[tab][Mathf.Clamp(selected, 0, 4)], 22, new Color(.24f, .17f, .11f),
-                new Vector2(.05f, 1), new Vector2(.95f, 1), new Vector2(0, -42), new Vector2(0, -8), TextAlignmentOptions.Center);
+            RectTransform pages = Rect("Quest Pages", list,
+                new Vector2(.05f, 0f), new Vector2(.95f, 0f), new Vector2(0, 8), new Vector2(0, 42));
+            Btn("Previous", pages, "‹", "tab_inactive",
+                new Vector2(0f, 0f), new Vector2(.26f, 1f), Vector2.zero, Vector2.zero, delegate { });
+            Txt("Page Label", pages, "1 / 1", 14, Gold,
+                new Vector2(.28f, 0f), new Vector2(.72f, 1f), Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
+            Btn("Next", pages, "›", "tab_inactive",
+                new Vector2(.74f, 0f), new Vector2(1f, 1f), Vector2.zero, Vector2.zero, delegate { });
+
+            Txt("Quest Name", detail, "CHỌN NHIỆM VỤ", 21, new Color(.24f, .17f, .11f),
+                new Vector2(.05f, 1), new Vector2(.95f, 1), new Vector2(0, -40), new Vector2(0, -8), TextAlignmentOptions.Center);
             Img("Quest Divider", detail, "divider_ornate",
-                new Vector2(.06f, .87f), new Vector2(.94f, .90f), Vector2.zero, Vector2.zero);
-            Txt("Quest Description", detail, "", 15, new Color(.22f, .17f, .12f),
-                new Vector2(.07f, .66f), new Vector2(.93f, .86f), Vector2.zero, Vector2.zero, TextAlignmentOptions.TopLeft);
-            Txt("Objectives Heading", detail, "MỤC TIÊU", 18, new Color(.27f, .16f, .10f),
-                new Vector2(.07f, .59f), new Vector2(.93f, .65f), Vector2.zero, Vector2.zero, TextAlignmentOptions.MidlineLeft);
-            Txt("Quest Objectives", detail, "", 15, new Color(.22f, .17f, .12f),
-                new Vector2(.07f, .39f), new Vector2(.93f, .59f), Vector2.zero, Vector2.zero, TextAlignmentOptions.TopLeft);
-            Txt("Rewards Heading", detail, "PHẦN THƯỞNG", 18, new Color(.27f, .16f, .10f),
-                new Vector2(.07f, .31f), new Vector2(.93f, .38f), Vector2.zero, Vector2.zero, TextAlignmentOptions.MidlineLeft);
-            Txt("Quest Rewards", detail, "", 16, new Color(.22f, .17f, .12f),
-                new Vector2(.07f, .20f), new Vector2(.93f, .30f), Vector2.zero, Vector2.zero, TextAlignmentOptions.MidlineLeft);
-            Txt("Quest Status", detail, "", 11, new Color(.30f, .43f, .34f),
-                new Vector2(.06f, .13f), new Vector2(.94f, .18f), Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
+                new Vector2(.06f, .88f), new Vector2(.94f, .905f), Vector2.zero, Vector2.zero);
+            Txt("Quest Meta", detail, "", 12, new Color(.44f, .29f, .16f),
+                new Vector2(.06f, .81f), new Vector2(.94f, .87f), Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
+            Txt("Quest Description", detail, "", 14, new Color(.22f, .17f, .12f),
+                new Vector2(.07f, .62f), new Vector2(.93f, .80f), Vector2.zero, Vector2.zero, TextAlignmentOptions.TopLeft);
+            Txt("Objectives Heading", detail, "MỤC TIÊU", 17, new Color(.27f, .16f, .10f),
+                new Vector2(.07f, .55f), new Vector2(.93f, .61f), Vector2.zero, Vector2.zero, TextAlignmentOptions.MidlineLeft);
+            Txt("Quest Objectives", detail, "", 14, new Color(.22f, .17f, .12f),
+                new Vector2(.07f, .37f), new Vector2(.93f, .55f), Vector2.zero, Vector2.zero, TextAlignmentOptions.TopLeft);
+            Txt("Rewards Heading", detail, "PHẦN THƯỞNG", 17, new Color(.27f, .16f, .10f),
+                new Vector2(.07f, .31f), new Vector2(.93f, .37f), Vector2.zero, Vector2.zero, TextAlignmentOptions.MidlineLeft);
+
+            RectTransform rewardBar = Rect("Quest Reward Bar", detail,
+                new Vector2(.06f, .19f), new Vector2(.94f, .31f), Vector2.zero, Vector2.zero);
+            Txt("Reward Summary", rewardBar, "", 14, new Color(.22f, .17f, .12f),
+                new Vector2(0f, 0f), new Vector2(.62f, 1f), Vector2.zero, Vector2.zero, TextAlignmentOptions.MidlineLeft);
+            for (int i = 0; i < 2; i++)
+            {
+                float xMin = 0.64f + i * 0.18f;
+                RectTransform slot = Rect("Reward Slot " + i, rewardBar,
+                    new Vector2(xMin, .06f), new Vector2(xMin + 0.16f, .94f), Vector2.zero, Vector2.zero);
+                Image bg = slot.gameObject.AddComponent<Image>();
+                bg.sprite = SpriteFor("slot_empty");
+                bg.type = Image.Type.Sliced;
+            }
+
+            Txt("Quest Status", detail, "", 12, new Color(.24f, .40f, .28f),
+                new Vector2(.06f, .12f), new Vector2(.94f, .18f), Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
             Btn("Accept Action", detail, "NHẬN NHIỆM VỤ", "btn_ornate_teal",
-                new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(-145, 8), new Vector2(290, 48), delegate { });
+                new Vector2(.06f, 0f), new Vector2(.62f, 0f), new Vector2(0, 8), new Vector2(-4, 54), delegate { });
+            Btn("Track Action", detail, "THEO DÕI", "tab_inactive",
+                new Vector2(.64f, 0f), new Vector2(.94f, 0f), new Vector2(4, 8), new Vector2(0, 54), delegate { });
         }
 
         void Trade()

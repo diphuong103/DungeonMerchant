@@ -249,6 +249,11 @@ public static class ForgeEnhancementCatalog
         }
 
         ForgeRepairPreview preview = GetRepairPreview(item, equipment);
+        if (preview.CurrentDurability < 1)
+        {
+            reason = "Trang bị đã hết độ bền (0) — không thể sửa chữa.";
+            return false;
+        }
         if (preview.CurrentDurability >= preview.CurrentMaxDurability)
         {
             reason = "Độ bền đã đầy — không cần sửa.";
@@ -265,7 +270,7 @@ public static class ForgeEnhancementCatalog
         return true;
     }
 
-    public static bool TryRepair(ItemData item, PlayerInventory inventory, PlayerEquipment equipment, out string message)
+    public static bool TryRepair(ItemData item, PlayerInventory inventory, PlayerEquipment equipment, out string message, PlayerQuestLog quests = null)
     {
         if (!CanRepair(item, equipment, inventory, out int goldCost, out message))
             return false;
@@ -278,6 +283,8 @@ public static class ForgeEnhancementCatalog
         }
 
         equipment.RepairItem(item, preview.NewMaxDurability);
+        if (quests != null)
+            quests.NotifyEvent("repair:any");
         string lossText = preview.MaxDurabilityLoss > 0 ? $" (giảm {preview.MaxDurabilityLoss} độ bền tối đa)" : "";
         message = $"Đã sửa {item.ItemName} thành {preview.NewMaxDurability}/{preview.NewMaxDurability}{lossText} (-{goldCost:N0} Vàng)!";
         return true;

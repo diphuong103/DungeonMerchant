@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -104,6 +104,8 @@ namespace Cainos.PixelArtTopDown_Basic
                 detailPopup.SetActive(false);
             if (statusText != null)
                 statusText.text = "Chọn một hầm ngục để chiến đấu";
+            PlayerQuestLog quests = FindFirstObjectByType<PlayerQuestLog>();
+            if (quests != null) quests.NotifyEvent("service:WorldMap");
         }
 
         public void OnBeginDrag(PointerEventData eventData)

@@ -19,6 +19,38 @@ namespace DungeonMerchant.Player
         private float age;
         private Transform owner;
         private readonly HashSet<int> hitTargetIds = new HashSet<int>();
+        private SpriteRenderer sr;
+        private Sprite[] animFrames;
+        private float animFps = 12f;
+        private string impactVfxPath;
+        private float impactVfxFps = 14f;
+        private bool spawnImpactOnExpire;
+
+        public void ConfigureAnimation(Sprite[] frames, float fps, string impactPath = null, float impactFps = 14f, bool keepUpright = false, bool impactOnExpire = false)
+        {
+            sr = GetComponent<SpriteRenderer>();
+            animFrames = frames;
+            animFps = Mathf.Max(1f, fps);
+            impactVfxPath = impactPath;
+            impactVfxFps = Mathf.Max(1f, impactFps);
+            spawnImpactOnExpire = impactOnExpire;
+            if (sr != null && animFrames != null && animFrames.Length > 0)
+            {
+                sr.sprite = animFrames[0];
+                sr.color = Color.white;
+            }
+            if (keepUpright)
+                transform.rotation = Quaternion.identity;
+        }
+
+        private void SpawnImpactEffect()
+        {
+            if (string.IsNullOrEmpty(impactVfxPath)) return;
+            if (sr == null) sr = GetComponent<SpriteRenderer>();
+            int layerId = sr != null ? sr.sortingLayerID : 0;
+            int order = sr != null ? sr.sortingOrder + 1 : 2;
+            SkillVfxLibrary.SpawnOneShot(impactVfxPath, transform.position, impactVfxFps, layerId, order);
+        }
 
         public static PlayerArrowProjectile Spawn(
             Vector3 origin,
@@ -70,8 +102,16 @@ namespace DungeonMerchant.Player
         {
             age += Time.deltaTime;
             transform.position += (Vector3)(direction * (speed * Time.deltaTime));
+            if (animFrames != null && animFrames.Length > 0 && sr != null)
+            {
+                int idx = Mathf.FloorToInt(age * animFps) % animFrames.Length;
+                sr.sprite = animFrames[idx];
+            }
             if (age >= lifetime)
+            {
+                if (spawnImpactOnExpire) SpawnImpactEffect();
                 Destroy(gameObject);
+            }
         }
 
         private void OnTriggerEnter2D(Collider2D other)
@@ -91,6 +131,7 @@ namespace DungeonMerchant.Player
                         return;
 
                     damageable.TakeDamage(damage, direction, knockback);
+                    SpawnImpactEffect();
                     remainingHits--;
                     if (remainingHits <= 0)
                         Destroy(gameObject);
@@ -99,7 +140,10 @@ namespace DungeonMerchant.Player
             }
 
             if (!other.isTrigger)
+            {
+                SpawnImpactEffect();
                 Destroy(gameObject);
+            }
         }
 
         private static Sprite GetOrCreateFallbackArrowSprite()

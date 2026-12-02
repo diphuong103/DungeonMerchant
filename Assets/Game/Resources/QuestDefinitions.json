@@ -1,40 +1,444 @@
 {
   "quests": [
     {
-      "id": "quest_crypt_scout",
+      "id": "main_01_sanctuary_awakening",
       "category": "Main",
-      "title": "ĐƯỜNG VỀ NHÀ: HẦM MỘ CỔ",
-      "description": "Bạn bị lạc vào vùng đất cổ bí ẩn. Hãy tiến vào Hầm Mộ Level 1, tìm manh mối và đánh bại Chúa Tể Tử Thần để mở khóa chặng đường tiếp theo về nhà.",
-      "objective": "Tiến vào Hầm Mộ Level 1",
-      "eventKey": "scene:Level01_Crypt",
-      "experienceReward": 30
+      "title": "THỨC TỈNH NƠI LẠC LỐI",
+      "giverHint": "Địa điểm: Bia Hồi Hương (Quảng Trường Tưởng Niệm)",
+      "description": "Sau cuộc tấn công bất ngờ, bạn bị cuốn lạc tới Sảnh Cây Cổ Thụ. Cổng Hồi Hương ở trung tâm sảnh đang bị 5 tầng phong ấn khóa chặt. Hãy tiến đến Bia Hồi Hương kiểm tra phong ấn và hồi phục hành trang hoặc nhận phước lành khởi đầu.",
+      "prerequisiteQuestId": "",
+      "requiredLevel": 1,
+      "repeatable": false,
+      "objectives": [
+        {
+          "description": "Hồi phục hoặc nhận phước lành tại Bia Hồi Hương",
+          "eventKey": "memorial:any",
+          "targetCount": 1
+        }
+      ],
+      "experienceReward": 25,
+      "goldReward": 50,
+      "itemRewards": [
+        { "itemId": "I127", "quantity": 2 }
+      ]
     },
     {
-      "id": "quest_boss_crypt",
+      "id": "main_02_merchant_guild",
       "category": "Main",
-      "title": "PHÁ ẤN HẦM MỘ",
-      "description": "Tiêu diệt Chúa Tể Tử Thần canh giữ tầng cuối Hầm Mộ Level 1 để thu thập dấu ấn mở Cổng Hồi Hương.",
-      "objective": "Đánh bại Chúa Tể Tử Thần ở Hầm Mộ Level 1",
-      "eventKey": "boss:boss_death_lord",
-      "experienceReward": 120
-    },
-    {
-      "id": "quest_combat_preparation",
-      "category": "Side",
       "title": "CHUẨN BỊ HÀNH TRANG",
-      "description": "Kiểm tra chỉ số và trang bị vũ khí tại sảnh trước khi bước vào hầm ngục.",
-      "objective": "Mở Bia Chiến Đấu ở sảnh",
-      "eventKey": "service:Combat",
-      "experienceReward": 15
+      "giverHint": "Địa điểm: Bia Giao Thương & Bia Lò Rèn",
+      "description": "Con đường trở về quê hương ẩn chứa đầy hiểm nguy. Trước khi bước vào hầm ngục, hãy ghé Bia Giao Thương trao đổi vật tư và dùng Bia Lò Rèn tự tay chế tạo một món trang bị hoặc bình thuốc phòng thân.",
+      "prerequisiteQuestId": "main_01_sanctuary_awakening",
+      "requiredLevel": 1,
+      "repeatable": false,
+      "objectives": [
+        {
+          "description": "Thực hiện 1 giao dịch tại Bia Giao Thương (Mua / Bán / Trao đổi)",
+          "eventKey": "trade:any",
+          "targetCount": 1
+        },
+        {
+          "description": "Chế tạo 1 vật phẩm bất kỳ tại Bia Lò Rèn",
+          "eventKey": "craft:any",
+          "targetCount": 1
+        }
+      ],
+      "experienceReward": 40,
+      "goldReward": 80,
+      "itemRewards": [
+        { "itemId": "I101", "quantity": 3 }
+      ]
     },
     {
-      "id": "quest_first_craft",
+      "id": "main_03_arts_of_war",
+      "category": "Main",
+      "title": "TINH THÔNG VÕ PHÁP",
+      "giverHint": "Địa điểm: Bia Chiến Lược & Bia Phù Thủy",
+      "description": "Hai tấm bia cổ lưu giữ bí thuật chiến đấu của những lữ khách đi trước. Hãy khảo sát cả Bia Chiến Lược lẫn Bia Phù Thủy, sau đó cường hóa bản thân bằng cách phân bổ điểm chỉ số hoặc học/nâng cấp một kỹ năng.",
+      "prerequisiteQuestId": "main_02_merchant_guild",
+      "requiredLevel": 1,
+      "repeatable": false,
+      "objectives": [
+        {
+          "description": "Mở Bia Chiến Lược tìm hiểu Võ kỹ & Lưới chỉ số",
+          "eventKey": "service:Combat",
+          "targetCount": 1
+        },
+        {
+          "description": "Mở Bia Phù Thủy tìm hiểu Phép thuật",
+          "eventKey": "service:Magic",
+          "targetCount": 1
+        },
+        {
+          "description": "Phân bổ 1 điểm chỉ số hoặc học/nâng cấp 1 kỹ năng",
+          "eventKey": "growth:any",
+          "targetCount": 1
+        }
+      ],
+      "experienceReward": 50,
+      "goldReward": 100,
+      "itemRewards": [
+        { "itemId": "I102", "quantity": 2 }
+      ]
+    },
+    {
+      "id": "main_04_crypt_expedition",
+      "category": "Main",
+      "title": "BƯỚC VÀO HẦM MỘ VONG HỒN",
+      "giverHint": "Địa điểm: Cổng Dịch Chuyển → Hầm Mộ Level 1",
+      "description": "Hành trang đã sẵn sàng. Hãy dùng Cổng Dịch Chuyển mở Bản Đồ Thế Giới, tiến vào Hầm Mộ Vong Hồn và dọn sạch lũ vong hồn canh gác hành lang để mở đường tới sảnh cuối.",
+      "prerequisiteQuestId": "main_03_arts_of_war",
+      "requiredLevel": 1,
+      "repeatable": false,
+      "objectives": [
+        {
+          "description": "Tiến vào Hầm Mộ Vong Hồn (Level 1)",
+          "eventKey": "scene:Level01_Crypt",
+          "targetCount": 1
+        },
+        {
+          "description": "Tiêu diệt 5 kẻ địch trong Hầm Mộ",
+          "eventKey": "kill:any",
+          "targetCount": 5
+        }
+      ],
+      "experienceReward": 80,
+      "goldReward": 120,
+      "itemRewards": [
+        { "itemId": "I128", "quantity": 2 }
+      ]
+    },
+    {
+      "id": "main_05_death_lord",
+      "category": "Main",
+      "title": "PHÁ ẤN CHÚA TỂ TỬ THẦN",
+      "giverHint": "Địa điểm: Sảnh cuối Hầm Mộ Vong Hồn",
+      "description": "Chúa Tể Tử Thần đang nắm giữ tầng phong ấn đầu tiên ngăn cách bạn với quê hương. Hãy đối đầu và đánh bại hắn ở tầng cuối Hầm Mộ Vong Hồn để khai thông chặng đường đầu tiên!",
+      "prerequisiteQuestId": "main_04_crypt_expedition",
+      "requiredLevel": 1,
+      "repeatable": false,
+      "objectives": [
+        {
+          "description": "Đánh bại Boss Chúa Tể Tử Thần ở Hầm Mộ Level 1",
+          "eventKey": "boss:boss_death_lord",
+          "targetCount": 1
+        }
+      ],
+      "experienceReward": 180,
+      "goldReward": 250,
+      "itemRewards": [
+        { "itemId": "I136", "quantity": 1 }
+      ]
+    },
+    {
+      "id": "main_06_seal_report",
+      "category": "Main",
+      "title": "DẤU ẤN ĐẦU TIÊN",
+      "giverHint": "Địa điểm: Bia Hồi Hương tại Sảnh Cây Cổ Thụ",
+      "description": "Tầng phong ấn Hầm Mộ Vong Hồn đã vỡ! Hãy trở về Sảnh Cây Cổ Thụ, chạm vào Bia Hồi Hương để ghi nhận tiến độ 1/5 hầm ngục và nhận Tinh Hồn Thạch chuẩn bị cho chặng tiếp theo: Sào Huyệt Nhện U Minh.",
+      "prerequisiteQuestId": "main_05_death_lord",
+      "requiredLevel": 1,
+      "repeatable": false,
+      "objectives": [
+        {
+          "description": "Kích hoạt Bia Hồi Hương để ghi nhận dấu ấn đầu tiên",
+          "eventKey": "memorial:any",
+          "targetCount": 1
+        }
+      ],
+      "experienceReward": 100,
+      "goldReward": 150,
+      "itemRewards": [
+        { "itemId": "I106", "quantity": 2 }
+      ]
+    },
+    {
+      "id": "side_forge_enhance",
       "category": "Side",
-      "title": "RÈN TRANG BỊ ĐẦU TIÊN",
-      "description": "Sử dụng nguyên liệu thu thập được để chế tạo một trang bị hoặc bình thuốc tại Lò Rèn.",
-      "objective": "Chế tạo 1 vật phẩm tại Lò Rèn",
-      "eventKey": "craft:any",
-      "experienceReward": 25
+      "title": "TÔI LUYỆN THẦN BINH",
+      "giverHint": "Địa điểm: Bia Lò Rèn → Tab Cường Hóa",
+      "description": "Cường hóa giúp tăng mạnh chỉ số vũ khí, giáp, mũ và còn phục hồi 100% giới hạn độ bền tối đa. Hãy thử cường hóa một trang bị bất kỳ tại Bia Lò Rèn.",
+      "prerequisiteQuestId": "",
+      "requiredLevel": 1,
+      "repeatable": false,
+      "objectives": [
+        {
+          "description": "Cường hóa 1 trang bị bất kỳ tại Bia Lò Rèn",
+          "eventKey": "enhance:any",
+          "targetCount": 1
+        }
+      ],
+      "experienceReward": 45,
+      "goldReward": 60,
+      "itemRewards": [
+        { "itemId": "I103", "quantity": 2 }
+      ]
+    },
+    {
+      "id": "side_forge_repair",
+      "category": "Side",
+      "title": "BẢO DƯỠNG CHIẾN GIÁP",
+      "giverHint": "Địa điểm: Bia Lò Rèn → Tab Sửa Chữa",
+      "description": "Vũ khí và giáp trụ sẽ mòn dần trong giao tranh — đừng để vũ khí vỡ mất ở độ bền 0! Hãy sửa chữa một trang bị bị mòn tại Bia Lò Rèn.",
+      "prerequisiteQuestId": "",
+      "requiredLevel": 1,
+      "repeatable": false,
+      "objectives": [
+        {
+          "description": "Sửa chữa 1 trang bị bị mòn tại Bia Lò Rèn",
+          "eventKey": "repair:any",
+          "targetCount": 1
+        }
+      ],
+      "experienceReward": 40,
+      "goldReward": 50,
+      "itemRewards": [
+        { "itemId": "I105", "quantity": 2 }
+      ]
+    },
+    {
+      "id": "side_trade_barter",
+      "category": "Side",
+      "title": "NGHỆ THUẬT TRAO ĐỔI",
+      "giverHint": "Địa điểm: Bia Giao Thương → Tab Trao Đổi",
+      "description": "Ngoài mua bán bằng Vàng, Bia Giao Thương còn cho phép quy đổi nguyên liệu thô thành khoáng thạch bậc cao hoặc thuốc hồi phục. Hãy thử hoàn tất 1 gói trao đổi.",
+      "prerequisiteQuestId": "",
+      "requiredLevel": 1,
+      "repeatable": false,
+      "objectives": [
+        {
+          "description": "Thực hiện 1 gói đổi vật phẩm tại tab TRAO ĐỔI",
+          "eventKey": "trade:exchange",
+          "targetCount": 1
+        }
+      ],
+      "experienceReward": 45,
+      "goldReward": 90,
+      "itemRewards": [
+        { "itemId": "I013", "quantity": 1 }
+      ]
+    },
+    {
+      "id": "side_magic_mastery",
+      "category": "Side",
+      "title": "BÍ THUẬT PHÙ THỦY",
+      "giverHint": "Địa điểm: Bia Phù Thủy & Chiến Đấu (Q/E/R/T)",
+      "description": "Làm chủ phép thuật giúp bạn kiểm soát đám đông và sinh tồn tốt hơn trong hầm ngục. Hãy học hoặc nâng cấp một phép tại Bia Phù Thủy và thi triển kỹ năng 5 lần.",
+      "prerequisiteQuestId": "",
+      "requiredLevel": 1,
+      "repeatable": false,
+      "objectives": [
+        {
+          "description": "Học hoặc nâng cấp 1 phép tại Bia Phù Thủy",
+          "eventKey": "spell:magic_progress",
+          "targetCount": 1
+        },
+        {
+          "description": "Thi triển kỹ năng (Q/E/R/T) 5 lần",
+          "eventKey": "combat:cast_skill",
+          "targetCount": 5
+        }
+      ],
+      "experienceReward": 60,
+      "goldReward": 80,
+      "itemRewards": [
+        { "itemId": "I130", "quantity": 2 }
+      ]
+    },
+    {
+      "id": "side_combat_tactics",
+      "category": "Side",
+      "title": "SÁU NHÁNH CHIẾN LƯỢC",
+      "giverHint": "Địa điểm: Bia Chiến Lược → Tab Chỉ Số",
+      "description": "Mỗi khi lên cấp bạn nhận thêm điểm kỹ năng để phân bổ vào 6 nhánh trên Lưới Mạng Nhện (Tấn Công, Chí Mạng, Nhanh Nhẹn, Sinh Lực, Phòng Thủ, Tinh Thần). Hãy phân bổ tổng cộng 3 điểm.",
+      "prerequisiteQuestId": "",
+      "requiredLevel": 1,
+      "repeatable": false,
+      "objectives": [
+        {
+          "description": "Phân bổ 3 điểm chỉ số tại Bia Chiến Lược",
+          "eventKey": "stat:allocate",
+          "targetCount": 3
+        }
+      ],
+      "experienceReward": 55,
+      "goldReward": 70,
+      "itemRewards": [
+        { "itemId": "I133", "quantity": 2 }
+      ]
+    },
+    {
+      "id": "side_alchemist_brew",
+      "category": "Side",
+      "title": "DƯỢC SƯ SINH TỒN",
+      "giverHint": "Địa điểm: Bia Lò Rèn & Phím Nhanh (1/2/3/4)",
+      "description": "Những chuyến đi sâu xuống hầm mộ đòi hỏi nguồn thuốc hồi phục ổn định. Hãy tự chế tạo 2 bình thuốc tại Bia Lò Rèn và thử sử dụng 1 vật phẩm tiêu hao.",
+      "prerequisiteQuestId": "",
+      "requiredLevel": 1,
+      "repeatable": false,
+      "objectives": [
+        {
+          "description": "Chế tạo 2 bình thuốc bất kỳ tại Bia Lò Rèn",
+          "eventKey": "craft:consumable",
+          "targetCount": 2
+        },
+        {
+          "description": "Sử dụng 1 vật phẩm tiêu hao",
+          "eventKey": "consumable:use",
+          "targetCount": 1
+        }
+      ],
+      "experienceReward": 50,
+      "goldReward": 60,
+      "itemRewards": [
+        { "itemId": "I107", "quantity": 3 }
+      ]
+    },
+    {
+      "id": "side_herb_delivery",
+      "category": "Side",
+      "title": "ĐƠN HÀNG DƯỢC THẢO",
+      "giverHint": "Thu thập trong Hầm Ngục → Giao nộp tại Bia Nhiệm Vụ",
+      "description": "Bia cổ phát ra tín hiệu cần bổ sung thảo dược dự trữ cho người lạc lối. Hãy gom đủ 3 Huyết Thảo và 2 Nguyệt Lộ Thảo mang về giao nộp để đổi lấy Vàng và thuốc bậc cao.",
+      "prerequisiteQuestId": "",
+      "requiredLevel": 1,
+      "repeatable": false,
+      "objectives": [
+        {
+          "description": "Thu thập & giao nộp Huyết Thảo (I107)",
+          "eventKey": "collect:I107",
+          "collectItemId": "I107",
+          "targetCount": 3,
+          "consumeOnClaim": true
+        },
+        {
+          "description": "Thu thập & giao nộp Nguyệt Lộ Thảo (I108)",
+          "eventKey": "collect:I108",
+          "collectItemId": "I108",
+          "targetCount": 2,
+          "consumeOnClaim": true
+        }
+      ],
+      "experienceReward": 75,
+      "goldReward": 140,
+      "itemRewards": [
+        { "itemId": "I128", "quantity": 2 }
+      ]
+    },
+    {
+      "id": "side_crypt_purge",
+      "category": "Side",
+      "title": "THANH TRỪNG VONG HỒN",
+      "giverHint": "Địa điểm: Hầm Mộ Vong Hồn (Level 1)",
+      "description": "Lũ vong hồn trong Hầm Mộ ngày một đông đúc, đe dọa mọi lối đi quanh Sảnh Cây Cổ Thụ. Hãy tiêu diệt 15 kẻ địch trong hầm ngục để thu thập Hắc Thiết quý giá.",
+      "prerequisiteQuestId": "",
+      "requiredLevel": 1,
+      "repeatable": false,
+      "objectives": [
+        {
+          "description": "Tiêu diệt 15 kẻ địch trong Hầm Ngục",
+          "eventKey": "kill:any",
+          "targetCount": 15
+        }
+      ],
+      "experienceReward": 120,
+      "goldReward": 180,
+      "itemRewards": [
+        { "itemId": "I104", "quantity": 2 }
+      ]
+    },
+    {
+      "id": "bounty_skeleton_hunt",
+      "category": "Bounty",
+      "title": "TRUY SÁT VONG HỒN",
+      "giverHint": "Nhiệm vụ lặp lại · Hầm Mộ Level 1",
+      "description": "Lệnh truy nã thường kỳ: tiêu diệt 8 kẻ địch bất kỳ trong hầm ngục để nhận thêm EXP, Vàng và Huyền Thạch cho lò rèn.",
+      "prerequisiteQuestId": "",
+      "requiredLevel": 1,
+      "repeatable": true,
+      "objectives": [
+        {
+          "description": "Hạ 8 kẻ địch bất kỳ trong Hầm Ngục",
+          "eventKey": "kill:any",
+          "targetCount": 8
+        }
+      ],
+      "experienceReward": 60,
+      "goldReward": 95,
+      "itemRewards": [
+        { "itemId": "I102", "quantity": 2 }
+      ]
+    },
+    {
+      "id": "bounty_ore_supply",
+      "category": "Bounty",
+      "title": "CUNG ỨNG KHOÁNG THẠCH",
+      "giverHint": "Nhiệm vụ lặp lại · Giao nộp nguyên liệu",
+      "description": "Đơn thu mua khoáng thạch định kỳ: giao nộp 3 Linh Mộc và 2 Huyền Thạch để nhận ngay khoản Vàng thưởng lớn.",
+      "prerequisiteQuestId": "",
+      "requiredLevel": 1,
+      "repeatable": true,
+      "objectives": [
+        {
+          "description": "Giao nộp Linh Mộc (I101)",
+          "eventKey": "collect:I101",
+          "collectItemId": "I101",
+          "targetCount": 3,
+          "consumeOnClaim": true
+        },
+        {
+          "description": "Giao nộp Huyền Thạch (I102)",
+          "eventKey": "collect:I102",
+          "collectItemId": "I102",
+          "targetCount": 2,
+          "consumeOnClaim": true
+        }
+      ],
+      "experienceReward": 50,
+      "goldReward": 130,
+      "itemRewards": []
+    },
+    {
+      "id": "bounty_merchant_flow",
+      "category": "Bounty",
+      "title": "LUÂN CHUYỂN CHIẾN LỢI PHẨM",
+      "giverHint": "Nhiệm vụ lặp lại · Bia Giao Thương",
+      "description": "Dọn bớt chiến lợi phẩm dư thừa bằng cách bán 3 vật phẩm tại tab BÁN của Bia Giao Thương để nhận thêm thưởng Vàng & EXP.",
+      "prerequisiteQuestId": "",
+      "requiredLevel": 1,
+      "repeatable": true,
+      "objectives": [
+        {
+          "description": "Bán 3 vật phẩm tại Bia Giao Thương",
+          "eventKey": "trade:sell",
+          "targetCount": 3
+        }
+      ],
+      "experienceReward": 40,
+      "goldReward": 85,
+      "itemRewards": []
+    },
+    {
+      "id": "bounty_boss_rematch",
+      "category": "Bounty",
+      "title": "TÁI CHIẾN CHÚA TỂ TỬ THẦN",
+      "giverHint": "Nhiệm vụ lặp lại · Mở sau khi phá ấn Hầm Mộ",
+      "description": "Tàn dư của Chúa Tể Tử Thần vẫn tụ lại mỗi khi bạn quay vào Hầm Mộ. Tái chiến và đánh bại hắn thêm lần nữa để thu hoạch Tinh Hồn Thạch và lượng lớn Vàng.",
+      "prerequisiteQuestId": "main_05_death_lord",
+      "requiredLevel": 1,
+      "repeatable": true,
+      "objectives": [
+        {
+          "description": "Đánh bại Chúa Tể Tử Thần ở Hầm Mộ Level 1",
+          "eventKey": "boss:boss_death_lord",
+          "targetCount": 1
+        }
+      ],
+      "experienceReward": 150,
+      "goldReward": 220,
+      "itemRewards": [
+        { "itemId": "I106", "quantity": 1 }
+      ]
     }
   ]
 }

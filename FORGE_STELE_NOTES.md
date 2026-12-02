@@ -52,8 +52,9 @@ Quản lý trong `Assets/Game/Scripts/Inventory/ItemSlotBadgeHelper.cs`, tích h
 
 ### Sửa chữa & Giảm Độ bền tối đa (`MaxDurability` Degradation)
 - Áp dụng cho cả **Vũ khí**, **Giáp** và **Mũ** (mọi trang bị có `Durability > 0`).
-- **Mòn độ bền thực tế:**
-  - Vũ khí mòn khi tấn công (`ConsumeWeaponDurability`).
+- **Mòn độ bền thực tế & vỡ vũ khí:**
+  - Vũ khí mòn khi tấn công (`ConsumeWeaponDurability`); khi độ bền về **`0`** vũ khí sẽ **tự biến mất hoàn toàn** (xóa khỏi ô trang bị/túi và reset dữ liệu độ bền/cường hóa của `ItemId` đó).
+  - Chỉ trang bị có độ bền **`>= 1`** mới được tính là còn tồn tại và hiển thị để sửa chữa tại Bia Lò Rèn.
   - Giáp & Mũ mòn khi nhận sát thương (`PlayerHealth.TakeDamage` → `PlayerEquipment.ConsumeArmorDurability(1)`).
 - **Hao hụt độ bền tối đa mỗi lần sửa (`ForgeEnhancementCatalog.GetRepairPreview`):**
   - Mức giảm trần theo độ hiếm: `Common -12.5%`, `Uncommon -10%`, `Rare -8%`, `Epic -6%`, `Legendary/Mythic -4%`.

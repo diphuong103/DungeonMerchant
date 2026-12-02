@@ -1,0 +1,284 @@
+fileFormatVersion: 2
+guid: 118b85f254b2b4e4283f4ecff4c26df9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2933472185116222901
+    second: fx_bow_soul_rain_sky_burst_0
+  - first:
+      213: 8553289630802255475
+    second: fx_bow_soul_rain_sky_burst_1
+  - first:
+      213: 5304778417918034277
+    second: fx_bow_soul_rain_sky_burst_2
+  - first:
+      213: -2255945873391506741
+    second: fx_bow_soul_rain_sky_burst_3
+  - first:
+      213: -6825295948150632879
+    second: fx_bow_soul_rain_sky_burst_4
+  - first:
+      213: 251386725466930695
+    second: fx_bow_soul_rain_sky_burst_5
+  - first:
+      213: 4441709229288724213
+    second: fx_bow_soul_rain_sky_burst_6
+  - first:
+      213: 1915076621112725687
+    second: fx_bow_soul_rain_sky_burst_7
+  - first:
+      213: 8507568595991617970
+    second: fx_bow_soul_rain_sky_burst_8
+  - first:
+      213: -5062276326213798878
+    second: fx_bow_soul_rain_sky_burst_9
+  - first:
+      213: -864034788564566246
+    second: fx_bow_soul_rain_sky_burst_10
+  - first:
+      213: 2597792433355469505
+    second: fx_bow_soul_rain_sky_burst_11
+  - first:
+      213: -2769559885674173633
+    second: fx_bow_soul_rain_sky_burst_12
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 72
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fx_bow_soul_rain_sky_burst_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b802498f81690b4e8cf60499d13d086
+      internalID: -247048947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_bow_soul_rain_sky_burst_01
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03be57850c98b644193aad3d57e79bd2
+      internalID: 505171063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_bow_soul_rain_sky_burst_02
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07a9d17c11861c7439ad9bc6fdf525f7
+      internalID: 1703421359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_bow_soul_rain_sky_burst_03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3e9accb15bd5aa41969c2f518b7980a
+      internalID: 961327319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_bow_soul_rain_sky_burst_04
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fdf32b8dd68579941a4827b1854902bd
+      internalID: 566448414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8e7e621da6729344893db59edbd38be9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      fx_bow_soul_rain_sky_burst_0: 2933472185116222901
+      fx_bow_soul_rain_sky_burst_00: -247048947
+      fx_bow_soul_rain_sky_burst_01: 505171063
+      fx_bow_soul_rain_sky_burst_02: 1703421359
+      fx_bow_soul_rain_sky_burst_03: 961327319
+      fx_bow_soul_rain_sky_burst_04: 566448414
+      fx_bow_soul_rain_sky_burst_1: 8553289630802255475
+      fx_bow_soul_rain_sky_burst_10: -864034788564566246
+      fx_bow_soul_rain_sky_burst_11: 2597792433355469505
+      fx_bow_soul_rain_sky_burst_12: -2769559885674173633
+      fx_bow_soul_rain_sky_burst_2: 5304778417918034277
+      fx_bow_soul_rain_sky_burst_3: -2255945873391506741
+      fx_bow_soul_rain_sky_burst_4: -6825295948150632879
+      fx_bow_soul_rain_sky_burst_5: 251386725466930695
+      fx_bow_soul_rain_sky_burst_6: 4441709229288724213
+      fx_bow_soul_rain_sky_burst_7: 1915076621112725687
+      fx_bow_soul_rain_sky_burst_8: 8507568595991617970
+      fx_bow_soul_rain_sky_burst_9: -5062276326213798878
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
