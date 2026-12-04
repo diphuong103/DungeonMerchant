@@ -3,7 +3,7 @@
 namespace DungeonMerchant.Enemies
 {
     [DisallowMultipleComponent]
-    [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D), typeof(EnemySpriteAnimator))]
+    [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D), typeof(SpriteRenderer))]
     public sealed class EnemyProjectile : MonoBehaviour
     {
         [SerializeField] private Sprite[] frames;
@@ -16,9 +16,11 @@ namespace DungeonMerchant.Enemies
         private float age;
         private SpriteRenderer spriteRenderer;
         private Collider2D hitCollider;
+        private Rigidbody2D body;
         public void Initialize(Vector2 heading, float moveSpeed, int hitDamage)
         {
             direction = heading.normalized; speed = moveSpeed; damage = hitDamage;
+            transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
             age = 0f;
             if (frames != null && frames.Length > 0) spriteRenderer.sprite = frames[0];
             gameObject.SetActive(true);
@@ -27,16 +29,18 @@ namespace DungeonMerchant.Enemies
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
             hitCollider = GetComponent<Collider2D>();
-            GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
+            body = GetComponent<Rigidbody2D>();
+            body.bodyType = RigidbodyType2D.Kinematic;
+            body.gravityScale = 0f;
             hitCollider.isTrigger = true;
         }
         private void Update()
         {
             age += Time.deltaTime;
-            transform.position += (Vector3)(direction * speed * Time.deltaTime);
             if (frames != null && frames.Length > 0) spriteRenderer.sprite = frames[Mathf.FloorToInt(age * framesPerSecond) % frames.Length];
             if (age >= lifetime) Destroy(gameObject);
         }
+        private void FixedUpdate() { body.MovePosition(body.position + direction * speed * Time.fixedDeltaTime); }
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (other.CompareTag("Player"))

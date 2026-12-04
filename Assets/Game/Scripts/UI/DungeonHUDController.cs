@@ -88,7 +88,7 @@ namespace DungeonMerchant.UI
             if (bossHealthFill != null) bossHealthFill.fillAmount = ratio;
             if (bossHealthText != null && lastBossHealth != boss.CurrentHealth)
             {
-                bossHealthText.text = $"CHUA TE TU THAN  {boss.CurrentHealth} / {boss.MaxHealth}";
+                bossHealthText.text = $"BOSS  {boss.CurrentHealth} / {boss.MaxHealth}";
                 lastBossHealth = boss.CurrentHealth;
             }
         }
@@ -103,7 +103,7 @@ namespace DungeonMerchant.UI
             Canvas canvas = GetComponentInParent<Canvas>();
             if (canvas == null) return;
             RectTransform root = CreatePanel("Boss Health Panel", canvas.transform as RectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -38f), new Vector2(520f, 76f), new Color(0.07f, 0.06f, 0.08f, 0.92f));
-            bossHealthText = CreateText("Boss Name and Health", "CHUA TE TU THAN", 18, new Color(0.96f, 0.79f, 0.55f, 1f), root, new Vector2(0f, -4f), new Vector2(490f, 28f));
+            bossHealthText = CreateText("Boss Name and Health", "BOSS", 18, new Color(0.96f, 0.79f, 0.55f, 1f), root, new Vector2(0f, -4f), new Vector2(490f, 28f));
             RectTransform bar = CreatePanel("Boss Health Fill", root, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0f, 12f), new Vector2(-30f, 18f), new Color(0.18f, 0.08f, 0.09f, 1f));
             bossHealthFill = CreatePanel("Boss Health Remaining", bar, new Vector2(0f, 0f), new Vector2(1f, 1f), Vector2.zero, Vector2.zero, new Color(0.78f, 0.12f, 0.15f, 1f)).GetComponent<Image>();
             bossHealthFill.type = Image.Type.Filled;

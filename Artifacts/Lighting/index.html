@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Màn 1 — bóng tối và vùng sáng</title>
+<style>body{background:#11141c;color:#e8e9ee;max-width:1200px;margin:32px auto;padding:0 20px;font:16px system-ui;line-height:1.6}a{color:#b8d4ff}img{display:block;width:100%;image-rendering:pixelated}figure{margin:24px 0}figcaption{margin:8px 0;color:#c3c9d8}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:700px){.grid{grid-template-columns:1fr}}</style>
+<h1>Màn 1 — bóng tối và vùng sáng</h1>
+<p>Khi vào Level01_Crypt, toàn bộ vùng ngoài ánh sáng là đen. Vòng sáng bán kính 3,4 đơn vị đi theo player; 32 đuốc, đài lửa và nến tạo các vùng sáng cố định. Đuốc và đài lửa có bán kính 2,2, cường độ 70%; nến có bán kính 1,35, cường độ 55%. Màu ánh sáng nhạt hơn và viền tan dần mềm hơn. HUD và menu hiển thị phía trên lớp tối.</p>
+<p><a href="validation.txt">15 kiểm tra đạt</a> · <a href="validation.cs.txt">Mã kiểm tra hình ảnh</a></p>
+<figure><img src="crypt-soft-lights.png" alt="Màn 1 với vùng sáng đèn nhỏ, màu dịu và viền mềm"><figcaption>Bản điều chỉnh mới: vùng sáng đèn gọn và dịu hơn; vòng sáng player giữ nguyên.</figcaption></figure>
+<div class="grid">
+<figure><img src="crypt-validation-light.png" alt="Cảnh khi tắt bóng tối"><figcaption>Cùng góc máy khi tắt bóng tối.</figcaption></figure>
+<figure><img src="crypt-moved-dark.png" alt="Vòng sáng theo player sang vị trí mới"><figcaption>Player đi sang phải: vùng sáng di chuyển theo, vị trí cũ tối trở lại.</figcaption></figure>
+</div>
+<p>Đã kiểm tra nguồn sáng bật/tắt, vị trí player, zoom, khung hình ngang/dọc và bật/tắt toàn bộ hiệu ứng. Chưa nối việc làm sáng khu vực với phần thưởng Ấn của miniboss.</p>
+<h2>Ánh sáng theo đường đi của chiêu</h2>
+<p>Đạn bay có vùng sáng và vệt sáng ngắn đi theo hướng di chuyển. Vệt chém, kiếm vũ, chiêu lướt và hiệu ứng vùng phát sáng theo vị trí hiệu ứng. Ánh sáng nhạt dần theo animation và tắt khi hiệu ứng kết thúc; đạn va chạm chuyển sang ánh sáng của hiệu ứng trúng đòn.</p>
+<figure><img src="skill-light-in-game.png" alt="Cầu lửa soi sáng nền hầm khi bay ra xa vùng sáng của player"><figcaption>Chạy thử trong màn 1: cầu lửa soi sáng nền dọc đường bay.</figcaption></figure>
+<p><a href="skill-light-validation.txt">Kiểm tra các hiệu ứng của 16 chiêu, va chạm và giới hạn nguồn sáng</a> · <a href="skill-light-playback.txt">Kiểm tra chuyển động và kết thúc tự nhiên trong Play Mode</a></p>
+</html>

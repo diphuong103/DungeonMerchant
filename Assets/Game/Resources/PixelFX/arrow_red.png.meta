@@ -1,0 +1,481 @@
+fileFormatVersion: 2
+guid: fa6126ba66379f64f98ed034b3a36044
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4287149678523528376
+    second: arrow_red_0
+  - first:
+      213: -3826581844540734487
+    second: arrow_red_1
+  - first:
+      213: 2971450933212612072
+    second: arrow_red_2
+  - first:
+      213: 9172092314298148119
+    second: arrow_red_3
+  - first:
+      213: -6068572111449887761
+    second: arrow_red_4
+  - first:
+      213: 3906117072842708099
+    second: arrow_red_5
+  - first:
+      213: -2484295944530640789
+    second: arrow_red_6
+  - first:
+      213: -2734885516768965765
+    second: arrow_red_7
+  - first:
+      213: 1004555169267982635
+    second: arrow_red_8
+  - first:
+      213: 2421619986348634143
+    second: arrow_red_9
+  - first:
+      213: -2933902105801540485
+    second: arrow_red_10
+  - first:
+      213: 8699541556901120103
+    second: arrow_red_11
+  - first:
+      213: -1251376855071867328
+    second: arrow_red_12
+  - first:
+      213: 6482483005092312339
+    second: arrow_red_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 80
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: arrow_red_0000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 114
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2841f835f1892dcaa3334015a1ba8eb
+      internalID: 1234195147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_red_0001
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 114
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a47049921441b48485542e7c06c13c54
+      internalID: -1911502445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_red_0002
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 95
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c28ce7e72be2089d1bfb196d60f00332
+      internalID: 136268125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_red_0003
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 95
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: acb56d2c155f6773800383eecd522e7c
+      internalID: 559286063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_red_0004
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 76
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d34653085bedc7d0f2ff2f771d0c572d
+      internalID: -722120538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_red_0005
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 76
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df1750d3810abbd6c69530cd7d7a2138
+      internalID: 162071162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_red_0006
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 57
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 828fa3705436a2ac613c3894cbf6fcb2
+      internalID: -1567073201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_red_0007
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 57
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 778087635920ef4fcbdf1b1036cf5089
+      internalID: -1239476591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_red_0008
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 38
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f40976da2f6f54a61ea881d7f8b94912
+      internalID: 734120355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_red_0009
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 38
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a46c7103037a1c74616f572941a7729
+      internalID: 1303453903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_red_0010
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 19
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f19c3d0a9649eada29b4df4c75ea00d
+      internalID: -1171336178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_red_0011
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 19
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 939b01c1c05a29a434964ffc216d8b0d
+      internalID: 519317900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_red_0012
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e65c63313585e71936c30d5bb5aa63a
+      internalID: 731445975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_red_0013
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e46bacc6f2615cd33c5165b937fa4907
+      internalID: 1064411901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 520f8c63e7bb4214bb353e339250ee25
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      arrow_red_0000: 1234195147
+      arrow_red_0001: -1911502445
+      arrow_red_0002: 136268125
+      arrow_red_0003: 559286063
+      arrow_red_0004: -722120538
+      arrow_red_0005: 162071162
+      arrow_red_0006: -1567073201
+      arrow_red_0007: -1239476591
+      arrow_red_0008: 734120355
+      arrow_red_0009: 1303453903
+      arrow_red_0010: -1171336178
+      arrow_red_0011: 519317900
+      arrow_red_0012: 731445975
+      arrow_red_0013: 1064411901
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: PixelFX:59B6BE8FD080B929E725DA74278F03AD
+  assetBundleName: 
+  assetBundleVariant: 

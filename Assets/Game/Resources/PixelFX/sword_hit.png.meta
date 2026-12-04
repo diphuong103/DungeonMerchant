@@ -1,0 +1,346 @@
+fileFormatVersion: 2
+guid: effff60bac7afc245941ea2a3466374d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7308597556975860156
+    second: sword_hit_0
+  - first:
+      213: 37228043947739795
+    second: sword_hit_1
+  - first:
+      213: 1095867724517512063
+    second: sword_hit_2
+  - first:
+      213: 5374084297877976375
+    second: sword_hit_3
+  - first:
+      213: -5152475185087930958
+    second: sword_hit_4
+  - first:
+      213: 3325845314935927970
+    second: sword_hit_5
+  - first:
+      213: 1735527281554948396
+    second: sword_hit_6
+  - first:
+      213: -1830887174990886644
+    second: sword_hit_7
+  - first:
+      213: 1627395008853143210
+    second: sword_hit_8
+  - first:
+      213: 7361519137018077258
+    second: sword_hit_9
+  - first:
+      213: -6184959807348916456
+    second: sword_hit_10
+  - first:
+      213: -2022676982410477495
+    second: sword_hit_11
+  - first:
+      213: -3001674447730548196
+    second: sword_hit_12
+  - first:
+      213: -625783918070389647
+    second: sword_hit_13
+  - first:
+      213: -7917207146869021610
+    second: sword_hit_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 80
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: sword_hit_0000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 85
+        height: 48
+      alignment: 9
+      pivot: {x: 0.30588236, y: 0.33333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc2154dc8288d1d23e240314bfb6f099
+      internalID: -1485524448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sword_hit_0001
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 96
+        width: 85
+        height: 48
+      alignment: 9
+      pivot: {x: 0.30588236, y: 0.33333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 002cf0f7e32eca0c6a433e2c570f03f5
+      internalID: 477926133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sword_hit_0002
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 96
+        width: 85
+        height: 48
+      alignment: 9
+      pivot: {x: 0.30588236, y: 0.33333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94f3808a9c0c161244a8b3ea317fb9f7
+      internalID: -395389445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sword_hit_0003
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 48
+        width: 85
+        height: 48
+      alignment: 9
+      pivot: {x: 0.30588236, y: 0.33333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60002c43a1b206ef1a03f13cc168e2df
+      internalID: 860191037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sword_hit_0004
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 48
+        width: 85
+        height: 48
+      alignment: 9
+      pivot: {x: 0.30588236, y: 0.33333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f97b616a980b7f2c20573de32b1407b9
+      internalID: -669512286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sword_hit_0005
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 48
+        width: 85
+        height: 48
+      alignment: 9
+      pivot: {x: 0.30588236, y: 0.33333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad7d3cf83cd19decaf13a7d26d228524
+      internalID: 512759277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sword_hit_0006
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 85
+        height: 48
+      alignment: 9
+      pivot: {x: 0.30588236, y: 0.33333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f0a0dfbe3e0872f48fa289535b17922
+      internalID: -1275996338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sword_hit_0007
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 0
+        width: 85
+        height: 48
+      alignment: 9
+      pivot: {x: 0.30588236, y: 0.33333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 358a2252f68f49420fa974ca645ad4d7
+      internalID: 1772422446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e1aab54bd84e3364aae5b120176ae90c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      sword_hit_0000: -1485524448
+      sword_hit_0001: 477926133
+      sword_hit_0002: -395389445
+      sword_hit_0003: 860191037
+      sword_hit_0004: -669512286
+      sword_hit_0005: 512759277
+      sword_hit_0006: -1275996338
+      sword_hit_0007: 1772422446
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: PixelFX:4A19EBABEAD517184177B193BC222A5A
+  assetBundleName: 
+  assetBundleVariant: 

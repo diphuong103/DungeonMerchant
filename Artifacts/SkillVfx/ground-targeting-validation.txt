@@ -1,0 +1,200 @@
+PASS: 199 ground-targeting assertions
+PASS soul_vortex L1 enters aiming
+PASS soul_vortex aiming has no charge/cooldown
+PASS soul_vortex rejects out-of-range confirmation
+PASS soul_vortex invalid confirmation has no cost
+PASS soul_vortex ring matches radius at 2x player scale
+PASS soul_vortex confirms and closes marker
+PASS soul_vortex charges once on confirmation
+PASS soul_vortex cooldown starts on confirmation and blocks duplicate
+PASS soul_vortex confirmation consumes attack click
+PASS soul_vortex waits for release frame
+PASS soul_vortex releases once at correct frame
+PASS soul_vortex hits locked target with correct wave count
+PASS soul_vortex does not damage at caster position
+PASS soul_vortex L3 enters aiming
+PASS soul_vortex aiming has no charge/cooldown
+PASS soul_vortex rejects out-of-range confirmation
+PASS soul_vortex invalid confirmation has no cost
+PASS soul_vortex ring matches radius at 2x player scale
+PASS soul_vortex confirms and closes marker
+PASS soul_vortex charges once on confirmation
+PASS soul_vortex cooldown starts on confirmation and blocks duplicate
+PASS soul_vortex confirmation consumes attack click
+PASS soul_vortex waits for release frame
+PASS soul_vortex releases once at correct frame
+PASS soul_vortex hits locked target with correct wave count
+PASS soul_vortex does not damage at caster position
+PASS soul_vortex L5 enters aiming
+PASS soul_vortex aiming has no charge/cooldown
+PASS soul_vortex rejects out-of-range confirmation
+PASS soul_vortex invalid confirmation has no cost
+PASS soul_vortex ring matches radius at 2x player scale
+PASS soul_vortex confirms and closes marker
+PASS soul_vortex charges once on confirmation
+PASS soul_vortex cooldown starts on confirmation and blocks duplicate
+PASS soul_vortex confirmation consumes attack click
+PASS soul_vortex waits for release frame
+PASS soul_vortex releases once at correct frame
+PASS soul_vortex hits locked target with correct wave count
+PASS soul_vortex does not damage at caster position
+PASS bow_soul_rain L1 enters aiming
+PASS bow_soul_rain aiming has no charge/cooldown
+PASS bow_soul_rain rejects out-of-range confirmation
+PASS bow_soul_rain invalid confirmation has no cost
+PASS bow_soul_rain ring matches radius at 2x player scale
+PASS bow_soul_rain confirms and closes marker
+PASS bow_soul_rain charges once on confirmation
+PASS bow_soul_rain cooldown starts on confirmation and blocks duplicate
+PASS bow_soul_rain confirmation consumes attack click
+PASS bow_soul_rain waits for release frame
+PASS bow_soul_rain releases once at correct frame
+PASS Rain does not damage before landing
+PASS bow_soul_rain hits locked target with correct wave count
+PASS bow_soul_rain does not damage at caster position
+PASS bow_soul_rain L3 enters aiming
+PASS bow_soul_rain aiming has no charge/cooldown
+PASS bow_soul_rain rejects out-of-range confirmation
+PASS bow_soul_rain invalid confirmation has no cost
+PASS bow_soul_rain ring matches radius at 2x player scale
+PASS bow_soul_rain confirms and closes marker
+PASS bow_soul_rain charges once on confirmation
+PASS bow_soul_rain cooldown starts on confirmation and blocks duplicate
+PASS bow_soul_rain confirmation consumes attack click
+PASS bow_soul_rain waits for release frame
+PASS bow_soul_rain releases once at correct frame
+PASS Rain does not damage before landing
+PASS bow_soul_rain hits locked target with correct wave count
+PASS bow_soul_rain does not damage at caster position
+PASS bow_soul_rain L5 enters aiming
+PASS bow_soul_rain aiming has no charge/cooldown
+PASS bow_soul_rain rejects out-of-range confirmation
+PASS bow_soul_rain invalid confirmation has no cost
+PASS bow_soul_rain ring matches radius at 2x player scale
+PASS bow_soul_rain confirms and closes marker
+PASS bow_soul_rain charges once on confirmation
+PASS bow_soul_rain cooldown starts on confirmation and blocks duplicate
+PASS bow_soul_rain confirmation consumes attack click
+PASS bow_soul_rain waits for release frame
+PASS bow_soul_rain releases once at correct frame
+PASS Rain does not damage before landing
+PASS bow_soul_rain hits locked target with correct wave count
+PASS bow_soul_rain does not damage at caster position
+PASS flame_nova L1 enters aiming
+PASS flame_nova aiming has no charge/cooldown
+PASS flame_nova rejects out-of-range confirmation
+PASS flame_nova invalid confirmation has no cost
+PASS flame_nova ring matches radius at 2x player scale
+PASS flame_nova confirms and closes marker
+PASS flame_nova charges once on confirmation
+PASS flame_nova cooldown starts on confirmation and blocks duplicate
+PASS flame_nova confirmation consumes attack click
+PASS flame_nova waits for release frame
+PASS flame_nova releases once at correct frame
+PASS flame_nova preserves radial projectile count
+PASS flame_nova projectile starts at selected center
+PASS flame_nova projectile starts at selected center
+PASS flame_nova projectile starts at selected center
+PASS flame_nova projectile starts at selected center
+PASS flame_nova projectile starts at selected center
+PASS flame_nova projectile starts at selected center
+PASS flame_nova projectile starts at selected center
+PASS flame_nova projectile starts at selected center
+PASS flame_nova projectile respects actor sorting group
+PASS flame_nova projectile respects actor sorting group
+PASS flame_nova projectile respects actor sorting group
+PASS flame_nova projectile respects actor sorting group
+PASS flame_nova projectile respects actor sorting group
+PASS flame_nova projectile respects actor sorting group
+PASS flame_nova projectile respects actor sorting group
+PASS flame_nova projectile respects actor sorting group
+PASS flame_nova L3 enters aiming
+PASS flame_nova aiming has no charge/cooldown
+PASS flame_nova rejects out-of-range confirmation
+PASS flame_nova invalid confirmation has no cost
+PASS flame_nova ring matches radius at 2x player scale
+PASS flame_nova confirms and closes marker
+PASS flame_nova charges once on confirmation
+PASS flame_nova cooldown starts on confirmation and blocks duplicate
+PASS flame_nova confirmation consumes attack click
+PASS flame_nova waits for release frame
+PASS flame_nova releases once at correct frame
+PASS flame_nova preserves radial projectile count
+PASS flame_nova projectile starts at selected center
+PASS flame_nova projectile starts at selected center
+PASS flame_nova projectile starts at selected center
+PASS flame_nova projectile starts at selected center
+PASS flame_nova projectile starts at selected center
+PASS flame_nova projectile starts at selected center
+PASS flame_nova projectile starts at selected center
+PASS flame_nova projectile starts at selected center
+PASS flame_nova projectile starts at selected center
+PASS flame_nova projectile starts at selected center
+PASS flame_nova projectile respects actor sorting group
+PASS flame_nova projectile respects actor sorting group
+PASS flame_nova projectile respects actor sorting group
+PASS flame_nova projectile respects actor sorting group
+PASS flame_nova projectile respects actor sorting group
+PASS flame_nova projectile respects actor sorting group
+PASS flame_nova projectile respects actor sorting group
+PASS flame_nova projectile respects actor sorting group
+PASS flame_nova projectile respects actor sorting group
+PASS flame_nova projectile respects actor sorting group
+PASS flame_nova L5 enters aiming
+PASS flame_nova aiming has no charge/cooldown
+PASS flame_nova rejects out-of-range confirmation
+PASS flame_nova invalid confirmation has no cost
+PASS flame_nova ring matches radius at 2x player scale
+PASS flame_nova confirms and closes marker
+PASS flame_nova charges once on confirmation
+PASS flame_nova cooldown starts on confirmation and blocks duplicate
+PASS flame_nova confirmation consumes attack click
+PASS flame_nova waits for release frame
+PASS flame_nova releases once at correct frame
+PASS flame_nova preserves radial projectile count
+PASS flame_nova projectile starts at selected center
+PASS flame_nova projectile starts at selected center
+PASS flame_nova projectile starts at selected center
+PASS flame_nova projectile starts at selected center
+PASS flame_nova projectile starts at selected center
+PASS flame_nova projectile starts at selected center
+PASS flame_nova projectile starts at selected center
+PASS flame_nova projectile starts at selected center
+PASS flame_nova projectile starts at selected center
+PASS flame_nova projectile starts at selected center
+PASS flame_nova projectile starts at selected center
+PASS flame_nova projectile starts at selected center
+PASS flame_nova projectile respects actor sorting group
+PASS flame_nova projectile respects actor sorting group
+PASS flame_nova projectile respects actor sorting group
+PASS flame_nova projectile respects actor sorting group
+PASS flame_nova projectile respects actor sorting group
+PASS flame_nova projectile respects actor sorting group
+PASS flame_nova projectile respects actor sorting group
+PASS flame_nova projectile respects actor sorting group
+PASS flame_nova projectile respects actor sorting group
+PASS flame_nova projectile respects actor sorting group
+PASS flame_nova projectile respects actor sorting group
+PASS flame_nova projectile respects actor sorting group
+PASS Escape cancels before menu/attack input
+PASS Cancel has no resource/cooldown cost
+PASS Solid wall blocks line of sight
+PASS Cannot place inside a wall
+PASS Triggers do not obstruct targeting
+PASS Cannot target missing floor
+PASS Pause clears targeting
+PASS Hurt clears targeting
+PASS Disable clears targeting
+PASS Changed spell level cannot confirm stale targeting
+PASS Ordinary fireball still casts directly
+PASS Ground API rejects ordinary projectile spells
+PASS Legacy nova presentation accepts selected center
+PASS Legacy nova keeps projectile count
+PASS Legacy nova also spawns at selected center
+PASS Legacy nova also spawns at selected center
+PASS Legacy nova also spawns at selected center
+PASS Legacy nova also spawns at selected center
+PASS Legacy nova also spawns at selected center
+PASS Legacy nova also spawns at selected center
+PASS Legacy nova also spawns at selected center
+PASS Legacy nova also spawns at selected center

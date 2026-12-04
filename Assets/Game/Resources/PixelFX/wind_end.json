@@ -1,0 +1,196 @@
+{
+  "frames": [
+    {
+      "filename": "wind_end 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 124,
+        "h": 53
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 124,
+        "h": 53
+      },
+      "sourceSize": {
+        "w": 124,
+        "h": 53
+      },
+      "duration": 42
+    },
+    {
+      "filename": "wind_end 1",
+      "frame": {
+        "x": 124,
+        "y": 0,
+        "w": 124,
+        "h": 53
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 124,
+        "h": 53
+      },
+      "sourceSize": {
+        "w": 124,
+        "h": 53
+      },
+      "duration": 42
+    },
+    {
+      "filename": "wind_end 2",
+      "frame": {
+        "x": 0,
+        "y": 53,
+        "w": 124,
+        "h": 53
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 124,
+        "h": 53
+      },
+      "sourceSize": {
+        "w": 124,
+        "h": 53
+      },
+      "duration": 42
+    },
+    {
+      "filename": "wind_end 3",
+      "frame": {
+        "x": 124,
+        "y": 53,
+        "w": 124,
+        "h": 53
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 124,
+        "h": 53
+      },
+      "sourceSize": {
+        "w": 124,
+        "h": 53
+      },
+      "duration": 42
+    },
+    {
+      "filename": "wind_end 4",
+      "frame": {
+        "x": 0,
+        "y": 106,
+        "w": 124,
+        "h": 53
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 124,
+        "h": 53
+      },
+      "sourceSize": {
+        "w": 124,
+        "h": 53
+      },
+      "duration": 42
+    },
+    {
+      "filename": "wind_end 5",
+      "frame": {
+        "x": 124,
+        "y": 106,
+        "w": 124,
+        "h": 53
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 124,
+        "h": 53
+      },
+      "sourceSize": {
+        "w": 124,
+        "h": 53
+      },
+      "duration": 42
+    },
+    {
+      "filename": "wind_end 6",
+      "frame": {
+        "x": 0,
+        "y": 159,
+        "w": 124,
+        "h": 53
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 124,
+        "h": 53
+      },
+      "sourceSize": {
+        "w": 124,
+        "h": 53
+      },
+      "duration": 42
+    }
+  ],
+  "meta": {
+    "app": "https://github.com/patch-gg/pixelfx",
+    "version": "1",
+    "image": "wind_end.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 248,
+      "h": 212
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "wind_end",
+        "from": 0,
+        "to": 6,
+        "direction": "forward"
+      }
+    ],
+    "pixelfx": {
+      "id": "wind_end",
+      "name": "wind_end",
+      "fps": 24,
+      "loop": false,
+      "frames": 7,
+      "frameSize": [
+        124,
+        53
+      ],
+      "pivot": [
+        78,
+        44
+      ],
+      "columns": 2,
+      "source": "nature/tornado",
+      "commit": "5294518ce7c72e48b6100a744596e0acf57f2826",
+      "width": 1.65
+    }
+  }
+}

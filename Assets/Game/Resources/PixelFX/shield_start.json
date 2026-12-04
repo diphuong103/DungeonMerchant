@@ -1,0 +1,280 @@
+{
+  "frames": [
+    {
+      "filename": "shield_start 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 69
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 69
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 69
+      },
+      "duration": 42
+    },
+    {
+      "filename": "shield_start 1",
+      "frame": {
+        "x": 72,
+        "y": 0,
+        "w": 72,
+        "h": 69
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 69
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 69
+      },
+      "duration": 42
+    },
+    {
+      "filename": "shield_start 2",
+      "frame": {
+        "x": 144,
+        "y": 0,
+        "w": 72,
+        "h": 69
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 69
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 69
+      },
+      "duration": 42
+    },
+    {
+      "filename": "shield_start 3",
+      "frame": {
+        "x": 0,
+        "y": 69,
+        "w": 72,
+        "h": 69
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 69
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 69
+      },
+      "duration": 42
+    },
+    {
+      "filename": "shield_start 4",
+      "frame": {
+        "x": 72,
+        "y": 69,
+        "w": 72,
+        "h": 69
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 69
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 69
+      },
+      "duration": 42
+    },
+    {
+      "filename": "shield_start 5",
+      "frame": {
+        "x": 144,
+        "y": 69,
+        "w": 72,
+        "h": 69
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 69
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 69
+      },
+      "duration": 42
+    },
+    {
+      "filename": "shield_start 6",
+      "frame": {
+        "x": 0,
+        "y": 138,
+        "w": 72,
+        "h": 69
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 69
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 69
+      },
+      "duration": 42
+    }
+  ],
+  "meta": {
+    "app": "https://github.com/patch-gg/pixelfx",
+    "version": "1",
+    "image": "shield_start.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 216,
+      "h": 207
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "shield_start",
+        "from": 0,
+        "to": 6,
+        "direction": "forward"
+      }
+    ],
+    "pixelfx": {
+      "id": "shield_start",
+      "name": "shield_start",
+      "fps": 24,
+      "loop": false,
+      "frames": 7,
+      "frameSize": [
+        72,
+        69
+      ],
+      "pivot": [
+        36,
+        57
+      ],
+      "columns": 3,
+      "act": {
+        "windup": 0,
+        "recovery": 0,
+        "onBody": true,
+        "targets": [],
+        "hits": [],
+        "poses": [
+          {
+            "t": 0,
+            "how": "smooth",
+            "pose": {
+              "turn": 0.7,
+              "crouch": 3,
+              "lean": 1,
+              "fx": 5,
+              "fy": -33,
+              "bx": 10,
+              "by": -20,
+              "ffx": 4,
+              "fbx": -2
+            }
+          },
+          {
+            "t": 0.6,
+            "how": "smooth",
+            "pose": {
+              "turn": 0.7,
+              "crouch": 4,
+              "lean": 1,
+              "fx": 5,
+              "fy": -33,
+              "bx": 10,
+              "by": -20,
+              "ffx": 4,
+              "fbx": -2
+            }
+          },
+          {
+            "t": 1.2,
+            "how": "smooth",
+            "pose": {
+              "turn": 0.7,
+              "crouch": 3,
+              "lean": 1,
+              "fx": 5,
+              "fy": -35,
+              "bx": 10,
+              "by": -20,
+              "ffx": 4,
+              "fbx": -2
+            }
+          },
+          {
+            "t": 1.8,
+            "how": "smooth",
+            "pose": {
+              "turn": 0.7,
+              "crouch": 4,
+              "lean": 1,
+              "fx": 5,
+              "fy": -33,
+              "bx": 10,
+              "by": -20,
+              "ffx": 4,
+              "fbx": -2
+            }
+          },
+          {
+            "t": 2.4,
+            "how": "smooth",
+            "pose": {
+              "turn": 0.7,
+              "crouch": 3,
+              "lean": 1,
+              "fx": 5,
+              "fy": -33,
+              "bx": 10,
+              "by": -20,
+              "ffx": 4,
+              "fbx": -2
+            }
+          }
+        ]
+      },
+      "source": "holy/divine-shield",
+      "commit": "5294518ce7c72e48b6100a744596e0acf57f2826",
+      "width": 1.65
+    }
+  }
+}

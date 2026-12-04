@@ -1,0 +1,120 @@
+if (!UnityEngine.Application.isPlaying) return "Play mode required";
+var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+System.Action<object,string,object> set=(o,n,v)=>o.GetType().GetField(n,flags).SetValue(o,v);
+var results=new System.Collections.Generic.List<string>();
+System.Action<bool,string> check=(ok,s)=>{results.Add((ok?"PASS ":"FAIL ")+s);};
+var folder="Artifacts/SkillVfx/SwordReview";System.IO.Directory.CreateDirectory(folder);
+var db=UnityEngine.Resources.Load<DungeonMerchant.Player.PlayerWeaponVisualDatabase>("PlayerWeaponVisualDatabase");
+var sword=db.FindProfile("I114");
+var directions=new[]{UnityEngine.Vector2.down,UnityEngine.Vector2.left,UnityEngine.Vector2.right,UnityEngine.Vector2.up};
+var labels=new[]{"down","left","right","up"};
+var rates=new[]{30,60,120};
+int caseIndex=0,stage=0,released=0,warmedFps=0,warmFrame=-1;float started=0f,releaseAt=-1f;
+bool captured=false;int oldVsync=UnityEngine.QualitySettings.vSyncCount,oldFps=UnityEngine.Application.targetFrameRate;
+float oldCapture=UnityEngine.Time.captureDeltaTime;
+UnityEngine.QualitySettings.vSyncCount=0;UnityEngine.Application.targetFrameRate=-1;
+var actors=new System.Collections.Generic.List<UnityEngine.GameObject>();
+DungeonMerchant.Player.PlayerSkillCaster caster=null;
+Cainos.PixelArtTopDown_Basic.TopDownCharacterController controller=null;
+UnityEngine.SpriteRenderer sr=null;
+DungeonMerchant.Player.SkillVfxValidationTarget victim=null;
+var camera=UnityEngine.Camera.main;
+camera.transform.position=new UnityEngine.Vector3(0f,0.15f,-10f);camera.orthographic=true;camera.orthographicSize=2.2f;
+camera.clearFlags=UnityEngine.CameraClearFlags.SolidColor;camera.backgroundColor=new UnityEngine.Color(0.12f,0.15f,0.17f);
+System.Action<string> capture=name=>{
+var previous=UnityEngine.RenderTexture.active;
+var rt=new UnityEngine.RenderTexture(640,360,24);var tex=new UnityEngine.Texture2D(640,360,UnityEngine.TextureFormat.RGB24,false);
+camera.targetTexture=rt;camera.Render();UnityEngine.RenderTexture.active=rt;
+tex.ReadPixels(new UnityEngine.Rect(0,0,640,360),0,0);tex.Apply();
+System.IO.File.WriteAllBytes(folder+"/"+name+".png",tex.EncodeToPNG());
+camera.targetTexture=null;UnityEngine.RenderTexture.active=previous;rt.Release();
+UnityEngine.Object.Destroy(rt);UnityEngine.Object.Destroy(tex);
+};
+System.Action cleanup=()=>{
+foreach(var actor in actors)if(actor!=null)UnityEngine.Object.Destroy(actor);actors.Clear();
+UnityEngine.Time.timeScale=1f;UnityEngine.Time.captureDeltaTime=oldCapture;
+UnityEngine.QualitySettings.vSyncCount=oldVsync;UnityEngine.Application.targetFrameRate=oldFps;
+};
+UnityEditor.EditorApplication.CallbackFunction tick=null;
+tick=()=>{
+try {
+if(!UnityEngine.Application.isPlaying){UnityEditor.EditorApplication.update-=tick;cleanup();return;}
+if(caseIndex>=96){
+check(DungeonMerchant.Player.SkillVfxLibrary.ActiveCount==0,"All sword VFX returned to pool after tests");
+System.IO.File.WriteAllLines(folder+"/validation.txt",results.ToArray());
+UnityEditor.EditorApplication.update-=tick;cleanup();UnityEngine.Debug.Log("[SwordReview] Finished "+results.Count+" checks");return;
+}
+int d=caseIndex%4,skill=(caseIndex/4)%2,fps=rates[(caseIndex/8)%3];
+sword=db.FindProfile(new[]{"I111","I112","I113","I114"}[caseIndex/24]);
+if(warmedFps!=fps){UnityEngine.Time.captureDeltaTime=1f/fps;warmedFps=fps;warmFrame=UnityEngine.Time.frameCount;return;}
+if(UnityEngine.Time.frameCount==warmFrame)return;string id=skill==0?"sword_cleave":"sword_whirlwind";
+string tag=sword.itemId+" "+id+" "+labels[d]+" @"+fps;
+if(stage==0){
+UnityEngine.Time.captureDeltaTime=1f/fps;
+var go=new UnityEngine.GameObject("Sword review "+tag);go.SetActive(false);actors.Add(go);
+go.transform.localScale=new UnityEngine.Vector3(2f,2f,1f);
+sr=go.AddComponent<UnityEngine.SpriteRenderer>();sr.sortingOrder=0;
+go.AddComponent<UnityEngine.Rendering.SortingGroup>().sortingOrder=1000;
+go.AddComponent<UnityEngine.Rigidbody2D>();go.AddComponent<UnityEngine.Animator>();
+var stats=go.AddComponent<DungeonMerchant.Player.PlayerStats>();
+var book=go.AddComponent<PlayerSpellbook>();
+controller=go.AddComponent<Cainos.PixelArtTopDown_Basic.TopDownCharacterController>();go.SetActive(true);
+set(controller,"activeProfile",sword);set(controller,"lastFacing",directions[d]);
+book.Restore(new System.Collections.Generic.List<SavedSpellProgress>{new SavedSpellProgress{spellId=id,level=5}},new[]{id,null,null,null});
+set(stats,"currentMana",10000);set(stats,"currentStamina",10000f);
+var target=new UnityEngine.GameObject("Sword damage receiver");actors.Add(target);
+target.AddComponent<UnityEngine.CircleCollider2D>().radius=2f;
+victim=target.AddComponent<DungeonMerchant.Player.SkillVfxValidationTarget>();
+UnityEngine.Physics2D.SyncTransforms();
+caster=go.GetComponent<DungeonMerchant.Player.PlayerSkillCaster>();released=0;releaseAt=-1f;started=UnityEngine.Time.time;
+caster.Released+=name=>{released++;releaseAt=UnityEngine.Time.time;};
+check(caster.TryCastSkill(0),tag+" accepted");
+check(sr.sprite==sword.attackSprites[d*8],tag+" starts in current facing");
+check(!sr.flipX,tag+" uses correct direction row");
+check(controller.Facing==directions[d],tag+" ignores unrelated mouse position");
+check(skill==1?released==1:released==0,tag+" release timing at start");
+captured=false;stage=1;return;
+}
+float age=UnityEngine.Time.time-started;
+if(stage==1){
+if(skill==0&&controller.IsBusy&&age<0.59f){
+bool correct=false;for(int f=0;f<8;f++)correct|=sr.sprite==sword.attackSprites[d*8+f];
+if(!correct)check(false,tag+" changed direction during slash");
+}
+if(!captured&&age>=(skill==0?0.35f:0.1f)){
+captured=true;
+if(fps==60&&sword.itemId=="I114")capture(id+"-"+labels[d]);
+if(skill==1){
+var runners=UnityEngine.Object.FindObjectsByType<DungeonMerchant.Player.SpriteEffectRunner>(UnityEngine.FindObjectsSortMode.None);
+bool front=false,back=false;
+foreach(var r in runners)if(r.Owner==controller.transform&&r.gameObject.activeSelf){
+var view=r.GetComponent<UnityEngine.SpriteRenderer>();
+if(view.sprite.name.StartsWith("Sword Whirlwind Front"))front=view.sortingOrder==1001;
+if(view.sprite.name.StartsWith("Sword Whirlwind Back"))back=view.sortingOrder==999;
+}
+check(front&&back,tag+" front/back trails straddle player SortingGroup");
+}
+}
+if(age<0.9f)return;
+check(released==1,tag+" released once");
+check(victim.hitTimes.Count==(skill==0?1:4),tag+" exact damage count");
+if(skill==0)check(releaseAt-started>=4f/13f-0.002f&&releaseAt-started<=4f/13f+2.1f/fps,tag+" hits on release frame ("+(releaseAt-started).ToString("F4")+"s)");
+check(!controller.IsBusy,tag+" returns to idle");check(controller.Facing==directions[d],tag+" restores original facing");
+if(skill==1){
+controller.ExecuteSwordWhirlwind(4,2.1f,1,0f);
+var b=controller.GetType().GetField("whirlwindBack",flags).GetValue(controller) as DungeonMerchant.Player.SpriteEffectRunner;
+var f=controller.GetType().GetField("whirlwindFront",flags).GetValue(controller) as DungeonMerchant.Player.SpriteEffectRunner;
+controller.CancelCurrentAction();
+check(!controller.IsBusy&&b!=null&&f!=null&&!b.gameObject.activeSelf&&!f.gameObject.activeSelf,tag+" cancellation clears both trails");
+}
+foreach(var actor in actors)if(actor!=null)UnityEngine.Object.Destroy(actor);actors.Clear();
+stage=2;return;
+}
+if(stage==2){caseIndex++;stage=0;}
+} catch(System.Exception ex){
+results.Add("FAIL exception "+ex);System.IO.File.WriteAllLines(folder+"/validation.txt",results.ToArray());
+UnityEditor.EditorApplication.update-=tick;cleanup();UnityEngine.Debug.LogError("[SwordReview] "+ex);
+}
+};
+UnityEditor.EditorApplication.update+=tick;
+return "Started 96 isolated sword skill checks at 30/60/120 FPS";

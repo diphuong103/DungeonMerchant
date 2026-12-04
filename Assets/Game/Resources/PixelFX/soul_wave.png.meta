@@ -1,0 +1,638 @@
+fileFormatVersion: 2
+guid: baff9539cf1c3a64b937cd1d37e8efd5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6522899372339465998
+    second: soul_wave_0
+  - first:
+      213: -7157439786081114428
+    second: soul_wave_1
+  - first:
+      213: -3375202075236063726
+    second: soul_wave_2
+  - first:
+      213: 2776553539696308885
+    second: soul_wave_3
+  - first:
+      213: 1117690691854467492
+    second: soul_wave_4
+  - first:
+      213: 3803050522683278784
+    second: soul_wave_5
+  - first:
+      213: -5974623512481898521
+    second: soul_wave_6
+  - first:
+      213: 185535282202686827
+    second: soul_wave_7
+  - first:
+      213: -5023230414744081942
+    second: soul_wave_8
+  - first:
+      213: -2402431828033639636
+    second: soul_wave_9
+  - first:
+      213: -5287641762309864119
+    second: soul_wave_10
+  - first:
+      213: -294491633903591056
+    second: soul_wave_11
+  - first:
+      213: 1472441651891603373
+    second: soul_wave_12
+  - first:
+      213: 4918429078868134351
+    second: soul_wave_13
+  - first:
+      213: -3332882887871411414
+    second: soul_wave_14
+  - first:
+      213: -4768105861706234273
+    second: soul_wave_15
+  - first:
+      213: -6754047798187584864
+    second: soul_wave_16
+  - first:
+      213: -6574610829086669165
+    second: soul_wave_17
+  - first:
+      213: -1539943788926681003
+    second: soul_wave_18
+  - first:
+      213: 7670804341867680693
+    second: soul_wave_19
+  - first:
+      213: 4751464494930428882
+    second: soul_wave_20
+  - first:
+      213: 4927683327018620830
+    second: soul_wave_21
+  - first:
+      213: -5217318656278509843
+    second: soul_wave_22
+  - first:
+      213: 3562515900027585909
+    second: soul_wave_23
+  - first:
+      213: 4520140283324242729
+    second: soul_wave_24
+  - first:
+      213: 7085130552579416545
+    second: soul_wave_25
+  - first:
+      213: -8463187602766785400
+    second: soul_wave_26
+  - first:
+      213: -3427861613091946911
+    second: soul_wave_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 80
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: soul_wave_0000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 232
+        width: 121
+        height: 58
+      alignment: 9
+      pivot: {x: 0.9586777, y: 0.44827586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6df6a46e877330c791e1e949d0320906
+      internalID: 1056625542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_wave_0001
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 232
+        width: 121
+        height: 58
+      alignment: 9
+      pivot: {x: 0.9586777, y: 0.44827586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3620c9e45f07ffafcfbdeb1cce504b33
+      internalID: -1363301806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_wave_0002
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 232
+        width: 121
+        height: 58
+      alignment: 9
+      pivot: {x: 0.9586777, y: 0.44827586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d4299b91f9955f0fde75a8fd1c4b98b
+      internalID: -1205590438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_wave_0003
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 232
+        width: 121
+        height: 58
+      alignment: 9
+      pivot: {x: 0.9586777, y: 0.44827586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a342f31c170820f35c4a87c3b47d8312
+      internalID: -916678351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_wave_0004
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 174
+        width: 121
+        height: 58
+      alignment: 9
+      pivot: {x: 0.9586777, y: 0.44827586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a71aba5bfda77c3e55ed86a9742ee45f
+      internalID: 362324075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_wave_0005
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 174
+        width: 121
+        height: 58
+      alignment: 9
+      pivot: {x: 0.9586777, y: 0.44827586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08816def46ff21f480a7dcc89f312ac8
+      internalID: 1525835285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_wave_0006
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 174
+        width: 121
+        height: 58
+      alignment: 9
+      pivot: {x: 0.9586777, y: 0.44827586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed357128aa6f02c750191a32bd9749d2
+      internalID: 1572557054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_wave_0007
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 174
+        width: 121
+        height: 58
+      alignment: 9
+      pivot: {x: 0.9586777, y: 0.44827586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb6bf976ff218914c66a963f081bc05e
+      internalID: 1658919932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_wave_0008
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 116
+        width: 121
+        height: 58
+      alignment: 9
+      pivot: {x: 0.9586777, y: 0.44827586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fef73d6a1a7669d5d9cc11ac81c932e
+      internalID: 1538888832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_wave_0009
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 116
+        width: 121
+        height: 58
+      alignment: 9
+      pivot: {x: 0.9586777, y: 0.44827586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 546b089a2126b97e26bbf454dc5a2c5a
+      internalID: 1655549532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_wave_0010
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 116
+        width: 121
+        height: 58
+      alignment: 9
+      pivot: {x: 0.9586777, y: 0.44827586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a520ad3906e5906cd6f5f2d789d7ea2
+      internalID: -1119825766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_wave_0011
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 116
+        width: 121
+        height: 58
+      alignment: 9
+      pivot: {x: 0.9586777, y: 0.44827586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7e4d989f917c2b1e8f1fb25da0ca2f6
+      internalID: 1675197058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_wave_0012
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 58
+        width: 121
+        height: 58
+      alignment: 9
+      pivot: {x: 0.9586777, y: 0.44827586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed386ac7f487085a0efc8216091a46de
+      internalID: 1977891329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_wave_0013
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 58
+        width: 121
+        height: 58
+      alignment: 9
+      pivot: {x: 0.9586777, y: 0.44827586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ac3f318ffe894c42a0ef5f55939b729
+      internalID: 2027514177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_wave_0014
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 58
+        width: 121
+        height: 58
+      alignment: 9
+      pivot: {x: 0.9586777, y: 0.44827586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc7e87ddff794518608541cfd5447741
+      internalID: -244507888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_wave_0015
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 58
+        width: 121
+        height: 58
+      alignment: 9
+      pivot: {x: 0.9586777, y: 0.44827586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bc04c52b53c5565451c3a1bebbc12cf
+      internalID: 559641036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_wave_0016
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 121
+        height: 58
+      alignment: 9
+      pivot: {x: 0.9586777, y: 0.44827586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c595c6ea89933c61edde8c2b3628a883
+      internalID: -1275440559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_wave_0017
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 0
+        width: 121
+        height: 58
+      alignment: 9
+      pivot: {x: 0.9586777, y: 0.44827586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 602fe9181525e3217dc9dca82564ac12
+      internalID: 241113766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_wave_0018
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 0
+        width: 121
+        height: 58
+      alignment: 9
+      pivot: {x: 0.9586777, y: 0.44827586}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a20866a9ffcc4cb99d223a9bcfb0005
+      internalID: -360201614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 832a7f3009873a54ca902fb5b924eb47
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      soul_wave_0000: 1056625542
+      soul_wave_0001: -1363301806
+      soul_wave_0002: -1205590438
+      soul_wave_0003: -916678351
+      soul_wave_0004: 362324075
+      soul_wave_0005: 1525835285
+      soul_wave_0006: 1572557054
+      soul_wave_0007: 1658919932
+      soul_wave_0008: 1538888832
+      soul_wave_0009: 1655549532
+      soul_wave_0010: -1119825766
+      soul_wave_0011: 1675197058
+      soul_wave_0012: 1977891329
+      soul_wave_0013: 2027514177
+      soul_wave_0014: -244507888
+      soul_wave_0015: 559641036
+      soul_wave_0016: -1275440559
+      soul_wave_0017: 241113766
+      soul_wave_0018: -360201614
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: PixelFX:01E31CC4D38116BBBD133F32AE43CB05
+  assetBundleName: 
+  assetBundleVariant: 

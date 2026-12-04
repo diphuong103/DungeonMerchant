@@ -1,0 +1,481 @@
+fileFormatVersion: 2
+guid: edb62598c84628743bdc62c93b3d2306
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2683265419271330300
+    second: arrow_green_0
+  - first:
+      213: -642021102447830802
+    second: arrow_green_1
+  - first:
+      213: -5230793607495733991
+    second: arrow_green_2
+  - first:
+      213: 283259462723746427
+    second: arrow_green_3
+  - first:
+      213: -7314221094160273412
+    second: arrow_green_4
+  - first:
+      213: 3258238130131393414
+    second: arrow_green_5
+  - first:
+      213: -3958487188231348890
+    second: arrow_green_6
+  - first:
+      213: 6891248291849265583
+    second: arrow_green_7
+  - first:
+      213: -1863593200511245291
+    second: arrow_green_8
+  - first:
+      213: -3542863851706517263
+    second: arrow_green_9
+  - first:
+      213: 1388084415283126468
+    second: arrow_green_10
+  - first:
+      213: -1982689648491042404
+    second: arrow_green_11
+  - first:
+      213: 978078239594533851
+    second: arrow_green_12
+  - first:
+      213: 8226895328575034070
+    second: arrow_green_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 80
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: arrow_green_0000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 114
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5cbfb21532f0c7312d99da940bada207
+      internalID: -1584519048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_green_0001
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 114
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5173160f2b434ab915861ecb24ec49fa
+      internalID: -1905671844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_green_0002
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 95
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3fc131fa3209d07cf678bf22e101c94
+      internalID: 1011109277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_green_0003
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 95
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc4cef5f404385b30fb99722db5f774d
+      internalID: -350570411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_green_0004
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 76
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e19e67e907eb772de1356ad55999663
+      internalID: 638866317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_green_0005
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 76
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5106b5739a1815e2c07feb65f4b66857
+      internalID: 660055947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_green_0006
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 57
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4905f4faa46b96950e463dbc90d7404b
+      internalID: 321863575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_green_0007
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 57
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3008526efe14b081e00a858c591764a9
+      internalID: -236429061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_green_0008
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 38
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 528329640840c40da26f75006c60aed1
+      internalID: -1202842275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_green_0009
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 38
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 563cba4aadd5d531f9054d5a3d554da7
+      internalID: 1157996659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_green_0010
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 19
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16bad82924b0862304a33a3c51da0744
+      internalID: 895950290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_green_0011
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 19
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69fe28ff019d3fc129f9b56656998ee7
+      internalID: 1735383601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_green_0012
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 755894bf900c013b4faa03ca1b5d0f3c
+      internalID: -1232402809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_green_0013
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2a317be893307889400c81f466ae794
+      internalID: 1793503770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c600c0d78544b48478e5dc57f2fd77e9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      arrow_green_0000: -1584519048
+      arrow_green_0001: -1905671844
+      arrow_green_0002: 1011109277
+      arrow_green_0003: -350570411
+      arrow_green_0004: 638866317
+      arrow_green_0005: 660055947
+      arrow_green_0006: 321863575
+      arrow_green_0007: -236429061
+      arrow_green_0008: -1202842275
+      arrow_green_0009: 1157996659
+      arrow_green_0010: 895950290
+      arrow_green_0011: 1735383601
+      arrow_green_0012: -1232402809
+      arrow_green_0013: 1793503770
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: PixelFX:9C2E47412F255A2C68FE40B8D5DB4827
+  assetBundleName: 
+  assetBundleVariant: 

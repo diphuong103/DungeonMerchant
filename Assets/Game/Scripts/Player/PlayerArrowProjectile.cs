@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using DungeonMerchant.Combat;
+using DungeonMerchant.World;
 
 namespace DungeonMerchant.Player
 {
@@ -25,6 +26,44 @@ namespace DungeonMerchant.Player
         private string impactVfxPath;
         private float impactVfxFps = 14f;
         private bool spawnImpactOnExpire;
+        private bool decorative;
+        private bool finished;
+        private SkillPresentationProfile presentation;
+        private SkillLightEmitter skillLight;
+
+        public void ConfigurePresentation(SkillPresentationProfile profile, bool alternate = false)
+        {
+            presentation = profile;
+            spawnImpactOnExpire = profile.impactOnExpire;
+            var clip = alternate && profile.alternateProjectile != null && profile.alternateProjectile.IsValid
+                ? profile.alternateProjectile : profile.projectile;
+            if (clip == null || !clip.IsValid) return;
+            // Scale only the visual child: projectile collision and speed remain unchanged.
+            GetComponent<SpriteRenderer>().sprite = null;
+            var visual = new GameObject("Visual", typeof(SpriteRenderer));
+            visual.transform.SetParent(transform, false);
+            sr = visual.GetComponent<SpriteRenderer>();
+            var original = GetComponent<SpriteRenderer>();
+            sr.sortingLayerID = original.sortingLayerID; sr.sortingOrder = original.sortingOrder;
+            animFrames = clip.frames; animFps = clip.fps; sr.sprite = animFrames[0]; sr.color = Color.white;
+            visual.transform.localScale = Vector3.one * (clip.width > 0f ? clip.width / sr.sprite.bounds.size.x : 1f);
+            visual.transform.localPosition = clip.offset;
+            skillLight = SkillLightEmitter.Attach(sr, true);
+        }
+
+        public void MakeDecorative(bool impactOnExpire = false)
+        {
+            decorative = true;
+            spawnImpactOnExpire = impactOnExpire || spawnImpactOnExpire;
+            GetComponent<Collider2D>().enabled = false;
+            GetComponent<Rigidbody2D>().simulated = false;
+        }
+
+        public static void ClearDecorativeOwned(Transform target)
+        {
+            foreach (var projectile in FindObjectsByType<PlayerArrowProjectile>(FindObjectsSortMode.None))
+                if (projectile.decorative && projectile.owner == target) Destroy(projectile.gameObject);
+        }
 
         public void ConfigureAnimation(Sprite[] frames, float fps, string impactPath = null, float impactFps = 14f, bool keepUpright = false, bool impactOnExpire = false)
         {
@@ -41,10 +80,17 @@ namespace DungeonMerchant.Player
             }
             if (keepUpright)
                 transform.rotation = Quaternion.identity;
+            skillLight = SkillLightEmitter.Attach(sr, true);
         }
 
         private void SpawnImpactEffect()
         {
+            if (presentation != null)
+            {
+                if (decorative) SkillVfxLibrary.SpawnClip(presentation.impact, transform.position, sr, owner);
+                else presentation.Impact(transform.position, sr, owner);
+                return;
+            }
             if (string.IsNullOrEmpty(impactVfxPath)) return;
             if (sr == null) sr = GetComponent<SpriteRenderer>();
             int layerId = sr != null ? sr.sortingLayerID : 0;
@@ -100,6 +146,7 @@ namespace DungeonMerchant.Player
 
         private void Update()
         {
+            if (finished) return;
             age += Time.deltaTime;
             transform.position += (Vector3)(direction * (speed * Time.deltaTime));
             if (animFrames != null && animFrames.Length > 0 && sr != null)
@@ -109,6 +156,8 @@ namespace DungeonMerchant.Player
             }
             if (age >= lifetime)
             {
+                finished = true;
+                if (skillLight != null) skillLight.enabled = false;
                 if (spawnImpactOnExpire) SpawnImpactEffect();
                 Destroy(gameObject);
             }
@@ -116,7 +165,7 @@ namespace DungeonMerchant.Player
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (other == null)
+            if (other == null || decorative || finished)
                 return;
 
             if (owner != null && (other.transform == owner || other.transform.IsChildOf(owner)))
@@ -134,13 +183,19 @@ namespace DungeonMerchant.Player
                     SpawnImpactEffect();
                     remainingHits--;
                     if (remainingHits <= 0)
+                    {
+                        finished = true;
+                        if (skillLight != null) skillLight.enabled = false;
                         Destroy(gameObject);
+                    }
                     return;
                 }
             }
 
             if (!other.isTrigger)
             {
+                finished = true;
+                if (skillLight != null) skillLight.enabled = false;
                 SpawnImpactEffect();
                 Destroy(gameObject);
             }

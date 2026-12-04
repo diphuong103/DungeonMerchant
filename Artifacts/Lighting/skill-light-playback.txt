@@ -1,0 +1,9 @@
+PASS Slash arc creates a light
+PASS Light moves during actual projectile Update
+PASS Moving projectile develops a short trail
+PASS Natural projectile expiry destroys its light
+PASS One-shot animation naturally returns light to pool
+PASS Whirlwind duration and fade naturally switch light off
+PASS Impact animation also finishes without leftover light
+PASS Slash completion destroys its light
+PASS In-game flight screenshot captured

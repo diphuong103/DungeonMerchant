@@ -1,0 +1,263 @@
+{
+  "frames": [
+    {
+      "filename": "soul_wisp 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 18,
+        "h": 9
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 18,
+        "h": 9
+      },
+      "sourceSize": {
+        "w": 18,
+        "h": 9
+      },
+      "duration": 42
+    },
+    {
+      "filename": "soul_wisp 1",
+      "frame": {
+        "x": 18,
+        "y": 0,
+        "w": 18,
+        "h": 9
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 18,
+        "h": 9
+      },
+      "sourceSize": {
+        "w": 18,
+        "h": 9
+      },
+      "duration": 42
+    },
+    {
+      "filename": "soul_wisp 2",
+      "frame": {
+        "x": 36,
+        "y": 0,
+        "w": 18,
+        "h": 9
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 18,
+        "h": 9
+      },
+      "sourceSize": {
+        "w": 18,
+        "h": 9
+      },
+      "duration": 42
+    },
+    {
+      "filename": "soul_wisp 3",
+      "frame": {
+        "x": 0,
+        "y": 9,
+        "w": 18,
+        "h": 9
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 18,
+        "h": 9
+      },
+      "sourceSize": {
+        "w": 18,
+        "h": 9
+      },
+      "duration": 42
+    },
+    {
+      "filename": "soul_wisp 4",
+      "frame": {
+        "x": 18,
+        "y": 9,
+        "w": 18,
+        "h": 9
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 18,
+        "h": 9
+      },
+      "sourceSize": {
+        "w": 18,
+        "h": 9
+      },
+      "duration": 42
+    },
+    {
+      "filename": "soul_wisp 5",
+      "frame": {
+        "x": 36,
+        "y": 9,
+        "w": 18,
+        "h": 9
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 18,
+        "h": 9
+      },
+      "sourceSize": {
+        "w": 18,
+        "h": 9
+      },
+      "duration": 42
+    },
+    {
+      "filename": "soul_wisp 6",
+      "frame": {
+        "x": 0,
+        "y": 18,
+        "w": 18,
+        "h": 9
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 18,
+        "h": 9
+      },
+      "sourceSize": {
+        "w": 18,
+        "h": 9
+      },
+      "duration": 42
+    },
+    {
+      "filename": "soul_wisp 7",
+      "frame": {
+        "x": 18,
+        "y": 18,
+        "w": 18,
+        "h": 9
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 18,
+        "h": 9
+      },
+      "sourceSize": {
+        "w": 18,
+        "h": 9
+      },
+      "duration": 42
+    },
+    {
+      "filename": "soul_wisp 8",
+      "frame": {
+        "x": 36,
+        "y": 18,
+        "w": 18,
+        "h": 9
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 18,
+        "h": 9
+      },
+      "sourceSize": {
+        "w": 18,
+        "h": 9
+      },
+      "duration": 42
+    },
+    {
+      "filename": "soul_wisp 9",
+      "frame": {
+        "x": 0,
+        "y": 27,
+        "w": 18,
+        "h": 9
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 18,
+        "h": 9
+      },
+      "sourceSize": {
+        "w": 18,
+        "h": 9
+      },
+      "duration": 42
+    }
+  ],
+  "meta": {
+    "app": "https://github.com/patch-gg/pixelfx",
+    "version": "1",
+    "image": "soul_wisp.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 54,
+      "h": 36
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "soul_wisp",
+        "from": 0,
+        "to": 9,
+        "direction": "forward"
+      }
+    ],
+    "pixelfx": {
+      "id": "soul_wisp",
+      "name": "soul_wisp",
+      "fps": 24,
+      "loop": true,
+      "frames": 10,
+      "frameSize": [
+        18,
+        9
+      ],
+      "pivot": [
+        14,
+        4
+      ],
+      "columns": 3,
+      "source": "shadow/black-hole",
+      "remix": "soul-wisp",
+      "commit": "5294518ce7c72e48b6100a744596e0acf57f2826",
+      "width": 0.24
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "sourcePngFiles": 23,
+  "activeUnits": {
+    "regular": 10,
+    "miniboss": 4,
+    "finalBoss": 1
+  },
+  "referenceFiles": 6,
+  "textureAssets": 23,
+  "spriteSubAssets": 260,
+  "animationSheets": 2,
+  "framesPerSheet": 120,
+  "checks": [
+    "PASS crow_archer: 120 named frames, stable file IDs after forced reimport",
+    "PASS hellhound: 120 named frames, stable file IDs after forced reimport",
+    "PASS 23 textures; 260 sprites; 2 animation sheets",
+    "PASS Point filtering, uncompressed textures, no mipmaps, expected PPU"
+  ],
+  "sourceFilesPreserved": true,
+  "sceneSpawnSetupChanged": false,
+  "notes": [
+    "Các ảnh đơn chưa có đầy đủ animation; hai sheet đã cắt theo lưới 6x20, nhãn action suy luận từ hình ảnh.",
+    "Kiểm tra hash của 23 bản sao khớp nguồn; xem enemy_roster.json để đối chiếu tên gốc."
+  ],
+  "preview": "unity-lineup.png"
+}

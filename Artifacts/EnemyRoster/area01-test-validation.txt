@@ -1,0 +1,136 @@
+PASS Exactly two enemies spawned in crypt Area 1
+PASS Dedicated Area 1 test spawner
+PASS Crow fires real projectiles
+PASS Enemy attacks damage player
+PASS Hellhound chases from its spawn
+PASS hellhound Idle down correct directional frame
+PASS hellhound Idle down valid sequence and authored orientation
+PASS hellhound Idle left correct directional frame
+PASS hellhound Idle left valid sequence and authored orientation
+PASS hellhound Idle right correct directional frame
+PASS hellhound Idle right valid sequence and authored orientation
+PASS hellhound Idle up correct directional frame
+PASS hellhound Idle up valid sequence and authored orientation
+PASS hellhound Patrol down correct directional frame
+PASS hellhound Patrol down valid sequence and authored orientation
+PASS hellhound Patrol left correct directional frame
+PASS hellhound Patrol left valid sequence and authored orientation
+PASS hellhound Patrol right correct directional frame
+PASS hellhound Patrol right valid sequence and authored orientation
+PASS hellhound Patrol up correct directional frame
+PASS hellhound Patrol up valid sequence and authored orientation
+PASS hellhound Chase down correct directional frame
+PASS hellhound Chase down valid sequence and authored orientation
+PASS hellhound Chase left correct directional frame
+PASS hellhound Chase left valid sequence and authored orientation
+PASS hellhound Chase right correct directional frame
+PASS hellhound Chase right valid sequence and authored orientation
+PASS hellhound Chase up correct directional frame
+PASS hellhound Chase up valid sequence and authored orientation
+PASS hellhound Attack down correct directional frame
+PASS hellhound Attack down valid sequence and authored orientation
+PASS hellhound Attack left correct directional frame
+PASS hellhound Attack left valid sequence and authored orientation
+PASS hellhound Attack right correct directional frame
+PASS hellhound Attack right valid sequence and authored orientation
+PASS hellhound Attack up correct directional frame
+PASS hellhound Attack up valid sequence and authored orientation
+PASS hellhound Hurt down correct directional frame
+PASS hellhound Hurt down valid sequence and authored orientation
+PASS hellhound Hurt left correct directional frame
+PASS hellhound Hurt left valid sequence and authored orientation
+PASS hellhound Hurt right correct directional frame
+PASS hellhound Hurt right valid sequence and authored orientation
+PASS hellhound Hurt up correct directional frame
+PASS hellhound Hurt up valid sequence and authored orientation
+PASS hellhound Special down correct directional frame
+PASS hellhound Special down valid sequence and authored orientation
+PASS hellhound Special left correct directional frame
+PASS hellhound Special left valid sequence and authored orientation
+PASS hellhound Special right correct directional frame
+PASS hellhound Special right valid sequence and authored orientation
+PASS hellhound Special up correct directional frame
+PASS hellhound Special up valid sequence and authored orientation
+PASS hellhound Dead down correct directional frame
+PASS hellhound Dead down valid sequence and authored orientation
+PASS hellhound Dead left correct directional frame
+PASS hellhound Dead left valid sequence and authored orientation
+PASS hellhound Dead right correct directional frame
+PASS hellhound Dead right valid sequence and authored orientation
+PASS hellhound Dead up correct directional frame
+PASS hellhound Dead up valid sequence and authored orientation
+PASS hellhound animation advances
+PASS crow_archer Idle down correct directional frame
+PASS crow_archer Idle down valid sequence and authored orientation
+PASS crow_archer Idle left correct directional frame
+PASS crow_archer Idle left valid sequence and authored orientation
+PASS crow_archer Idle right correct directional frame
+PASS crow_archer Idle right valid sequence and authored orientation
+PASS crow_archer Idle up correct directional frame
+PASS crow_archer Idle up valid sequence and authored orientation
+PASS crow_archer Patrol down correct directional frame
+PASS crow_archer Patrol down valid sequence and authored orientation
+PASS crow_archer Patrol left correct directional frame
+PASS crow_archer Patrol left valid sequence and authored orientation
+PASS crow_archer Patrol right correct directional frame
+PASS crow_archer Patrol right valid sequence and authored orientation
+PASS crow_archer Patrol up correct directional frame
+PASS crow_archer Patrol up valid sequence and authored orientation
+PASS crow_archer Chase down correct directional frame
+PASS crow_archer Chase down valid sequence and authored orientation
+PASS crow_archer Chase left correct directional frame
+PASS crow_archer Chase left valid sequence and authored orientation
+PASS crow_archer Chase right correct directional frame
+PASS crow_archer Chase right valid sequence and authored orientation
+PASS crow_archer Chase up correct directional frame
+PASS crow_archer Chase up valid sequence and authored orientation
+PASS crow_archer Attack down correct directional frame
+PASS crow_archer Attack down valid sequence and authored orientation
+PASS crow_archer Attack left correct directional frame
+PASS crow_archer Attack left valid sequence and authored orientation
+PASS crow_archer Attack right correct directional frame
+PASS crow_archer Attack right valid sequence and authored orientation
+PASS crow_archer Attack up correct directional frame
+PASS crow_archer Attack up valid sequence and authored orientation
+PASS crow_archer Hurt down correct directional frame
+PASS crow_archer Hurt down valid sequence and authored orientation
+PASS crow_archer Hurt left correct directional frame
+PASS crow_archer Hurt left valid sequence and authored orientation
+PASS crow_archer Hurt right correct directional frame
+PASS crow_archer Hurt right valid sequence and authored orientation
+PASS crow_archer Hurt up correct directional frame
+PASS crow_archer Hurt up valid sequence and authored orientation
+PASS crow_archer Special down correct directional frame
+PASS crow_archer Special down valid sequence and authored orientation
+PASS crow_archer Special left correct directional frame
+PASS crow_archer Special left valid sequence and authored orientation
+PASS crow_archer Special right correct directional frame
+PASS crow_archer Special right valid sequence and authored orientation
+PASS crow_archer Special up correct directional frame
+PASS crow_archer Special up valid sequence and authored orientation
+PASS crow_archer Dead down correct directional frame
+PASS crow_archer Dead down valid sequence and authored orientation
+PASS crow_archer Dead left correct directional frame
+PASS crow_archer Dead left valid sequence and authored orientation
+PASS crow_archer Dead right correct directional frame
+PASS crow_archer Dead right valid sequence and authored orientation
+PASS crow_archer Dead up correct directional frame
+PASS crow_archer Dead up valid sequence and authored orientation
+PASS crow_archer animation advances
+PASS Line of sight ignores own collider
+PASS Steering ignores own collider on open floor
+PASS Solid wall blocks line of sight
+PASS Solid wall blocks steering cast
+PASS Projectile uses its own animation only
+PASS hellhound damage triggers Hurt flash
+PASS hellhound death disables combat collider and movement
+PASS hellhound plays death sequence
+PASS crow_archer damage triggers Hurt flash
+PASS crow_archer death disables combat collider and movement
+PASS crow_archer plays death sequence
+PASS Arrow collides with solid wall and despawns
+PASS hellhound returns to pool after death animation
+PASS crow_archer returns to pool after death animation
+PASS hellhound pooled respawn restores combat state
+PASS crow_archer pooled respawn restores combat state
+PASS Respawn reuses both original instances

@@ -1,0 +1,111 @@
+PASS Isolated dark floor has no lights
+PASS fireball projectile emits light
+PASS fireball light follows flight with bounded trail
+PASS fireball effect light: fire_explosion_0000
+PASS fireball pooled effect leaves no light
+PASS fireball has lighting coverage
+PASS ice_shard projectile emits light
+PASS ice_shard light follows flight with bounded trail
+PASS ice_shard effect light: ice_hit_0000
+PASS ice_shard pooled effect leaves no light
+PASS ice_shard has lighting coverage
+PASS arcane_barrier effect light: sword_hit_0000
+PASS arcane_barrier pooled effect leaves no light
+PASS arcane_barrier effect light: shield_back_0000
+PASS arcane_barrier pooled effect leaves no light
+PASS arcane_barrier effect light: shield_start_0000
+PASS arcane_barrier pooled effect leaves no light
+PASS arcane_barrier effect light: shield_front_0000
+PASS arcane_barrier pooled effect leaves no light
+PASS arcane_barrier effect light: shield_end_0000
+PASS arcane_barrier pooled effect leaves no light
+PASS arcane_barrier has lighting coverage
+PASS shockwave effect light: shockwave_0000
+PASS shockwave pooled effect leaves no light
+PASS shockwave effect light: fire_hit_0000
+PASS shockwave pooled effect leaves no light
+PASS shockwave has lighting coverage
+PASS shadow_bolt projectile emits light
+PASS shadow_bolt light follows flight with bounded trail
+PASS shadow_bolt effect light: shadow_hit_0000
+PASS shadow_bolt pooled effect leaves no light
+PASS shadow_bolt has lighting coverage
+PASS wind_haste effect light: wind_haste_cast_00
+PASS wind_haste pooled effect leaves no light
+PASS wind_haste effect light: wind_haste_loop_00
+PASS wind_haste pooled effect leaves no light
+PASS wind_haste has lighting coverage
+PASS flame_nova projectile emits light
+PASS flame_nova light follows flight with bounded trail
+PASS flame_nova effect light: flame_nova_0000
+PASS flame_nova pooled effect leaves no light
+PASS flame_nova effect light: fire_hit_0000
+PASS flame_nova pooled effect leaves no light
+PASS flame_nova has lighting coverage
+PASS soul_vortex effect light: soul_vortex_0000
+PASS soul_vortex pooled effect leaves no light
+PASS soul_vortex effect light: soul_impact_0000
+PASS soul_vortex pooled effect leaves no light
+PASS soul_vortex effect light: soul_wisp_0000
+PASS soul_vortex pooled effect leaves no light
+PASS soul_vortex has lighting coverage
+PASS sword_cleave effect light: sword_hit_0000
+PASS sword_cleave pooled effect leaves no light
+PASS sword_cleave non-emissive dust stays unlit: sword_dust_0000
+PASS sword_cleave pooled effect leaves no light
+PASS sword_cleave has lighting coverage
+PASS sword_dash effect light: dash_streak_0000
+PASS sword_dash pooled effect leaves no light
+PASS sword_dash effect light: sword_hit_0000
+PASS sword_dash pooled effect leaves no light
+PASS sword_dash has lighting coverage
+PASS sword_whirlwind effect light: sword_hit_0000
+PASS sword_whirlwind pooled effect leaves no light
+PASS sword_whirlwind non-emissive dust stays unlit: sword_dust_0000
+PASS sword_whirlwind pooled effect leaves no light
+PASS sword_whirlwind has lighting coverage
+PASS sword_soul_wave projectile emits light
+PASS sword_soul_wave light follows flight with bounded trail
+PASS sword_soul_wave has lighting coverage
+PASS bow_multishot projectile emits light
+PASS bow_multishot light follows flight with bounded trail
+PASS bow_multishot effect light: arrow_hit_0000
+PASS bow_multishot pooled effect leaves no light
+PASS bow_multishot has lighting coverage
+PASS bow_backstep projectile emits light
+PASS bow_backstep light follows flight with bounded trail
+PASS bow_backstep effect light: fx_bow_backstep_chevron_00
+PASS bow_backstep pooled effect leaves no light
+PASS bow_backstep effect light: arrow_hit_0000
+PASS bow_backstep pooled effect leaves no light
+PASS bow_backstep has lighting coverage
+PASS bow_pierce projectile emits light
+PASS bow_pierce light follows flight with bounded trail
+PASS bow_pierce effect light: fx_bow_pierce_ring_00
+PASS bow_pierce pooled effect leaves no light
+PASS bow_pierce has lighting coverage
+PASS bow_soul_rain projectile emits light
+PASS bow_soul_rain light follows flight with bounded trail
+PASS bow_soul_rain effect light: fx_bow_soul_rain_impact_00
+PASS bow_soul_rain pooled effect leaves no light
+PASS bow_soul_rain effect light: fx_bow_soul_rain_ground_ring_00
+PASS bow_soul_rain pooled effect leaves no light
+PASS bow_soul_rain has lighting coverage
+PASS All completed effects removed from mask
+PASS Visible projectile reaches mask shader
+PASS Projectile lights floor outside its sprite (rendered pixel comparison)
+PASS Shader head tracks projectile
+PASS Shader receives moving trail endpoint
+PASS Offscreen projectile culled
+PASS Projectile lifetime expiry switches light off immediately
+PASS Enemy hit ends flight light
+PASS Wall impact ends flight light
+PASS Lighting preserves projectile damage
+PASS Procedural whirlwind emits light
+PASS Light remains during visible ending fade
+PASS Light fades with visual alpha
+PASS Whirlwind completion returns darkness
+PASS Legacy arrow-rain rising projectile lights path
+PASS Light budget safely capped at 64 during dense skills
+PASS Fixture light stays present when dense skills exhaust the light budget
+PASS Dense cast cleanup leaves no lights

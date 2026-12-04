@@ -1,0 +1,125 @@
+if (!UnityEngine.Application.isPlaying) return "Play mode required";
+var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+var camera = UnityEngine.Camera.main;
+var darkness = camera.GetComponent<DungeonMerchant.World.CryptDarkness>();
+var material = (UnityEngine.Material)darkness.GetType().GetField("instanceMaterial", flags).GetValue(darkness);
+var player = (UnityEngine.Transform)darkness.GetType().GetField("player", flags).GetValue(darkness);
+var follow = camera.GetComponent<Cainos.PixelArtTopDown_Basic.DungeonCameraController>();
+var oldCamera = camera.transform.position;
+float oldZoom = camera.orthographicSize;
+bool oldFollow = follow.enabled;
+var sources = darkness.GetType().GetField("lightSources", flags).GetValue(darkness);
+var results = new System.Collections.Generic.List<string>();
+var created = new System.Collections.Generic.List<UnityEngine.GameObject>();
+var runners = new System.Collections.Generic.List<DungeonMerchant.Player.SpriteEffectRunner>();
+System.Action<bool,string> check = (ok,message) => results.Add((ok ? "PASS " : "FAIL ") + message);
+System.Action render = () => darkness.GetType().GetMethod("OnPreCull", flags).Invoke(darkness, null);
+System.Func<UnityEngine.Vector3,DungeonMerchant.Player.PlayerArrowProjectile> spawn = p => {
+    var arrow = DungeonMerchant.Player.PlayerArrowProjectile.Spawn(p, UnityEngine.Vector2.right, 8f, 1, 0f, player, null, UnityEngine.Color.white, 0, 2);
+    created.Add(arrow.gameObject); return arrow;
+};
+System.Func<string,UnityEngine.Texture2D> capture = name => {
+    var oldTarget = camera.targetTexture; var oldActive = UnityEngine.RenderTexture.active;
+    var rt = new UnityEngine.RenderTexture(1000, 562, 24);
+    var image = new UnityEngine.Texture2D(1000, 562, UnityEngine.TextureFormat.RGB24, false);
+    camera.targetTexture = rt; camera.aspect = 1000f/562f; camera.Render();
+    UnityEngine.RenderTexture.active = rt; image.ReadPixels(new UnityEngine.Rect(0,0,1000,562),0,0); image.Apply();
+    camera.targetTexture = oldTarget; camera.ResetAspect(); UnityEngine.RenderTexture.active = oldActive;
+    rt.Release(); UnityEngine.Object.Destroy(rt);
+    System.IO.File.WriteAllBytes("Artifacts/Lighting/"+name+".png",image.EncodeToPNG());
+    return image;
+};
+try {
+    UnityEngine.Time.timeScale = 0f; follow.enabled = false;
+    camera.transform.position = new UnityEngine.Vector3(14f,-26f,oldCamera.z); camera.orthographicSize = 6f;
+    darkness.GetType().GetField("player",flags).SetValue(darkness,null);
+    darkness.GetType().GetField("lightSources",flags).SetValue(darkness,null);
+    render(); check(material.GetInt("_LightCount")==0,"Isolated dark floor has no lights");
+    var baseline = capture("skill-light-before");
+    var catalog = DungeonMerchant.Player.SkillPresentationCatalog.Current;
+    foreach (var profile in catalog.profiles) {
+        bool tested = false;
+        if (profile.projectile != null && profile.projectile.IsValid) {
+            var arrow = spawn(new UnityEngine.Vector3(14f,-26f)); arrow.ConfigurePresentation(profile);
+            var light = arrow.GetComponentInChildren<DungeonMerchant.World.SkillLightEmitter>();
+            check(light!=null && light.isActiveAndEnabled && light.IsProjectile && light.Intensity>0f,profile.spellId+" projectile emits light");
+            var origin = light.Position; arrow.transform.position += new UnityEngine.Vector3(2f,0f);
+            light.GetType().GetMethod("LateUpdate",flags).Invoke(light,null);
+            check(UnityEngine.Vector2.Distance(light.Position,origin)>1.9f && UnityEngine.Vector2.Distance(light.Position,light.TrailEnd)<=1.501f,profile.spellId+" light follows flight with bounded trail");
+            arrow.gameObject.SetActive(false); tested = true;
+        }
+        foreach(var clip in new[]{profile.cast,profile.impact,profile.ground,profile.auraStart,profile.auraLoop,profile.auraEnd,profile.soulReturn}) {
+            if(clip==null || !clip.IsValid) continue;
+            var runner = DungeonMerchant.Player.SkillVfxLibrary.SpawnClip(clip,new UnityEngine.Vector3(14f,-26f),null,player);
+            var light = runner.GetComponent<DungeonMerchant.World.SkillLightEmitter>();
+            bool dust=clip.frames[0].name.ToLowerInvariant().Contains("dust");
+            check(dust ? light!=null && !light.enabled : light!=null && light.isActiveAndEnabled && light.Intensity>0f,
+                profile.spellId+(dust ? " non-emissive dust stays unlit: " : " effect light: ")+clip.frames[0].name);
+            runner.Stop(false); check(!light.isActiveAndEnabled,profile.spellId+" pooled effect leaves no light"); tested=true;
+        }
+        check(tested,profile.spellId+" has lighting coverage");
+    }
+    render();check(material.GetInt("_LightCount")==0,"All completed effects removed from mask");
+    var projectile=spawn(new UnityEngine.Vector3(14f,-26f));
+    projectile.ConfigurePresentation(catalog.Find("fireball"));
+    var emitter=projectile.GetComponentInChildren<DungeonMerchant.World.SkillLightEmitter>();
+    render();check(material.GetInt("_LightCount")==1,"Visible projectile reaches mask shader");
+    var lit=capture("skill-light-flight");
+    var sample = camera.WorldToViewportPoint(new UnityEngine.Vector3(14f,-25.4f));
+    int sx=UnityEngine.Mathf.RoundToInt(sample.x*1000),sy=UnityEngine.Mathf.RoundToInt(sample.y*562);
+    check(lit.GetPixel(sx,sy).grayscale>baseline.GetPixel(sx,sy).grayscale+0.03f,"Projectile lights floor outside its sprite (rendered pixel comparison)");
+    UnityEngine.Object.Destroy(baseline);UnityEngine.Object.Destroy(lit);
+    projectile.transform.position+=new UnityEngine.Vector3(2f,0f);
+    emitter.GetType().GetMethod("LateUpdate",flags).Invoke(emitter,null);render();
+    check(UnityEngine.Vector2.Distance((UnityEngine.Vector2)material.GetVectorArray("_LightPositions")[0],emitter.Position)<0.01f,"Shader head tracks projectile");
+    check(UnityEngine.Vector2.Distance((UnityEngine.Vector2)material.GetVectorArray("_LightEnds")[0],emitter.TrailEnd)<0.01f,"Shader receives moving trail endpoint");
+    projectile.transform.position+=new UnityEngine.Vector3(100f,0f);render();check(material.GetInt("_LightCount")==0,"Offscreen projectile culled");
+    projectile.transform.position=new UnityEngine.Vector3(14f,-26f);
+    projectile.GetType().GetField("age",flags).SetValue(projectile,4f);
+    projectile.GetType().GetMethod("Update",flags).Invoke(projectile,null);
+    check(!emitter.enabled,"Projectile lifetime expiry switches light off immediately");projectile.gameObject.SetActive(false);
+    var target=new UnityEngine.GameObject("Skill light validation target"); created.Add(target);
+    var receiver=target.AddComponent<DungeonMerchant.Player.SkillVfxValidationTarget>();var targetCollider=target.AddComponent<UnityEngine.BoxCollider2D>();
+    foreach(bool wall in new[]{false,true}) {
+        var arrow=spawn(new UnityEngine.Vector3(14f,-26f));arrow.ConfigurePresentation(catalog.Find("ice_shard"));
+        var light=arrow.GetComponentInChildren<DungeonMerchant.World.SkillLightEmitter>();
+        UnityEngine.Collider2D col=targetCollider;
+        if(wall){var obstacle=new UnityEngine.GameObject("Skill light validation wall");created.Add(obstacle);col=obstacle.AddComponent<UnityEngine.BoxCollider2D>();}
+        arrow.GetType().GetMethod("OnTriggerEnter2D",flags).Invoke(arrow,new object[]{col});
+        check(!light.enabled,wall?"Wall impact ends flight light":"Enemy hit ends flight light");arrow.gameObject.SetActive(false);
+    }
+    check(receiver.hitAmounts.Count==1,"Lighting preserves projectile damage");
+    foreach(var r in UnityEngine.Object.FindObjectsByType<DungeonMerchant.Player.SpriteEffectRunner>(UnityEngine.FindObjectsSortMode.None))r.Stop(false);
+    var reference=player.GetComponent<UnityEngine.SpriteRenderer>();
+    var whirlwind=DungeonMerchant.Player.SwordSkillVfx.SpawnWhirlwind(reference,player,2f,1f,UnityEngine.Vector2.down,true);runners.Add(whirlwind);
+    var whirlLight=whirlwind.GetComponent<DungeonMerchant.World.SkillLightEmitter>();
+    check(whirlLight!=null && whirlLight.Intensity>0f,"Procedural whirlwind emits light");
+    whirlwind.Stop();check(whirlLight.enabled,"Light remains during visible ending fade");
+    var whirlSprite=whirlwind.GetComponent<UnityEngine.SpriteRenderer>();whirlSprite.color=new UnityEngine.Color(1f,1f,1f,0.25f);
+    check(UnityEngine.Mathf.Abs(whirlLight.Intensity-0.22f)<0.001f,"Light fades with visual alpha");
+    whirlwind.GetType().GetField("elapsed",flags).SetValue(whirlwind,1f);
+    // Stop(false) is the same pool-return path used when the fade completes.
+    whirlwind.Stop(false);render();check(!whirlLight.isActiveAndEnabled && material.GetInt("_LightCount")==0,"Whirlwind completion returns darkness");
+    var legacy=spawn(new UnityEngine.Vector3(14f,-26f));
+    legacy.ConfigureAnimation(DungeonMerchant.Player.SkillVfxLibrary.GetFrames("SkillFX/FX/fx_bow_soul_rain_rising_arrow"),12f,null,14f,true);
+    check(legacy.GetComponentInChildren<DungeonMerchant.World.SkillLightEmitter>().Intensity>0f,"Legacy arrow-rain rising projectile lights path");legacy.gameObject.SetActive(false);
+    var stress=new System.Collections.Generic.List<DungeonMerchant.Player.PlayerArrowProjectile>();
+    for(int i=0;i<80;i++){var arrow=spawn(new UnityEngine.Vector3(14f,-26f));arrow.ConfigurePresentation(catalog.Find("fireball"));stress.Add(arrow);}
+    render();check(material.GetInt("_LightCount")==64,"Light budget safely capped at 64 during dense skills");
+    var fixtureObject=new UnityEngine.GameObject("Skill light validation fixture");created.Add(fixtureObject);
+    fixtureObject.transform.position=new UnityEngine.Vector3(14f,-26f);
+    var fixture=fixtureObject.AddComponent<DungeonMerchant.World.CryptLightSource>();
+    darkness.GetType().GetField("lightSources",flags).SetValue(darkness,new[]{fixture});render();
+    check(material.GetInt("_LightCount")==64 && UnityEngine.Vector2.Distance((UnityEngine.Vector2)material.GetVectorArray("_LightPositions")[0],fixture.Position)<0.01f,
+        "Fixture light stays present when dense skills exhaust the light budget");
+    darkness.GetType().GetField("lightSources",flags).SetValue(darkness,null);
+    foreach(var arrow in stress)arrow.gameObject.SetActive(false);render();check(material.GetInt("_LightCount")==0,"Dense cast cleanup leaves no lights");
+} finally {
+    foreach(var go in created)if(go!=null)UnityEngine.Object.Destroy(go);
+    foreach(var runner in runners)if(runner!=null && runner.gameObject.activeSelf)runner.Stop(false);
+    darkness.GetType().GetField("player",flags).SetValue(darkness,player);
+    darkness.GetType().GetField("lightSources",flags).SetValue(darkness,sources);
+    camera.transform.position=oldCamera;camera.orthographicSize=oldZoom;follow.enabled=oldFollow;
+    System.IO.File.WriteAllLines("Artifacts/Lighting/skill-light-validation.txt",results);
+}
+return results;

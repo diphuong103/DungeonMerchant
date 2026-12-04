@@ -1,0 +1,5 @@
+PASS village: PlayerSkillCaster attached; settings toggle changed and restored.
+PASS crypt: existing overlay and HUD prefabs connected; settings toggle=True; paused cast rejected=True.
+PASS crypt: arcane barrier accepted and visible around player.
+PASS shake: weak=2 px, throttled repeat does not add amplitude; strong=3 px; disabled offset=(0.00, 0.00, 0.00)
+PASS village: live fireball accepted after late dependency fix=True.

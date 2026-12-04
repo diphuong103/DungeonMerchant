@@ -1,0 +1,2 @@
+PASS: 33 runtime checks at levels 1/3/5: unchanged damage/healing/radius, one hit per target with multiple colliders, fixed ground position, one cosmetic return per target, expiry pooling and owner cleanup.
+PASS: pause freezes return motion/frame time, and destroyed owner immediately returns the cosmetic to the pool.

@@ -1,0 +1,459 @@
+{
+  "schemaVersion": 1,
+  "sourceDirectory": "C:/Users/Admin/Downloads/quai-pixel-sprites",
+  "assetRoot": "Assets/Game/Art/Environments/Level01_Crypt/Enemies",
+  "scope": "Ph?n nh?m t?i nguy?n cho 5 khu m?n 1. Qu? X? Th? v? S?i ??a Ng?c ?? c? prefab, animation v? spawn th? ? Khu 1; c?c lo?i c?n l?i m?i l? t?i nguy?n h?nh ?nh.",
+  "naming": "Tên tệp ASCII snake_case; ảnh đơn dùng _portrait hoặc _idle_down, animation nhiều frame dùng _sheet.",
+  "notes": [
+    "Các mẫu m1/m2/b1 cũ được giữ riêng; bốn miniboss dùng bản v2 và boss cuối dùng Chúa Tể Gai Sắt.",
+    "Tên cho e1/e2 và mẫu cũ được đặt theo hình ảnh. Vai trò chiến đấu là đề xuất bố trí, chưa phải hành vi đã lập trình.",
+    "Hai spritesheet có lưới 6 cột × 20 hàng, 120 frame mỗi sheet. Các ảnh còn lại là tư thế đơn, không có đầy đủ animation chiến đấu.",
+    "PPU ảnh phóng lớn là 256, ảnh gốc/spritesheet là 32 để giữ mật độ pixel gần nhau; kích thước gameplay sẽ chốt khi tạo prefab."
+  ],
+  "sheetLayout": {
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "actions": [
+      "idle",
+      "walk",
+      "attack",
+      "special",
+      "death"
+    ],
+    "framesPerDirection": 6,
+    "note": "Nhãn action/direction được suy luận bằng cách quan sát sheet; cần đối chiếu khi nối animation. Chưa có dải hurt riêng."
+  },
+  "groups": [
+    {
+      "area": 1,
+      "folder": "Area01_Entrance",
+      "name": "Lối vào",
+      "theme": "Cận chiến và làm quen nhịp né đòn",
+      "mini": "chain_executioner",
+      "regular": [
+        "bone_rat",
+        "crypt_acolyte",
+        "restless_spirit"
+      ]
+    },
+    {
+      "area": 2,
+      "folder": "Area02_AncientCorridor",
+      "name": "Hành lang cổ",
+      "theme": "Quái tầm xa, đường bắn và phép thuật",
+      "mini": "night_witch",
+      "regular": [
+        "crow_archer",
+        "bat_mage"
+      ]
+    },
+    {
+      "area": 3,
+      "folder": "Area03_CursedChamber",
+      "name": "Phòng nguyền rủa",
+      "theme": "Độc, ký sinh và quái áp sát",
+      "mini": "venom_serpent_priestess",
+      "regular": [
+        "poison_toad",
+        "corpse_maggot",
+        "blood_spider"
+      ]
+    },
+    {
+      "area": 4,
+      "folder": "Area04_AncientSanctum",
+      "name": "Điện thờ cổ",
+      "theme": "Áp lực cận chiến kết hợp phép nguyền",
+      "mini": "four_armed_demon",
+      "regular": [
+        "hellhound",
+        "evil_eye"
+      ]
+    },
+    {
+      "area": 5,
+      "folder": "Area05_FinalBoss",
+      "name": "Phòng Boss",
+      "theme": "Boss cuối sau bốn Ấn",
+      "boss": "iron_thorn_overlord",
+      "regular": []
+    }
+  ],
+  "assets": [
+    {
+      "source": "Chuot-Xuong.png",
+      "destination": "Area01_Entrance/Regular/BoneRat/bone_rat_portrait.png",
+      "area": 1,
+      "role": "regular",
+      "id": "bone_rat",
+      "displayName": "Chuột Xương",
+      "kind": "portrait",
+      "pixelsPerUnit": 256,
+      "sha256": "2c04a89499137594cc3d8fcd7a8b17c390dadce721c7732e515d08488239af95",
+      "width": 256,
+      "height": 256,
+      "hasTransparency": true
+    },
+    {
+      "source": "e1_idle_down.png",
+      "destination": "Area01_Entrance/Regular/CryptAcolyte/crypt_acolyte_idle_down.png",
+      "area": 1,
+      "role": "regular",
+      "id": "crypt_acolyte",
+      "displayName": "Tín Đồ Hầm Mộ",
+      "kind": "idle",
+      "pixelsPerUnit": 32,
+      "nameAssigned": true,
+      "sha256": "ccf1e9645e3afcb14b79b16e95493ec0c0430a707b349cd24dc2987ff873154b",
+      "width": 32,
+      "height": 32,
+      "hasTransparency": true
+    },
+    {
+      "source": "e2_idle_down.png",
+      "destination": "Area01_Entrance/Regular/RestlessSpirit/restless_spirit_idle_down.png",
+      "area": 1,
+      "role": "regular",
+      "id": "restless_spirit",
+      "displayName": "Oán Hồn",
+      "kind": "idle",
+      "pixelsPerUnit": 32,
+      "nameAssigned": true,
+      "sha256": "1ef8f337e1d04ef17d6648698389a2cf451c2db5c903837ee545660ec043f2ce",
+      "width": 32,
+      "height": 32,
+      "hasTransparency": true
+    },
+    {
+      "source": "miniboss_v2_1_Dao_Phu_Xieng_Xich.png",
+      "destination": "Area01_Entrance/Miniboss/ChainExecutioner/chain_executioner_portrait.png",
+      "area": 1,
+      "role": "miniboss",
+      "id": "chain_executioner",
+      "displayName": "Đao Phủ Xiềng Xích",
+      "kind": "portrait",
+      "pixelsPerUnit": 256,
+      "sha256": "82e2f57276b9318742065d0956e38878481b1800e506764b3e1f4673c794b95b",
+      "width": 512,
+      "height": 512,
+      "hasTransparency": true
+    },
+    {
+      "source": "Qua-Xa-Thu.png",
+      "destination": "Area02_AncientCorridor/Regular/CrowArcher/crow_archer_portrait.png",
+      "area": 2,
+      "role": "regular",
+      "id": "crow_archer",
+      "displayName": "Quạ Xạ Thủ",
+      "kind": "portrait",
+      "pixelsPerUnit": 256,
+      "sha256": "98b1a3234ad4a8c0f6e23baea59913a50abc546404392b2c19fe3642b0acb7dc",
+      "width": 256,
+      "height": 256,
+      "hasTransparency": true
+    },
+    {
+      "source": "Quathu_spritesheet.png",
+      "destination": "Area02_AncientCorridor/Regular/CrowArcher/crow_archer_sheet.png",
+      "area": 2,
+      "role": "regular",
+      "id": "crow_archer",
+      "displayName": "Quạ Xạ Thủ",
+      "kind": "spritesheet",
+      "pixelsPerUnit": 32,
+      "cellSize": 64,
+      "columns": 6,
+      "rows": 20,
+      "sha256": "f852c6c342d5b18ff6e5ed93a9229fe634b6e237113882fd8c6bac9ee5705384",
+      "width": 384,
+      "height": 1280,
+      "hasTransparency": true
+    },
+    {
+      "source": "Doi-Phap-Su.png",
+      "destination": "Area02_AncientCorridor/Regular/BatMage/bat_mage_portrait.png",
+      "area": 2,
+      "role": "regular",
+      "id": "bat_mage",
+      "displayName": "Dơi Pháp Sư",
+      "kind": "portrait",
+      "pixelsPerUnit": 256,
+      "sha256": "c3ac3a3898c56a8811e6f79e23db8c18b121986f9415b53a40287efbb7582fbf",
+      "width": 256,
+      "height": 256,
+      "hasTransparency": true
+    },
+    {
+      "source": "miniboss_v2_2_Da_Nu_Vu.png",
+      "destination": "Area02_AncientCorridor/Miniboss/NightWitch/night_witch_portrait.png",
+      "area": 2,
+      "role": "miniboss",
+      "id": "night_witch",
+      "displayName": "Dạ Nữ Vu",
+      "kind": "portrait",
+      "pixelsPerUnit": 256,
+      "sha256": "934c065f6719cf86b92d2c0a692c2f35edc451a02e74631ab5e6ccf7bbbb7548",
+      "width": 512,
+      "height": 512,
+      "hasTransparency": true
+    },
+    {
+      "source": "Coc-Doc.png",
+      "destination": "Area03_CursedChamber/Regular/PoisonToad/poison_toad_portrait.png",
+      "area": 3,
+      "role": "regular",
+      "id": "poison_toad",
+      "displayName": "Cóc Độc",
+      "kind": "portrait",
+      "pixelsPerUnit": 256,
+      "sha256": "c433df1281f7695934c7ba3b778a973a479fdb027c9fb8bb0d5747e808a66654",
+      "width": 256,
+      "height": 256,
+      "hasTransparency": true
+    },
+    {
+      "source": "Gioi-Nuot-Xac.png",
+      "destination": "Area03_CursedChamber/Regular/CorpseMaggot/corpse_maggot_portrait.png",
+      "area": 3,
+      "role": "regular",
+      "id": "corpse_maggot",
+      "displayName": "Giòi Nuốt Xác",
+      "kind": "portrait",
+      "pixelsPerUnit": 256,
+      "sha256": "75589fac3453769dc0d9464fc4aabef53076633904cce1a18d7907a617a34f4b",
+      "width": 256,
+      "height": 256,
+      "hasTransparency": true
+    },
+    {
+      "source": "Nhen-Chua-Mau.png",
+      "destination": "Area03_CursedChamber/Regular/BloodSpider/blood_spider_portrait.png",
+      "area": 3,
+      "role": "regular",
+      "id": "blood_spider",
+      "displayName": "Nhện Chúa Máu",
+      "kind": "portrait",
+      "pixelsPerUnit": 256,
+      "combatRole": "elite_regular",
+      "note": "Quái thường hạng nặng trong nhóm độc; không tính là miniboss giữ Ấn.",
+      "sha256": "553bfd95ee78c653bb935bfe30ecea1d82db9cb3128c8aed4a5ec90d1fe1622d",
+      "width": 512,
+      "height": 512,
+      "hasTransparency": true
+    },
+    {
+      "source": "miniboss_v2_3_Xa_Nu_Doc.png",
+      "destination": "Area03_CursedChamber/Miniboss/VenomSerpentPriestess/venom_serpent_priestess_portrait.png",
+      "area": 3,
+      "role": "miniboss",
+      "id": "venom_serpent_priestess",
+      "displayName": "Xà Nữ Độc",
+      "kind": "portrait",
+      "pixelsPerUnit": 256,
+      "sha256": "9799734506f99f13abaaa275891db690f9d43251c37b51e4f517fe14d1e97c55",
+      "width": 512,
+      "height": 512,
+      "hasTransparency": true
+    },
+    {
+      "source": "Soi-Dia-Nguc.png",
+      "destination": "Area04_AncientSanctum/Regular/Hellhound/hellhound_portrait.png",
+      "area": 4,
+      "role": "regular",
+      "id": "hellhound",
+      "displayName": "Sói Địa Ngục",
+      "kind": "portrait",
+      "pixelsPerUnit": 256,
+      "sha256": "9828983a0e3875218452c635f4d4003b1e1ea1c80a52cf2f8e6659f2e7d9b89d",
+      "width": 512,
+      "height": 512,
+      "hasTransparency": true
+    },
+    {
+      "source": "SoiDiaNguc_spritesheet.png",
+      "destination": "Area04_AncientSanctum/Regular/Hellhound/hellhound_sheet.png",
+      "area": 4,
+      "role": "regular",
+      "id": "hellhound",
+      "displayName": "Sói Địa Ngục",
+      "kind": "spritesheet",
+      "pixelsPerUnit": 32,
+      "cellSize": 96,
+      "columns": 6,
+      "rows": 20,
+      "sha256": "062f2f8991547d9d3d4151afab42bef7f232ce9758422a907d5957ac120b7228",
+      "width": 576,
+      "height": 1920,
+      "hasTransparency": true
+    },
+    {
+      "source": "Nhan-Ma.png",
+      "destination": "Area04_AncientSanctum/Regular/EvilEye/evil_eye_portrait.png",
+      "area": 4,
+      "role": "regular",
+      "id": "evil_eye",
+      "displayName": "Nhãn Ma",
+      "kind": "portrait",
+      "pixelsPerUnit": 256,
+      "note": "Định danh theo hình mắt bay; không phải nhân mã.",
+      "sha256": "29fb1286f4bc2e762715f1927527c3b2b03caa29676b2f2480921f4423b7f23a",
+      "width": 256,
+      "height": 256,
+      "hasTransparency": true
+    },
+    {
+      "source": "miniboss_v2_4_Ma_Vuong_Bon_Tay.png",
+      "destination": "Area04_AncientSanctum/Miniboss/FourArmedDemon/four_armed_demon_portrait.png",
+      "area": 4,
+      "role": "miniboss",
+      "id": "four_armed_demon",
+      "displayName": "Ma Vương Bốn Tay",
+      "kind": "portrait",
+      "pixelsPerUnit": 256,
+      "sha256": "983358b227083552f902630b21051dcc7f625fe1b94cec9d17b72fbbb3ecd142",
+      "width": 512,
+      "height": 512,
+      "hasTransparency": true
+    },
+    {
+      "source": "boss_cuoi_Chua_Te_Gai_Sat.png",
+      "destination": "Area05_FinalBoss/Boss/IronThornOverlord/iron_thorn_overlord_portrait.png",
+      "area": 5,
+      "role": "final_boss",
+      "id": "iron_thorn_overlord",
+      "displayName": "Chúa Tể Gai Sắt",
+      "kind": "portrait",
+      "pixelsPerUnit": 256,
+      "sha256": "42a2e62bc3eef293ce059354006e2a93d13306f6dffefd8159e15ecf674ff214",
+      "width": 768,
+      "height": 768,
+      "hasTransparency": true
+    },
+    {
+      "source": "m1_idle_down.png",
+      "destination": "_Reference/LegacyConcepts/legacy_armored_guard_idle_down.png",
+      "area": null,
+      "role": "legacy_reference",
+      "id": "legacy_armored_guard",
+      "displayName": "Vệ Binh Giáp — mẫu cũ",
+      "kind": "idle",
+      "pixelsPerUnit": 32,
+      "nameAssigned": true,
+      "sha256": "5fd3804aa01ff8c20b1d2efddb94a9079522519a794ba9fba2366d7a130a43eb",
+      "width": 64,
+      "height": 64,
+      "hasTransparency": true
+    },
+    {
+      "source": "m1_v1_idle_down.png",
+      "destination": "_Reference/LegacyConcepts/legacy_shield_knight_idle_down.png",
+      "area": null,
+      "role": "legacy_reference",
+      "id": "legacy_shield_knight",
+      "displayName": "Kỵ Sĩ Khiên — biến thể cũ",
+      "kind": "idle",
+      "pixelsPerUnit": 32,
+      "nameAssigned": true,
+      "sha256": "78b16daf3509fa83bd0323600de6a7a016b5abd70ac51e3161d9d3b31b201dca",
+      "width": 64,
+      "height": 64,
+      "hasTransparency": true
+    },
+    {
+      "source": "m2_idle_down.png",
+      "destination": "_Reference/LegacyConcepts/legacy_hooded_caster_idle_down.png",
+      "area": null,
+      "role": "legacy_reference",
+      "id": "legacy_hooded_caster",
+      "displayName": "Pháp Sư Trùm Đầu — mẫu cũ",
+      "kind": "idle",
+      "pixelsPerUnit": 32,
+      "nameAssigned": true,
+      "sha256": "2ee4f86a118e3a4d449a36f9562a6f16cb8980e22cfd47ec094e54bba4bddc0f",
+      "width": 64,
+      "height": 64,
+      "hasTransparency": true
+    },
+    {
+      "source": "m2_v4_idle_down.png",
+      "destination": "_Reference/LegacyConcepts/legacy_light_mage_idle_down.png",
+      "area": null,
+      "role": "legacy_reference",
+      "id": "legacy_light_mage",
+      "displayName": "Pháp Sư Ánh Sáng — biến thể cũ",
+      "kind": "idle",
+      "pixelsPerUnit": 32,
+      "nameAssigned": true,
+      "sha256": "ba47f1bb095a75866db8417aeefddad492cf13b446d7b8e5598b42edc3b84dea",
+      "width": 64,
+      "height": 64,
+      "hasTransparency": true
+    },
+    {
+      "source": "b1_idle_down.png",
+      "destination": "_Reference/LegacyConcepts/legacy_throne_lord_idle_down.png",
+      "area": null,
+      "role": "legacy_reference",
+      "id": "legacy_throne_lord",
+      "displayName": "Chúa Tể Ngai Vàng — boss mẫu cũ",
+      "kind": "idle",
+      "pixelsPerUnit": 32,
+      "nameAssigned": true,
+      "sha256": "3c3fd339fb4286cd314ffbcca350f462ddfda5af8a12b469886002ae4d8a0adb",
+      "width": 128,
+      "height": 128,
+      "hasTransparency": true
+    },
+    {
+      "source": "miniboss_v2_sheet.png",
+      "destination": "_Reference/miniboss_v2_overview.png",
+      "area": null,
+      "role": "overview_reference",
+      "id": "miniboss_v2_overview",
+      "displayName": "Ảnh tổng hợp bốn miniboss v2",
+      "kind": "reference",
+      "note": "Nền đục có alpha=255 trên toàn ảnh; chỉ dùng tham khảo, không dùng làm sprite gameplay.",
+      "sha256": "c0f9a96ac44bb667e6ccc122bf6e6eb77098b865c47b43e4d70ea6875657dfee",
+      "width": 1024,
+      "height": 1024,
+      "hasTransparency": false
+    }
+  ],
+  "testSetup": {
+    "scene": "Assets/Game/Scenes/Gameplay/Level01_Crypt.unity",
+    "object": "Area01_EnemyTest",
+    "temporaryAreaOverride": true,
+    "spawnOnStart": true,
+    "entries": [
+      {
+        "id": "crow_archer",
+        "prefab": "Assets/Game/Prefabs/Enemies/Level01_Crypt/CrowArcher.prefab",
+        "count": 1,
+        "position": [
+          12.0,
+          -25.0
+        ]
+      },
+      {
+        "id": "hellhound",
+        "prefab": "Assets/Game/Prefabs/Enemies/Level01_Crypt/Hellhound.prefab",
+        "count": 1,
+        "position": [
+          16.0,
+          -25.0
+        ],
+        "scale": [
+          0.6,
+          0.6,
+          1.0
+        ]
+      }
+    ],
+    "animationNotes": "Idle, Walk, Attack, Special, Death c? ?? 4 h??ng; Hurt d?ng frame l?e s?ng ??u d?i Attack. AI th??ng d?ng Idle/Walk/Attack/Hurt/Death; Special ???c g?n ?? s?n cho h?nh vi sau.",
+    "spawnPlacement": "Lower landing of Entry Stairway: 3 world units below its bottom edge."
+  }
+}

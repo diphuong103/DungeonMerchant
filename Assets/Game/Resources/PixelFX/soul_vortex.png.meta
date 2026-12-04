@@ -1,0 +1,780 @@
+fileFormatVersion: 2
+guid: f32f7bfaf3728dc4e98bc1e4cef3ac3f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4443464651148777161
+    second: soul_vortex_0
+  - first:
+      213: -7384452555162393832
+    second: soul_vortex_1
+  - first:
+      213: -3899133846579123641
+    second: soul_vortex_2
+  - first:
+      213: -3137588987079182924
+    second: soul_vortex_3
+  - first:
+      213: 8092204080777045172
+    second: soul_vortex_4
+  - first:
+      213: 8218788196499166181
+    second: soul_vortex_5
+  - first:
+      213: 5604745017430459519
+    second: soul_vortex_6
+  - first:
+      213: -5966306686927608662
+    second: soul_vortex_7
+  - first:
+      213: 7879736466899913325
+    second: soul_vortex_8
+  - first:
+      213: -113834672347552749
+    second: soul_vortex_9
+  - first:
+      213: 7491261557877836719
+    second: soul_vortex_10
+  - first:
+      213: -762114079453747309
+    second: soul_vortex_11
+  - first:
+      213: -8306035061439125701
+    second: soul_vortex_12
+  - first:
+      213: -582243790635626198
+    second: soul_vortex_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 80
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: soul_vortex_0000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 516
+        width: 161
+        height: 86
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f31413321dbdd3d48fac0106a3730aac
+      internalID: 110717472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_vortex_0001
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 516
+        width: 161
+        height: 86
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 947dc6f9924a1b96ef17bc39090ba403
+      internalID: -2108039942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_vortex_0002
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 516
+        width: 161
+        height: 86
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6a25d28ff46a4a898cb3cbd4010568a
+      internalID: 1702270162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_vortex_0003
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 516
+        width: 161
+        height: 86
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08b4c5198d25f0afb9e8aa23c64ce75b
+      internalID: -1599869589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_vortex_0004
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 430
+        width: 161
+        height: 86
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77e6415a029234a3c66ac29f23ad2fec
+      internalID: -1736786987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_vortex_0005
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 430
+        width: 161
+        height: 86
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec8af8bde896e0ab539dda268383126d
+      internalID: -1930430607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_vortex_0006
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 430
+        width: 161
+        height: 86
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8cba972297b892cfc36d50b56cb82751
+      internalID: 1462727019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_vortex_0007
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 430
+        width: 161
+        height: 86
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22479cfae6ec2b10f8fd92d84f9d1e88
+      internalID: -354271045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_vortex_0008
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 344
+        width: 161
+        height: 86
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f75122c65b376a25eed486c56a069131
+      internalID: -1284939962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_vortex_0009
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 344
+        width: 161
+        height: 86
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ecccc199b3592e84f0db63660d5ddb2
+      internalID: -699262676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_vortex_0010
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 344
+        width: 161
+        height: 86
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 785d0ce84e0967d6e08326702327b399
+      internalID: 1192268459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_vortex_0011
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 344
+        width: 161
+        height: 86
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 476eb0939b8863b8345f90935907c0ea
+      internalID: 358088103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_vortex_0012
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 258
+        width: 161
+        height: 86
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36251468cbbd6a34c744ad480f05d4be
+      internalID: 4931415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_vortex_0013
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 258
+        width: 161
+        height: 86
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d5e1c3e845497947be2132595e65bba
+      internalID: 867608951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_vortex_0014
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 258
+        width: 161
+        height: 86
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8761200aad341a79ae3d045499caadab
+      internalID: -1066373399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_vortex_0015
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 258
+        width: 161
+        height: 86
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a93d207fe76b1f62d879e3bf7b210e51
+      internalID: -326960310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_vortex_0016
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 172
+        width: 161
+        height: 86
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8cb4016cf726ffe1e29d04a28e4a4b2b
+      internalID: 359320937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_vortex_0017
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 172
+        width: 161
+        height: 86
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 400763bed03320a44afcaccdbfca6a71
+      internalID: -2130893386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_vortex_0018
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 172
+        width: 161
+        height: 86
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5eb625084d5eaf4748166eab3b431d85
+      internalID: -779221822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_vortex_0019
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 172
+        width: 161
+        height: 86
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9f7da8008bceb094a2152f781b932ee
+      internalID: 2071633376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_vortex_0020
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 86
+        width: 161
+        height: 86
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ef4536db280ead48d7065ec6ddf11c5
+      internalID: -1645918467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_vortex_0021
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 86
+        width: 161
+        height: 86
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fc9a02e59793b08e58ee015516b1179
+      internalID: -2018582239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_vortex_0022
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 86
+        width: 161
+        height: 86
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 101d7b6483dbd0dcc40360bba1fe161a
+      internalID: 833668163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_vortex_0023
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 86
+        width: 161
+        height: 86
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8cf25b357ff65118d9f198dc192a29cf
+      internalID: -333872537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_vortex_0024
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 161
+        height: 86
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbed180b731876bd2c72a1b760929a55
+      internalID: -346580360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_vortex_0025
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 0
+        width: 161
+        height: 86
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bb0fb8802deca199aeab7cd44e3e694
+      internalID: -481037920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soul_vortex_0026
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 0
+        width: 161
+        height: 86
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f29b08f6e0aea74cb89e2f5c88414344
+      internalID: -1334501742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 09fd564d96fe4dc44912dc136f95ef95
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      soul_vortex_0000: 110717472
+      soul_vortex_0001: -2108039942
+      soul_vortex_0002: 1702270162
+      soul_vortex_0003: -1599869589
+      soul_vortex_0004: -1736786987
+      soul_vortex_0005: -1930430607
+      soul_vortex_0006: 1462727019
+      soul_vortex_0007: -354271045
+      soul_vortex_0008: -1284939962
+      soul_vortex_0009: -699262676
+      soul_vortex_0010: 1192268459
+      soul_vortex_0011: 358088103
+      soul_vortex_0012: 4931415
+      soul_vortex_0013: 867608951
+      soul_vortex_0014: -1066373399
+      soul_vortex_0015: -326960310
+      soul_vortex_0016: 359320937
+      soul_vortex_0017: -2130893386
+      soul_vortex_0018: -779221822
+      soul_vortex_0019: 2071633376
+      soul_vortex_0020: -1645918467
+      soul_vortex_0021: -2018582239
+      soul_vortex_0022: 833668163
+      soul_vortex_0023: -333872537
+      soul_vortex_0024: -346580360
+      soul_vortex_0025: -481037920
+      soul_vortex_0026: -1334501742
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: PixelFX:B48561420BC9B103745468DEBE3AD441
+  assetBundleName: 
+  assetBundleVariant: 

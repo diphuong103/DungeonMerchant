@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nguyệt Trảm &amp; Cuồng Phong Kiếm Vũ — kiểm tra hướng và VFX</title>
+<style>
+body{margin:32px auto;padding:0 20px;max-width:1200px;background:#151d21;color:#e4e8e5;font:16px system-ui;line-height:1.6}
+a{color:#9ee8cd}h1{font-size:26px}h2{margin-top:32px}figure{margin:0}figcaption{padding:8px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}img{display:block;width:100%;image-rendering:pixelated;border:1px solid #354047;box-sizing:border-box}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+<h1>Nguyệt Trảm &amp; Cuồng Phong Kiếm Vũ</h1>
+<p>Ảnh chụp trong Play mode, dùng Kiếm Hồn Tinh và skill cấp 5. Tư thế bắt đầu theo hướng nhìn khi bấm chiêu; Nguyệt Trảm giữ hướng suốt động tác. Kiếm Vũ xoay từ tư thế ban đầu rồi trở về hướng đó.</p>
+<p>Vòng Kiếm Vũ được tách khỏi sprite nhân vật: tâm trong suốt, nửa xa ở sau người, nửa gần ở phía trước chân. Các cánh kiếm vẽ sẵn trên ngực đã được thay bằng animation kiếm bốn hướng.</p>
+<p><a href="validation.txt">Kết quả kiểm tra runtime</a> · <a href="validation.cs.txt">Mã kiểm tra trong scene SkillVfxValidation</a> · <a href="../index.html">Toàn bộ skill VFX</a></p>
+<p>Kiểm tra bốn loại kiếm I111–I114, bốn hướng, hai skill ở 30/60/120 FPS; hướng bắt đầu/kết thúc, thứ tự lớp vẽ, thời điểm và số lần gây sát thương, hủy chiêu và thu hồi VFX.</p>
+<h2>Nguyệt Trảm — đúng hướng nhìn</h2>
+<div class="grid">
+<figure><img src="sword_cleave-down.png" alt="Nguyệt Trảm hướng xuống"><figcaption>Nhìn xuống</figcaption></figure>
+<figure><img src="sword_cleave-up.png" alt="Nguyệt Trảm hướng lên"><figcaption>Nhìn lên</figcaption></figure>
+<figure><img src="sword_cleave-left.png" alt="Nguyệt Trảm hướng trái"><figcaption>Nhìn trái</figcaption></figure>
+<figure><img src="sword_cleave-right.png" alt="Nguyệt Trảm hướng phải"><figcaption>Nhìn phải</figcaption></figure>
+</div>
+<h2>Cuồng Phong Kiếm Vũ — vòng kiếm quanh người</h2>
+<p>Ảnh chụp ở giữa động tác xoay, khoảng 0,1 giây sau khi bắt đầu. Chú thích là hướng nhìn ban đầu.</p>
+<div class="grid">
+<figure><img src="sword_whirlwind-down.png" alt="Kiếm Vũ bắt đầu từ hướng xuống"><figcaption>Bắt đầu nhìn xuống</figcaption></figure>
+<figure><img src="sword_whirlwind-up.png" alt="Kiếm Vũ bắt đầu từ hướng lên"><figcaption>Bắt đầu nhìn lên</figcaption></figure>
+<figure><img src="sword_whirlwind-left.png" alt="Kiếm Vũ bắt đầu từ hướng trái"><figcaption>Bắt đầu nhìn trái</figcaption></figure>
+<figure><img src="sword_whirlwind-right.png" alt="Kiếm Vũ bắt đầu từ hướng phải"><figcaption>Bắt đầu nhìn phải</figcaption></figure>
+</div>
+</html>

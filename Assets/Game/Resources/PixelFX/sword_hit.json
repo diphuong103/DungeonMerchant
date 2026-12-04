@@ -1,0 +1,218 @@
+{
+  "frames": [
+    {
+      "filename": "sword_hit 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 85,
+        "h": 48
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 85,
+        "h": 48
+      },
+      "sourceSize": {
+        "w": 85,
+        "h": 48
+      },
+      "duration": 42
+    },
+    {
+      "filename": "sword_hit 1",
+      "frame": {
+        "x": 85,
+        "y": 0,
+        "w": 85,
+        "h": 48
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 85,
+        "h": 48
+      },
+      "sourceSize": {
+        "w": 85,
+        "h": 48
+      },
+      "duration": 42
+    },
+    {
+      "filename": "sword_hit 2",
+      "frame": {
+        "x": 170,
+        "y": 0,
+        "w": 85,
+        "h": 48
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 85,
+        "h": 48
+      },
+      "sourceSize": {
+        "w": 85,
+        "h": 48
+      },
+      "duration": 42
+    },
+    {
+      "filename": "sword_hit 3",
+      "frame": {
+        "x": 0,
+        "y": 48,
+        "w": 85,
+        "h": 48
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 85,
+        "h": 48
+      },
+      "sourceSize": {
+        "w": 85,
+        "h": 48
+      },
+      "duration": 42
+    },
+    {
+      "filename": "sword_hit 4",
+      "frame": {
+        "x": 85,
+        "y": 48,
+        "w": 85,
+        "h": 48
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 85,
+        "h": 48
+      },
+      "sourceSize": {
+        "w": 85,
+        "h": 48
+      },
+      "duration": 42
+    },
+    {
+      "filename": "sword_hit 5",
+      "frame": {
+        "x": 170,
+        "y": 48,
+        "w": 85,
+        "h": 48
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 85,
+        "h": 48
+      },
+      "sourceSize": {
+        "w": 85,
+        "h": 48
+      },
+      "duration": 42
+    },
+    {
+      "filename": "sword_hit 6",
+      "frame": {
+        "x": 0,
+        "y": 96,
+        "w": 85,
+        "h": 48
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 85,
+        "h": 48
+      },
+      "sourceSize": {
+        "w": 85,
+        "h": 48
+      },
+      "duration": 42
+    },
+    {
+      "filename": "sword_hit 7",
+      "frame": {
+        "x": 85,
+        "y": 96,
+        "w": 85,
+        "h": 48
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 85,
+        "h": 48
+      },
+      "sourceSize": {
+        "w": 85,
+        "h": 48
+      },
+      "duration": 42
+    }
+  ],
+  "meta": {
+    "app": "https://github.com/patch-gg/pixelfx",
+    "version": "1",
+    "image": "sword_hit.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 255,
+      "h": 144
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "sword_hit",
+        "from": 0,
+        "to": 7,
+        "direction": "forward"
+      }
+    ],
+    "pixelfx": {
+      "id": "sword_hit",
+      "name": "sword_hit",
+      "fps": 24,
+      "loop": false,
+      "frames": 8,
+      "frameSize": [
+        85,
+        48
+      ],
+      "pivot": [
+        26,
+        32
+      ],
+      "columns": 3,
+      "source": "impacts/hit-spark",
+      "commit": "5294518ce7c72e48b6100a744596e0acf57f2826",
+      "width": 0.75
+    }
+  }
+}

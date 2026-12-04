@@ -1,0 +1,82 @@
+if(!UnityEngine.Application.isPlaying)return "Play mode required";
+var camera=UnityEngine.Camera.main;
+var darkness=camera.GetComponent<DungeonMerchant.World.CryptDarkness>();
+var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+var player=(UnityEngine.Transform)darkness.GetType().GetField("player",flags).GetValue(darkness);
+var controller=player.GetComponent<Cainos.PixelArtTopDown_Basic.TopDownCharacterController>();
+var follow=camera.GetComponent<Cainos.PixelArtTopDown_Basic.DungeonCameraController>();
+bool oldController=controller.enabled,oldFollow=follow.enabled;
+var originalPosition=player.position;float originalZoom=camera.orthographicSize;
+var originalCameraPosition=camera.transform.position;
+var results=new System.Collections.Generic.List<string>();
+var textures=new System.Collections.Generic.List<UnityEngine.Texture2D>();
+System.Action<bool,string> check=(ok,message)=>results.Add((ok?"PASS ":"FAIL ")+message);
+System.IO.Directory.CreateDirectory("Artifacts/Lighting");
+System.Func<string,int,int,UnityEngine.Texture2D> capture=(name,width,height)=>{
+var previous=UnityEngine.RenderTexture.active;var oldTarget=camera.targetTexture;
+var rt=new UnityEngine.RenderTexture(width,height,24);
+var image=new UnityEngine.Texture2D(width,height,UnityEngine.TextureFormat.RGB24,false);
+camera.targetTexture=rt;camera.aspect=(float)width/height;camera.Render();
+UnityEngine.RenderTexture.active=rt;image.ReadPixels(new UnityEngine.Rect(0,0,width,height),0,0);image.Apply();
+camera.targetTexture=oldTarget;camera.ResetAspect();UnityEngine.RenderTexture.active=previous;rt.Release();UnityEngine.Object.Destroy(rt);
+System.IO.File.WriteAllBytes("Artifacts/Lighting/"+name+".png",image.EncodeToPNG());textures.Add(image);return image;
+};
+System.Func<UnityEngine.Texture2D,UnityEngine.Vector2,float> brightness=(image,p)=>{
+float aspect=(float)image.width/image.height;
+int x=UnityEngine.Mathf.RoundToInt((0.5f+(p.x-camera.transform.position.x)/(2*camera.orthographicSize*aspect))*image.width);
+int y=UnityEngine.Mathf.RoundToInt((0.5f+(p.y-camera.transform.position.y)/(2*camera.orthographicSize))*image.height);
+float sum=0;
+for(int dx=-2;dx<=2;dx++)for(int dy=-2;dy<=2;dy++){
+var c=image.GetPixel(UnityEngine.Mathf.Clamp(x+dx,0,image.width-1),UnityEngine.Mathf.Clamp(y+dy,0,image.height-1));
+sum+=c.r*0.2126f+c.g*0.7152f+c.b*0.0722f;
+}return sum/25f;
+};
+DungeonMerchant.World.CryptLightSource blue=null;
+try{
+controller.enabled=false;follow.enabled=false;
+check(darkness.Darkness==1f,"Level starts fully dark");
+var sources=(DungeonMerchant.World.CryptLightSource[])darkness.GetType().GetField("lightSources",flags).GetValue(darkness);
+check(sources.Length==32,"All 32 scene torches, braziers and candles registered");
+foreach(var source in sources)if(source.name=="Brazier_Blue_0"&&source.transform.position.x<10)blue=source;
+check(blue!=null,"Entry brazier source resolves");
+var litPoint=(UnityEngine.Vector2)player.position+new UnityEngine.Vector2(0.9f,-0.3f);
+var darkPoint=new UnityEngine.Vector2(17.5f,-16f);
+var sourcePoint=blue.Position+new UnityEngine.Vector2(0.45f,-0.45f);
+darkness.SetDarkness(0);var baseline=capture("crypt-validation-light",960,540);
+darkness.SetDarkness(1);var dark=capture("crypt-validation-dark",960,540);
+float baseDark=brightness(baseline,darkPoint),maskedDark=brightness(dark,darkPoint);
+check(baseDark>0.015f,"Darkness test point lies on visible map art");
+check(maskedDark<baseDark*0.05f,"Map beyond all light circles is black");
+check(brightness(dark,litPoint)>brightness(baseline,litPoint)*0.9f,"Player light preserves nearby scene visibility");
+check(brightness(dark,sourcePoint)>brightness(baseline,sourcePoint)*0.55f,"Static flame illuminates its surroundings");
+blue.enabled=false;var unlit=capture("crypt-validation-source-off",960,540);
+check(brightness(unlit,sourcePoint)<brightness(dark,sourcePoint)*0.05f,"Disabling a flame closes only its light opening");
+blue.enabled=true;
+player.position=new UnityEngine.Vector3(17.5f,-16f,originalPosition.z);
+player.GetComponent<UnityEngine.Rigidbody2D>().position=player.position;UnityEngine.Physics2D.SyncTransforms();
+var moved=capture("crypt-moved-dark",960,540);
+check(brightness(moved,darkPoint)>baseDark*0.5f,"Player light follows the moved player into darkness");
+check(brightness(moved,originalPosition)<0.005f,"Old player position becomes dark after leaving");
+player.position=originalPosition;player.GetComponent<UnityEngine.Rigidbody2D>().position=originalPosition;UnityEngine.Physics2D.SyncTransforms();
+camera.orthographicSize=5f;var portrait=capture("crypt-portrait-dark",540,960);
+check(brightness(portrait,litPoint)>0.02f,"Light remains aligned with world positions in portrait aspect and zoom");
+camera.orthographicSize=15f;var wide=capture("crypt-wide-dark",1200,500);
+check(brightness(wide,darkPoint)<0.005f,"Darkness covers the full view after zooming out and resizing");
+camera.orthographicSize=originalZoom;
+darkness.enabled=false;var disabled=capture("crypt-disabled",960,540);
+check(brightness(disabled,darkPoint)>baseDark*0.9f,"Disabling lighting restores ordinary world rendering");
+darkness.enabled=true;var reenabled=capture("crypt-reenabled",960,540);
+check(brightness(reenabled,darkPoint)<baseDark*0.05f,"Re-enabling restores darkness without a leftover mask");
+bool overlay=true;int canvases=0;
+foreach(var canvas in UnityEngine.Object.FindObjectsByType<UnityEngine.Canvas>(UnityEngine.FindObjectsSortMode.None)){canvases++;overlay&=canvas.renderMode==UnityEngine.RenderMode.ScreenSpaceOverlay;}
+check(canvases>0&&overlay,"HUD canvases render after the world darkness mask");
+capture("crypt-start-dark",1000,562);
+System.IO.File.WriteAllLines("Artifacts/Lighting/validation.txt",results.ToArray());
+return string.Join("\n",results.ToArray());
+}finally{
+if(blue!=null)blue.enabled=true;
+player.position=originalPosition;player.GetComponent<UnityEngine.Rigidbody2D>().position=originalPosition;
+camera.orthographicSize=originalZoom;camera.transform.position=originalCameraPosition;camera.ResetAspect();
+darkness.enabled=true;darkness.SetDarkness(1f);controller.enabled=oldController;follow.enabled=oldFollow;
+foreach(var texture in textures)UnityEngine.Object.Destroy(texture);
+}

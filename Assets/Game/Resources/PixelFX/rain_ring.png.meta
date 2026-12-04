@@ -1,0 +1,868 @@
+fileFormatVersion: 2
+guid: 259abe68b875f734d8650c7b48a17974
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3519023725358895809
+    second: rain_ring_0
+  - first:
+      213: -8147959931978667329
+    second: rain_ring_1
+  - first:
+      213: -8663700738754543503
+    second: rain_ring_2
+  - first:
+      213: -3929397224512745099
+    second: rain_ring_3
+  - first:
+      213: 3126624702704332390
+    second: rain_ring_4
+  - first:
+      213: 8821298696314691602
+    second: rain_ring_5
+  - first:
+      213: -2183147130230337393
+    second: rain_ring_6
+  - first:
+      213: 6015774220259303635
+    second: rain_ring_7
+  - first:
+      213: -1378983503194926567
+    second: rain_ring_8
+  - first:
+      213: 2198754280712570706
+    second: rain_ring_9
+  - first:
+      213: 7545155883679575064
+    second: rain_ring_10
+  - first:
+      213: 8822320951211159741
+    second: rain_ring_11
+  - first:
+      213: -4789372642513413415
+    second: rain_ring_12
+  - first:
+      213: 2922416889013108510
+    second: rain_ring_13
+  - first:
+      213: 6613951729856072177
+    second: rain_ring_14
+  - first:
+      213: -7663613702842802749
+    second: rain_ring_15
+  - first:
+      213: -5001728045901936348
+    second: rain_ring_16
+  - first:
+      213: -4899472393321410792
+    second: rain_ring_17
+  - first:
+      213: -7816214083818731391
+    second: rain_ring_18
+  - first:
+      213: -8891632676477067952
+    second: rain_ring_19
+  - first:
+      213: -3794929558907714837
+    second: rain_ring_20
+  - first:
+      213: -7231702012331751511
+    second: rain_ring_21
+  - first:
+      213: 5376183632492599670
+    second: rain_ring_22
+  - first:
+      213: 2544319931106941793
+    second: rain_ring_23
+  - first:
+      213: -8638464433332629768
+    second: rain_ring_24
+  - first:
+      213: 7650718295073015092
+    second: rain_ring_25
+  - first:
+      213: -7888457235301289883
+    second: rain_ring_26
+  - first:
+      213: 4147617199042280150
+    second: rain_ring_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 80
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rain_ring_0000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 420
+        width: 112
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f4677c806c41d173b84bee683361586
+      internalID: -1863020882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rain_ring_0001
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 420
+        width: 112
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c19af14050f29e48134219cd0d4b401e
+      internalID: 1891891780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rain_ring_0002
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 420
+        width: 112
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8ee0936b779b7c5279e724967dcdf11
+      internalID: -1537462077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rain_ring_0003
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 420
+        width: 112
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 621ba02811353d64d2ada4eaffaecc85
+      internalID: -1977944007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rain_ring_0004
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 420
+        width: 112
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 503d342b5508a11e6b6eec80b74bffda
+      internalID: 848683761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rain_ring_0005
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 336
+        width: 112
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3aed74d582aebe80b64eae9878254201
+      internalID: -1495404881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rain_ring_0006
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 336
+        width: 112
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f297bbb9dd0fd02c67d6d2b124641fea
+      internalID: -1588369838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rain_ring_0007
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 336
+        width: 112
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88153dd0997f3fa9e0d4717834cda85a
+      internalID: 1958784340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rain_ring_0008
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 336
+        width: 112
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd2ae549aac49865896cba92c469f30e
+      internalID: -795370151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rain_ring_0009
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 336
+        width: 112
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b803d79db037a0c9443e8e28b006a63
+      internalID: 662476101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rain_ring_0010
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 252
+        width: 112
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0fa9e9888b54016af96f1be6c729c531
+      internalID: 2141514231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rain_ring_0011
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 252
+        width: 112
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 487ea625d1d0f32aab6c230d9307ed7d
+      internalID: 1440249178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rain_ring_0012
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 252
+        width: 112
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d0862afea62afe80606e319c4bd27f6
+      internalID: 1538294587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rain_ring_0013
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 252
+        width: 112
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55b8d3f4fbe555d3ca64dcef3718b342
+      internalID: -406939519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rain_ring_0014
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 252
+        width: 112
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c06fa4201d8c6d047880b4793071af5
+      internalID: 1289460776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rain_ring_0015
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 168
+        width: 112
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fccaf50591180595d9583f61232d519d
+      internalID: -1381880783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rain_ring_0016
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 168
+        width: 112
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02ff238dd2ecee9d75e6fa7da0c6037f
+      internalID: -671096852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rain_ring_0017
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 168
+        width: 112
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d6b40319c39b14be96b27c05e15e6b9
+      internalID: -158772361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rain_ring_0018
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 168
+        width: 112
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30d80d7534239b1e68f6a5e019c5dc58
+      internalID: 806954619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rain_ring_0019
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 168
+        width: 112
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14967a946c9b9c3f2e44515683c46bc9
+      internalID: -1976988495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rain_ring_0020
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 84
+        width: 112
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9200a1978c526290af336ad69ec39a7
+      internalID: -1372651752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rain_ring_0021
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 84
+        width: 112
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca998b47f35efc8893b4b61bc1da601e
+      internalID: -1319128678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rain_ring_0022
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 84
+        width: 112
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3c2e69358a5ad7002d0e1d013efe610
+      internalID: 1631567840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rain_ring_0023
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 84
+        width: 112
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f622cc5e56121453883281a9c3ef165
+      internalID: 224640344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rain_ring_0024
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 84
+        width: 112
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 091f9e76005bf2cf457b910b444d626d
+      internalID: 1254884144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rain_ring_0025
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 112
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5af4032d3a74ea32f548ee5c94786a39
+      internalID: -1402795640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rain_ring_0026
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 0
+        width: 112
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f2f2c72dd9757f2fd2dbe2954b9e74a
+      internalID: 1496131452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rain_ring_0027
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 0
+        width: 112
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6e3359f5599a342b8f3a4079e488f82
+      internalID: -684352235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rain_ring_0028
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 112
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.23809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f450fa2e68f898e5ec7abedd9ff00aa6
+      internalID: 61553850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 673a017df4635ac46ae15984e2ad1a6d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rain_ring_0000: -1863020882
+      rain_ring_0001: 1891891780
+      rain_ring_0002: -1537462077
+      rain_ring_0003: -1977944007
+      rain_ring_0004: 848683761
+      rain_ring_0005: -1495404881
+      rain_ring_0006: -1588369838
+      rain_ring_0007: 1958784340
+      rain_ring_0008: -795370151
+      rain_ring_0009: 662476101
+      rain_ring_0010: 2141514231
+      rain_ring_0011: 1440249178
+      rain_ring_0012: 1538294587
+      rain_ring_0013: -406939519
+      rain_ring_0014: 1289460776
+      rain_ring_0015: -1381880783
+      rain_ring_0016: -671096852
+      rain_ring_0017: -158772361
+      rain_ring_0018: 806954619
+      rain_ring_0019: -1976988495
+      rain_ring_0020: -1372651752
+      rain_ring_0021: -1319128678
+      rain_ring_0022: 1631567840
+      rain_ring_0023: 224640344
+      rain_ring_0024: 1254884144
+      rain_ring_0025: -1402795640
+      rain_ring_0026: 1496131452
+      rain_ring_0027: -684352235
+      rain_ring_0028: 61553850
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: PixelFX:0DC4E05368A670E0179BE47131EA8AE3
+  assetBundleName: 
+  assetBundleVariant: 

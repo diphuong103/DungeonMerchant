@@ -24,6 +24,7 @@ namespace DungeonMerchant.UI
         private void Awake()
         {
             Instance = this;
+            SkillEffectsSettings.Install(settingsPanel);
             Bind(pausePanel, "Continue", ResumeGame);
             Bind(pausePanel, "Settings", OpenSettings);
             Bind(pausePanel, "Exit", ReturnToVillage);
@@ -58,7 +59,7 @@ namespace DungeonMerchant.UI
                     PauseGame();
             }
 
-            if (!HubMenuHotkeys.IsActive && Input.GetKeyDown(KeyCode.Escape))
+            if (!HubMenuHotkeys.IsActive && !DungeonMerchant.Player.PlayerGroundTargeting.EscapeConsumedThisFrame && Input.GetKeyDown(KeyCode.Escape))
                 if (Cainos.PixelArtTopDown_Basic.WorldMapScreen.Instance == null || !Cainos.PixelArtTopDown_Basic.WorldMapScreen.Instance.IsOpen)
                     PauseGame();
         }

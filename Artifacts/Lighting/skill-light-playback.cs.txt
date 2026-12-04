@@ -1,0 +1,60 @@
+if(!UnityEngine.Application.isPlaying)return "Play mode required";
+var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+var camera=UnityEngine.Camera.main;
+var follow=camera.GetComponent<Cainos.PixelArtTopDown_Basic.DungeonCameraController>();follow.enabled=false;
+var controller=UnityEngine.Object.FindFirstObjectByType<Cainos.PixelArtTopDown_Basic.TopDownCharacterController>();controller.enabled=false;
+var player=controller.transform;player.position=new UnityEngine.Vector3(9f,-26f,player.position.z);
+camera.transform.position=new UnityEngine.Vector3(14f,-26f,camera.transform.position.z);camera.orthographicSize=6f;
+foreach(var brain in UnityEngine.Object.FindObjectsByType<DungeonMerchant.Enemies.EnemyBrain>(UnityEngine.FindObjectsSortMode.None))brain.gameObject.SetActive(false);
+var catalog=DungeonMerchant.Player.SkillPresentationCatalog.Current;
+var arrow=DungeonMerchant.Player.PlayerArrowProjectile.Spawn(new UnityEngine.Vector3(10.5f,-26f),UnityEngine.Vector2.right,10f,0,0f,player,null,UnityEngine.Color.white,0,2,1,0.8f);
+arrow.ConfigurePresentation(catalog.Find("fireball"));arrow.MakeDecorative();
+var light=arrow.GetComponentInChildren<DungeonMerchant.World.SkillLightEmitter>();var origin=light.Position;
+var reference=player.GetComponent<UnityEngine.SpriteRenderer>();
+var whirlwind=DungeonMerchant.Player.SwordSkillVfx.SpawnWhirlwind(reference,player,2f,0.25f,UnityEngine.Vector2.right,true);
+var whirlwindLight=whirlwind.GetComponent<DungeonMerchant.World.SkillLightEmitter>();
+uint whirlwindLease=whirlwind.Lease;
+var clip=catalog.Find("ice_shard").impact;
+var shortClip=new DungeonMerchant.Player.SkillVfxClip{frames=clip.frames,fps=clip.frames.Length/0.25f,width=clip.width};
+var burst=DungeonMerchant.Player.SkillVfxLibrary.SpawnClip(shortClip,player.position,reference,player);
+var burstLight=burst.GetComponent<DungeonMerchant.World.SkillLightEmitter>();
+uint burstLease=burst.Lease;
+var slash=(System.Collections.IEnumerator)controller.GetType().GetMethod("PlaySlashArcVfx",flags).Invoke(controller,new object[]{UnityEngine.Vector2.right,UnityEngine.Color.white});
+controller.StartCoroutine(slash);
+var slashObject=UnityEngine.GameObject.Find("SwordSpecialSlashArc");
+var results=new System.Collections.Generic.List<string>();
+results.Add(slashObject!=null && slashObject.GetComponent<DungeonMerchant.World.SkillLightEmitter>()!=null?"PASS Slash arc creates a light":"FAIL Slash arc missing light");
+bool moved=false,trail=false,captured=false;float started=UnityEngine.Time.time;
+double deadline=UnityEditor.EditorApplication.timeSinceStartup+8.0;
+UnityEditor.EditorApplication.CallbackFunction tick=null;
+tick=()=>{
+    try {
+        float elapsed=UnityEngine.Time.time-started;
+        if(light!=null && light.isActiveAndEnabled) {
+            moved=moved || UnityEngine.Vector2.Distance(light.Position,origin)>0.5f;
+            trail=trail || UnityEngine.Vector2.Distance(light.Position,light.TrailEnd)>0.05f;
+        }
+        if(!captured && elapsed>=0.48f && arrow!=null) {
+            var previous=UnityEngine.RenderTexture.active;var oldTarget=camera.targetTexture;
+            var rt=new UnityEngine.RenderTexture(1000,562,24);var image=new UnityEngine.Texture2D(1000,562,UnityEngine.TextureFormat.RGB24,false);
+            camera.targetTexture=rt;camera.aspect=1000f/562f;camera.Render();UnityEngine.RenderTexture.active=rt;
+            image.ReadPixels(new UnityEngine.Rect(0,0,1000,562),0,0);image.Apply();
+            camera.targetTexture=oldTarget;camera.ResetAspect();UnityEngine.RenderTexture.active=previous;rt.Release();
+            System.IO.File.WriteAllBytes("Artifacts/Lighting/skill-light-in-game.png",image.EncodeToPNG());
+            UnityEngine.Object.Destroy(rt);UnityEngine.Object.Destroy(image);captured=true;
+        }
+        if(elapsed<2.5f && UnityEditor.EditorApplication.timeSinceStartup<deadline)return;
+        results.Add(moved?"PASS Light moves during actual projectile Update":"FAIL Projectile did not move");
+        results.Add(trail?"PASS Moving projectile develops a short trail":"FAIL Moving trail missing");
+        results.Add(arrow==null && light==null?"PASS Natural projectile expiry destroys its light":"FAIL Flight light outlives projectile");
+        results.Add(burst.Lease!=burstLease || (!burst.gameObject.activeSelf && !burstLight.isActiveAndEnabled)?"PASS One-shot animation naturally returns light to pool":"FAIL One-shot light remains");
+        results.Add(whirlwind.Lease!=whirlwindLease || (!whirlwind.gameObject.activeSelf && !whirlwindLight.isActiveAndEnabled)?"PASS Whirlwind duration and fade naturally switch light off":"FAIL Whirlwind light remains");
+        results.Add(UnityEngine.Object.FindObjectsByType<DungeonMerchant.World.SkillLightEmitter>(UnityEngine.FindObjectsSortMode.None).Length==0?"PASS Impact animation also finishes without leftover light":"FAIL Impact light remains");
+        results.Add(slashObject==null?"PASS Slash completion destroys its light":"FAIL Slash light remains");
+        results.Add(captured?"PASS In-game flight screenshot captured":"FAIL Screenshot was not captured");
+        System.IO.File.WriteAllLines("Artifacts/Lighting/skill-light-playback.txt",results);
+    } catch(System.Exception error) {System.IO.File.WriteAllText("Artifacts/Lighting/skill-light-playback.txt",error.ToString());}
+    UnityEngine.Time.timeScale=0f;UnityEditor.EditorApplication.update-=tick;
+};
+UnityEditor.EditorApplication.update+=tick;UnityEngine.Time.timeScale=1f;
+return "Playback validation scheduled; results at Artifacts/Lighting/skill-light-playback.txt";

@@ -1,0 +1,481 @@
+fileFormatVersion: 2
+guid: 3e38234410610ca4db2147547851af16
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7255506837206459271
+    second: arrow_cyan_0
+  - first:
+      213: 823888232838440267
+    second: arrow_cyan_1
+  - first:
+      213: 8376444464784031803
+    second: arrow_cyan_2
+  - first:
+      213: -7830428993387637408
+    second: arrow_cyan_3
+  - first:
+      213: 3183278719080457279
+    second: arrow_cyan_4
+  - first:
+      213: 7332658638382308915
+    second: arrow_cyan_5
+  - first:
+      213: -4493351887482741231
+    second: arrow_cyan_6
+  - first:
+      213: -6942289573921247274
+    second: arrow_cyan_7
+  - first:
+      213: 6269981687179043798
+    second: arrow_cyan_8
+  - first:
+      213: 4168889630555378490
+    second: arrow_cyan_9
+  - first:
+      213: 3011014928074561987
+    second: arrow_cyan_10
+  - first:
+      213: -3805688597567091401
+    second: arrow_cyan_11
+  - first:
+      213: -4767532321294731594
+    second: arrow_cyan_12
+  - first:
+      213: -6422015631088413412
+    second: arrow_cyan_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 80
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: arrow_cyan_0000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 114
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c2595911b1b8592b3917c0db025f05d
+      internalID: 411774414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_cyan_0001
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 114
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 984162b814360b84c3f8c83b6ec85d56
+      internalID: 371205982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_cyan_0002
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 95
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53c9bbf4b5fdad7e849e9f94284253e6
+      internalID: -1986101856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_cyan_0003
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 95
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38b29f0f4362f26a84690fbe11e49323
+      internalID: -39716190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_cyan_0004
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 76
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0487f0f4abec4c6d4faf1ce97b67a749
+      internalID: -1029729223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_cyan_0005
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 76
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56bae2d95111e4d959d026b31fc7e3db
+      internalID: -1394828660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_cyan_0006
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 57
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82da2ababa5adee18bf753c41038ae42
+      internalID: 1480588018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_cyan_0007
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 57
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c41568b61cfd94102fb00447d0a1b707
+      internalID: 1243254018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_cyan_0008
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 38
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7dcd761e0b95f96fd632688a96dc794d
+      internalID: -892483037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_cyan_0009
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 38
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29c588669596c869ccc6c878ccad5724
+      internalID: -1131488429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_cyan_0010
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 19
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fbbd32cb40f9844fa72d824b4781b18
+      internalID: -207520783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_cyan_0011
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 19
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd43be7a8c4170f4b835ac8b7b3d5e68
+      internalID: -2028835959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_cyan_0012
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 023d2a17db78c3f17f1b1fcf6c32d8a1
+      internalID: -1619502992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arrow_cyan_0013
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 80
+        height: 19
+      alignment: 9
+      pivot: {x: 0.9375, y: 0.5263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3bd7c8ffceab1cd677609e7b97abc025
+      internalID: -185151407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b25b8e2cb04f5a64e8d0228622a50ec6
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      arrow_cyan_0000: 411774414
+      arrow_cyan_0001: 371205982
+      arrow_cyan_0002: -1986101856
+      arrow_cyan_0003: -39716190
+      arrow_cyan_0004: -1029729223
+      arrow_cyan_0005: -1394828660
+      arrow_cyan_0006: 1480588018
+      arrow_cyan_0007: 1243254018
+      arrow_cyan_0008: -892483037
+      arrow_cyan_0009: -1131488429
+      arrow_cyan_0010: -207520783
+      arrow_cyan_0011: -2028835959
+      arrow_cyan_0012: -1619502992
+      arrow_cyan_0013: -185151407
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: PixelFX:D2E2D36EC2FE6F5D7DF01B484EC32C04
+  assetBundleName: 
+  assetBundleVariant: 

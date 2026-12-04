@@ -86,6 +86,10 @@ namespace Cainos.PixelArtTopDown_Basic
         private Vector2 lastFacing = Vector2.down;
         private WeaponVisualProfile activeProfile;
         private Coroutine actionCoroutine;
+        private bool isSkillMotion;
+        private readonly RaycastHit2D[] skillMotionHits = new RaycastHit2D[16];
+        public Sprite[] CastFrames => visualDatabase != null ? visualDatabase.baseCast : null;
+        public float CastFps => castFramesPerSecond;
         private bool isAttacking;
         private bool isDodging;
         private bool isJumping;
@@ -164,7 +168,7 @@ namespace Cainos.PixelArtTopDown_Basic
         public bool CanUseSkillWithCurrentWeapon(SpellDefinition def, out string reason)
         {
             reason = string.Empty;
-            if (bypassSkillWeaponRequirementsForTest)
+            if (bypassSkillWeaponRequirementsForTest && (def == null || !def.IsWeaponDefault))
                 return true;
             if (def == null || (!def.RequiresSword && !def.RequiresBow))
                 return true;
@@ -187,7 +191,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 return false;
             }
 
-            if (CurrentWeaponRarity < def.minWeaponRarity)
+            if (!def.IsWeaponDefault && CurrentWeaponRarity < def.minWeaponRarity)
             {
                 reason = $"Vũ khí hiện tại chưa đủ bậc. Cần: {SpellCatalog.GetWeaponRequirementLabel(def)}.";
                 return false;
@@ -236,6 +240,7 @@ namespace Cainos.PixelArtTopDown_Basic
 
         private void OnEnable()
         {
+            if (GetComponent<PlayerSkillCaster>() == null) gameObject.AddComponent<PlayerSkillCaster>();
             if (equipment != null)
                 equipment.Changed += RefreshActiveWeaponProfile;
             if (health != null)
@@ -313,6 +318,9 @@ namespace Cainos.PixelArtTopDown_Basic
 
         private void OnDisable()
         {
+            CancelCurrentAction();
+            StopAllCoroutines();
+            SkillVfxLibrary.ReleaseOwned(transform);
             if (equipment != null)
                 equipment.Changed -= RefreshActiveWeaponProfile;
             if (health != null)
@@ -423,6 +431,11 @@ namespace Cainos.PixelArtTopDown_Basic
 
         public void PlaySkillCharacterAnimation(string skillId, Vector2 aimDir, float fps = 12f)
         {
+            if (skillId == "sword_cleave")
+            {
+                PlaySkillPresentation(null, fps, 0, false, aimDir, null, directionalSword: true);
+                return;
+            }
             Sprite[] frames = SkillVfxLibrary.GetFrames("SkillFX/Character/" + skillId + "_char");
             if (frames != null && frames.Length > 0)
             {
@@ -440,7 +453,7 @@ namespace Cainos.PixelArtTopDown_Basic
             return DealAreaSkillDamageAt(transform.position, radius, damage, knockback);
         }
 
-        public int DealAreaSkillDamageAt(Vector2 center, float radius, int damage, float knockback)
+        public int DealAreaSkillDamageAt(Vector2 center, float radius, int damage, float knockback, SkillPresentationProfile presentation = null)
         {
             Collider2D[] hits = Physics2D.OverlapCircleAll(center, radius);
             HashSet<int> damagedTargets = new HashSet<int>();
@@ -460,6 +473,7 @@ namespace Cainos.PixelArtTopDown_Basic
                         Vector2 push = ((Vector2)hit.transform.position - center).normalized;
                         if (push.sqrMagnitude < 0.001f) push = lastFacing;
                         damageable.TakeDamage(damage, push, knockback);
+                        presentation?.Impact(hit.ClosestPoint(center), spriteRenderer, transform);
                     }
                     break;
                 }
@@ -516,14 +530,14 @@ namespace Cainos.PixelArtTopDown_Basic
             PlaySkillCharacterAnimation("sword_cleave", dir, 13f);
         }
 
-        public void ExecuteSwordDashStrike(Vector2 direction, float dashDistance, float hitRadius, int damage, float knockback)
+        public void ExecuteSwordDashStrike(Vector2 direction, float dashDistance, float hitRadius, int damage, float knockback, SkillPresentationProfile presentation = null)
         {
             Vector2 dir = direction.sqrMagnitude > 0.0001f ? direction.normalized : lastFacing;
             lastFacing = dir;
-            StartActionCoroutine(PlaySwordDashCoroutine(dir, dashDistance, hitRadius, damage, knockback));
+            StartActionCoroutine(PlaySwordDashCoroutine(dir, dashDistance, hitRadius, damage, knockback, presentation));
         }
 
-        private IEnumerator PlaySwordDashCoroutine(Vector2 dir, float dashDistance, float hitRadius, int damage, float knockback)
+        private IEnumerator PlaySwordDashCoroutine(Vector2 dir, float dashDistance, float hitRadius, int damage, float knockback, SkillPresentationProfile presentation)
         {
             isAttacking = true;
             isSprinting = false;
@@ -532,6 +546,7 @@ namespace Cainos.PixelArtTopDown_Basic
             int layerId = spriteRenderer != null ? spriteRenderer.sortingLayerID : 0;
             int order = spriteRenderer != null ? spriteRenderer.sortingOrder : 0;
 
+            isSkillMotion = true;
             const float duration = 0.28f;
             float elapsed = 0f;
             float stepSpeed = dashDistance / duration;
@@ -539,11 +554,13 @@ namespace Cainos.PixelArtTopDown_Basic
             int ghostStep = 0;
 
             float streakAngle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
-            SkillVfxLibrary.SpawnOneShot("SkillFX/FX/fx_sword_dash_streak", transform.position, 14f, layerId, order + 1, streakAngle, false, transform, (Vector3)(-dir * 0.25f));
+            if (presentation != null) SkillVfxLibrary.SpawnClip(presentation.cast, transform.position, spriteRenderer, transform, transform, streakAngle, duration: duration);
+            else SkillVfxLibrary.SpawnOneShot("SkillFX/FX/fx_sword_dash_streak", transform.position, 14f, layerId, order + 1, streakAngle, false, transform, (Vector3)(-dir * 0.25f));
 
             while (elapsed < duration)
             {
-                float dt = Time.deltaTime;
+                float dt = Mathf.Min(Time.deltaTime, duration - elapsed);
+                if (dt <= 0f) { yield return null; continue; }
                 elapsed += dt;
                 float t = Mathf.Clamp01(elapsed / duration);
 
@@ -554,9 +571,10 @@ namespace Cainos.PixelArtTopDown_Basic
                     spriteRenderer.sprite = charFrames[fIdx];
                 }
 
-                if (ghostStep < 3 && t >= (ghostStep + 1) * 0.24f)
+                while (ghostStep < 3 && t >= (ghostStep + 1) * 0.24f)
                 {
-                    SkillVfxLibrary.SpawnGhostFrame("SkillFX/FX/fx_sword_dash_afterimage", ghostStep, transform.position, 0.24f, layerId, order - 1, flipLeft);
+                    var ghost = SkillVfxLibrary.SpawnGhostFrame("SkillFX/FX/fx_sword_dash_afterimage", ghostStep, transform.position, 0.24f, layerId, order - 1, flipLeft);
+                    if (ghost != null) ghost.Owner = transform;
                     ghostStep++;
                 }
 
@@ -566,8 +584,8 @@ namespace Cainos.PixelArtTopDown_Basic
                     nextPos.x = Mathf.Clamp(nextPos.x, mapBounds.min.x + mapEdgePadding, mapBounds.max.x - mapEdgePadding);
                     nextPos.y = Mathf.Clamp(nextPos.y, mapBounds.min.y + mapBottomPadding, mapBounds.max.y - mapEdgePadding);
                 }
-                if (body != null) body.MovePosition(nextPos);
-                else transform.position = new Vector3(nextPos.x, nextPos.y, transform.position.z);
+                MoveSkillPosition(nextPos);
+                nextPos = body != null ? body.position : (Vector2)transform.position;
 
                 Collider2D[] hits = Physics2D.OverlapCircleAll(nextPos, hitRadius);
                 foreach (Collider2D hit in hits)
@@ -579,7 +597,10 @@ namespace Cainos.PixelArtTopDown_Basic
                     {
                         if (!(behaviour is IDamageable damageable)) continue;
                         if (hitIds.Add(behaviour.GetInstanceID()))
+                        {
                             damageable.TakeDamage(damage, dir, knockback);
+                            presentation?.Impact(hit.ClosestPoint(nextPos), spriteRenderer, transform);
+                        }
                         break;
                     }
                 }
@@ -588,35 +609,46 @@ namespace Cainos.PixelArtTopDown_Basic
 
             if (spriteRenderer != null) spriteRenderer.flipX = false;
             isAttacking = false;
+            isSkillMotion = false;
             ApplyLocomotionSprite(false, 1f);
         }
 
-        public void ExecuteSwordWhirlwind(int hitsCount, float radius, int damagePerHit, float knockback)
+        public void ExecuteSwordWhirlwind(int hitsCount, float radius, int damagePerHit, float knockback, SkillPresentationProfile presentation = null)
         {
-            StartActionCoroutine(PlaySwordWhirlwindCoroutine(Mathf.Max(1, hitsCount), radius, damagePerHit, knockback));
+            StartActionCoroutine(PlaySwordWhirlwindCoroutine(Mathf.Max(1, hitsCount), radius, damagePerHit, knockback, presentation));
         }
 
-        private IEnumerator PlaySwordWhirlwindCoroutine(int hitsCount, float radius, int damagePerHit, float knockback)
+        private IEnumerator PlaySwordWhirlwindCoroutine(int hitsCount, float radius, int damagePerHit, float knockback, SkillPresentationProfile presentation)
         {
             isAttacking = true;
             isSprinting = false;
-            Sprite[] charFrames = SkillVfxLibrary.GetFrames("SkillFX/Character/sword_whirlwind_char");
+            Vector2 castFacing = lastFacing.sqrMagnitude > 0.0001f ? lastFacing.normalized : Vector2.down;
+            Sprite[] charFrames = GetSwordSkillFrames();
             float tickInterval = 0.16f;
             float totalDuration = hitsCount * tickInterval;
             float elapsed = 0f;
             int ticksDone = 0;
 
-            while (elapsed < totalDuration)
+            whirlwindBack = SwordSkillVfx.SpawnWhirlwind(spriteRenderer, transform, radius, totalDuration, castFacing, false);
+            whirlwindFront = SwordSkillVfx.SpawnWhirlwind(spriteRenderer, transform, radius, totalDuration, castFacing, true);
+            whirlwindBackLease = whirlwindBack.Lease;
+            whirlwindFrontLease = whirlwindFront.Lease;
+            if (presentation != null) SkillVfxLibrary.SpawnClip(presentation.ground, transform.position, spriteRenderer, transform, transform, width: radius * 2f, duration: totalDuration);
+            while (elapsed < totalDuration || ticksDone < hitsCount)
             {
-                if (spriteRenderer != null && charFrames != null && charFrames.Length > 0)
+                if (spriteRenderer != null && charFrames != null && charFrames.Length >= 32)
                 {
                     spriteRenderer.flipX = false;
-                    int fIdx = Mathf.FloorToInt(elapsed * 16f) % charFrames.Length;
-                    spriteRenderer.sprite = charFrames[fIdx];
+                    float angle = -elapsed / SwordSkillVfx.RotationDuration * Mathf.PI * 2f;
+                    Vector2 facing = new Vector2(castFacing.x * Mathf.Cos(angle) - castFacing.y * Mathf.Sin(angle),
+                        castFacing.x * Mathf.Sin(angle) + castFacing.y * Mathf.Cos(angle));
+                    int row = GetDirectionIndex(GetCardinalFacing(facing));
+                    int frame = Mathf.FloorToInt(elapsed / SwordSkillVfx.RotationDuration * 8f) % 8;
+                    spriteRenderer.sprite = charFrames[row * 8 + frame];
                 }
-                if (elapsed >= ticksDone * tickInterval && ticksDone < hitsCount)
+                while (elapsed >= ticksDone * tickInterval && ticksDone < hitsCount && Time.deltaTime > 0f)
                 {
-                    DealAreaSkillDamageAt(transform.position, radius, damagePerHit, knockback);
+                    DealAreaSkillDamageAt(transform.position, radius, damagePerHit, knockback, presentation);
                     ticksDone++;
                 }
                 elapsed += Time.deltaTime;
@@ -624,11 +656,14 @@ namespace Cainos.PixelArtTopDown_Basic
             }
             if (spriteRenderer != null)
                 spriteRenderer.flipX = false;
+            StopWhirlwindVfx(true);
+            lastFacing = castFacing;
             isAttacking = false;
+            isSkillMotion = false;
             ApplyLocomotionSprite(false, 1f);
         }
 
-        public void ExecuteBowBackstepShot(Vector2 aimDir, float projectileSpeed, int damage, float knockback, Color tint)
+        public void ExecuteBowBackstepShot(Vector2 aimDir, float projectileSpeed, int damage, float knockback, Color tint, SkillPresentationProfile presentation = null)
         {
             Vector2 dir = aimDir.sqrMagnitude > 0.0001f ? aimDir.normalized : lastFacing;
             lastFacing = dir;
@@ -636,22 +671,31 @@ namespace Cainos.PixelArtTopDown_Basic
             int order = spriteRenderer != null ? spriteRenderer.sortingOrder : 0;
             bool flipLeft = dir.x < -0.01f;
 
-            SkillVfxLibrary.SpawnOneShot("SkillFX/FX/fx_bow_backstep_chevron", transform.position, 14f, layerId, order + 1, 0f, flipLeft);
-            SkillVfxLibrary.SpawnGhostFrame("SkillFX/FX/fx_bow_backstep_afterimage", 0, transform.position, 0.28f, layerId, order - 1, flipLeft);
-            SpawnAnimatedSkillProjectile(dir, projectileSpeed, damage, knockback, tint, 1, "SkillFX/FX/fx_bow_backstep_arrow", 12f, null, 14f);
+            if (presentation == null) SkillVfxLibrary.SpawnOneShot("SkillFX/FX/fx_bow_backstep_chevron", transform.position, 14f, layerId, order + 1, 0f, flipLeft);
+            var ghost = SkillVfxLibrary.SpawnGhostFrame("SkillFX/FX/fx_bow_backstep_afterimage", 0, transform.position, 0.28f, layerId, order - 1, flipLeft);
+            if (ghost != null) ghost.Owner = transform;
+            if (presentation != null && presentation.projectile != null && presentation.projectile.IsValid)
+            {
+                var arrow = PlayerArrowProjectile.Spawn(transform.position + (Vector3)(dir * 0.4f), dir, projectileSpeed, damage, knockback, transform, null, tint, layerId, order, 1);
+                arrow.ConfigurePresentation(presentation);
+                SkillVfxLibrary.SpawnClip(presentation.cast, transform.position, spriteRenderer, transform);
+            }
+            else SpawnAnimatedSkillProjectile(dir, projectileSpeed, damage, knockback, tint, 1, "SkillFX/FX/fx_bow_backstep_arrow", 12f, null, 14f);
             StartActionCoroutine(PlayBackstepCoroutine(-dir, 1.85f, flipLeft));
         }
 
         private IEnumerator PlayBackstepCoroutine(Vector2 backDir, float distance, bool flipLeft)
         {
             isDodging = true;
+            isSkillMotion = true;
             Sprite[] charFrames = SkillVfxLibrary.GetFrames("SkillFX/Character/bow_backstep_char");
             const float duration = 0.26f;
             float elapsed = 0f;
             float moveSpeed = distance / duration;
             while (elapsed < duration)
             {
-                float dt = Time.deltaTime;
+                float dt = Mathf.Min(Time.deltaTime, duration - elapsed);
+                if (dt <= 0f) { yield return null; continue; }
                 elapsed += dt;
                 if (spriteRenderer != null && charFrames != null && charFrames.Length > 0)
                 {
@@ -665,58 +709,84 @@ namespace Cainos.PixelArtTopDown_Basic
                     nextPos.x = Mathf.Clamp(nextPos.x, mapBounds.min.x + mapEdgePadding, mapBounds.max.x - mapEdgePadding);
                     nextPos.y = Mathf.Clamp(nextPos.y, mapBounds.min.y + mapBottomPadding, mapBounds.max.y - mapEdgePadding);
                 }
-                if (body != null) body.MovePosition(nextPos);
-                else transform.position = new Vector3(nextPos.x, nextPos.y, transform.position.z);
+                MoveSkillPosition(nextPos);
                 yield return null;
             }
             if (spriteRenderer != null) spriteRenderer.flipX = false;
             isDodging = false;
+            isSkillMotion = false;
             ApplyLocomotionSprite(false, 1f);
         }
 
-        public void ExecuteBowArrowRain(Vector2 targetCenter, int waves, float radius, int damagePerWave, float knockback, Color tint)
+        public void ExecuteBowArrowRain(Vector2 targetCenter, int waves, float radius, int damagePerWave, float knockback, Color tint, SkillPresentationProfile presentation = null, bool playAnimation = true)
         {
             Vector2 aimDir = targetCenter - (Vector2)transform.position;
-            PlaySkillCharacterAnimation("bow_soul_rain", aimDir, 13f);
-            StartCoroutine(PlayBowArrowRainCoroutine(targetCenter, Mathf.Max(1, waves), radius, damagePerWave, knockback, tint));
+            if (playAnimation) PlaySkillCharacterAnimation("bow_soul_rain", aimDir, 13f);
+            StartCoroutine(PlayBowArrowRainCoroutine(targetCenter, Mathf.Max(1, waves), radius, damagePerWave, knockback, tint, presentation));
         }
 
-        private IEnumerator PlayBowArrowRainCoroutine(Vector2 targetCenter, int waves, float radius, int damagePerWave, float knockback, Color tint)
+        private void MoveSkillPosition(Vector2 next)
+        {
+            if (body == null) { transform.position = new Vector3(next.x,next.y,transform.position.z); return; }
+            Vector2 delta=next-body.position;
+            float distance=delta.magnitude;
+            if(distance>0.0001f)
+            {
+                var filter=new ContactFilter2D { useTriggers=false };
+                filter.SetLayerMask(Physics2D.GetLayerCollisionMask(gameObject.layer));
+                int count=body.Cast(delta/distance,filter,skillMotionHits,distance);
+                for(int i=0;i<count;i++)
+                    if(skillMotionHits[i].collider!=null && skillMotionHits[i].normal.sqrMagnitude>0f)
+                        distance=Mathf.Min(distance,Mathf.Max(0f,skillMotionHits[i].distance-0.01f));
+                next=body.position+delta.normalized*distance;
+            }
+            body.position=next;
+        }
+
+        private IEnumerator PlayBowArrowRainCoroutine(Vector2 targetCenter, int waves, float radius, int damagePerWave, float knockback, Color tint, SkillPresentationProfile presentation)
         {
             int layerId = spriteRenderer != null ? spriteRenderer.sortingLayerID : 0;
-            int order = spriteRenderer != null ? spriteRenderer.sortingOrder + 2 : 2;
-
-            // Rising arrow + sky burst above player
-            Vector3 riseOrigin = transform.position + new Vector3(0f, 0.35f, 0f);
-            PlayerArrowProjectile rising = PlayerArrowProjectile.Spawn(riseOrigin, Vector2.up, 7.5f, 0, 0f, transform, null, tint, layerId, order, 1, 0.24f);
-            if (rising != null)
-                rising.ConfigureAnimation(SkillVfxLibrary.GetFrames("SkillFX/FX/fx_bow_soul_rain_rising_arrow"), 12f, "SkillFX/FX/fx_bow_soul_rain_sky_burst", 14f, true, true);
-
-            // Ground target ring at cursor location
-            SkillVfxLibrary.SpawnOneShot("SkillFX/FX/fx_bow_soul_rain_ground_ring", targetCenter, 8f, layerId, order - 2);
-
-            Sprite[] cyanFrames = SkillVfxLibrary.GetFrames("SkillFX/FX/fx_bow_soul_rain_falling_arrow_cyan");
-            Sprite[] violetFrames = SkillVfxLibrary.GetFrames("SkillFX/FX/fx_bow_soul_rain_falling_arrow_violet");
-            Vector2 fallDir = new Vector2(-0.41f, -0.91f).normalized;
-
-            yield return new WaitForSeconds(0.18f);
-
-            for (int w = 0; w < waves; w++)
+            int order = SkillVfxLibrary.SortingOrder(spriteRenderer) + 2;
+            var rising = PlayerArrowProjectile.Spawn(transform.position + new Vector3(0f, 0.35f), Vector2.up, 7.5f, 0, 0f, transform, null, tint, layerId, order, 1, 0.24f);
+            rising.ConfigureAnimation(SkillVfxLibrary.GetFrames("SkillFX/FX/fx_bow_soul_rain_rising_arrow"), 12f, "SkillFX/FX/fx_bow_soul_rain_sky_burst", 14f, true, true);
+            rising.MakeDecorative();
+            float total = 0.18f + (waves - 1) * 0.26f + 0.20f;
+            var ring = presentation != null ? SkillVfxLibrary.SpawnClip(presentation.ground, targetCenter, spriteRenderer, transform, width: radius * 2f, duration: total)
+                : SkillVfxLibrary.SpawnPhasedAura(null, 8f, "SkillFX/FX/fx_bow_soul_rain_ground_ring", 8f, null, 8f, total, null, targetCenter, layerId, order - 2);
+            if (ring != null) ring.Owner = transform;
+            Sprite[] cyan = SkillVfxLibrary.GetFrames("SkillFX/FX/fx_bow_soul_rain_falling_arrow_cyan");
+            Sprite[] violet = SkillVfxLibrary.GetFrames("SkillFX/FX/fx_bow_soul_rain_falling_arrow_violet");
+            Vector2 dir = new Vector2(-0.41f, -0.91f).normalized;
+            float elapsed = 0f;
+            int spawned = 0, landed = 0;
+            while (landed < waves)
             {
-                for (int a = 0; a < 5; a++)
+                if (isDead || !isActiveAndEnabled) yield break;
+                if (Time.deltaTime > 0f)
                 {
-                    Vector2 offset = Random.insideUnitCircle * (radius * 0.78f);
-                    Vector2 impact = targetCenter + offset;
-                    Vector3 spawnPos = (Vector3)(impact - fallDir * 2.6f);
-                    PlayerArrowProjectile rainArrow = PlayerArrowProjectile.Spawn(spawnPos, fallDir, 13f, 0, 0f, transform, null, tint, layerId, order, 1, 0.20f);
-                    if (rainArrow != null)
+                    while (spawned < waves && elapsed >= 0.18f + spawned * 0.26f)
                     {
-                        Sprite[] frames = ((w + a) % 2 == 0) ? cyanFrames : violetFrames;
-                        rainArrow.ConfigureAnimation(frames, 12f, "SkillFX/FX/fx_bow_soul_rain_impact", 16f, true, true);
+                        float late = elapsed - (0.18f + spawned * 0.26f);
+                        for (int a = 0; a < 5; a++)
+                        {
+                            Vector2 impact = targetCenter + UnityEngine.Random.insideUnitCircle * (radius * 0.78f);
+                            float flight = Mathf.Max(0.001f, 0.20f - late);
+                            var arrow = PlayerArrowProjectile.Spawn((Vector3)(impact - dir * (13f * flight)), dir, 13f, 0, 0f, transform, null, tint, layerId, order, 1, flight);
+                            if (presentation != null && presentation.projectile != null && presentation.projectile.IsValid)
+                                arrow.ConfigurePresentation(presentation, (spawned + a) % 2 != 0);
+                            else arrow.ConfigureAnimation((spawned + a) % 2 == 0 ? cyan : violet, 12f, "SkillFX/FX/fx_bow_soul_rain_impact", 16f, true, true);
+                            arrow.MakeDecorative(true);
+                        }
+                        spawned++;
                     }
+                    while (landed < waves && elapsed >= 0.38f + landed * 0.26f)
+                    {
+                        DealAreaSkillDamageAt(targetCenter, radius, damagePerWave, knockback, presentation);
+                        landed++;
+                    }
+                    elapsed += Time.deltaTime;
                 }
-                DealAreaSkillDamageAt(targetCenter, radius, damagePerWave, knockback);
-                yield return new WaitForSeconds(0.26f);
+                yield return null;
             }
         }
 
@@ -797,8 +867,12 @@ namespace Cainos.PixelArtTopDown_Basic
                     return;
                 }
 
+                // Right click uses the held weapon's innate action; targeting consumes cancellation first.
+                if (RightMousePressedThisFrame() && GetComponent<PlayerSkillCaster>().TryUseWeaponAction())
+                    return;
+
                 // Left Click = Attack (Sword slash / Bow shoot / Unarmed punch)
-                if (LeftMousePressedThisFrame() &&
+                if (LeftMousePressedThisFrame() && !PlayerGroundTargeting.BlocksPrimaryAttack &&
                     (UnityEngine.EventSystems.EventSystem.current == null ||
                      !UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject()))
                 {
@@ -848,6 +922,7 @@ namespace Cainos.PixelArtTopDown_Basic
             float bonusSpeed = stats != null ? Mathf.Max(0f, stats.MoveSpeed - stats.BaseMoveSpeed) : 0f;
             float unarmedBonus = activeProfile == null ? unarmedSpeedBonus : 0f;
             float moveSpeed = Mathf.Max(0.1f, speed + bonusSpeed + unarmedBonus);
+            if (isSkillMotion) { body.linearVelocity = Vector2.zero; return; }
             if (isDodging)
             {
                 body.linearVelocity = dodgeDirection * (moveSpeed * dodgeSpeedMultiplier);
@@ -1179,6 +1254,7 @@ namespace Cainos.PixelArtTopDown_Basic
             }
 
             isAttacking = false;
+            isSkillMotion = false;
             ApplyLocomotionSprite(false, 1f);
         }
 
@@ -1209,6 +1285,7 @@ namespace Cainos.PixelArtTopDown_Basic
 
             spriteRenderer.flipX = false;
             isAttacking = false;
+            isSkillMotion = false;
             ApplyLocomotionSprite(false, 1f);
         }
 
@@ -1307,6 +1384,7 @@ namespace Cainos.PixelArtTopDown_Basic
 
             spriteRenderer.flipX = false;
             isAttacking = false;
+            isSkillMotion = false;
             ApplyLocomotionSprite(false, 1f);
         }
 
@@ -1335,10 +1413,11 @@ namespace Cainos.PixelArtTopDown_Basic
             SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
             sr.sprite = GetOrCreateSlashArcSprite();
             sr.color = tint;
+            DungeonMerchant.World.SkillLightEmitter.Attach(sr);
             if (spriteRenderer != null)
             {
                 sr.sortingLayerID = spriteRenderer.sortingLayerID;
-                sr.sortingOrder = spriteRenderer.sortingOrder + (dir.y > 0f ? -1 : 2);
+                sr.sortingOrder = SkillVfxLibrary.SortingOrder(spriteRenderer) + (dir.y > 0f ? -1 : 2);
             }
 
             const float duration = 0.2f;
@@ -1506,6 +1585,7 @@ namespace Cainos.PixelArtTopDown_Basic
 
             spriteRenderer.flipX = false;
             isAttacking = false;
+            isSkillMotion = false;
             ApplyLocomotionSprite(false, 1f);
         }
 
@@ -1616,6 +1696,11 @@ namespace Cainos.PixelArtTopDown_Basic
             if (!UseVisualDatabase || isDead)
                 return;
 
+            CancelCurrentAction();
+            StopAllCoroutines();
+            SkillVfxLibrary.ReleaseOwned(transform);
+            PlayerArrowProjectile.ClearDecorativeOwned(transform);
+
             isDead = true;
             isAttacking = false;
             isDodging = false;
@@ -1636,9 +1721,116 @@ namespace Cainos.PixelArtTopDown_Basic
 
         private void StartActionCoroutine(IEnumerator routine)
         {
-            if (actionCoroutine != null)
-                StopCoroutine(actionCoroutine);
+            CancelCurrentAction();
             actionCoroutine = StartCoroutine(routine);
+        }
+
+        private Material skillOriginalMaterial;
+        private bool skillMaterialApplied;
+        private SpriteEffectRunner whirlwindBack, whirlwindFront;
+        private uint whirlwindBackLease, whirlwindFrontLease;
+
+        private void StopWhirlwindVfx(bool fade)
+        {
+            if (whirlwindBack != null && whirlwindBack.Lease == whirlwindBackLease) whirlwindBack.Stop(fade);
+            if (whirlwindFront != null && whirlwindFront.Lease == whirlwindFrontLease) whirlwindFront.Stop(fade);
+            whirlwindBack = whirlwindFront = null;
+        }
+
+        private Sprite[] GetSwordSkillFrames()
+        {
+            if (activeProfile != null && activeProfile.weaponKind == PlayerWeaponKind.Sword
+                && activeProfile.attackSprites != null && activeProfile.attackSprites.Length >= 32)
+                return activeProfile.attackSprites;
+            // Skill testing can bypass equipment requirements; use a complete sword sheet in that case.
+            if (visualDatabase != null && visualDatabase.weaponProfiles != null)
+                foreach (var profile in visualDatabase.weaponProfiles)
+                    if (profile != null && profile.weaponKind == PlayerWeaponKind.Sword
+                        && profile.attackSprites != null && profile.attackSprites.Length >= 32)
+                        return profile.attackSprites;
+            return null;
+        }
+
+        private static Vector2 GetCardinalFacing(Vector2 direction)
+        {
+            if (direction.sqrMagnitude < 0.0001f) return Vector2.down;
+            return Mathf.Abs(direction.x) > Mathf.Abs(direction.y)
+                ? new Vector2(Mathf.Sign(direction.x), 0f) : new Vector2(0f, Mathf.Sign(direction.y));
+        }
+
+        public void PlaySwordSkillSlash(Vector2 direction)
+        {
+            StartCoroutine(PlaySlashArcVfx(direction, GetSwordSpecialColor()));
+        }
+
+        private void RestoreSkillMaterial()
+        {
+            if (skillMaterialApplied && spriteRenderer != null) spriteRenderer.sharedMaterial = skillOriginalMaterial;
+            skillMaterialApplied = false;
+            skillOriginalMaterial = null;
+        }
+
+        public void CancelCurrentAction()
+        {
+            if (actionCoroutine != null) StopCoroutine(actionCoroutine);
+            actionCoroutine = null;
+            StopWhirlwindVfx(false);
+            RestoreSkillMaterial();
+            isAttacking = isCasting = isDodging = isJumping = isHurting = isSkillMotion = false;
+            if (spriteRenderer != null) spriteRenderer.flipX = false;
+            if (body != null) body.linearVelocity = Vector2.zero;
+        }
+
+        public void PlaySkillPresentation(Sprite[] frames, float fps, int releaseFrame, bool magic, Vector2 aim, System.Action release, Material characterMaterial = null, bool directionalSword = false)
+        {
+            lastFacing = aim.sqrMagnitude > 0.0001f ? aim.normalized : lastFacing;
+            int offset = 0, count = frames != null ? frames.Length : 0;
+            if (directionalSword)
+            {
+                var swordFrames = GetSwordSkillFrames();
+                if (swordFrames != null)
+                {
+                    frames = swordFrames;
+                    offset = GetDirectionIndex(GetCardinalFacing(lastFacing)) * 8;
+                    count = 8;
+                }
+            }
+            StartActionCoroutine(PlaySkillTimeline(frames, Mathf.Max(1f, fps), releaseFrame, magic,
+                !directionalSword && aim.x < -0.01f, release, characterMaterial, offset, count));
+        }
+
+        private IEnumerator PlaySkillTimeline(Sprite[] frames, float fps, int releaseFrame, bool magic, bool flip, System.Action release, Material characterMaterial, int offset, int count)
+        {
+            if (characterMaterial != null && spriteRenderer != null)
+            {
+                skillOriginalMaterial = spriteRenderer.sharedMaterial;
+                skillMaterialApplied = true;
+                spriteRenderer.sharedMaterial = characterMaterial;
+            }
+            isCasting = magic; isAttacking = !magic; isSprinting = false;
+            int length = count;
+            float fireAt = length > 0 ? Mathf.Clamp(releaseFrame, 0, length - 1) / fps : 0f;
+            float endAt = Mathf.Max(fireAt + 1f / fps, length / fps);
+            float elapsed = 0f;
+            bool fired = false;
+            while (elapsed < endAt || !fired)
+            {
+                if (Time.deltaTime > 0f)
+                {
+                    if (length > 0 && spriteRenderer != null)
+                    {
+                        spriteRenderer.flipX = flip;
+                        spriteRenderer.sprite = frames[offset + Mathf.Min(length - 1, Mathf.FloorToInt(elapsed * fps))];
+                    }
+                    if (!fired && elapsed >= fireAt) { fired = true; release?.Invoke(); }
+                    elapsed += Time.deltaTime;
+                }
+                yield return null;
+            }
+            isAttacking = isCasting = false;
+            RestoreSkillMaterial();
+            if (spriteRenderer != null) spriteRenderer.flipX = false;
+            if (!isDead) ApplyLocomotionSprite(false, 1f);
         }
 
         private void SetAttackFrame(Sprite attackSprite)
@@ -1709,9 +1901,26 @@ namespace Cainos.PixelArtTopDown_Basic
         private static bool LeftMousePressedThisFrame()
         {
 #if ENABLE_INPUT_SYSTEM
-            return Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
-#else
+            if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+                return true;
+#endif
+#if ENABLE_LEGACY_INPUT_MANAGER
             return Input.GetMouseButtonDown(0);
+#else
+            return false;
+#endif
+        }
+
+        private static bool RightMousePressedThisFrame()
+        {
+#if ENABLE_INPUT_SYSTEM
+            if (Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame)
+                return true;
+#endif
+#if ENABLE_LEGACY_INPUT_MANAGER
+            return Input.GetMouseButtonDown(1);
+#else
+            return false;
 #endif
         }
 

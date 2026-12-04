@@ -392,6 +392,14 @@ namespace DungeonMerchant.Player
             StaminaChanged?.Invoke(currentStamina, EffectiveMaxStamina);
         }
 
+        public float GetTimedBuffRemaining(ItemEffectType type)
+        {
+            float remaining = 0f;
+            foreach (var buff in activeBuffs)
+                if (buff.EffectType == type) remaining = Mathf.Max(remaining, buff.ExpiresAt - Time.time);
+            return Mathf.Max(0f, remaining);
+        }
+
         public bool AddTimedBuff(ItemEffectType effectType, float value, float durationSeconds)
         {
             if (value <= 0f) return false;

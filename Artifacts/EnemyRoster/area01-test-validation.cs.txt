@@ -1,0 +1,91 @@
+if(!UnityEngine.Application.isPlaying)return "Play mode required";
+var flags=System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance;
+var results=new System.Collections.Generic.List<string>();
+System.Action<bool,string> check=(ok,s)=>results.Add((ok?"PASS ":"FAIL ")+s);
+var enemies=UnityEngine.Object.FindObjectsByType<DungeonMerchant.Enemies.EnemyBrain>(UnityEngine.FindObjectsSortMode.None);
+var player=UnityEngine.Object.FindFirstObjectByType<DungeonMerchant.Player.PlayerHealth>();
+var spawner=UnityEngine.Object.FindFirstObjectByType<DungeonMerchant.Enemies.EnemySpawner>();
+check(enemies.Length==2,"Exactly two enemies spawned in crypt Area 1");
+check(spawner!=null&&spawner.name=="Area01_EnemyTest","Dedicated Area 1 test spawner");
+int hp=player.CurrentHealth,projectiles=0,stage=0;float started=UnityEngine.Time.time,stageAt=0f;
+var ids=new System.Collections.Generic.HashSet<int>();foreach(var enemy in enemies)ids.Add(enemy.GetInstanceID());
+UnityEngine.GameObject fixture=null,wall=null;
+DungeonMerchant.Enemies.EnemyProjectile probe=null;
+System.Action finish=()=>{
+if(fixture!=null)UnityEngine.Object.Destroy(fixture);if(wall!=null)UnityEngine.Object.Destroy(wall);
+if(probe!=null)UnityEngine.Object.Destroy(probe.gameObject);
+System.IO.Directory.CreateDirectory("Artifacts/EnemyRoster");
+System.IO.File.WriteAllLines("Artifacts/EnemyRoster/area01-test-validation.txt",results.ToArray());
+UnityEngine.Debug.Log("[CryptEnemyTest] Runtime validation complete: "+results.Count+" checks");
+};
+UnityEditor.EditorApplication.CallbackFunction tick=null;
+tick=()=>{
+try{
+if(!UnityEngine.Application.isPlaying){UnityEditor.EditorApplication.update-=tick;finish();return;}
+if(stage==0){
+projectiles=System.Math.Max(projectiles,UnityEngine.Object.FindObjectsByType<DungeonMerchant.Enemies.EnemyProjectile>(UnityEngine.FindObjectsSortMode.None).Length);
+if(UnityEngine.Time.time-started<3.5f)return;
+check(projectiles>0,"Crow fires real projectiles");
+check(player.CurrentHealth<hp,"Enemy attacks damage player");
+foreach(var enemy in enemies){
+var view=enemy.GetComponent<DungeonMerchant.Enemies.EnemySpriteAnimator>();
+var sr=enemy.GetComponent<UnityEngine.SpriteRenderer>();
+enemy.enabled=false;enemy.GetComponent<UnityEngine.Rigidbody2D>().linearVelocity=UnityEngine.Vector2.zero;
+var home=(UnityEngine.Vector2)enemy.GetType().GetField("home",flags).GetValue(enemy);
+if(enemy.EnemyId=="hellhound")check(UnityEngine.Vector2.Distance(home,enemy.transform.position)>1f,"Hellhound chases from its spawn");
+foreach(DungeonMerchant.Enemies.EnemyMotionState state in System.Enum.GetValues(typeof(DungeonMerchant.Enemies.EnemyMotionState)))
+foreach(var direction in new[]{UnityEngine.Vector2.down,UnityEngine.Vector2.left,UnityEngine.Vector2.right,UnityEngine.Vector2.up}){
+view.Play(state,direction,state==DungeonMerchant.Enemies.EnemyMotionState.Idle||state==DungeonMerchant.Enemies.EnemyMotionState.Patrol||state==DungeonMerchant.Enemies.EnemyMotionState.Chase);
+string action=state==DungeonMerchant.Enemies.EnemyMotionState.Idle?"idle":state==DungeonMerchant.Enemies.EnemyMotionState.Patrol||state==DungeonMerchant.Enemies.EnemyMotionState.Chase?"walk":state==DungeonMerchant.Enemies.EnemyMotionState.Attack||state==DungeonMerchant.Enemies.EnemyMotionState.Hurt?"attack":state==DungeonMerchant.Enemies.EnemyMotionState.Special?"special":"death";
+string dir=direction==UnityEngine.Vector2.down?"down":direction==UnityEngine.Vector2.left?"left":direction==UnityEngine.Vector2.right?"right":"up";
+string tag=enemy.EnemyId+" "+state+" "+dir;
+check(sr.sprite.name==enemy.EnemyId+"_"+action+"_"+dir+"_00",tag+" correct directional frame");
+check(view.FrameCount==(state==DungeonMerchant.Enemies.EnemyMotionState.Hurt?1:6)&&!sr.flipX,tag+" valid sequence and authored orientation");
+}
+view.Play(DungeonMerchant.Enemies.EnemyMotionState.Attack,UnityEngine.Vector2.right,false);
+view.GetType().GetField("elapsed",flags).SetValue(view,4.3f);view.GetType().GetMethod("Update",flags).Invoke(view,null);
+check(view.FrameIndex>0,enemy.EnemyId+" animation advances");
+enemy.enabled=true;
+}
+var prefab=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(CryptEnemyTestSetup.PrefabRoot+"/CrowArcher.prefab");
+fixture=UnityEngine.Object.Instantiate(prefab,new UnityEngine.Vector3(1000,1000,0),UnityEngine.Quaternion.identity);
+var brain=fixture.GetComponent<DungeonMerchant.Enemies.EnemyBrain>();brain.enabled=false;
+UnityEngine.Physics2D.SyncTransforms();
+var los=brain.GetType().GetMethod("HasLineOfSight",flags);var move=brain.GetType().GetMethod("CanMove",flags);
+check((bool)los.Invoke(brain,new object[]{new UnityEngine.Vector2(1005,1000)}),"Line of sight ignores own collider");
+check((bool)move.Invoke(brain,new object[]{UnityEngine.Vector2.right}),"Steering ignores own collider on open floor");
+wall=new UnityEngine.GameObject("Temporary LOS test wall");wall.transform.position=new UnityEngine.Vector3(1000.7f,1000.16f,0);
+wall.AddComponent<UnityEngine.BoxCollider2D>().size=new UnityEngine.Vector2(0.3f,2f);UnityEngine.Physics2D.SyncTransforms();
+check(!(bool)los.Invoke(brain,new object[]{new UnityEngine.Vector2(1005,1000)}),"Solid wall blocks line of sight");
+check(!(bool)move.Invoke(brain,new object[]{UnityEngine.Vector2.right}),"Solid wall blocks steering cast");
+wall.transform.position=new UnityEngine.Vector3(1001,1010,0);UnityEngine.Physics2D.SyncTransforms();
+var arrow=UnityEditor.AssetDatabase.LoadAssetAtPath<DungeonMerchant.Enemies.EnemyProjectile>(CryptEnemyTestSetup.PrefabRoot+"/CrowArrow.prefab");
+probe=UnityEngine.Object.Instantiate(arrow,new UnityEngine.Vector3(1000,1010,0),UnityEngine.Quaternion.identity);
+probe.Initialize(UnityEngine.Vector2.right,5.5f,1);
+check(probe.GetComponent<DungeonMerchant.Enemies.EnemySpriteAnimator>()==null,"Projectile uses its own animation only");
+foreach(var enemy in enemies){
+int old=enemy.CurrentHealth;enemy.TakeDamage(1,UnityEngine.Vector2.left);
+check(enemy.CurrentHealth==old-1&&enemy.GetComponent<UnityEngine.SpriteRenderer>().sprite.name.EndsWith("_attack_left_00"),enemy.EnemyId+" damage triggers Hurt flash");
+enemy.TakeDamage(99999,UnityEngine.Vector2.right);
+check(enemy.CurrentHealth==0&&!enemy.GetComponent<UnityEngine.Collider2D>().enabled&&!enemy.GetComponent<UnityEngine.Rigidbody2D>().simulated,enemy.EnemyId+" death disables combat collider and movement");
+check(enemy.GetComponent<UnityEngine.SpriteRenderer>().sprite.name.Contains("_death_"),enemy.EnemyId+" plays death sequence");
+}
+stageAt=UnityEngine.Time.time;stage=1;return;
+}
+if(stage==1){
+if(UnityEngine.Time.time-stageAt<1.25f)return;
+check(probe==null,"Arrow collides with solid wall and despawns");
+foreach(var enemy in enemies)check(!enemy.gameObject.activeSelf,enemy.EnemyId+" returns to pool after death animation");
+spawner.SpawnAll();
+var respawned=UnityEngine.Object.FindObjectsByType<DungeonMerchant.Enemies.EnemyBrain>(UnityEngine.FindObjectsSortMode.None);
+int count=0;
+foreach(var enemy in respawned)if(ids.Contains(enemy.GetInstanceID())){
+count++;check(enemy.gameObject.activeSelf&&enemy.CurrentHealth==enemy.MaxHealth&&enemy.GetComponent<UnityEngine.Collider2D>().enabled&&enemy.GetComponent<UnityEngine.Rigidbody2D>().simulated,enemy.EnemyId+" pooled respawn restores combat state");
+}
+check(count==2,"Respawn reuses both original instances");
+UnityEditor.EditorApplication.update-=tick;finish();return;
+}
+}catch(System.Exception ex){results.Add("FAIL "+ex);UnityEditor.EditorApplication.update-=tick;finish();UnityEngine.Debug.LogError(ex);}
+};
+UnityEditor.EditorApplication.update+=tick;
+return "Started live crypt animation/combat validation";

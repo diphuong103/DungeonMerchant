@@ -1,0 +1,197 @@
+{
+  "frames": [
+    {
+      "filename": "soul_impact 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 33,
+        "h": 29
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 33,
+        "h": 29
+      },
+      "sourceSize": {
+        "w": 33,
+        "h": 29
+      },
+      "duration": 42
+    },
+    {
+      "filename": "soul_impact 1",
+      "frame": {
+        "x": 33,
+        "y": 0,
+        "w": 33,
+        "h": 29
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 33,
+        "h": 29
+      },
+      "sourceSize": {
+        "w": 33,
+        "h": 29
+      },
+      "duration": 42
+    },
+    {
+      "filename": "soul_impact 2",
+      "frame": {
+        "x": 66,
+        "y": 0,
+        "w": 33,
+        "h": 29
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 33,
+        "h": 29
+      },
+      "sourceSize": {
+        "w": 33,
+        "h": 29
+      },
+      "duration": 42
+    },
+    {
+      "filename": "soul_impact 3",
+      "frame": {
+        "x": 0,
+        "y": 29,
+        "w": 33,
+        "h": 29
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 33,
+        "h": 29
+      },
+      "sourceSize": {
+        "w": 33,
+        "h": 29
+      },
+      "duration": 42
+    },
+    {
+      "filename": "soul_impact 4",
+      "frame": {
+        "x": 33,
+        "y": 29,
+        "w": 33,
+        "h": 29
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 33,
+        "h": 29
+      },
+      "sourceSize": {
+        "w": 33,
+        "h": 29
+      },
+      "duration": 42
+    },
+    {
+      "filename": "soul_impact 5",
+      "frame": {
+        "x": 66,
+        "y": 29,
+        "w": 33,
+        "h": 29
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 33,
+        "h": 29
+      },
+      "sourceSize": {
+        "w": 33,
+        "h": 29
+      },
+      "duration": 42
+    },
+    {
+      "filename": "soul_impact 6",
+      "frame": {
+        "x": 0,
+        "y": 58,
+        "w": 33,
+        "h": 29
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 33,
+        "h": 29
+      },
+      "sourceSize": {
+        "w": 33,
+        "h": 29
+      },
+      "duration": 42
+    }
+  ],
+  "meta": {
+    "app": "https://github.com/patch-gg/pixelfx",
+    "version": "1",
+    "image": "soul_impact.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 99,
+      "h": 87
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "soul_impact",
+        "from": 0,
+        "to": 6,
+        "direction": "forward"
+      }
+    ],
+    "pixelfx": {
+      "id": "soul_impact",
+      "name": "soul_impact",
+      "fps": 24,
+      "loop": false,
+      "frames": 7,
+      "frameSize": [
+        33,
+        29
+      ],
+      "pivot": [
+        16,
+        14
+      ],
+      "columns": 3,
+      "source": "shadow/black-hole",
+      "remix": "soul-impact",
+      "commit": "5294518ce7c72e48b6100a744596e0acf57f2826",
+      "width": 0.5
+    }
+  }
+}

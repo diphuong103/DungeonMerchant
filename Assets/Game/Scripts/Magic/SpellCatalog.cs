@@ -16,6 +16,7 @@ public sealed class SpellDefinition
     public string castType;
     public string accentHex;
     public bool unlockedByDefault;
+    public bool weaponDefault; // Innate right-click action; excluded from learning and Q/E/R/T.
     public int requiredLevel = 1;
     public int maxLevel = 5;
     public int manaCost = 15;
@@ -41,6 +42,7 @@ public sealed class SpellDefinition
     public int material2BaseQty = 1;
 
     public bool IsPhysical => string.Equals(category, "Physical", StringComparison.OrdinalIgnoreCase);
+    public bool IsWeaponDefault => weaponDefault;
     public bool RequiresSword => string.Equals(weaponRequirement, "Sword", StringComparison.OrdinalIgnoreCase);
     public bool RequiresBow => string.Equals(weaponRequirement, "Bow", StringComparison.OrdinalIgnoreCase);
 
@@ -161,6 +163,7 @@ public static class SpellCatalog
             return "Mọi vũ khí";
 
         string weaponLabel = def.RequiresSword ? "Kiếm" : (def.RequiresBow ? "Cung" : def.weaponRequirement);
+        if (def.IsWeaponDefault) return weaponLabel + " · Chuột phải";
         switch (def.minWeaponRarity)
         {
             case 0: return $"{weaponLabel} Bậc 1+ (Linh Mộc trở lên)";
@@ -191,6 +194,7 @@ public static class SpellCatalog
             SpellDefinition def = cached[i];
             if (def == null || string.IsNullOrEmpty(def.id)) continue;
             byId[def.id] = def;
+            if (def.IsWeaponDefault) continue; // Keep definitions for VFX and legacy save progress.
             if (def.IsPhysical) physicalList.Add(def);
             else magicList.Add(def);
         }
@@ -267,13 +271,20 @@ public static class SpellCatalog
         return def.buffDuration + 1.5f * (lv - 1);
     }
 
+    public static int GetManaCost(SpellDefinition def) => DungeonMerchant.Player.SkillTestingSettings.NoResourceCosts ? 0 : def?.manaCost ?? 0;
+    public static float GetStaminaCost(SpellDefinition def) => DungeonMerchant.Player.SkillTestingSettings.NoResourceCosts ? 0f : def?.staminaCost ?? 0f;
+
     public static float GetCooldown(SpellDefinition def, int level)
     {
+        if (DungeonMerchant.Player.SkillTestingSettings.NoCooldowns) return 0f;
         if (def == null) return 1f;
         int lv = Mathf.Clamp(level, 1, def.GetEffectiveMaxLevel());
         // Slight cooldown reduction per level (5% per level above 1)
         return Mathf.Max(0.8f, def.cooldown * (1f - 0.05f * (lv - 1)));
     }
+
+    public static bool IsGroundTargeted(SpellDefinition def) => def != null &&
+        (def.castType == "SoulVortex" || def.castType == "BowArrowRain" || def.castType == "RadialNova");
 
     public static SpellActionCost GetLearnOrUpgradeCost(SpellDefinition def, int currentLevel)
     {
@@ -377,8 +388,8 @@ public static class SpellCatalog
         float cdNow = GetCooldown(def, displayLv);
         string cdText = showNext ? $"{cdNow:0.#}s → {GetCooldown(def, nextLv):0.#}s" : $"{cdNow:0.#}s";
         string costLine = def.manaCost > 0
-            ? $"Mana: {def.manaCost}  |  Thể lực: {def.staminaCost:0}  |  Hồi chiêu: {cdText}"
-            : $"Thể lực: {def.staminaCost:0}  |  Hồi chiêu: {cdText}";
+            ? $"Mana: {GetManaCost(def)}  |  Thể lực: {GetStaminaCost(def):0}  |  Hồi chiêu: {cdText}"
+            : $"Thể lực: {GetStaminaCost(def):0}  |  Hồi chiêu: {cdText}";
         return $"{line1}\n{costLine}";
     }
 }

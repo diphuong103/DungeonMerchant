@@ -1,0 +1,299 @@
+fileFormatVersion: 2
+guid: 371575dcd547f3d44b5688f31ed8c768
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8416269211138802693
+    second: wind_start_0
+  - first:
+      213: 6912979689010947143
+    second: wind_start_1
+  - first:
+      213: -8834720016042431807
+    second: wind_start_2
+  - first:
+      213: -6163301268475045403
+    second: wind_start_3
+  - first:
+      213: 8339356500406992600
+    second: wind_start_4
+  - first:
+      213: -1540292860995863251
+    second: wind_start_5
+  - first:
+      213: -1513455330986657188
+    second: wind_start_6
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 80
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: wind_start_0000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 159
+        width: 127
+        height: 53
+      alignment: 9
+      pivot: {x: 0.61417323, y: 0.16981132}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e32994801473eb66ab9ff72443292468
+      internalID: -46588743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wind_start_0001
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 159
+        width: 127
+        height: 53
+      alignment: 9
+      pivot: {x: 0.61417323, y: 0.16981132}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7560300d7a71cd7d61e12c1c4430b424
+      internalID: -633532410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wind_start_0002
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 106
+        width: 127
+        height: 53
+      alignment: 9
+      pivot: {x: 0.61417323, y: 0.16981132}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: adcf2ce2c799efdbf71b450b558c3a6f
+      internalID: 1348027648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wind_start_0003
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 106
+        width: 127
+        height: 53
+      alignment: 9
+      pivot: {x: 0.61417323, y: 0.16981132}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d67703dcab802b1cce287ee04f3aa94
+      internalID: 1201625149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wind_start_0004
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 53
+        width: 127
+        height: 53
+      alignment: 9
+      pivot: {x: 0.61417323, y: 0.16981132}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7154cd7c0d6736330ad9e9329bdf481a
+      internalID: 1024089258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wind_start_0005
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 53
+        width: 127
+        height: 53
+      alignment: 9
+      pivot: {x: 0.61417323, y: 0.16981132}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e56f88498ea7f2520554aeb767b2fa0
+      internalID: -320324298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wind_start_0006
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 127
+        height: 53
+      alignment: 9
+      pivot: {x: 0.61417323, y: 0.16981132}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4dc0b9f747a113338636c2687af7722
+      internalID: -1174342615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d163fe66b0086ca41b81041e0aad177f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      wind_start_0000: -46588743
+      wind_start_0001: -633532410
+      wind_start_0002: 1348027648
+      wind_start_0003: 1201625149
+      wind_start_0004: 1024089258
+      wind_start_0005: -320324298
+      wind_start_0006: -1174342615
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: PixelFX:5542C82AB6F294D8A77F7A0983D3DFF7
+  assetBundleName: 
+  assetBundleVariant: 

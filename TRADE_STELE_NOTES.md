@@ -64,5 +64,5 @@ Quản lý trong `Assets/Game/Scripts/UI/SteleServicePopupUI.cs`:
 - **Bia Giao Thương ↔ `PlayerInventory`:** Đọc/ghi trực tiếp Vàng (`I017`) và vật phẩm.
 - **Bia Giao Thương ↔ `HubPlayerStatsUI`:** Mọi giao dịch phát `PlayerInventory.Changed`, cập nhật ngay số Vàng trên Avatar HUD.
 - **Bia Giao Thương ↔ `PlayerSaveAgent`:** Vàng (`I017`) và vật phẩm mua/bán/đổi được tự động lưu và khôi phục khi chuyển scene (`Gameplay ↔ Level01_Crypt`) hoặc khởi động lại game.
-- **Bia Giao Thương ↔ `EnemyBrain`:** Quái và Boss trong hầm ngục rơi Vàng (`AddGold`) + nguyên liệu (`I101`–`I110`), tạo nguồn cung trực tiếp cho Tab `BÁN` và `TRAO ĐỔI`.
+- **Bia Giao Thương ↔ nội dung quái:** Bảng rơi Vàng và vật phẩm của quái đã được gỡ; sẽ cấu hình lại cùng kịch bản quái mới.
 - **Bia Giao Thương ↔ Lò Rèn (`CraftingRecipes.json`):** Nguyên liệu mua/đổi từ Bia Giao Thương liên thông 100% với công thức chế tạo vũ khí, giáp, mũ và thuốc cấp cao ở Lò Rèn.

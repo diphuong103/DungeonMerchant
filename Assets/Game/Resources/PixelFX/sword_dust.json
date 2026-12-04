@@ -1,0 +1,346 @@
+{
+  "frames": [
+    {
+      "filename": "sword_dust 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 155,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 155,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 155,
+        "h": 44
+      },
+      "duration": 42
+    },
+    {
+      "filename": "sword_dust 1",
+      "frame": {
+        "x": 155,
+        "y": 0,
+        "w": 155,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 155,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 155,
+        "h": 44
+      },
+      "duration": 42
+    },
+    {
+      "filename": "sword_dust 2",
+      "frame": {
+        "x": 0,
+        "y": 44,
+        "w": 155,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 155,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 155,
+        "h": 44
+      },
+      "duration": 42
+    },
+    {
+      "filename": "sword_dust 3",
+      "frame": {
+        "x": 155,
+        "y": 44,
+        "w": 155,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 155,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 155,
+        "h": 44
+      },
+      "duration": 42
+    },
+    {
+      "filename": "sword_dust 4",
+      "frame": {
+        "x": 0,
+        "y": 88,
+        "w": 155,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 155,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 155,
+        "h": 44
+      },
+      "duration": 42
+    },
+    {
+      "filename": "sword_dust 5",
+      "frame": {
+        "x": 155,
+        "y": 88,
+        "w": 155,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 155,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 155,
+        "h": 44
+      },
+      "duration": 42
+    },
+    {
+      "filename": "sword_dust 6",
+      "frame": {
+        "x": 0,
+        "y": 132,
+        "w": 155,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 155,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 155,
+        "h": 44
+      },
+      "duration": 42
+    },
+    {
+      "filename": "sword_dust 7",
+      "frame": {
+        "x": 155,
+        "y": 132,
+        "w": 155,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 155,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 155,
+        "h": 44
+      },
+      "duration": 42
+    }
+  ],
+  "meta": {
+    "app": "https://github.com/patch-gg/pixelfx",
+    "version": "1",
+    "image": "sword_dust.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 310,
+      "h": 176
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "sword_dust",
+        "from": 0,
+        "to": 7,
+        "direction": "forward"
+      }
+    ],
+    "pixelfx": {
+      "id": "sword_dust",
+      "name": "sword_dust",
+      "fps": 24,
+      "loop": false,
+      "frames": 8,
+      "frameSize": [
+        155,
+        44
+      ],
+      "pivot": [
+        73,
+        29
+      ],
+      "columns": 2,
+      "act": {
+        "windup": 0.26,
+        "recovery": 0,
+        "onBody": false,
+        "targets": [],
+        "hits": [
+          {
+            "t": 0.005,
+            "freeze": 0.13,
+            "shake": 0.32,
+            "amp": 3,
+            "push": 1.2
+          }
+        ],
+        "poses": [
+          {
+            "t": -0.26,
+            "how": "smooth",
+            "pose": {
+              "turn": 0.8,
+              "y": -46,
+              "crouch": -1,
+              "lean": -1,
+              "fx": -9,
+              "fy": -42,
+              "bx": 10,
+              "by": -42,
+              "ffx": 6,
+              "ffy": -8,
+              "fbx": -3,
+              "fby": -3,
+              "toeB": true,
+              "ghost": 1
+            }
+          },
+          {
+            "t": -0.01,
+            "how": "in",
+            "pose": {
+              "turn": 0.8,
+              "y": -6,
+              "crouch": -1,
+              "lean": -1,
+              "fx": -9,
+              "fy": -42,
+              "bx": 10,
+              "by": -42,
+              "ffx": 6,
+              "ffy": -8,
+              "fbx": -3,
+              "fby": -3,
+              "toeB": true,
+              "ghost": 1
+            }
+          },
+          {
+            "t": 0,
+            "how": "snap",
+            "pose": {
+              "y": 0,
+              "crouch": 8,
+              "lean": 5,
+              "fx": 13,
+              "fy": -8,
+              "bx": -6,
+              "by": -23,
+              "ffx": 11,
+              "fbx": -10
+            }
+          },
+          {
+            "t": 0.55,
+            "how": "smooth",
+            "pose": {
+              "y": 0,
+              "crouch": 7,
+              "lean": 5,
+              "fx": 13,
+              "fy": -8,
+              "bx": -6,
+              "by": -23,
+              "ffx": 11,
+              "fbx": -10
+            }
+          },
+          {
+            "t": 0.95,
+            "how": "smooth",
+            "pose": {
+              "y": 0,
+              "crouch": 5,
+              "lean": 3,
+              "fx": 13,
+              "fy": -15,
+              "bx": -5,
+              "by": -20,
+              "ffx": 11,
+              "fbx": -10
+            }
+          },
+          {
+            "t": 1.3,
+            "how": "smooth",
+            "pose": {
+              "crouch": 3,
+              "fx": 11,
+              "fy": -21,
+              "bx": 9,
+              "by": -21,
+              "ffx": 7,
+              "fbx": -7
+            }
+          },
+          {
+            "t": 1.6,
+            "how": "smooth",
+            "pose": {
+              "crouch": 3,
+              "fx": 11,
+              "fy": -21,
+              "bx": 9,
+              "by": -21,
+              "ffx": 7,
+              "fbx": -7
+            }
+          }
+        ]
+      },
+      "source": "impacts/heavy-landing",
+      "commit": "5294518ce7c72e48b6100a744596e0acf57f2826",
+      "width": 2
+    }
+  }
+}

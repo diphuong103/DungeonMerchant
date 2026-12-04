@@ -1,0 +1,1849 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eef6243a46b6c43b15da1d8bbea0d1, type: 3}
+  m_Name: SkillPresentationCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.Player.SkillPresentationCatalog
+  profiles:
+  - spellId: fireball
+    characterFrames:
+    - {fileID: -374632972, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: -1421033227, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: -1001337701, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 599979107, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 2054050515, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 1900981284, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: -1292679956, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 42013118, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    characterFps: 10
+    releaseFrame: 4
+    useOriginalVfx: 0
+    characterMaterial: {fileID: 2100000, guid: 467dfe6e55aaa67448fd109da62cb389, type: 2}
+    projectileOriginOffset: {x: 0, y: -0.08}
+    impactOnExpire: 1
+    cast:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    projectile:
+      frames:
+      - {fileID: 191643366, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 1881506652, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 1277428924, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 1896531711, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 463790249, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 1976828446, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 719851167, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: -171474569, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 2086264626, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 1192818295, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 1874951254, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 1240412443, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 977841637, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 1968189026, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: -761595741, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 845826253, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: -18748961, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 1473807119, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: -647639337, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: -880570493, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: -640465920, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 1794583856, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 1810757126, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: -1518373782, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 1205105822, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 1318686256, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 1989467858, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: -1716440691, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 584737296, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      fps: 24
+      width: 1.35
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    alternateProjectile:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    impact:
+      frames:
+      - {fileID: 542522136, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: 1925497030, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: 1221208829, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: -291090101, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: -612777295, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: 1296656199, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: 1453122119, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: -1433930056, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: 1202439710, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: -409869785, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: -883533596, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: -803449057, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: 1276755431, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: -14725154, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: -1722610227, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: 639560415, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: 1572940269, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: 1816658128, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: -1099251119, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: -1933958819, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: 2077246509, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      fps: 30
+      width: 1.5
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraStart:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraLoop:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraEnd:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    ground:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    soulReturn:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    centerBurst:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    strongImpact: 0
+  - spellId: ice_shard
+    characterFrames:
+    - {fileID: -374632972, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: -1421033227, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: -1001337701, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 599979107, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 2054050515, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 1900981284, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: -1292679956, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 42013118, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    characterFps: 10
+    releaseFrame: 4
+    useOriginalVfx: 0
+    characterMaterial: {fileID: 0}
+    projectileOriginOffset: {x: 0, y: 0}
+    impactOnExpire: 0
+    cast:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    projectile:
+      frames:
+      - {fileID: -1723679501, guid: 086cf1f2f43eaca4e8421d48dc5a5387, type: 3}
+      - {fileID: 1581033636, guid: 086cf1f2f43eaca4e8421d48dc5a5387, type: 3}
+      - {fileID: 1785749674, guid: 086cf1f2f43eaca4e8421d48dc5a5387, type: 3}
+      - {fileID: 2118500354, guid: 086cf1f2f43eaca4e8421d48dc5a5387, type: 3}
+      - {fileID: 1850408781, guid: 086cf1f2f43eaca4e8421d48dc5a5387, type: 3}
+      - {fileID: 272022801, guid: 086cf1f2f43eaca4e8421d48dc5a5387, type: 3}
+      - {fileID: -1905684423, guid: 086cf1f2f43eaca4e8421d48dc5a5387, type: 3}
+      - {fileID: -1437580492, guid: 086cf1f2f43eaca4e8421d48dc5a5387, type: 3}
+      - {fileID: -484123137, guid: 086cf1f2f43eaca4e8421d48dc5a5387, type: 3}
+      - {fileID: 289681617, guid: 086cf1f2f43eaca4e8421d48dc5a5387, type: 3}
+      - {fileID: -63090181, guid: 086cf1f2f43eaca4e8421d48dc5a5387, type: 3}
+      - {fileID: 1500984056, guid: 086cf1f2f43eaca4e8421d48dc5a5387, type: 3}
+      - {fileID: 1308497968, guid: 086cf1f2f43eaca4e8421d48dc5a5387, type: 3}
+      - {fileID: -2000284805, guid: 086cf1f2f43eaca4e8421d48dc5a5387, type: 3}
+      - {fileID: 2098681660, guid: 086cf1f2f43eaca4e8421d48dc5a5387, type: 3}
+      - {fileID: 1634220631, guid: 086cf1f2f43eaca4e8421d48dc5a5387, type: 3}
+      - {fileID: -235073468, guid: 086cf1f2f43eaca4e8421d48dc5a5387, type: 3}
+      - {fileID: -757957274, guid: 086cf1f2f43eaca4e8421d48dc5a5387, type: 3}
+      - {fileID: -839074656, guid: 086cf1f2f43eaca4e8421d48dc5a5387, type: 3}
+      fps: 24
+      width: 1.3
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    alternateProjectile:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    impact:
+      frames:
+      - {fileID: -2087664139, guid: 133057ff4f77d724d9c5eee12865a867, type: 3}
+      - {fileID: 194326043, guid: 133057ff4f77d724d9c5eee12865a867, type: 3}
+      - {fileID: 1581353427, guid: 133057ff4f77d724d9c5eee12865a867, type: 3}
+      - {fileID: -1590813860, guid: 133057ff4f77d724d9c5eee12865a867, type: 3}
+      - {fileID: 747059065, guid: 133057ff4f77d724d9c5eee12865a867, type: 3}
+      - {fileID: -190274259, guid: 133057ff4f77d724d9c5eee12865a867, type: 3}
+      - {fileID: -429919676, guid: 133057ff4f77d724d9c5eee12865a867, type: 3}
+      - {fileID: -2073832317, guid: 133057ff4f77d724d9c5eee12865a867, type: 3}
+      - {fileID: -1694723880, guid: 133057ff4f77d724d9c5eee12865a867, type: 3}
+      - {fileID: -557287168, guid: 133057ff4f77d724d9c5eee12865a867, type: 3}
+      - {fileID: 2034689113, guid: 133057ff4f77d724d9c5eee12865a867, type: 3}
+      - {fileID: -356066150, guid: 133057ff4f77d724d9c5eee12865a867, type: 3}
+      fps: 24
+      width: 0.95
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraStart:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraLoop:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraEnd:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    ground:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    soulReturn:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    centerBurst:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    strongImpact: 0
+  - spellId: arcane_barrier
+    characterFrames:
+    - {fileID: -374632972, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: -1421033227, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: -1001337701, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 599979107, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 2054050515, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 1900981284, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: -1292679956, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 42013118, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    characterFps: 10
+    releaseFrame: 4
+    useOriginalVfx: 0
+    characterMaterial: {fileID: 0}
+    projectileOriginOffset: {x: 0, y: 0}
+    impactOnExpire: 0
+    cast:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    projectile:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    alternateProjectile:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    impact:
+      frames:
+      - {fileID: -1485524448, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      - {fileID: 477926133, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      - {fileID: -395389445, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      - {fileID: 860191037, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      - {fileID: -669512286, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      - {fileID: 512759277, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      - {fileID: -1275996338, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      - {fileID: 1772422446, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      fps: 24
+      width: 0.75
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraStart:
+      frames:
+      - {fileID: 564169423, guid: a2bc07f952b565b44b77180444b595a7, type: 3}
+      - {fileID: 634759341, guid: a2bc07f952b565b44b77180444b595a7, type: 3}
+      - {fileID: 1799871539, guid: a2bc07f952b565b44b77180444b595a7, type: 3}
+      - {fileID: 626414156, guid: a2bc07f952b565b44b77180444b595a7, type: 3}
+      - {fileID: 345206000, guid: a2bc07f952b565b44b77180444b595a7, type: 3}
+      - {fileID: 367411573, guid: a2bc07f952b565b44b77180444b595a7, type: 3}
+      - {fileID: -2119477991, guid: a2bc07f952b565b44b77180444b595a7, type: 3}
+      fps: 24
+      width: 1.35
+      orderOffset: 2
+      offset: {x: 0, y: -0.4}
+    auraLoop:
+      frames:
+      - {fileID: 631104497, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: 2135130699, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -301999961, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: 1451390510, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -1436184435, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -140829620, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -1730612378, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -1909310863, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: 472941328, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -1803175304, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -1109420792, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -485323490, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: 100451477, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: 1063108667, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -673002954, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: 155306250, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -1927324720, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -1499907179, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -281064130, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -1419908820, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -1544721174, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -1010243390, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: 1764963958, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -1608225081, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -1713286388, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: 1613967001, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -1440172789, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -408608913, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: 1492797050, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: 1674675859, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -1899314015, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -414690309, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: 289084507, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: 227750626, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: 318186759, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: 447632299, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: 1882744638, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: 502848165, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: 650670849, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: 1631909868, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -1935266270, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: 601502445, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -1791154436, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -1587277007, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -1021988823, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -693231759, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: 704980902, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: 23639872, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -1450616983, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -162313645, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -1786992498, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -1805750674, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: 1014019799, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -2068720834, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -1332452831, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: 1214816193, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -236707078, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -217743953, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -1386921573, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: 1600921288, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: 2002861237, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: 2002168310, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -1036582375, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -1474320564, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -1735884470, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -1781917273, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: 1493842928, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: 159668619, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -1085483246, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: 629024803, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: -100278535, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      - {fileID: 299349321, guid: 6e1d5747cb1f9b1439524dea12c5553d, type: 3}
+      fps: 30
+      width: 1.35
+      orderOffset: 2
+      offset: {x: 0, y: -0.4}
+    auraEnd:
+      frames:
+      - {fileID: -1591413954, guid: b4faad36c8f6022478135cd385658558, type: 3}
+      - {fileID: -1741394017, guid: b4faad36c8f6022478135cd385658558, type: 3}
+      - {fileID: -513716238, guid: b4faad36c8f6022478135cd385658558, type: 3}
+      - {fileID: 785471685, guid: b4faad36c8f6022478135cd385658558, type: 3}
+      - {fileID: -312523673, guid: b4faad36c8f6022478135cd385658558, type: 3}
+      - {fileID: -401146632, guid: b4faad36c8f6022478135cd385658558, type: 3}
+      - {fileID: 1521873073, guid: b4faad36c8f6022478135cd385658558, type: 3}
+      - {fileID: 518150565, guid: b4faad36c8f6022478135cd385658558, type: 3}
+      fps: 24
+      width: 1.35
+      orderOffset: 2
+      offset: {x: 0, y: -0.4}
+    ground:
+      frames:
+      - {fileID: 2127537016, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 829808571, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -193288910, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 1503346784, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 1785878083, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 1406046500, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -199851713, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 41926221, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -505582666, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 326945265, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -1809110404, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 51853265, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -587727985, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 28382474, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 1219684223, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -412159229, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -2130820922, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -1209480907, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 917043985, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 310990680, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -374300015, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -1934856629, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -616762529, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 256461216, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 586484436, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 647696774, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -47144734, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -34223258, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -1984874834, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -1291494870, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 696961401, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -773786222, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 460280827, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -1471655658, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 1787574015, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 1625682484, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 748831505, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 677493510, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 1609604344, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -1274641436, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 943057779, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -1965294897, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 1632993131, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -1858266370, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 745952858, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 1140941803, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -169438317, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 2113660161, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 1541381349, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 42828368, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -944602409, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 96073259, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -1665072214, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -99001660, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 971512706, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -1029220510, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -1037749275, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -823825500, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -1801386426, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 1715655268, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -1448329828, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 38075571, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 635415116, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 929591657, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 1799668903, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 1016833284, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 1662329660, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 379822743, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -1144954364, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: 1020365164, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -881115635, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      - {fileID: -1547434353, guid: 4bbf996ce14067a41be589a272038dcf, type: 3}
+      fps: 30
+      width: 1.15
+      orderOffset: -1
+      offset: {x: 0, y: -0.4}
+    soulReturn:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    centerBurst:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    strongImpact: 0
+  - spellId: shockwave
+    characterFrames:
+    - {fileID: -374632972, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: -1421033227, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: -1001337701, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 599979107, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 2054050515, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 1900981284, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: -1292679956, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 42013118, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    characterFps: 10
+    releaseFrame: 4
+    useOriginalVfx: 0
+    characterMaterial: {fileID: 0}
+    projectileOriginOffset: {x: 0, y: 0}
+    impactOnExpire: 0
+    cast:
+      frames:
+      - {fileID: 226066257, guid: 841402785e843a2419e81a2c56789e46, type: 3}
+      - {fileID: 1408103445, guid: 841402785e843a2419e81a2c56789e46, type: 3}
+      - {fileID: -1883851821, guid: 841402785e843a2419e81a2c56789e46, type: 3}
+      - {fileID: -1142282986, guid: 841402785e843a2419e81a2c56789e46, type: 3}
+      - {fileID: 639243412, guid: 841402785e843a2419e81a2c56789e46, type: 3}
+      - {fileID: -904120517, guid: 841402785e843a2419e81a2c56789e46, type: 3}
+      - {fileID: 786441066, guid: 841402785e843a2419e81a2c56789e46, type: 3}
+      - {fileID: -611166218, guid: 841402785e843a2419e81a2c56789e46, type: 3}
+      - {fileID: -202974652, guid: 841402785e843a2419e81a2c56789e46, type: 3}
+      - {fileID: -1576868434, guid: 841402785e843a2419e81a2c56789e46, type: 3}
+      - {fileID: -942737745, guid: 841402785e843a2419e81a2c56789e46, type: 3}
+      - {fileID: -834750539, guid: 841402785e843a2419e81a2c56789e46, type: 3}
+      - {fileID: -1756240152, guid: 841402785e843a2419e81a2c56789e46, type: 3}
+      - {fileID: -1931337574, guid: 841402785e843a2419e81a2c56789e46, type: 3}
+      - {fileID: 104809638, guid: 841402785e843a2419e81a2c56789e46, type: 3}
+      - {fileID: -1072231104, guid: 841402785e843a2419e81a2c56789e46, type: 3}
+      - {fileID: 353374984, guid: 841402785e843a2419e81a2c56789e46, type: 3}
+      - {fileID: -69627408, guid: 841402785e843a2419e81a2c56789e46, type: 3}
+      - {fileID: 213377915, guid: 841402785e843a2419e81a2c56789e46, type: 3}
+      fps: 24
+      width: 4.8
+      orderOffset: -1
+      offset: {x: 0, y: -0.35}
+    projectile:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    alternateProjectile:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    impact:
+      frames:
+      - {fileID: -52812581, guid: a4f59e2ba2f4a0f4da7615e3e375ad07, type: 3}
+      - {fileID: 1208613846, guid: a4f59e2ba2f4a0f4da7615e3e375ad07, type: 3}
+      - {fileID: -708295984, guid: a4f59e2ba2f4a0f4da7615e3e375ad07, type: 3}
+      - {fileID: 236062213, guid: a4f59e2ba2f4a0f4da7615e3e375ad07, type: 3}
+      - {fileID: -337201420, guid: a4f59e2ba2f4a0f4da7615e3e375ad07, type: 3}
+      - {fileID: 1257571438, guid: a4f59e2ba2f4a0f4da7615e3e375ad07, type: 3}
+      - {fileID: 421695055, guid: a4f59e2ba2f4a0f4da7615e3e375ad07, type: 3}
+      - {fileID: 1553900342, guid: a4f59e2ba2f4a0f4da7615e3e375ad07, type: 3}
+      - {fileID: 1490267024, guid: a4f59e2ba2f4a0f4da7615e3e375ad07, type: 3}
+      fps: 24
+      width: 0.9
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraStart:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraLoop:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraEnd:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    ground:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    soulReturn:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    centerBurst:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    strongImpact: 1
+  - spellId: shadow_bolt
+    characterFrames:
+    - {fileID: -374632972, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: -1421033227, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: -1001337701, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 599979107, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 2054050515, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 1900981284, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: -1292679956, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 42013118, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    characterFps: 10
+    releaseFrame: 4
+    useOriginalVfx: 0
+    characterMaterial: {fileID: 0}
+    projectileOriginOffset: {x: 0, y: 0}
+    impactOnExpire: 0
+    cast:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    projectile:
+      frames:
+      - {fileID: -1348792986, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: 1389670331, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: 1397030964, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: 1051143825, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: 1696275200, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: -2126315049, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: -1456117328, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: 1616199599, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: -412900878, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: -928713207, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: -265215136, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: -1229227522, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: -379483589, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: 1144274243, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: 1387534465, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: -2049918819, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: -114339896, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: 1038936758, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: -258379277, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: -1299613654, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: -588848117, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: -1686295171, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: -1251705801, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: -901317238, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: 130970010, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: -1944832481, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: 185192288, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: -663359694, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: -1455283463, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: -814639653, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: 1358350859, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: -55911059, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: 495155955, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: -1515650926, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: 1199080937, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: -526584191, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: 987188190, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      - {fileID: 708635469, guid: bdeb1df8a61ebc744ae460f23ba37336, type: 3}
+      fps: 24
+      width: 1.1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    alternateProjectile:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    impact:
+      frames:
+      - {fileID: 853214187, guid: 7204d5ab876edf842a3e535c3c76251e, type: 3}
+      - {fileID: -510578649, guid: 7204d5ab876edf842a3e535c3c76251e, type: 3}
+      - {fileID: 1613493558, guid: 7204d5ab876edf842a3e535c3c76251e, type: 3}
+      - {fileID: -1940950809, guid: 7204d5ab876edf842a3e535c3c76251e, type: 3}
+      - {fileID: -371590630, guid: 7204d5ab876edf842a3e535c3c76251e, type: 3}
+      - {fileID: -1314709657, guid: 7204d5ab876edf842a3e535c3c76251e, type: 3}
+      - {fileID: -703050947, guid: 7204d5ab876edf842a3e535c3c76251e, type: 3}
+      - {fileID: 1685637657, guid: 7204d5ab876edf842a3e535c3c76251e, type: 3}
+      - {fileID: -973217441, guid: 7204d5ab876edf842a3e535c3c76251e, type: 3}
+      fps: 24
+      width: 0.85
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraStart:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraLoop:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraEnd:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    ground:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    soulReturn:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    centerBurst:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    strongImpact: 0
+  - spellId: wind_haste
+    characterFrames:
+    - {fileID: -374632972, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: -1421033227, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: -1001337701, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 599979107, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 2054050515, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 1900981284, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: -1292679956, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 42013118, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    characterFps: 10
+    releaseFrame: 4
+    useOriginalVfx: 1
+    characterMaterial: {fileID: 0}
+    projectileOriginOffset: {x: 0, y: 0}
+    impactOnExpire: 0
+    cast:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    projectile:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    alternateProjectile:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    impact:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraStart:
+      frames:
+      - {fileID: -832378901, guid: 61fe0dac211739141ba177bd6ce66c1f, type: 3}
+      - {fileID: -1646188428, guid: 61fe0dac211739141ba177bd6ce66c1f, type: 3}
+      - {fileID: -1744751741, guid: 61fe0dac211739141ba177bd6ce66c1f, type: 3}
+      - {fileID: 653094374, guid: 61fe0dac211739141ba177bd6ce66c1f, type: 3}
+      - {fileID: -244807942, guid: 61fe0dac211739141ba177bd6ce66c1f, type: 3}
+      - {fileID: 1177011334, guid: 61fe0dac211739141ba177bd6ce66c1f, type: 3}
+      fps: 14
+      width: 0
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraLoop:
+      frames:
+      - {fileID: -620519979, guid: ae441f5c2c411a64c87044ca02f0685d, type: 3}
+      - {fileID: -1285793348, guid: ae441f5c2c411a64c87044ca02f0685d, type: 3}
+      - {fileID: -1033070468, guid: ae441f5c2c411a64c87044ca02f0685d, type: 3}
+      - {fileID: -767677304, guid: ae441f5c2c411a64c87044ca02f0685d, type: 3}
+      - {fileID: 302417900, guid: ae441f5c2c411a64c87044ca02f0685d, type: 3}
+      - {fileID: -264917011, guid: ae441f5c2c411a64c87044ca02f0685d, type: 3}
+      - {fileID: 647804628, guid: ae441f5c2c411a64c87044ca02f0685d, type: 3}
+      - {fileID: 360735372, guid: ae441f5c2c411a64c87044ca02f0685d, type: 3}
+      fps: 12
+      width: 0
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraEnd:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    ground:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    soulReturn:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    centerBurst:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    strongImpact: 0
+  - spellId: flame_nova
+    characterFrames:
+    - {fileID: -374632972, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: -1421033227, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: -1001337701, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 599979107, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 2054050515, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 1900981284, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: -1292679956, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 42013118, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    characterFps: 10
+    releaseFrame: 4
+    useOriginalVfx: 0
+    characterMaterial: {fileID: 0}
+    projectileOriginOffset: {x: 0, y: 0}
+    impactOnExpire: 0
+    cast:
+      frames:
+      - {fileID: -1158930070, guid: ae8fd04b9d6c88d488365043ff05d996, type: 3}
+      - {fileID: -515217851, guid: ae8fd04b9d6c88d488365043ff05d996, type: 3}
+      - {fileID: -1817255474, guid: ae8fd04b9d6c88d488365043ff05d996, type: 3}
+      - {fileID: -1161077588, guid: ae8fd04b9d6c88d488365043ff05d996, type: 3}
+      - {fileID: -1485664024, guid: ae8fd04b9d6c88d488365043ff05d996, type: 3}
+      - {fileID: -2024624562, guid: ae8fd04b9d6c88d488365043ff05d996, type: 3}
+      - {fileID: -1062591074, guid: ae8fd04b9d6c88d488365043ff05d996, type: 3}
+      - {fileID: 1247634026, guid: ae8fd04b9d6c88d488365043ff05d996, type: 3}
+      - {fileID: 1129330183, guid: ae8fd04b9d6c88d488365043ff05d996, type: 3}
+      - {fileID: -1469492543, guid: ae8fd04b9d6c88d488365043ff05d996, type: 3}
+      - {fileID: -1893736446, guid: ae8fd04b9d6c88d488365043ff05d996, type: 3}
+      - {fileID: -1175444403, guid: ae8fd04b9d6c88d488365043ff05d996, type: 3}
+      - {fileID: -2028105623, guid: ae8fd04b9d6c88d488365043ff05d996, type: 3}
+      - {fileID: -1082084172, guid: ae8fd04b9d6c88d488365043ff05d996, type: 3}
+      - {fileID: -1776383524, guid: ae8fd04b9d6c88d488365043ff05d996, type: 3}
+      - {fileID: 1382432281, guid: ae8fd04b9d6c88d488365043ff05d996, type: 3}
+      - {fileID: -581524347, guid: ae8fd04b9d6c88d488365043ff05d996, type: 3}
+      - {fileID: 1358093148, guid: ae8fd04b9d6c88d488365043ff05d996, type: 3}
+      fps: 24
+      width: 4.8
+      orderOffset: -1
+      offset: {x: 0, y: -0.35}
+    projectile:
+      frames:
+      - {fileID: 191643366, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 1881506652, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 1277428924, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 1896531711, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 463790249, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 1976828446, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 719851167, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: -171474569, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 2086264626, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 1192818295, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 1874951254, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 1240412443, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 977841637, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 1968189026, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: -761595741, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 845826253, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: -18748961, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 1473807119, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: -647639337, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: -880570493, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: -640465920, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 1794583856, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 1810757126, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: -1518373782, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 1205105822, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 1318686256, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 1989467858, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: -1716440691, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      - {fileID: 584737296, guid: d45d77daa02d4fc4a9c5dc0008bc301c, type: 3}
+      fps: 24
+      width: 0.95
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    alternateProjectile:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    impact:
+      frames:
+      - {fileID: -52812581, guid: a4f59e2ba2f4a0f4da7615e3e375ad07, type: 3}
+      - {fileID: 1208613846, guid: a4f59e2ba2f4a0f4da7615e3e375ad07, type: 3}
+      - {fileID: -708295984, guid: a4f59e2ba2f4a0f4da7615e3e375ad07, type: 3}
+      - {fileID: 236062213, guid: a4f59e2ba2f4a0f4da7615e3e375ad07, type: 3}
+      - {fileID: -337201420, guid: a4f59e2ba2f4a0f4da7615e3e375ad07, type: 3}
+      - {fileID: 1257571438, guid: a4f59e2ba2f4a0f4da7615e3e375ad07, type: 3}
+      - {fileID: 421695055, guid: a4f59e2ba2f4a0f4da7615e3e375ad07, type: 3}
+      - {fileID: 1553900342, guid: a4f59e2ba2f4a0f4da7615e3e375ad07, type: 3}
+      - {fileID: 1490267024, guid: a4f59e2ba2f4a0f4da7615e3e375ad07, type: 3}
+      fps: 24
+      width: 0.9
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraStart:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraLoop:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraEnd:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    ground:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    soulReturn:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    centerBurst:
+      frames:
+      - {fileID: 542522136, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: 1925497030, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: 1221208829, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: -291090101, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: -612777295, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: 1296656199, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: 1453122119, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: -1433930056, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: 1202439710, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: -409869785, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: -883533596, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: -803449057, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: 1276755431, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: -14725154, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: -1722610227, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: 639560415, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: 1572940269, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: 1816658128, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: -1099251119, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: -1933958819, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      - {fileID: 2077246509, guid: f46854957e445d945ad80c67a496d7aa, type: 3}
+      fps: 30
+      width: 0.85
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    strongImpact: 1
+  - spellId: soul_vortex
+    characterFrames:
+    - {fileID: -374632972, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: -1421033227, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: -1001337701, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 599979107, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 2054050515, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 1900981284, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: -1292679956, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    - {fileID: 42013118, guid: 1cdee5e68436305499e8aece3d56f36e, type: 3}
+    characterFps: 10
+    releaseFrame: 4
+    useOriginalVfx: 0
+    characterMaterial: {fileID: 0}
+    projectileOriginOffset: {x: 0, y: 0}
+    impactOnExpire: 0
+    cast:
+      frames:
+      - {fileID: 110717472, guid: f32f7bfaf3728dc4e98bc1e4cef3ac3f, type: 3}
+      - {fileID: -2108039942, guid: f32f7bfaf3728dc4e98bc1e4cef3ac3f, type: 3}
+      - {fileID: 1702270162, guid: f32f7bfaf3728dc4e98bc1e4cef3ac3f, type: 3}
+      - {fileID: -1599869589, guid: f32f7bfaf3728dc4e98bc1e4cef3ac3f, type: 3}
+      - {fileID: -1736786987, guid: f32f7bfaf3728dc4e98bc1e4cef3ac3f, type: 3}
+      - {fileID: -1930430607, guid: f32f7bfaf3728dc4e98bc1e4cef3ac3f, type: 3}
+      - {fileID: 1462727019, guid: f32f7bfaf3728dc4e98bc1e4cef3ac3f, type: 3}
+      - {fileID: -354271045, guid: f32f7bfaf3728dc4e98bc1e4cef3ac3f, type: 3}
+      - {fileID: -1284939962, guid: f32f7bfaf3728dc4e98bc1e4cef3ac3f, type: 3}
+      - {fileID: -699262676, guid: f32f7bfaf3728dc4e98bc1e4cef3ac3f, type: 3}
+      - {fileID: 1192268459, guid: f32f7bfaf3728dc4e98bc1e4cef3ac3f, type: 3}
+      - {fileID: 358088103, guid: f32f7bfaf3728dc4e98bc1e4cef3ac3f, type: 3}
+      - {fileID: 4931415, guid: f32f7bfaf3728dc4e98bc1e4cef3ac3f, type: 3}
+      - {fileID: 867608951, guid: f32f7bfaf3728dc4e98bc1e4cef3ac3f, type: 3}
+      - {fileID: -1066373399, guid: f32f7bfaf3728dc4e98bc1e4cef3ac3f, type: 3}
+      - {fileID: -326960310, guid: f32f7bfaf3728dc4e98bc1e4cef3ac3f, type: 3}
+      - {fileID: 359320937, guid: f32f7bfaf3728dc4e98bc1e4cef3ac3f, type: 3}
+      - {fileID: -2130893386, guid: f32f7bfaf3728dc4e98bc1e4cef3ac3f, type: 3}
+      - {fileID: -779221822, guid: f32f7bfaf3728dc4e98bc1e4cef3ac3f, type: 3}
+      - {fileID: 2071633376, guid: f32f7bfaf3728dc4e98bc1e4cef3ac3f, type: 3}
+      - {fileID: -1645918467, guid: f32f7bfaf3728dc4e98bc1e4cef3ac3f, type: 3}
+      - {fileID: -2018582239, guid: f32f7bfaf3728dc4e98bc1e4cef3ac3f, type: 3}
+      - {fileID: 833668163, guid: f32f7bfaf3728dc4e98bc1e4cef3ac3f, type: 3}
+      - {fileID: -333872537, guid: f32f7bfaf3728dc4e98bc1e4cef3ac3f, type: 3}
+      - {fileID: -346580360, guid: f32f7bfaf3728dc4e98bc1e4cef3ac3f, type: 3}
+      - {fileID: -481037920, guid: f32f7bfaf3728dc4e98bc1e4cef3ac3f, type: 3}
+      - {fileID: -1334501742, guid: f32f7bfaf3728dc4e98bc1e4cef3ac3f, type: 3}
+      fps: 24
+      width: 6
+      orderOffset: -1
+      offset: {x: 0, y: -0.45}
+    projectile:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    alternateProjectile:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    impact:
+      frames:
+      - {fileID: -1368517663, guid: ca2d4115cbe40694297558d54c960284, type: 3}
+      - {fileID: -1954118696, guid: ca2d4115cbe40694297558d54c960284, type: 3}
+      - {fileID: 373617734, guid: ca2d4115cbe40694297558d54c960284, type: 3}
+      - {fileID: -1386759791, guid: ca2d4115cbe40694297558d54c960284, type: 3}
+      - {fileID: 1060908090, guid: ca2d4115cbe40694297558d54c960284, type: 3}
+      - {fileID: 425036930, guid: ca2d4115cbe40694297558d54c960284, type: 3}
+      - {fileID: -350487855, guid: ca2d4115cbe40694297558d54c960284, type: 3}
+      fps: 24
+      width: 0.5
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraStart:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraLoop:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraEnd:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    ground:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    soulReturn:
+      frames:
+      - {fileID: 1476225771, guid: 08cc2ce907ec84343a67541b88fc0243, type: 3}
+      - {fileID: -1147436104, guid: 08cc2ce907ec84343a67541b88fc0243, type: 3}
+      - {fileID: 580551902, guid: 08cc2ce907ec84343a67541b88fc0243, type: 3}
+      - {fileID: -20067121, guid: 08cc2ce907ec84343a67541b88fc0243, type: 3}
+      - {fileID: -871337373, guid: 08cc2ce907ec84343a67541b88fc0243, type: 3}
+      - {fileID: 1797172346, guid: 08cc2ce907ec84343a67541b88fc0243, type: 3}
+      - {fileID: -1092770770, guid: 08cc2ce907ec84343a67541b88fc0243, type: 3}
+      - {fileID: -774879068, guid: 08cc2ce907ec84343a67541b88fc0243, type: 3}
+      - {fileID: 59338716, guid: 08cc2ce907ec84343a67541b88fc0243, type: 3}
+      - {fileID: -36468461, guid: 08cc2ce907ec84343a67541b88fc0243, type: 3}
+      fps: 24
+      width: 0.24
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    centerBurst:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    strongImpact: 0
+  - spellId: sword_cleave
+    characterFrames:
+    - {fileID: 293748195, guid: d51551073f7ce7f4a9faf246b59d351a, type: 3}
+    - {fileID: 1875532154, guid: d51551073f7ce7f4a9faf246b59d351a, type: 3}
+    - {fileID: -1917417746, guid: d51551073f7ce7f4a9faf246b59d351a, type: 3}
+    - {fileID: -570630491, guid: d51551073f7ce7f4a9faf246b59d351a, type: 3}
+    - {fileID: 243890947, guid: d51551073f7ce7f4a9faf246b59d351a, type: 3}
+    - {fileID: -995168590, guid: d51551073f7ce7f4a9faf246b59d351a, type: 3}
+    - {fileID: 118289675, guid: d51551073f7ce7f4a9faf246b59d351a, type: 3}
+    - {fileID: 2009944717, guid: d51551073f7ce7f4a9faf246b59d351a, type: 3}
+    characterFps: 13
+    releaseFrame: 4
+    useOriginalVfx: 0
+    characterMaterial: {fileID: 0}
+    projectileOriginOffset: {x: 0, y: 0}
+    impactOnExpire: 0
+    cast:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    projectile:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    alternateProjectile:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    impact:
+      frames:
+      - {fileID: -1485524448, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      - {fileID: 477926133, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      - {fileID: -395389445, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      - {fileID: 860191037, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      - {fileID: -669512286, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      - {fileID: 512759277, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      - {fileID: -1275996338, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      - {fileID: 1772422446, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      fps: 24
+      width: 0.75
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraStart:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraLoop:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraEnd:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    ground:
+      frames:
+      - {fileID: -1617960838, guid: 7bed996e38457c6418a81cb62aaca103, type: 3}
+      - {fileID: 543840213, guid: 7bed996e38457c6418a81cb62aaca103, type: 3}
+      - {fileID: 331506003, guid: 7bed996e38457c6418a81cb62aaca103, type: 3}
+      - {fileID: -909750688, guid: 7bed996e38457c6418a81cb62aaca103, type: 3}
+      - {fileID: 156992000, guid: 7bed996e38457c6418a81cb62aaca103, type: 3}
+      - {fileID: -1370219361, guid: 7bed996e38457c6418a81cb62aaca103, type: 3}
+      - {fileID: 1041179683, guid: 7bed996e38457c6418a81cb62aaca103, type: 3}
+      - {fileID: -2133428428, guid: 7bed996e38457c6418a81cb62aaca103, type: 3}
+      fps: 24
+      width: 2
+      orderOffset: -1
+      offset: {x: 0, y: -0.35}
+    soulReturn:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    centerBurst:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    strongImpact: 1
+  - spellId: sword_dash
+    characterFrames:
+    - {fileID: -617124001, guid: 3665aee0ae15f9f4a9fd6923cd6ad7bd, type: 3}
+    - {fileID: 1953496521, guid: 3665aee0ae15f9f4a9fd6923cd6ad7bd, type: 3}
+    - {fileID: -1439144095, guid: 3665aee0ae15f9f4a9fd6923cd6ad7bd, type: 3}
+    - {fileID: 952653320, guid: 3665aee0ae15f9f4a9fd6923cd6ad7bd, type: 3}
+    - {fileID: -741749836, guid: 3665aee0ae15f9f4a9fd6923cd6ad7bd, type: 3}
+    - {fileID: -214893297, guid: 3665aee0ae15f9f4a9fd6923cd6ad7bd, type: 3}
+    - {fileID: -2003078728, guid: 3665aee0ae15f9f4a9fd6923cd6ad7bd, type: 3}
+    - {fileID: -1695675023, guid: 3665aee0ae15f9f4a9fd6923cd6ad7bd, type: 3}
+    characterFps: 13
+    releaseFrame: 0
+    useOriginalVfx: 0
+    characterMaterial: {fileID: 0}
+    projectileOriginOffset: {x: 0, y: 0}
+    impactOnExpire: 0
+    cast:
+      frames:
+      - {fileID: 1252257529, guid: 5f6f54d3cb9fd614bb6fe2a88bd69a0e, type: 3}
+      - {fileID: -2089814056, guid: 5f6f54d3cb9fd614bb6fe2a88bd69a0e, type: 3}
+      - {fileID: 1401325305, guid: 5f6f54d3cb9fd614bb6fe2a88bd69a0e, type: 3}
+      - {fileID: -2078279695, guid: 5f6f54d3cb9fd614bb6fe2a88bd69a0e, type: 3}
+      - {fileID: -306146307, guid: 5f6f54d3cb9fd614bb6fe2a88bd69a0e, type: 3}
+      - {fileID: 1263425658, guid: 5f6f54d3cb9fd614bb6fe2a88bd69a0e, type: 3}
+      - {fileID: -1323133257, guid: 5f6f54d3cb9fd614bb6fe2a88bd69a0e, type: 3}
+      - {fileID: 1926858856, guid: 5f6f54d3cb9fd614bb6fe2a88bd69a0e, type: 3}
+      fps: 24
+      width: 2.4
+      orderOffset: 2
+      offset: {x: 0, y: -0.35}
+    projectile:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    alternateProjectile:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    impact:
+      frames:
+      - {fileID: -1485524448, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      - {fileID: 477926133, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      - {fileID: -395389445, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      - {fileID: 860191037, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      - {fileID: -669512286, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      - {fileID: 512759277, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      - {fileID: -1275996338, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      - {fileID: 1772422446, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      fps: 24
+      width: 0.75
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraStart:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraLoop:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraEnd:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    ground:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    soulReturn:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    centerBurst:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    strongImpact: 0
+  - spellId: sword_whirlwind
+    characterFrames:
+    - {fileID: 244060240, guid: 03fcb1e53df640f4a8a993276fdaa0d4, type: 3}
+    - {fileID: -870604375, guid: 03fcb1e53df640f4a8a993276fdaa0d4, type: 3}
+    - {fileID: -272861432, guid: 03fcb1e53df640f4a8a993276fdaa0d4, type: 3}
+    - {fileID: -1094126683, guid: 03fcb1e53df640f4a8a993276fdaa0d4, type: 3}
+    - {fileID: 1691604376, guid: 03fcb1e53df640f4a8a993276fdaa0d4, type: 3}
+    - {fileID: -531677176, guid: 03fcb1e53df640f4a8a993276fdaa0d4, type: 3}
+    - {fileID: 1438398487, guid: 03fcb1e53df640f4a8a993276fdaa0d4, type: 3}
+    - {fileID: 403829881, guid: 03fcb1e53df640f4a8a993276fdaa0d4, type: 3}
+    characterFps: 16
+    releaseFrame: 0
+    useOriginalVfx: 0
+    characterMaterial: {fileID: 0}
+    projectileOriginOffset: {x: 0, y: 0}
+    impactOnExpire: 0
+    cast:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    projectile:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    alternateProjectile:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    impact:
+      frames:
+      - {fileID: -1485524448, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      - {fileID: 477926133, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      - {fileID: -395389445, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      - {fileID: 860191037, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      - {fileID: -669512286, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      - {fileID: 512759277, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      - {fileID: -1275996338, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      - {fileID: 1772422446, guid: effff60bac7afc245941ea2a3466374d, type: 3}
+      fps: 24
+      width: 0.75
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraStart:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraLoop:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraEnd:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    ground:
+      frames:
+      - {fileID: -1617960838, guid: 7bed996e38457c6418a81cb62aaca103, type: 3}
+      - {fileID: 543840213, guid: 7bed996e38457c6418a81cb62aaca103, type: 3}
+      - {fileID: 331506003, guid: 7bed996e38457c6418a81cb62aaca103, type: 3}
+      - {fileID: -909750688, guid: 7bed996e38457c6418a81cb62aaca103, type: 3}
+      - {fileID: 156992000, guid: 7bed996e38457c6418a81cb62aaca103, type: 3}
+      - {fileID: -1370219361, guid: 7bed996e38457c6418a81cb62aaca103, type: 3}
+      - {fileID: 1041179683, guid: 7bed996e38457c6418a81cb62aaca103, type: 3}
+      - {fileID: -2133428428, guid: 7bed996e38457c6418a81cb62aaca103, type: 3}
+      fps: 24
+      width: 2
+      orderOffset: -1
+      offset: {x: 0, y: -0.35}
+    soulReturn:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    centerBurst:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    strongImpact: 0
+  - spellId: sword_soul_wave
+    characterFrames:
+    - {fileID: 868231378, guid: 0e7c9b313eaf8be44aef84645644f2ce, type: 3}
+    - {fileID: 2021745144, guid: 0e7c9b313eaf8be44aef84645644f2ce, type: 3}
+    - {fileID: 1209511689, guid: 0e7c9b313eaf8be44aef84645644f2ce, type: 3}
+    - {fileID: -1345874297, guid: 0e7c9b313eaf8be44aef84645644f2ce, type: 3}
+    - {fileID: -622492762, guid: 0e7c9b313eaf8be44aef84645644f2ce, type: 3}
+    - {fileID: 2118070119, guid: 0e7c9b313eaf8be44aef84645644f2ce, type: 3}
+    - {fileID: -684925565, guid: 0e7c9b313eaf8be44aef84645644f2ce, type: 3}
+    - {fileID: -161214508, guid: 0e7c9b313eaf8be44aef84645644f2ce, type: 3}
+    - {fileID: 1253577304, guid: 0e7c9b313eaf8be44aef84645644f2ce, type: 3}
+    - {fileID: 1434945982, guid: 0e7c9b313eaf8be44aef84645644f2ce, type: 3}
+    characterFps: 13
+    releaseFrame: 6
+    useOriginalVfx: 1
+    characterMaterial: {fileID: 0}
+    projectileOriginOffset: {x: 0, y: 0}
+    impactOnExpire: 0
+    cast:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    projectile:
+      frames:
+      - {fileID: 1020314477, guid: b687c797f9286824d84fad60bdb54ec7, type: 3}
+      - {fileID: 1506769816, guid: b687c797f9286824d84fad60bdb54ec7, type: 3}
+      - {fileID: 164239517, guid: b687c797f9286824d84fad60bdb54ec7, type: 3}
+      - {fileID: -392884856, guid: b687c797f9286824d84fad60bdb54ec7, type: 3}
+      - {fileID: 1237206683, guid: b687c797f9286824d84fad60bdb54ec7, type: 3}
+      - {fileID: 179737354, guid: b687c797f9286824d84fad60bdb54ec7, type: 3}
+      fps: 12
+      width: 0
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    alternateProjectile:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    impact:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraStart:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraLoop:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraEnd:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    ground:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    soulReturn:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    centerBurst:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    strongImpact: 0
+  - spellId: bow_multishot
+    characterFrames:
+    - {fileID: -1058421659, guid: e342d4478a56d3642882123e7a8b7bb3, type: 3}
+    - {fileID: -1027660619, guid: e342d4478a56d3642882123e7a8b7bb3, type: 3}
+    - {fileID: -753886823, guid: e342d4478a56d3642882123e7a8b7bb3, type: 3}
+    - {fileID: 1153158019, guid: e342d4478a56d3642882123e7a8b7bb3, type: 3}
+    - {fileID: 1906112255, guid: e342d4478a56d3642882123e7a8b7bb3, type: 3}
+    - {fileID: -1106590457, guid: e342d4478a56d3642882123e7a8b7bb3, type: 3}
+    - {fileID: -619584866, guid: e342d4478a56d3642882123e7a8b7bb3, type: 3}
+    - {fileID: 289115393, guid: e342d4478a56d3642882123e7a8b7bb3, type: 3}
+    characterFps: 13
+    releaseFrame: 4
+    useOriginalVfx: 0
+    characterMaterial: {fileID: 0}
+    projectileOriginOffset: {x: 0, y: 0}
+    impactOnExpire: 0
+    cast:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    projectile:
+      frames:
+      - {fileID: -1584519048, guid: edb62598c84628743bdc62c93b3d2306, type: 3}
+      - {fileID: -1905671844, guid: edb62598c84628743bdc62c93b3d2306, type: 3}
+      - {fileID: 1011109277, guid: edb62598c84628743bdc62c93b3d2306, type: 3}
+      - {fileID: -350570411, guid: edb62598c84628743bdc62c93b3d2306, type: 3}
+      - {fileID: 638866317, guid: edb62598c84628743bdc62c93b3d2306, type: 3}
+      - {fileID: 660055947, guid: edb62598c84628743bdc62c93b3d2306, type: 3}
+      - {fileID: 321863575, guid: edb62598c84628743bdc62c93b3d2306, type: 3}
+      - {fileID: -236429061, guid: edb62598c84628743bdc62c93b3d2306, type: 3}
+      - {fileID: -1202842275, guid: edb62598c84628743bdc62c93b3d2306, type: 3}
+      - {fileID: 1157996659, guid: edb62598c84628743bdc62c93b3d2306, type: 3}
+      - {fileID: 895950290, guid: edb62598c84628743bdc62c93b3d2306, type: 3}
+      - {fileID: 1735383601, guid: edb62598c84628743bdc62c93b3d2306, type: 3}
+      - {fileID: -1232402809, guid: edb62598c84628743bdc62c93b3d2306, type: 3}
+      - {fileID: 1793503770, guid: edb62598c84628743bdc62c93b3d2306, type: 3}
+      fps: 24
+      width: 1.05
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    alternateProjectile:
+      frames:
+      - {fileID: 1664188495, guid: a1ca75fb7c34f3d42b17f6f779e1b413, type: 3}
+      - {fileID: 447786909, guid: a1ca75fb7c34f3d42b17f6f779e1b413, type: 3}
+      - {fileID: -1761453384, guid: a1ca75fb7c34f3d42b17f6f779e1b413, type: 3}
+      - {fileID: -60922287, guid: a1ca75fb7c34f3d42b17f6f779e1b413, type: 3}
+      - {fileID: 187241649, guid: a1ca75fb7c34f3d42b17f6f779e1b413, type: 3}
+      - {fileID: 1848041048, guid: a1ca75fb7c34f3d42b17f6f779e1b413, type: 3}
+      - {fileID: 1896955476, guid: a1ca75fb7c34f3d42b17f6f779e1b413, type: 3}
+      - {fileID: -1183841525, guid: a1ca75fb7c34f3d42b17f6f779e1b413, type: 3}
+      - {fileID: -1321909376, guid: a1ca75fb7c34f3d42b17f6f779e1b413, type: 3}
+      - {fileID: -485360227, guid: a1ca75fb7c34f3d42b17f6f779e1b413, type: 3}
+      - {fileID: -1365414216, guid: a1ca75fb7c34f3d42b17f6f779e1b413, type: 3}
+      - {fileID: 2113461223, guid: a1ca75fb7c34f3d42b17f6f779e1b413, type: 3}
+      - {fileID: -823878577, guid: a1ca75fb7c34f3d42b17f6f779e1b413, type: 3}
+      - {fileID: 946009271, guid: a1ca75fb7c34f3d42b17f6f779e1b413, type: 3}
+      fps: 24
+      width: 1.05
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    impact:
+      frames:
+      - {fileID: 1675703072, guid: 222fcbe52c292864bbc0d37d1cb3b825, type: 3}
+      - {fileID: 1449052664, guid: 222fcbe52c292864bbc0d37d1cb3b825, type: 3}
+      - {fileID: 1262469190, guid: 222fcbe52c292864bbc0d37d1cb3b825, type: 3}
+      - {fileID: -834058366, guid: 222fcbe52c292864bbc0d37d1cb3b825, type: 3}
+      - {fileID: 216328912, guid: 222fcbe52c292864bbc0d37d1cb3b825, type: 3}
+      - {fileID: -1745452570, guid: 222fcbe52c292864bbc0d37d1cb3b825, type: 3}
+      - {fileID: -2144891376, guid: 222fcbe52c292864bbc0d37d1cb3b825, type: 3}
+      fps: 24
+      width: 0.65
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraStart:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraLoop:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraEnd:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    ground:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    soulReturn:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    centerBurst:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    strongImpact: 0
+  - spellId: bow_backstep
+    characterFrames:
+    - {fileID: 1716904441, guid: 36e816b3ca6ab56428ea7f52d14c9264, type: 3}
+    - {fileID: -612870136, guid: 36e816b3ca6ab56428ea7f52d14c9264, type: 3}
+    - {fileID: -230352357, guid: 36e816b3ca6ab56428ea7f52d14c9264, type: 3}
+    - {fileID: 414347265, guid: 36e816b3ca6ab56428ea7f52d14c9264, type: 3}
+    - {fileID: -1317547859, guid: 36e816b3ca6ab56428ea7f52d14c9264, type: 3}
+    - {fileID: 573021575, guid: 36e816b3ca6ab56428ea7f52d14c9264, type: 3}
+    - {fileID: 1173579205, guid: 36e816b3ca6ab56428ea7f52d14c9264, type: 3}
+    - {fileID: -1437974949, guid: 36e816b3ca6ab56428ea7f52d14c9264, type: 3}
+    characterFps: 13
+    releaseFrame: 0
+    useOriginalVfx: 0
+    characterMaterial: {fileID: 0}
+    projectileOriginOffset: {x: 0, y: 0}
+    impactOnExpire: 0
+    cast:
+      frames:
+      - {fileID: 409459217, guid: fdd49fde8944d5b4188455ea92ff4d7d, type: 3}
+      - {fileID: 940710692, guid: fdd49fde8944d5b4188455ea92ff4d7d, type: 3}
+      - {fileID: 1030133767, guid: fdd49fde8944d5b4188455ea92ff4d7d, type: 3}
+      - {fileID: -1068038273, guid: fdd49fde8944d5b4188455ea92ff4d7d, type: 3}
+      fps: 14
+      width: 0
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    projectile:
+      frames:
+      - {fileID: 1664188495, guid: a1ca75fb7c34f3d42b17f6f779e1b413, type: 3}
+      - {fileID: 447786909, guid: a1ca75fb7c34f3d42b17f6f779e1b413, type: 3}
+      - {fileID: -1761453384, guid: a1ca75fb7c34f3d42b17f6f779e1b413, type: 3}
+      - {fileID: -60922287, guid: a1ca75fb7c34f3d42b17f6f779e1b413, type: 3}
+      - {fileID: 187241649, guid: a1ca75fb7c34f3d42b17f6f779e1b413, type: 3}
+      - {fileID: 1848041048, guid: a1ca75fb7c34f3d42b17f6f779e1b413, type: 3}
+      - {fileID: 1896955476, guid: a1ca75fb7c34f3d42b17f6f779e1b413, type: 3}
+      - {fileID: -1183841525, guid: a1ca75fb7c34f3d42b17f6f779e1b413, type: 3}
+      - {fileID: -1321909376, guid: a1ca75fb7c34f3d42b17f6f779e1b413, type: 3}
+      - {fileID: -485360227, guid: a1ca75fb7c34f3d42b17f6f779e1b413, type: 3}
+      - {fileID: -1365414216, guid: a1ca75fb7c34f3d42b17f6f779e1b413, type: 3}
+      - {fileID: 2113461223, guid: a1ca75fb7c34f3d42b17f6f779e1b413, type: 3}
+      - {fileID: -823878577, guid: a1ca75fb7c34f3d42b17f6f779e1b413, type: 3}
+      - {fileID: 946009271, guid: a1ca75fb7c34f3d42b17f6f779e1b413, type: 3}
+      fps: 24
+      width: 1.05
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    alternateProjectile:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    impact:
+      frames:
+      - {fileID: 1675703072, guid: 222fcbe52c292864bbc0d37d1cb3b825, type: 3}
+      - {fileID: 1449052664, guid: 222fcbe52c292864bbc0d37d1cb3b825, type: 3}
+      - {fileID: 1262469190, guid: 222fcbe52c292864bbc0d37d1cb3b825, type: 3}
+      - {fileID: -834058366, guid: 222fcbe52c292864bbc0d37d1cb3b825, type: 3}
+      - {fileID: 216328912, guid: 222fcbe52c292864bbc0d37d1cb3b825, type: 3}
+      - {fileID: -1745452570, guid: 222fcbe52c292864bbc0d37d1cb3b825, type: 3}
+      - {fileID: -2144891376, guid: 222fcbe52c292864bbc0d37d1cb3b825, type: 3}
+      fps: 24
+      width: 0.65
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraStart:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraLoop:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraEnd:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    ground:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    soulReturn:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    centerBurst:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    strongImpact: 0
+  - spellId: bow_pierce
+    characterFrames:
+    - {fileID: -953098253, guid: 28089344f52909c4b9ab873dd213f958, type: 3}
+    - {fileID: 570833096, guid: 28089344f52909c4b9ab873dd213f958, type: 3}
+    - {fileID: -306727116, guid: 28089344f52909c4b9ab873dd213f958, type: 3}
+    - {fileID: -1689417664, guid: 28089344f52909c4b9ab873dd213f958, type: 3}
+    - {fileID: 1310854900, guid: 28089344f52909c4b9ab873dd213f958, type: 3}
+    - {fileID: -1879835820, guid: 28089344f52909c4b9ab873dd213f958, type: 3}
+    - {fileID: 1453716289, guid: 28089344f52909c4b9ab873dd213f958, type: 3}
+    - {fileID: 1589301601, guid: 28089344f52909c4b9ab873dd213f958, type: 3}
+    characterFps: 13
+    releaseFrame: 4
+    useOriginalVfx: 1
+    characterMaterial: {fileID: 0}
+    projectileOriginOffset: {x: 0, y: 0}
+    impactOnExpire: 0
+    cast:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    projectile:
+      frames:
+      - {fileID: 585636414, guid: 127b6e4048f330545a5e40cedcf94ded, type: 3}
+      - {fileID: -1437919780, guid: 127b6e4048f330545a5e40cedcf94ded, type: 3}
+      fps: 12
+      width: 0
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    alternateProjectile:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    impact:
+      frames:
+      - {fileID: 1564790348, guid: abd843d15688e344f8cb5b96e858a60b, type: 3}
+      - {fileID: -1530658991, guid: abd843d15688e344f8cb5b96e858a60b, type: 3}
+      - {fileID: -554331291, guid: abd843d15688e344f8cb5b96e858a60b, type: 3}
+      - {fileID: -483301592, guid: abd843d15688e344f8cb5b96e858a60b, type: 3}
+      - {fileID: -1610737950, guid: abd843d15688e344f8cb5b96e858a60b, type: 3}
+      - {fileID: -572264274, guid: abd843d15688e344f8cb5b96e858a60b, type: 3}
+      - {fileID: 760954893, guid: abd843d15688e344f8cb5b96e858a60b, type: 3}
+      fps: 14
+      width: 0
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraStart:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraLoop:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraEnd:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    ground:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    soulReturn:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    centerBurst:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    strongImpact: 0
+  - spellId: bow_soul_rain
+    characterFrames:
+    - {fileID: 512820872, guid: ae32e9563264b384ebff8b6a189d0900, type: 3}
+    - {fileID: -1212156859, guid: ae32e9563264b384ebff8b6a189d0900, type: 3}
+    - {fileID: 1513686504, guid: ae32e9563264b384ebff8b6a189d0900, type: 3}
+    - {fileID: 911573934, guid: ae32e9563264b384ebff8b6a189d0900, type: 3}
+    - {fileID: 1046119562, guid: ae32e9563264b384ebff8b6a189d0900, type: 3}
+    - {fileID: -1853869814, guid: ae32e9563264b384ebff8b6a189d0900, type: 3}
+    - {fileID: 1718337659, guid: ae32e9563264b384ebff8b6a189d0900, type: 3}
+    - {fileID: -601534089, guid: ae32e9563264b384ebff8b6a189d0900, type: 3}
+    - {fileID: 1467260147, guid: ae32e9563264b384ebff8b6a189d0900, type: 3}
+    - {fileID: 747081924, guid: ae32e9563264b384ebff8b6a189d0900, type: 3}
+    characterFps: 13
+    releaseFrame: 4
+    useOriginalVfx: 1
+    characterMaterial: {fileID: 0}
+    projectileOriginOffset: {x: 0, y: 0}
+    impactOnExpire: 0
+    cast:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    projectile:
+      frames:
+      - {fileID: -479834775, guid: b03ebed08b1f57544ba0947a550c4d38, type: 3}
+      - {fileID: 993452266, guid: b03ebed08b1f57544ba0947a550c4d38, type: 3}
+      fps: 12
+      width: 0
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    alternateProjectile:
+      frames:
+      - {fileID: -1922969241, guid: 25c04fcf9f5a8e64c8456d5bed2497d0, type: 3}
+      - {fileID: 1130512434, guid: 25c04fcf9f5a8e64c8456d5bed2497d0, type: 3}
+      fps: 12
+      width: 0
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    impact:
+      frames:
+      - {fileID: -1289359205, guid: dcff2de45f0df8444b625da880a1edf3, type: 3}
+      - {fileID: -1071570947, guid: dcff2de45f0df8444b625da880a1edf3, type: 3}
+      - {fileID: -176415770, guid: dcff2de45f0df8444b625da880a1edf3, type: 3}
+      - {fileID: -197174139, guid: dcff2de45f0df8444b625da880a1edf3, type: 3}
+      - {fileID: 996255089, guid: dcff2de45f0df8444b625da880a1edf3, type: 3}
+      fps: 16
+      width: 0
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraStart:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraLoop:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    auraEnd:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    ground:
+      frames:
+      - {fileID: 1842636770, guid: 8c818fae7ac18f24aaf0102ba6cda648, type: 3}
+      - {fileID: 1359974557, guid: 8c818fae7ac18f24aaf0102ba6cda648, type: 3}
+      - {fileID: -1325891289, guid: 8c818fae7ac18f24aaf0102ba6cda648, type: 3}
+      - {fileID: -696689423, guid: 8c818fae7ac18f24aaf0102ba6cda648, type: 3}
+      - {fileID: -875148936, guid: 8c818fae7ac18f24aaf0102ba6cda648, type: 3}
+      - {fileID: 2072254019, guid: 8c818fae7ac18f24aaf0102ba6cda648, type: 3}
+      - {fileID: -190478613, guid: 8c818fae7ac18f24aaf0102ba6cda648, type: 3}
+      - {fileID: -748564546, guid: 8c818fae7ac18f24aaf0102ba6cda648, type: 3}
+      fps: 8
+      width: 0
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    soulReturn:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    centerBurst:
+      frames: []
+      fps: 24
+      width: 1
+      orderOffset: 2
+      offset: {x: 0, y: 0}
+    strongImpact: 0

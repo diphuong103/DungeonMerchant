@@ -1,0 +1,2 @@
+PASS: warm cast shader applies; cancel and disable restore material/state; natural expiry and wall hit each explode exactly once, including repeated callbacks.
+PASS: natural completion, hurt and death restore character material; actual caster launches at (0.4, -0.08); target receives exactly one unchanged damage hit and one explosion despite repeated hit/expiry callbacks.

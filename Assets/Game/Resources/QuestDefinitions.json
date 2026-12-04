@@ -86,7 +86,7 @@
       "category": "Main",
       "title": "BƯỚC VÀO HẦM MỘ VONG HỒN",
       "giverHint": "Địa điểm: Cổng Dịch Chuyển → Hầm Mộ Level 1",
-      "description": "Hành trang đã sẵn sàng. Hãy dùng Cổng Dịch Chuyển mở Bản Đồ Thế Giới, tiến vào Hầm Mộ Vong Hồn và dọn sạch lũ vong hồn canh gác hành lang để mở đường tới sảnh cuối.",
+      "description": "Hành trang đã sẵn sàng. Hãy dùng Cổng Dịch Chuyển mở Bản Đồ Thế Giới, tiến vào Hầm Mộ Vong Hồn để khám phá tầng ngục đầu tiên.",
       "prerequisiteQuestId": "main_03_arts_of_war",
       "requiredLevel": 1,
       "repeatable": false,
@@ -95,61 +95,12 @@
           "description": "Tiến vào Hầm Mộ Vong Hồn (Level 1)",
           "eventKey": "scene:Level01_Crypt",
           "targetCount": 1
-        },
-        {
-          "description": "Tiêu diệt 5 kẻ địch trong Hầm Mộ",
-          "eventKey": "kill:any",
-          "targetCount": 5
         }
       ],
       "experienceReward": 80,
       "goldReward": 120,
       "itemRewards": [
         { "itemId": "I128", "quantity": 2 }
-      ]
-    },
-    {
-      "id": "main_05_death_lord",
-      "category": "Main",
-      "title": "PHÁ ẤN CHÚA TỂ TỬ THẦN",
-      "giverHint": "Địa điểm: Sảnh cuối Hầm Mộ Vong Hồn",
-      "description": "Chúa Tể Tử Thần đang nắm giữ tầng phong ấn đầu tiên ngăn cách bạn với quê hương. Hãy đối đầu và đánh bại hắn ở tầng cuối Hầm Mộ Vong Hồn để khai thông chặng đường đầu tiên!",
-      "prerequisiteQuestId": "main_04_crypt_expedition",
-      "requiredLevel": 1,
-      "repeatable": false,
-      "objectives": [
-        {
-          "description": "Đánh bại Boss Chúa Tể Tử Thần ở Hầm Mộ Level 1",
-          "eventKey": "boss:boss_death_lord",
-          "targetCount": 1
-        }
-      ],
-      "experienceReward": 180,
-      "goldReward": 250,
-      "itemRewards": [
-        { "itemId": "I136", "quantity": 1 }
-      ]
-    },
-    {
-      "id": "main_06_seal_report",
-      "category": "Main",
-      "title": "DẤU ẤN ĐẦU TIÊN",
-      "giverHint": "Địa điểm: Bia Hồi Hương tại Sảnh Cây Cổ Thụ",
-      "description": "Tầng phong ấn Hầm Mộ Vong Hồn đã vỡ! Hãy trở về Sảnh Cây Cổ Thụ, chạm vào Bia Hồi Hương để ghi nhận tiến độ 1/5 hầm ngục và nhận Tinh Hồn Thạch chuẩn bị cho chặng tiếp theo: Sào Huyệt Nhện U Minh.",
-      "prerequisiteQuestId": "main_05_death_lord",
-      "requiredLevel": 1,
-      "repeatable": false,
-      "objectives": [
-        {
-          "description": "Kích hoạt Bia Hồi Hương để ghi nhận dấu ấn đầu tiên",
-          "eventKey": "memorial:any",
-          "targetCount": 1
-        }
-      ],
-      "experienceReward": 100,
-      "goldReward": 150,
-      "itemRewards": [
-        { "itemId": "I106", "quantity": 2 }
       ]
     },
     {
@@ -326,50 +277,6 @@
       ]
     },
     {
-      "id": "side_crypt_purge",
-      "category": "Side",
-      "title": "THANH TRỪNG VONG HỒN",
-      "giverHint": "Địa điểm: Hầm Mộ Vong Hồn (Level 1)",
-      "description": "Lũ vong hồn trong Hầm Mộ ngày một đông đúc, đe dọa mọi lối đi quanh Sảnh Cây Cổ Thụ. Hãy tiêu diệt 15 kẻ địch trong hầm ngục để thu thập Hắc Thiết quý giá.",
-      "prerequisiteQuestId": "",
-      "requiredLevel": 1,
-      "repeatable": false,
-      "objectives": [
-        {
-          "description": "Tiêu diệt 15 kẻ địch trong Hầm Ngục",
-          "eventKey": "kill:any",
-          "targetCount": 15
-        }
-      ],
-      "experienceReward": 120,
-      "goldReward": 180,
-      "itemRewards": [
-        { "itemId": "I104", "quantity": 2 }
-      ]
-    },
-    {
-      "id": "bounty_skeleton_hunt",
-      "category": "Bounty",
-      "title": "TRUY SÁT VONG HỒN",
-      "giverHint": "Nhiệm vụ lặp lại · Hầm Mộ Level 1",
-      "description": "Lệnh truy nã thường kỳ: tiêu diệt 8 kẻ địch bất kỳ trong hầm ngục để nhận thêm EXP, Vàng và Huyền Thạch cho lò rèn.",
-      "prerequisiteQuestId": "",
-      "requiredLevel": 1,
-      "repeatable": true,
-      "objectives": [
-        {
-          "description": "Hạ 8 kẻ địch bất kỳ trong Hầm Ngục",
-          "eventKey": "kill:any",
-          "targetCount": 8
-        }
-      ],
-      "experienceReward": 60,
-      "goldReward": 95,
-      "itemRewards": [
-        { "itemId": "I102", "quantity": 2 }
-      ]
-    },
-    {
       "id": "bounty_ore_supply",
       "category": "Bounty",
       "title": "CUNG ỨNG KHOÁNG THẠCH",
@@ -417,28 +324,6 @@
       "experienceReward": 40,
       "goldReward": 85,
       "itemRewards": []
-    },
-    {
-      "id": "bounty_boss_rematch",
-      "category": "Bounty",
-      "title": "TÁI CHIẾN CHÚA TỂ TỬ THẦN",
-      "giverHint": "Nhiệm vụ lặp lại · Mở sau khi phá ấn Hầm Mộ",
-      "description": "Tàn dư của Chúa Tể Tử Thần vẫn tụ lại mỗi khi bạn quay vào Hầm Mộ. Tái chiến và đánh bại hắn thêm lần nữa để thu hoạch Tinh Hồn Thạch và lượng lớn Vàng.",
-      "prerequisiteQuestId": "main_05_death_lord",
-      "requiredLevel": 1,
-      "repeatable": true,
-      "objectives": [
-        {
-          "description": "Đánh bại Chúa Tể Tử Thần ở Hầm Mộ Level 1",
-          "eventKey": "boss:boss_death_lord",
-          "targetCount": 1
-        }
-      ],
-      "experienceReward": 150,
-      "goldReward": 220,
-      "itemRewards": [
-        { "itemId": "I106", "quantity": 1 }
-      ]
     }
   ]
 }

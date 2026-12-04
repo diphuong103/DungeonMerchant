@@ -316,6 +316,7 @@ GameObject:
   - component: {fileID: 25507204}
   - component: {fileID: 25507206}
   - component: {fileID: 25507205}
+  - component: {fileID: 25507207}
   m_Layer: 0
   m_Name: Brazier_Blue_0
   m_TagString: Untagged
@@ -468,6 +469,24 @@ SortingGroup:
   m_SortingOrder: 2342
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!114 &25507207
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 25507201}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 2.2
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 0.86, g: 0.93, b: 1, a: 1}
+  intensity: 0.7
+  edgeSoftness: 0.65
+  flicker: 0.025
 --- !u!1 &26356752
 GameObject:
   m_ObjectHideFlags: 0
@@ -739,6 +758,7 @@ GameObject:
   - component: {fileID: 30793696}
   - component: {fileID: 30793698}
   - component: {fileID: 30793697}
+  - component: {fileID: 30793699}
   m_Layer: 0
   m_Name: Brazier_Blue_3
   m_TagString: Untagged
@@ -892,6 +912,148 @@ SortingGroup:
   m_SortingOrder: 6142
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!114 &30793699
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 30793693}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 2.2
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 0.86, g: 0.93, b: 1, a: 1}
+  intensity: 0.7
+  edgeSoftness: 0.65
+  flicker: 0.025
+--- !u!1001 &47025625
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 669591515}
+    m_Modifications:
+    - target: {fileID: 2753260521206886512, guid: 700e247b5b66c1247898c6f773b2b064,
+        type: 3}
+      propertyPath: m_Name
+      value: HUD - Skills
+      objectReference: {fileID: 0}
+    - target: {fileID: 8387276083102798807, guid: 700e247b5b66c1247898c6f773b2b064,
+        type: 3}
+      propertyPath: m_Pivot.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8387276083102798807, guid: 700e247b5b66c1247898c6f773b2b064,
+        type: 3}
+      propertyPath: m_Pivot.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8387276083102798807, guid: 700e247b5b66c1247898c6f773b2b064,
+        type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8387276083102798807, guid: 700e247b5b66c1247898c6f773b2b064,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8387276083102798807, guid: 700e247b5b66c1247898c6f773b2b064,
+        type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8387276083102798807, guid: 700e247b5b66c1247898c6f773b2b064,
+        type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8387276083102798807, guid: 700e247b5b66c1247898c6f773b2b064,
+        type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 8387276083102798807, guid: 700e247b5b66c1247898c6f773b2b064,
+        type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 118
+      objectReference: {fileID: 0}
+    - target: {fileID: 8387276083102798807, guid: 700e247b5b66c1247898c6f773b2b064,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8387276083102798807, guid: 700e247b5b66c1247898c6f773b2b064,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8387276083102798807, guid: 700e247b5b66c1247898c6f773b2b064,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8387276083102798807, guid: 700e247b5b66c1247898c6f773b2b064,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8387276083102798807, guid: 700e247b5b66c1247898c6f773b2b064,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8387276083102798807, guid: 700e247b5b66c1247898c6f773b2b064,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8387276083102798807, guid: 700e247b5b66c1247898c6f773b2b064,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8387276083102798807, guid: 700e247b5b66c1247898c6f773b2b064,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 32
+      objectReference: {fileID: 0}
+    - target: {fileID: 8387276083102798807, guid: 700e247b5b66c1247898c6f773b2b064,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 28
+      objectReference: {fileID: 0}
+    - target: {fileID: 8387276083102798807, guid: 700e247b5b66c1247898c6f773b2b064,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8387276083102798807, guid: 700e247b5b66c1247898c6f773b2b064,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8387276083102798807, guid: 700e247b5b66c1247898c6f773b2b064,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 700e247b5b66c1247898c6f773b2b064, type: 3}
+--- !u!224 &47025626 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 8387276083102798807, guid: 700e247b5b66c1247898c6f773b2b064,
+    type: 3}
+  m_PrefabInstance: {fileID: 47025625}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &62918914
 GameObject:
   m_ObjectHideFlags: 0
@@ -1861,7 +2023,7 @@ Transform:
   m_GameObject: {fileID: 180733374}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 21.5, y: -21, z: 0}
+  m_LocalPosition: {x: 20.6, y: -20.85, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2358,6 +2520,7 @@ GameObject:
   m_Component:
   - component: {fileID: 216314006}
   - component: {fileID: 216314007}
+  - component: {fileID: 216314008}
   m_Layer: 0
   m_Name: Torch_Wall_Purple_2
   m_TagString: Untagged
@@ -2440,6 +2603,24 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &216314008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 216314005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 2.2
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 0.94, g: 0.86, b: 1, a: 1}
+  intensity: 0.7
+  edgeSoftness: 0.65
+  flicker: 0.025
 --- !u!1 &220555611
 GameObject:
   m_ObjectHideFlags: 0
@@ -3505,6 +3686,7 @@ GameObject:
   m_Component:
   - component: {fileID: 277900970}
   - component: {fileID: 277900971}
+  - component: {fileID: 277900972}
   m_Layer: 0
   m_Name: Torch_Wall_Orange_0
   m_TagString: Untagged
@@ -3587,6 +3769,24 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &277900972
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 277900969}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 2.2
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 1, g: 0.95, b: 0.86, a: 1}
+  intensity: 0.7
+  edgeSoftness: 0.65
+  flicker: 0.025
 --- !u!1 &288759619
 GameObject:
   m_ObjectHideFlags: 0
@@ -3781,6 +3981,7 @@ GameObject:
   m_Component:
   - component: {fileID: 313678482}
   - component: {fileID: 313678483}
+  - component: {fileID: 313678484}
   m_Layer: 0
   m_Name: Candle_3
   m_TagString: Untagged
@@ -3863,6 +4064,24 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &313678484
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 313678481}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 1.35
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 1, g: 0.95, b: 0.86, a: 1}
+  intensity: 0.55
+  edgeSoftness: 0.65
+  flicker: 0.025
 --- !u!1 &327997402
 GameObject:
   m_ObjectHideFlags: 0
@@ -3876,6 +4095,7 @@ GameObject:
   - component: {fileID: 327997405}
   - component: {fileID: 327997407}
   - component: {fileID: 327997406}
+  - component: {fileID: 327997408}
   m_Layer: 0
   m_Name: Brazier_Purple_1
   m_TagString: Untagged
@@ -4029,6 +4249,24 @@ SortingGroup:
   m_SortingOrder: 4142
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!114 &327997408
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 327997402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 2.2
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 0.94, g: 0.86, b: 1, a: 1}
+  intensity: 0.7
+  edgeSoftness: 0.65
+  flicker: 0.025
 --- !u!1 &343648906
 GameObject:
   m_ObjectHideFlags: 0
@@ -4644,7 +4882,7 @@ Grid:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 375840385}
   m_Enabled: 1
-  m_CellSize: {x: 1, y: 1, z: 1}
+  m_CellSize: {x: 1, y: 1, z: 0}
   m_CellGap: {x: 0, y: 0, z: 0}
   m_CellLayout: 0
   m_CellSwizzle: 0
@@ -5567,6 +5805,7 @@ GameObject:
   - component: {fileID: 434849483}
   - component: {fileID: 434849485}
   - component: {fileID: 434849484}
+  - component: {fileID: 434849486}
   m_Layer: 0
   m_Name: Brazier_Orange_0
   m_TagString: Untagged
@@ -5720,6 +5959,24 @@ SortingGroup:
   m_SortingOrder: 2142
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!114 &434849486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 434849480}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 2.2
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 1, g: 0.95, b: 0.86, a: 1}
+  intensity: 0.7
+  edgeSoftness: 0.65
+  flicker: 0.025
 --- !u!1 &447521875
 GameObject:
   m_ObjectHideFlags: 0
@@ -5733,6 +5990,7 @@ GameObject:
   - component: {fileID: 447521878}
   - component: {fileID: 447521880}
   - component: {fileID: 447521879}
+  - component: {fileID: 447521881}
   m_Layer: 0
   m_Name: Brazier_Purple_2
   m_TagString: Untagged
@@ -5886,6 +6144,24 @@ SortingGroup:
   m_SortingOrder: 2542
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!114 &447521881
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 447521875}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 2.2
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 0.94, g: 0.86, b: 1, a: 1}
+  intensity: 0.7
+  edgeSoftness: 0.65
+  flicker: 0.025
 --- !u!1 &458463098
 GameObject:
   m_ObjectHideFlags: 0
@@ -5978,6 +6254,37 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &494044013
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 494044014}
+  m_Layer: 0
+  m_Name: CrowArcher_Spawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &494044014
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 494044013}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 15.6, y: -25, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1648881572}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &499532736
 GameObject:
   m_ObjectHideFlags: 0
@@ -6797,6 +7104,7 @@ GameObject:
   m_Component:
   - component: {fileID: 573102360}
   - component: {fileID: 573102361}
+  - component: {fileID: 573102362}
   m_Layer: 0
   m_Name: Candle_0
   m_TagString: Untagged
@@ -6879,6 +7187,24 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &573102362
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 573102359}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 1.35
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 1, g: 0.95, b: 0.86, a: 1}
+  intensity: 0.55
+  edgeSoftness: 0.65
+  flicker: 0.025
 --- !u!1 &596046790
 GameObject:
   m_ObjectHideFlags: 0
@@ -8002,6 +8328,161 @@ SortingGroup:
   m_SortingOrder: 4742
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!1001 &669591513
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 908301083266741956, guid: 52f5f61f003c87c4b96556dfca0ba597,
+        type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 3537940253457852571, guid: 52f5f61f003c87c4b96556dfca0ba597,
+        type: 3}
+      propertyPath: m_Pivot.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3537940253457852571, guid: 52f5f61f003c87c4b96556dfca0ba597,
+        type: 3}
+      propertyPath: m_Pivot.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3537940253457852571, guid: 52f5f61f003c87c4b96556dfca0ba597,
+        type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3537940253457852571, guid: 52f5f61f003c87c4b96556dfca0ba597,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3537940253457852571, guid: 52f5f61f003c87c4b96556dfca0ba597,
+        type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3537940253457852571, guid: 52f5f61f003c87c4b96556dfca0ba597,
+        type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3537940253457852571, guid: 52f5f61f003c87c4b96556dfca0ba597,
+        type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3537940253457852571, guid: 52f5f61f003c87c4b96556dfca0ba597,
+        type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3537940253457852571, guid: 52f5f61f003c87c4b96556dfca0ba597,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3537940253457852571, guid: 52f5f61f003c87c4b96556dfca0ba597,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3537940253457852571, guid: 52f5f61f003c87c4b96556dfca0ba597,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3537940253457852571, guid: 52f5f61f003c87c4b96556dfca0ba597,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3537940253457852571, guid: 52f5f61f003c87c4b96556dfca0ba597,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3537940253457852571, guid: 52f5f61f003c87c4b96556dfca0ba597,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3537940253457852571, guid: 52f5f61f003c87c4b96556dfca0ba597,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3537940253457852571, guid: 52f5f61f003c87c4b96556dfca0ba597,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3537940253457852571, guid: 52f5f61f003c87c4b96556dfca0ba597,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3537940253457852571, guid: 52f5f61f003c87c4b96556dfca0ba597,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3537940253457852571, guid: 52f5f61f003c87c4b96556dfca0ba597,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3537940253457852571, guid: 52f5f61f003c87c4b96556dfca0ba597,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7647594567784030242, guid: 52f5f61f003c87c4b96556dfca0ba597,
+        type: 3}
+      propertyPath: m_Name
+      value: PF_DungeonOverlayUI
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 3537940253457852571, guid: 52f5f61f003c87c4b96556dfca0ba597,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 47025626}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7647594567784030242, guid: 52f5f61f003c87c4b96556dfca0ba597,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 669591516}
+  m_SourcePrefab: {fileID: 100100000, guid: 52f5f61f003c87c4b96556dfca0ba597, type: 3}
+--- !u!1 &669591514 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7647594567784030242, guid: 52f5f61f003c87c4b96556dfca0ba597,
+    type: 3}
+  m_PrefabInstance: {fileID: 669591513}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &669591515 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 3537940253457852571, guid: 52f5f61f003c87c4b96556dfca0ba597,
+    type: 3}
+  m_PrefabInstance: {fileID: 669591513}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &669591516
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 669591514}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c23eabe7b9c658c4eb820a3cff9f856c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.UI.PlayerSkillBarUI
 --- !u!1 &684497998
 GameObject:
   m_ObjectHideFlags: 0
@@ -8198,6 +8679,7 @@ GameObject:
   - component: {fileID: 705156244}
   - component: {fileID: 705156247}
   - component: {fileID: 705156246}
+  - component: {fileID: 705156248}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -8297,6 +8779,58 @@ MonoBehaviour:
   minZoom: 5
   maxZoom: 33
   zoomSpeed: 4
+--- !u!114 &705156248
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 705156243}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ecc9a70b0afe544e9fd4345bf3d5e57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptDarkness
+  darknessMaterial: {fileID: 2100000, guid: 366ba8d2208ec3e4f85ccd0802ce7327, type: 2}
+  player: {fileID: 1284211953}
+  lightSources:
+  - {fileID: 2063429081}
+  - {fileID: 959979928}
+  - {fileID: 434849486}
+  - {fileID: 2138664020}
+  - {fileID: 25507207}
+  - {fileID: 1855248664}
+  - {fileID: 573102362}
+  - {fileID: 1351859226}
+  - {fileID: 1658176679}
+  - {fileID: 1411347509}
+  - {fileID: 447521881}
+  - {fileID: 313678484}
+  - {fileID: 2105749650}
+  - {fileID: 1932588815}
+  - {fileID: 1812453284}
+  - {fileID: 327997408}
+  - {fileID: 1859240490}
+  - {fileID: 1227209392}
+  - {fileID: 30793699}
+  - {fileID: 1629827541}
+  - {fileID: 1484846714}
+  - {fileID: 789359107}
+  - {fileID: 1637548267}
+  - {fileID: 1294078810}
+  - {fileID: 1103983058}
+  - {fileID: 1755631543}
+  - {fileID: 1097707287}
+  - {fileID: 1239159711}
+  - {fileID: 216314008}
+  - {fileID: 752283995}
+  - {fileID: 277900972}
+  - {fileID: 2106007389}
+  playerRadius: 3.4
+  playerOffset: {x: 0, y: 0.25}
+  edgeSoftness: 0.24
+  darkness: 1
+  ambientVisibility: 0
 --- !u!1 &713426879
 GameObject:
   m_ObjectHideFlags: 0
@@ -8694,7 +9228,7 @@ Transform:
   m_GameObject: {fileID: 728679213}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 45.5, y: -8, z: 0}
+  m_LocalPosition: {x: 46.07, y: -7.94, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9118,7 +9652,7 @@ Transform:
   m_GameObject: {fileID: 749983993}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 47, y: -8.5, z: 0}
+  m_LocalPosition: {x: 48.02, y: -6.37, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9265,6 +9799,7 @@ GameObject:
   m_Component:
   - component: {fileID: 752283993}
   - component: {fileID: 752283994}
+  - component: {fileID: 752283995}
   m_Layer: 0
   m_Name: Torch_Wall_Blue_2
   m_TagString: Untagged
@@ -9347,6 +9882,24 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &752283995
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 752283992}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 2.2
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 0.86, g: 0.93, b: 1, a: 1}
+  intensity: 0.7
+  edgeSoftness: 0.65
+  flicker: 0.025
 --- !u!1 &779474706
 GameObject:
   m_ObjectHideFlags: 0
@@ -9449,6 +10002,7 @@ GameObject:
   m_Component:
   - component: {fileID: 789359105}
   - component: {fileID: 789359106}
+  - component: {fileID: 789359107}
   m_Layer: 0
   m_Name: Torch_Wall_Orange_0
   m_TagString: Untagged
@@ -9531,6 +10085,24 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &789359107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 789359104}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 2.2
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 1, g: 0.95, b: 0.86, a: 1}
+  intensity: 0.7
+  edgeSoftness: 0.65
+  flicker: 0.025
 --- !u!1 &791315711
 GameObject:
   m_ObjectHideFlags: 0
@@ -11148,7 +11720,7 @@ Transform:
   m_GameObject: {fileID: 923742213}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 47.5, y: -12.5, z: 0}
+  m_LocalPosition: {x: 48.37, y: -11.41, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -11667,7 +12239,7 @@ Transform:
   m_GameObject: {fileID: 954590805}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 43.5, y: -10, z: 0}
+  m_LocalPosition: {x: 44.45, y: -9.91, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -11983,6 +12555,7 @@ GameObject:
   - component: {fileID: 959979925}
   - component: {fileID: 959979927}
   - component: {fileID: 959979926}
+  - component: {fileID: 959979928}
   m_Layer: 0
   m_Name: Brazier_Blue_2
   m_TagString: Untagged
@@ -12136,6 +12709,24 @@ SortingGroup:
   m_SortingOrder: 2142
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!114 &959979928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 959979922}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 2.2
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 0.86, g: 0.93, b: 1, a: 1}
+  intensity: 0.7
+  edgeSoftness: 0.65
+  flicker: 0.025
 --- !u!1 &967779434
 GameObject:
   m_ObjectHideFlags: 0
@@ -14017,6 +14608,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1097707285}
   - component: {fileID: 1097707286}
+  - component: {fileID: 1097707287}
   m_Layer: 0
   m_Name: Torch_Wall_Orange_3
   m_TagString: Untagged
@@ -14099,6 +14691,24 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1097707287
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1097707284}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 2.2
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 1, g: 0.95, b: 0.86, a: 1}
+  intensity: 0.7
+  edgeSoftness: 0.65
+  flicker: 0.025
 --- !u!1 &1103983055
 GameObject:
   m_ObjectHideFlags: 0
@@ -14109,6 +14719,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1103983056}
   - component: {fileID: 1103983057}
+  - component: {fileID: 1103983058}
   m_Layer: 0
   m_Name: Torch_Wall_Blue_3
   m_TagString: Untagged
@@ -14191,6 +14802,24 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1103983058
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1103983055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 2.2
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 0.86, g: 0.93, b: 1, a: 1}
+  intensity: 0.7
+  edgeSoftness: 0.65
+  flicker: 0.025
 --- !u!1 &1106444027
 GameObject:
   m_ObjectHideFlags: 0
@@ -14312,7 +14941,7 @@ Transform:
   m_GameObject: {fileID: 1137616478}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 49.5, y: -8, z: 0}
+  m_LocalPosition: {x: 50.07, y: -7.9, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -14996,6 +15625,7 @@ GameObject:
   - component: {fileID: 1227209389}
   - component: {fileID: 1227209391}
   - component: {fileID: 1227209390}
+  - component: {fileID: 1227209392}
   m_Layer: 0
   m_Name: Brazier_Blue_1
   m_TagString: Untagged
@@ -15012,7 +15642,7 @@ Transform:
   m_GameObject: {fileID: 1227209386}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 21.5, y: -21.5, z: 0}
+  m_LocalPosition: {x: 23.51, y: -21.3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -15149,6 +15779,24 @@ SortingGroup:
   m_SortingOrder: 5342
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!114 &1227209392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1227209386}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 2.2
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 0.86, g: 0.93, b: 1, a: 1}
+  intensity: 0.7
+  edgeSoftness: 0.65
+  flicker: 0.025
 --- !u!1 &1234247914
 GameObject:
   m_ObjectHideFlags: 0
@@ -15325,6 +15973,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1239159709}
   - component: {fileID: 1239159710}
+  - component: {fileID: 1239159711}
   m_Layer: 0
   m_Name: Torch_Wall_Purple_0
   m_TagString: Untagged
@@ -15407,6 +16056,24 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1239159711
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1239159708}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 2.2
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 0.94, g: 0.86, b: 1, a: 1}
+  intensity: 0.7
+  edgeSoftness: 0.65
+  flicker: 0.025
 --- !u!1 &1240754363
 GameObject:
   m_ObjectHideFlags: 0
@@ -15718,6 +16385,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1294078808}
   - component: {fileID: 1294078809}
+  - component: {fileID: 1294078810}
   m_Layer: 0
   m_Name: Torch_Wall_Blue_1
   m_TagString: Untagged
@@ -15800,6 +16468,24 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1294078810
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1294078807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 2.2
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 0.86, g: 0.93, b: 1, a: 1}
+  intensity: 0.7
+  edgeSoftness: 0.65
+  flicker: 0.025
 --- !u!1 &1299167739
 GameObject:
   m_ObjectHideFlags: 0
@@ -16418,6 +17104,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1351859224}
   - component: {fileID: 1351859225}
+  - component: {fileID: 1351859226}
   m_Layer: 0
   m_Name: Candle_1
   m_TagString: Untagged
@@ -16500,6 +17187,24 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1351859226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1351859223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 1.35
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 1, g: 0.95, b: 0.86, a: 1}
+  intensity: 0.55
+  edgeSoftness: 0.65
+  flicker: 0.025
 --- !u!1 &1352438204
 GameObject:
   m_ObjectHideFlags: 0
@@ -17198,6 +17903,7 @@ GameObject:
   - component: {fileID: 1411347506}
   - component: {fileID: 1411347508}
   - component: {fileID: 1411347507}
+  - component: {fileID: 1411347509}
   m_Layer: 0
   m_Name: Brazier_Purple_0
   m_TagString: Untagged
@@ -17351,6 +18057,24 @@ SortingGroup:
   m_SortingOrder: 2542
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!114 &1411347509
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1411347503}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 2.2
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 0.94, g: 0.86, b: 1, a: 1}
+  intensity: 0.7
+  edgeSoftness: 0.65
+  flicker: 0.025
 --- !u!1 &1414354244
 GameObject:
   m_ObjectHideFlags: 0
@@ -18053,7 +18777,7 @@ Transform:
   m_GameObject: {fileID: 1467511325}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 38.5, y: -6, z: 0}
+  m_LocalPosition: {x: 37.57, y: -5.95, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -18200,6 +18924,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1484846712}
   - component: {fileID: 1484846713}
+  - component: {fileID: 1484846714}
   m_Layer: 0
   m_Name: Candle_2
   m_TagString: Untagged
@@ -18282,6 +19007,24 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1484846714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1484846711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 1.35
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 1, g: 0.95, b: 0.86, a: 1}
+  intensity: 0.55
+  edgeSoftness: 0.65
+  flicker: 0.025
 --- !u!1 &1491161917
 GameObject:
   m_ObjectHideFlags: 0
@@ -20577,6 +21320,7 @@ GameObject:
   - component: {fileID: 1629827538}
   - component: {fileID: 1629827540}
   - component: {fileID: 1629827539}
+  - component: {fileID: 1629827541}
   m_Layer: 0
   m_Name: Brazier_Blue_0
   m_TagString: Untagged
@@ -20729,6 +21473,24 @@ SortingGroup:
   m_SortingOrder: 6342
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!114 &1629827541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1629827535}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 2.2
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 0.86, g: 0.93, b: 1, a: 1}
+  intensity: 0.7
+  edgeSoftness: 0.65
+  flicker: 0.025
 --- !u!1 &1631334810
 GameObject:
   m_ObjectHideFlags: 0
@@ -21071,6 +21833,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1637548265}
   - component: {fileID: 1637548266}
+  - component: {fileID: 1637548267}
   m_Layer: 0
   m_Name: Torch_Wall_Orange_2
   m_TagString: Untagged
@@ -21153,6 +21916,24 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1637548267
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1637548264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 2.2
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 1, g: 0.95, b: 0.86, a: 1}
+  intensity: 0.7
+  edgeSoftness: 0.65
+  flicker: 0.025
 --- !u!1 &1645486458
 GameObject:
   m_ObjectHideFlags: 0
@@ -21292,6 +22073,64 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &1648881570
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1648881572}
+  - component: {fileID: 1648881571}
+  m_Layer: 0
+  m_Name: Area01_EnemyTest
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1648881571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1648881570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9676195e6c0e05e40b3be46781e5dbcc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.Enemies.EnemySpawner
+  entries:
+  - prefab: {fileID: 4664608457056244333, guid: 15255d4bddd03634ba1d51f50115cb24,
+      type: 3}
+    count: 1
+    positions:
+    - {x: 12, y: -25}
+  - prefab: {fileID: 6898368628696848647, guid: 6a98421eb1b808a4fabc6359f2ffd746,
+      type: 3}
+    count: 1
+    positions:
+    - {x: 16, y: -25}
+  spawnOnStart: 1
+--- !u!4 &1648881572
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1648881570}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.6, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 494044014}
+  - {fileID: 1878802475}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1654063230
 GameObject:
   m_ObjectHideFlags: 0
@@ -21394,6 +22233,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1658176677}
   - component: {fileID: 1658176678}
+  - component: {fileID: 1658176679}
   m_Layer: 0
   m_Name: Candle_2
   m_TagString: Untagged
@@ -21476,6 +22316,24 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1658176679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1658176676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 1.35
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 1, g: 0.95, b: 0.86, a: 1}
+  intensity: 0.55
+  edgeSoftness: 0.65
+  flicker: 0.025
 --- !u!1 &1668077203
 GameObject:
   m_ObjectHideFlags: 0
@@ -21885,7 +22743,7 @@ TilemapRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 22c589ae872efa14291b81baf49f7789, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -29372,6 +30230,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1755631541}
   - component: {fileID: 1755631542}
+  - component: {fileID: 1755631543}
   m_Layer: 0
   m_Name: Torch_Wall_Orange_1
   m_TagString: Untagged
@@ -29454,6 +30313,24 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1755631543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1755631540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 2.2
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 1, g: 0.95, b: 0.86, a: 1}
+  intensity: 0.7
+  edgeSoftness: 0.65
+  flicker: 0.025
 --- !u!1 &1762326500
 GameObject:
   m_ObjectHideFlags: 0
@@ -29743,6 +30620,7 @@ GameObject:
   - component: {fileID: 1812453281}
   - component: {fileID: 1812453283}
   - component: {fileID: 1812453282}
+  - component: {fileID: 1812453284}
   m_Layer: 0
   m_Name: Brazier_Purple_3
   m_TagString: Untagged
@@ -29896,6 +30774,24 @@ SortingGroup:
   m_SortingOrder: 3942
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!114 &1812453284
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1812453278}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 2.2
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 0.94, g: 0.86, b: 1, a: 1}
+  intensity: 0.7
+  edgeSoftness: 0.65
+  flicker: 0.025
 --- !u!1 &1843728278
 GameObject:
   m_ObjectHideFlags: 0
@@ -30019,6 +30915,7 @@ GameObject:
   - component: {fileID: 1855248661}
   - component: {fileID: 1855248663}
   - component: {fileID: 1855248662}
+  - component: {fileID: 1855248664}
   m_Layer: 0
   m_Name: Brazier_Blue_2
   m_TagString: Untagged
@@ -30172,6 +31069,24 @@ SortingGroup:
   m_SortingOrder: 2342
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!114 &1855248664
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1855248658}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 2.2
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 0.86, g: 0.93, b: 1, a: 1}
+  intensity: 0.7
+  edgeSoftness: 0.65
+  flicker: 0.025
 --- !u!1 &1859240484
 GameObject:
   m_ObjectHideFlags: 0
@@ -30185,6 +31100,7 @@ GameObject:
   - component: {fileID: 1859240487}
   - component: {fileID: 1859240489}
   - component: {fileID: 1859240488}
+  - component: {fileID: 1859240490}
   m_Layer: 0
   m_Name: Brazier_Blue_3
   m_TagString: Untagged
@@ -30338,6 +31254,55 @@ SortingGroup:
   m_SortingOrder: 5342
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!114 &1859240490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1859240484}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 2.2
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 0.86, g: 0.93, b: 1, a: 1}
+  intensity: 0.7
+  edgeSoftness: 0.65
+  flicker: 0.025
+--- !u!1 &1878802474
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1878802475}
+  m_Layer: 0
+  m_Name: Hellhound_Spawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1878802475
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1878802474}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 19.6, y: -25, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1648881572}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1892651756
 GameObject:
   m_ObjectHideFlags: 0
@@ -30517,6 +31482,7 @@ GameObject:
   - component: {fileID: 1932588812}
   - component: {fileID: 1932588814}
   - component: {fileID: 1932588813}
+  - component: {fileID: 1932588815}
   m_Layer: 0
   m_Name: Brazier_Blue_1
   m_TagString: Untagged
@@ -30670,6 +31636,24 @@ SortingGroup:
   m_SortingOrder: 3942
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!114 &1932588815
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1932588809}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 2.2
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 0.86, g: 0.93, b: 1, a: 1}
+  intensity: 0.7
+  edgeSoftness: 0.65
+  flicker: 0.025
 --- !u!1 &1935610800
 GameObject:
   m_ObjectHideFlags: 0
@@ -33936,13 +34920,13 @@ Tilemap:
   - first: {x: 25, y: -9, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 1
-      m_TileSpriteIndex: 1
+      m_TileIndex: 8
+      m_TileSpriteIndex: 8
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 2147483649
+      m_AllTileFlags: 1
   - first: {x: 39, y: -9, z: 0}
     second:
       serializedVersion: 2
@@ -34026,13 +35010,13 @@ Tilemap:
   - first: {x: 25, y: -8, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 1
-      m_TileSpriteIndex: 1
+      m_TileIndex: 8
+      m_TileSpriteIndex: 8
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 2147483649
+      m_AllTileFlags: 1
   - first: {x: 39, y: -8, z: 0}
     second:
       serializedVersion: 2
@@ -34226,8 +35210,8 @@ Tilemap:
   - first: {x: 25, y: -7, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 1
-      m_TileSpriteIndex: 1
+      m_TileIndex: 7
+      m_TileSpriteIndex: 7
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -35247,7 +36231,7 @@ Tilemap:
   m_TileAssetArray:
   - m_RefCount: 54
     m_Data: {fileID: 11400000, guid: 72ba2fa0fa712ea41a6e8ecbecb4741c, type: 2}
-  - m_RefCount: 30
+  - m_RefCount: 27
     m_Data: {fileID: 11400000, guid: 4fd3df5fc8800894eaee68183528d57e, type: 2}
   - m_RefCount: 73
     m_Data: {fileID: 11400000, guid: a8eb744059b74a8478933f4b9b309e86, type: 2}
@@ -35259,11 +36243,15 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: 144bed19d22893b40a0a35460bbe1824, type: 2}
   - m_RefCount: 30
     m_Data: {fileID: 11400000, guid: ba9dad998b9cb9244bf385179d646270, type: 2}
+  - m_RefCount: 1
+    m_Data: {fileID: 11400000, guid: 650f83deb97a71f448e2c54539266eb0, type: 2}
+  - m_RefCount: 2
+    m_Data: {fileID: 11400000, guid: 6db786cd3157ce94383a6aecb9dbba40, type: 2}
   m_TileSpriteArray:
   - m_RefCount: 54
     m_Data: {fileID: -9169230550856223809, guid: e88bd0f7f7cf8db4f9690f3f97d6a01c,
       type: 3}
-  - m_RefCount: 30
+  - m_RefCount: 27
     m_Data: {fileID: -7738602910999432202, guid: e88bd0f7f7cf8db4f9690f3f97d6a01c,
       type: 3}
   - m_RefCount: 73
@@ -35280,6 +36268,12 @@ Tilemap:
       type: 3}
   - m_RefCount: 30
     m_Data: {fileID: 1502979498218493901, guid: e88bd0f7f7cf8db4f9690f3f97d6a01c,
+      type: 3}
+  - m_RefCount: 1
+    m_Data: {fileID: 4868039518808714534, guid: 0f52fc90c284d8d4593bfe90a1670cca,
+      type: 3}
+  - m_RefCount: 2
+    m_Data: {fileID: -2299119411191665483, guid: 6040442696a5c944bb6702dac7c6b2da,
       type: 3}
   m_TileMatrixArray:
   - m_RefCount: 416
@@ -36044,6 +37038,7 @@ GameObject:
   - component: {fileID: 2063429078}
   - component: {fileID: 2063429080}
   - component: {fileID: 2063429079}
+  - component: {fileID: 2063429081}
   m_Layer: 0
   m_Name: Brazier_Blue_0
   m_TagString: Untagged
@@ -36196,6 +37191,24 @@ SortingGroup:
   m_SortingOrder: 2142
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!114 &2063429081
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2063429075}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 2.2
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 0.86, g: 0.93, b: 1, a: 1}
+  intensity: 0.7
+  edgeSoftness: 0.65
+  flicker: 0.025
 --- !u!1 &2079876152
 GameObject:
   m_ObjectHideFlags: 0
@@ -36390,6 +37403,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2105749648}
   - component: {fileID: 2105749649}
+  - component: {fileID: 2105749650}
   m_Layer: 0
   m_Name: Candle_0
   m_TagString: Untagged
@@ -36472,6 +37486,24 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &2105749650
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2105749647}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 1.35
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 1, g: 0.95, b: 0.86, a: 1}
+  intensity: 0.55
+  edgeSoftness: 0.65
+  flicker: 0.025
 --- !u!1 &2106007386
 GameObject:
   m_ObjectHideFlags: 0
@@ -36482,6 +37514,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2106007387}
   - component: {fileID: 2106007388}
+  - component: {fileID: 2106007389}
   m_Layer: 0
   m_Name: Torch_Wall_Orange_2
   m_TagString: Untagged
@@ -36564,6 +37597,24 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &2106007389
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2106007386}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 2.2
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 1, g: 0.95, b: 0.86, a: 1}
+  intensity: 0.7
+  edgeSoftness: 0.65
+  flicker: 0.025
 --- !u!1 &2110992967
 GameObject:
   m_ObjectHideFlags: 0
@@ -37167,6 +38218,7 @@ GameObject:
   - component: {fileID: 2138664017}
   - component: {fileID: 2138664019}
   - component: {fileID: 2138664018}
+  - component: {fileID: 2138664020}
   m_Layer: 0
   m_Name: Brazier_Orange_2
   m_TagString: Untagged
@@ -37183,7 +38235,7 @@ Transform:
   m_GameObject: {fileID: 2138664014}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 37.5, y: -5.5, z: 0}
+  m_LocalPosition: {x: 36.64, y: -5.43, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -37320,6 +38372,24 @@ SortingGroup:
   m_SortingOrder: 2142
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!114 &2138664020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2138664014}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bcd2ccc21fa2434984388e8c9f18116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.World.CryptLightSource
+  radius: 2.2
+  localOffset: {x: 0, y: 0.25}
+  tint: {r: 1, g: 0.95, b: 0.86, a: 1}
+  intensity: 0.7
+  edgeSoftness: 0.65
+  flicker: 0.025
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -37327,3 +38397,5 @@ SceneRoots:
   - {fileID: 375840387}
   - {fileID: 705156245}
   - {fileID: 1284211952}
+  - {fileID: 669591513}
+  - {fileID: 1648881572}

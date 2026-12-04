@@ -171,6 +171,7 @@ public class ImproveMapBuilder : EditorWindow
         ground.CompressBounds();
         walls.CompressBounds();
         CryptStairBuilder.Apply();
+        CryptFloorAppearance.Apply();
         EditorUtility.SetDirty(ground);
         EditorUtility.SetDirty(walls);
         AssetDatabase.SaveAssets();

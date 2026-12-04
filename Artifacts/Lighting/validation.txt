@@ -1,0 +1,15 @@
+PASS Level starts fully dark
+PASS All 32 scene torches, braziers and candles registered
+PASS Entry brazier source resolves
+PASS Darkness test point lies on visible map art
+PASS Map beyond all light circles is black
+PASS Player light preserves nearby scene visibility
+PASS Static flame illuminates its surroundings
+PASS Disabling a flame closes only its light opening
+PASS Player light follows the moved player into darkness
+PASS Old player position becomes dark after leaving
+PASS Light remains aligned with world positions in portrait aspect and zoom
+PASS Darkness covers the full view after zooming out and resizing
+PASS Disabling lighting restores ordinary world rendering
+PASS Re-enabling restores darkness without a leftover mask
+PASS HUD canvases render after the world darkness mask

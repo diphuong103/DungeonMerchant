@@ -1,0 +1,992 @@
+PASS: 991 play mode assertions
+PASS fireball L1 @30 accepted
+PASS fireball pays cost once
+PASS fireball rejects duplicate input
+PASS fireball does not release at animation start
+PASS fireball releases once
+PASS fireball release aligns to animation frame
+PASS fireball returns to idle
+PASS ice_shard L1 @30 accepted
+PASS ice_shard pays cost once
+PASS ice_shard rejects duplicate input
+PASS ice_shard does not release at animation start
+PASS ice_shard releases once
+PASS ice_shard release aligns to animation frame
+PASS ice_shard returns to idle
+PASS arcane_barrier L1 @30 accepted
+PASS arcane_barrier pays cost once
+PASS arcane_barrier rejects duplicate input
+PASS arcane_barrier does not release at animation start
+PASS arcane_barrier releases once
+PASS arcane_barrier release aligns to animation frame
+PASS arcane_barrier returns to idle
+PASS shockwave L1 @30 accepted
+PASS shockwave pays cost once
+PASS shockwave rejects duplicate input
+PASS shockwave does not release at animation start
+PASS shockwave releases once
+PASS shockwave release aligns to animation frame
+PASS shockwave returns to idle
+PASS shadow_bolt L1 @30 accepted
+PASS shadow_bolt pays cost once
+PASS shadow_bolt rejects duplicate input
+PASS shadow_bolt does not release at animation start
+PASS shadow_bolt releases once
+PASS shadow_bolt release aligns to animation frame
+PASS shadow_bolt returns to idle
+PASS wind_haste L1 @30 accepted
+PASS wind_haste pays cost once
+PASS wind_haste rejects duplicate input
+PASS wind_haste does not release at animation start
+PASS wind_haste releases once
+PASS wind_haste release aligns to animation frame
+PASS wind_haste returns to idle
+PASS flame_nova L1 @30 accepted
+PASS flame_nova pays cost once
+PASS flame_nova rejects duplicate input
+PASS flame_nova does not release at animation start
+PASS flame_nova releases once
+PASS flame_nova release aligns to animation frame
+PASS flame_nova returns to idle
+PASS soul_vortex L1 @30 accepted
+PASS soul_vortex pays cost once
+PASS soul_vortex rejects duplicate input
+PASS soul_vortex does not release at animation start
+PASS soul_vortex releases once
+PASS soul_vortex release aligns to animation frame
+PASS soul_vortex returns to idle
+PASS sword_cleave L1 @30 accepted
+PASS sword_cleave pays cost once
+PASS sword_cleave rejects duplicate input
+PASS sword_cleave does not release at animation start
+PASS sword_cleave releases once
+PASS sword_cleave release aligns to animation frame
+PASS sword_cleave returns to idle
+PASS sword_dash L1 @30 accepted
+PASS sword_dash pays cost once
+PASS sword_dash rejects duplicate input
+PASS sword_dash releases once
+PASS sword_dash returns to idle
+PASS sword_whirlwind L1 @30 accepted
+PASS sword_whirlwind pays cost once
+PASS sword_whirlwind rejects duplicate input
+PASS sword_whirlwind releases once
+PASS sword_whirlwind returns to idle
+PASS sword_soul_wave L1 @30 accepted
+PASS sword_soul_wave pays cost once
+PASS sword_soul_wave rejects duplicate input
+PASS sword_soul_wave does not release at animation start
+PASS sword_soul_wave releases once
+PASS sword_soul_wave release aligns to animation frame
+PASS sword_soul_wave returns to idle
+PASS bow_multishot L1 @30 accepted
+PASS bow_multishot pays cost once
+PASS bow_multishot rejects duplicate input
+PASS bow_multishot does not release at animation start
+PASS bow_multishot releases once
+PASS bow_multishot release aligns to animation frame
+PASS bow_multishot returns to idle
+PASS bow_backstep L1 @30 accepted
+PASS bow_backstep pays cost once
+PASS bow_backstep rejects duplicate input
+PASS bow_backstep releases once
+PASS bow_backstep returns to idle
+PASS bow_pierce L1 @30 accepted
+PASS bow_pierce pays cost once
+PASS bow_pierce rejects duplicate input
+PASS bow_pierce does not release at animation start
+PASS bow_pierce releases once
+PASS bow_pierce release aligns to animation frame
+PASS bow_pierce returns to idle
+PASS bow_soul_rain L1 @30 accepted
+PASS bow_soul_rain pays cost once
+PASS bow_soul_rain rejects duplicate input
+PASS bow_soul_rain does not release at animation start
+PASS bow_soul_rain releases once
+PASS bow_soul_rain release aligns to animation frame
+PASS bow_soul_rain returns to idle
+PASS fireball L3 @30 accepted
+PASS fireball pays cost once
+PASS fireball rejects duplicate input
+PASS fireball does not release at animation start
+PASS fireball releases once
+PASS fireball release aligns to animation frame
+PASS fireball returns to idle
+PASS ice_shard L3 @30 accepted
+PASS ice_shard pays cost once
+PASS ice_shard rejects duplicate input
+PASS ice_shard does not release at animation start
+PASS ice_shard releases once
+PASS ice_shard release aligns to animation frame
+PASS ice_shard returns to idle
+PASS arcane_barrier L3 @30 accepted
+PASS arcane_barrier pays cost once
+PASS arcane_barrier rejects duplicate input
+PASS arcane_barrier does not release at animation start
+PASS arcane_barrier releases once
+PASS arcane_barrier release aligns to animation frame
+PASS arcane_barrier returns to idle
+PASS shockwave L3 @30 accepted
+PASS shockwave pays cost once
+PASS shockwave rejects duplicate input
+PASS shockwave does not release at animation start
+PASS shockwave releases once
+PASS shockwave release aligns to animation frame
+PASS shockwave returns to idle
+PASS shadow_bolt L3 @30 accepted
+PASS shadow_bolt pays cost once
+PASS shadow_bolt rejects duplicate input
+PASS shadow_bolt does not release at animation start
+PASS shadow_bolt releases once
+PASS shadow_bolt release aligns to animation frame
+PASS shadow_bolt returns to idle
+PASS wind_haste L3 @30 accepted
+PASS wind_haste pays cost once
+PASS wind_haste rejects duplicate input
+PASS wind_haste does not release at animation start
+PASS wind_haste releases once
+PASS wind_haste release aligns to animation frame
+PASS wind_haste returns to idle
+PASS flame_nova L3 @30 accepted
+PASS flame_nova pays cost once
+PASS flame_nova rejects duplicate input
+PASS flame_nova does not release at animation start
+PASS flame_nova releases once
+PASS flame_nova release aligns to animation frame
+PASS flame_nova returns to idle
+PASS soul_vortex L3 @30 accepted
+PASS soul_vortex pays cost once
+PASS soul_vortex rejects duplicate input
+PASS soul_vortex does not release at animation start
+PASS soul_vortex releases once
+PASS soul_vortex release aligns to animation frame
+PASS soul_vortex returns to idle
+PASS sword_cleave L3 @30 accepted
+PASS sword_cleave pays cost once
+PASS sword_cleave rejects duplicate input
+PASS sword_cleave does not release at animation start
+PASS sword_cleave releases once
+PASS sword_cleave release aligns to animation frame
+PASS sword_cleave returns to idle
+PASS sword_dash L3 @30 accepted
+PASS sword_dash pays cost once
+PASS sword_dash rejects duplicate input
+PASS sword_dash releases once
+PASS sword_dash returns to idle
+PASS sword_whirlwind L3 @30 accepted
+PASS sword_whirlwind pays cost once
+PASS sword_whirlwind rejects duplicate input
+PASS sword_whirlwind releases once
+PASS sword_whirlwind returns to idle
+PASS sword_soul_wave L3 @30 accepted
+PASS sword_soul_wave pays cost once
+PASS sword_soul_wave rejects duplicate input
+PASS sword_soul_wave does not release at animation start
+PASS sword_soul_wave releases once
+PASS sword_soul_wave release aligns to animation frame
+PASS sword_soul_wave returns to idle
+PASS bow_multishot L3 @30 accepted
+PASS bow_multishot pays cost once
+PASS bow_multishot rejects duplicate input
+PASS bow_multishot does not release at animation start
+PASS bow_multishot releases once
+PASS bow_multishot release aligns to animation frame
+PASS bow_multishot returns to idle
+PASS bow_backstep L3 @30 accepted
+PASS bow_backstep pays cost once
+PASS bow_backstep rejects duplicate input
+PASS bow_backstep releases once
+PASS bow_backstep returns to idle
+PASS bow_pierce L3 @30 accepted
+PASS bow_pierce pays cost once
+PASS bow_pierce rejects duplicate input
+PASS bow_pierce does not release at animation start
+PASS bow_pierce releases once
+PASS bow_pierce release aligns to animation frame
+PASS bow_pierce returns to idle
+PASS bow_soul_rain L3 @30 accepted
+PASS bow_soul_rain pays cost once
+PASS bow_soul_rain rejects duplicate input
+PASS bow_soul_rain does not release at animation start
+PASS bow_soul_rain releases once
+PASS bow_soul_rain release aligns to animation frame
+PASS bow_soul_rain returns to idle
+PASS fireball L5 @30 accepted
+PASS fireball pays cost once
+PASS fireball rejects duplicate input
+PASS fireball does not release at animation start
+PASS fireball releases once
+PASS fireball release aligns to animation frame
+PASS fireball returns to idle
+PASS ice_shard L5 @30 accepted
+PASS ice_shard pays cost once
+PASS ice_shard rejects duplicate input
+PASS ice_shard does not release at animation start
+PASS ice_shard releases once
+PASS ice_shard release aligns to animation frame
+PASS ice_shard returns to idle
+PASS arcane_barrier L5 @30 accepted
+PASS arcane_barrier pays cost once
+PASS arcane_barrier rejects duplicate input
+PASS arcane_barrier does not release at animation start
+PASS arcane_barrier releases once
+PASS arcane_barrier release aligns to animation frame
+PASS arcane_barrier returns to idle
+PASS shockwave L5 @30 accepted
+PASS shockwave pays cost once
+PASS shockwave rejects duplicate input
+PASS shockwave does not release at animation start
+PASS shockwave releases once
+PASS shockwave release aligns to animation frame
+PASS shockwave returns to idle
+PASS shadow_bolt L5 @30 accepted
+PASS shadow_bolt pays cost once
+PASS shadow_bolt rejects duplicate input
+PASS shadow_bolt does not release at animation start
+PASS shadow_bolt releases once
+PASS shadow_bolt release aligns to animation frame
+PASS shadow_bolt returns to idle
+PASS wind_haste L5 @30 accepted
+PASS wind_haste pays cost once
+PASS wind_haste rejects duplicate input
+PASS wind_haste does not release at animation start
+PASS wind_haste releases once
+PASS wind_haste release aligns to animation frame
+PASS wind_haste returns to idle
+PASS flame_nova L5 @30 accepted
+PASS flame_nova pays cost once
+PASS flame_nova rejects duplicate input
+PASS flame_nova does not release at animation start
+PASS flame_nova releases once
+PASS flame_nova release aligns to animation frame
+PASS flame_nova returns to idle
+PASS soul_vortex L5 @30 accepted
+PASS soul_vortex pays cost once
+PASS soul_vortex rejects duplicate input
+PASS soul_vortex does not release at animation start
+PASS soul_vortex releases once
+PASS soul_vortex release aligns to animation frame
+PASS soul_vortex returns to idle
+PASS sword_cleave L5 @30 accepted
+PASS sword_cleave pays cost once
+PASS sword_cleave rejects duplicate input
+PASS sword_cleave does not release at animation start
+PASS sword_cleave releases once
+PASS sword_cleave release aligns to animation frame
+PASS sword_cleave returns to idle
+PASS sword_dash L5 @30 accepted
+PASS sword_dash pays cost once
+PASS sword_dash rejects duplicate input
+PASS sword_dash releases once
+PASS sword_dash returns to idle
+PASS sword_whirlwind L5 @30 accepted
+PASS sword_whirlwind pays cost once
+PASS sword_whirlwind rejects duplicate input
+PASS sword_whirlwind releases once
+PASS sword_whirlwind returns to idle
+PASS sword_soul_wave L5 @30 accepted
+PASS sword_soul_wave pays cost once
+PASS sword_soul_wave rejects duplicate input
+PASS sword_soul_wave does not release at animation start
+PASS sword_soul_wave releases once
+PASS sword_soul_wave release aligns to animation frame
+PASS sword_soul_wave returns to idle
+PASS bow_multishot L5 @30 accepted
+PASS bow_multishot pays cost once
+PASS bow_multishot rejects duplicate input
+PASS bow_multishot does not release at animation start
+PASS bow_multishot releases once
+PASS bow_multishot release aligns to animation frame
+PASS bow_multishot returns to idle
+PASS bow_backstep L5 @30 accepted
+PASS bow_backstep pays cost once
+PASS bow_backstep rejects duplicate input
+PASS bow_backstep releases once
+PASS bow_backstep returns to idle
+PASS bow_pierce L5 @30 accepted
+PASS bow_pierce pays cost once
+PASS bow_pierce rejects duplicate input
+PASS bow_pierce does not release at animation start
+PASS bow_pierce releases once
+PASS bow_pierce release aligns to animation frame
+PASS bow_pierce returns to idle
+PASS bow_soul_rain L5 @30 accepted
+PASS bow_soul_rain pays cost once
+PASS bow_soul_rain rejects duplicate input
+PASS bow_soul_rain does not release at animation start
+PASS bow_soul_rain releases once
+PASS bow_soul_rain release aligns to animation frame
+PASS bow_soul_rain returns to idle
+PASS Whirlwind exact hit count @30
+PASS Rain exact waves and no decorative hits @30
+PASS Rain damage waits for landing @30
+PASS fireball L1 @60 accepted
+PASS fireball pays cost once
+PASS fireball rejects duplicate input
+PASS fireball does not release at animation start
+PASS fireball releases once
+PASS fireball release aligns to animation frame
+PASS fireball returns to idle
+PASS ice_shard L1 @60 accepted
+PASS ice_shard pays cost once
+PASS ice_shard rejects duplicate input
+PASS ice_shard does not release at animation start
+PASS ice_shard releases once
+PASS ice_shard release aligns to animation frame
+PASS ice_shard returns to idle
+PASS arcane_barrier L1 @60 accepted
+PASS arcane_barrier pays cost once
+PASS arcane_barrier rejects duplicate input
+PASS arcane_barrier does not release at animation start
+PASS arcane_barrier releases once
+PASS arcane_barrier release aligns to animation frame
+PASS arcane_barrier returns to idle
+PASS shockwave L1 @60 accepted
+PASS shockwave pays cost once
+PASS shockwave rejects duplicate input
+PASS shockwave does not release at animation start
+PASS shockwave releases once
+PASS shockwave release aligns to animation frame
+PASS shockwave returns to idle
+PASS shadow_bolt L1 @60 accepted
+PASS shadow_bolt pays cost once
+PASS shadow_bolt rejects duplicate input
+PASS shadow_bolt does not release at animation start
+PASS shadow_bolt releases once
+PASS shadow_bolt release aligns to animation frame
+PASS shadow_bolt returns to idle
+PASS wind_haste L1 @60 accepted
+PASS wind_haste pays cost once
+PASS wind_haste rejects duplicate input
+PASS wind_haste does not release at animation start
+PASS wind_haste releases once
+PASS wind_haste release aligns to animation frame
+PASS wind_haste returns to idle
+PASS flame_nova L1 @60 accepted
+PASS flame_nova pays cost once
+PASS flame_nova rejects duplicate input
+PASS flame_nova does not release at animation start
+PASS flame_nova releases once
+PASS flame_nova release aligns to animation frame
+PASS flame_nova returns to idle
+PASS soul_vortex L1 @60 accepted
+PASS soul_vortex pays cost once
+PASS soul_vortex rejects duplicate input
+PASS soul_vortex does not release at animation start
+PASS soul_vortex releases once
+PASS soul_vortex release aligns to animation frame
+PASS soul_vortex returns to idle
+PASS sword_cleave L1 @60 accepted
+PASS sword_cleave pays cost once
+PASS sword_cleave rejects duplicate input
+PASS sword_cleave does not release at animation start
+PASS sword_cleave releases once
+PASS sword_cleave release aligns to animation frame
+PASS sword_cleave returns to idle
+PASS sword_dash L1 @60 accepted
+PASS sword_dash pays cost once
+PASS sword_dash rejects duplicate input
+PASS sword_dash releases once
+PASS sword_dash returns to idle
+PASS sword_whirlwind L1 @60 accepted
+PASS sword_whirlwind pays cost once
+PASS sword_whirlwind rejects duplicate input
+PASS sword_whirlwind releases once
+PASS sword_whirlwind returns to idle
+PASS sword_soul_wave L1 @60 accepted
+PASS sword_soul_wave pays cost once
+PASS sword_soul_wave rejects duplicate input
+PASS sword_soul_wave does not release at animation start
+PASS sword_soul_wave releases once
+PASS sword_soul_wave release aligns to animation frame
+PASS sword_soul_wave returns to idle
+PASS bow_multishot L1 @60 accepted
+PASS bow_multishot pays cost once
+PASS bow_multishot rejects duplicate input
+PASS bow_multishot does not release at animation start
+PASS bow_multishot releases once
+PASS bow_multishot release aligns to animation frame
+PASS bow_multishot returns to idle
+PASS bow_backstep L1 @60 accepted
+PASS bow_backstep pays cost once
+PASS bow_backstep rejects duplicate input
+PASS bow_backstep releases once
+PASS bow_backstep returns to idle
+PASS bow_pierce L1 @60 accepted
+PASS bow_pierce pays cost once
+PASS bow_pierce rejects duplicate input
+PASS bow_pierce does not release at animation start
+PASS bow_pierce releases once
+PASS bow_pierce release aligns to animation frame
+PASS bow_pierce returns to idle
+PASS bow_soul_rain L1 @60 accepted
+PASS bow_soul_rain pays cost once
+PASS bow_soul_rain rejects duplicate input
+PASS bow_soul_rain does not release at animation start
+PASS bow_soul_rain releases once
+PASS bow_soul_rain release aligns to animation frame
+PASS bow_soul_rain returns to idle
+PASS fireball L3 @60 accepted
+PASS fireball pays cost once
+PASS fireball rejects duplicate input
+PASS fireball does not release at animation start
+PASS fireball releases once
+PASS fireball release aligns to animation frame
+PASS fireball returns to idle
+PASS ice_shard L3 @60 accepted
+PASS ice_shard pays cost once
+PASS ice_shard rejects duplicate input
+PASS ice_shard does not release at animation start
+PASS ice_shard releases once
+PASS ice_shard release aligns to animation frame
+PASS ice_shard returns to idle
+PASS arcane_barrier L3 @60 accepted
+PASS arcane_barrier pays cost once
+PASS arcane_barrier rejects duplicate input
+PASS arcane_barrier does not release at animation start
+PASS arcane_barrier releases once
+PASS arcane_barrier release aligns to animation frame
+PASS arcane_barrier returns to idle
+PASS shockwave L3 @60 accepted
+PASS shockwave pays cost once
+PASS shockwave rejects duplicate input
+PASS shockwave does not release at animation start
+PASS shockwave releases once
+PASS shockwave release aligns to animation frame
+PASS shockwave returns to idle
+PASS shadow_bolt L3 @60 accepted
+PASS shadow_bolt pays cost once
+PASS shadow_bolt rejects duplicate input
+PASS shadow_bolt does not release at animation start
+PASS shadow_bolt releases once
+PASS shadow_bolt release aligns to animation frame
+PASS shadow_bolt returns to idle
+PASS wind_haste L3 @60 accepted
+PASS wind_haste pays cost once
+PASS wind_haste rejects duplicate input
+PASS wind_haste does not release at animation start
+PASS wind_haste releases once
+PASS wind_haste release aligns to animation frame
+PASS wind_haste returns to idle
+PASS flame_nova L3 @60 accepted
+PASS flame_nova pays cost once
+PASS flame_nova rejects duplicate input
+PASS flame_nova does not release at animation start
+PASS flame_nova releases once
+PASS flame_nova release aligns to animation frame
+PASS flame_nova returns to idle
+PASS soul_vortex L3 @60 accepted
+PASS soul_vortex pays cost once
+PASS soul_vortex rejects duplicate input
+PASS soul_vortex does not release at animation start
+PASS soul_vortex releases once
+PASS soul_vortex release aligns to animation frame
+PASS soul_vortex returns to idle
+PASS sword_cleave L3 @60 accepted
+PASS sword_cleave pays cost once
+PASS sword_cleave rejects duplicate input
+PASS sword_cleave does not release at animation start
+PASS sword_cleave releases once
+PASS sword_cleave release aligns to animation frame
+PASS sword_cleave returns to idle
+PASS sword_dash L3 @60 accepted
+PASS sword_dash pays cost once
+PASS sword_dash rejects duplicate input
+PASS sword_dash releases once
+PASS sword_dash returns to idle
+PASS sword_whirlwind L3 @60 accepted
+PASS sword_whirlwind pays cost once
+PASS sword_whirlwind rejects duplicate input
+PASS sword_whirlwind releases once
+PASS sword_whirlwind returns to idle
+PASS sword_soul_wave L3 @60 accepted
+PASS sword_soul_wave pays cost once
+PASS sword_soul_wave rejects duplicate input
+PASS sword_soul_wave does not release at animation start
+PASS sword_soul_wave releases once
+PASS sword_soul_wave release aligns to animation frame
+PASS sword_soul_wave returns to idle
+PASS bow_multishot L3 @60 accepted
+PASS bow_multishot pays cost once
+PASS bow_multishot rejects duplicate input
+PASS bow_multishot does not release at animation start
+PASS bow_multishot releases once
+PASS bow_multishot release aligns to animation frame
+PASS bow_multishot returns to idle
+PASS bow_backstep L3 @60 accepted
+PASS bow_backstep pays cost once
+PASS bow_backstep rejects duplicate input
+PASS bow_backstep releases once
+PASS bow_backstep returns to idle
+PASS bow_pierce L3 @60 accepted
+PASS bow_pierce pays cost once
+PASS bow_pierce rejects duplicate input
+PASS bow_pierce does not release at animation start
+PASS bow_pierce releases once
+PASS bow_pierce release aligns to animation frame
+PASS bow_pierce returns to idle
+PASS bow_soul_rain L3 @60 accepted
+PASS bow_soul_rain pays cost once
+PASS bow_soul_rain rejects duplicate input
+PASS bow_soul_rain does not release at animation start
+PASS bow_soul_rain releases once
+PASS bow_soul_rain release aligns to animation frame
+PASS bow_soul_rain returns to idle
+PASS fireball L5 @60 accepted
+PASS fireball pays cost once
+PASS fireball rejects duplicate input
+PASS fireball does not release at animation start
+PASS fireball releases once
+PASS fireball release aligns to animation frame
+PASS fireball returns to idle
+PASS ice_shard L5 @60 accepted
+PASS ice_shard pays cost once
+PASS ice_shard rejects duplicate input
+PASS ice_shard does not release at animation start
+PASS ice_shard releases once
+PASS ice_shard release aligns to animation frame
+PASS ice_shard returns to idle
+PASS arcane_barrier L5 @60 accepted
+PASS arcane_barrier pays cost once
+PASS arcane_barrier rejects duplicate input
+PASS arcane_barrier does not release at animation start
+PASS arcane_barrier releases once
+PASS arcane_barrier release aligns to animation frame
+PASS arcane_barrier returns to idle
+PASS shockwave L5 @60 accepted
+PASS shockwave pays cost once
+PASS shockwave rejects duplicate input
+PASS shockwave does not release at animation start
+PASS shockwave releases once
+PASS shockwave release aligns to animation frame
+PASS shockwave returns to idle
+PASS shadow_bolt L5 @60 accepted
+PASS shadow_bolt pays cost once
+PASS shadow_bolt rejects duplicate input
+PASS shadow_bolt does not release at animation start
+PASS shadow_bolt releases once
+PASS shadow_bolt release aligns to animation frame
+PASS shadow_bolt returns to idle
+PASS wind_haste L5 @60 accepted
+PASS wind_haste pays cost once
+PASS wind_haste rejects duplicate input
+PASS wind_haste does not release at animation start
+PASS wind_haste releases once
+PASS wind_haste release aligns to animation frame
+PASS wind_haste returns to idle
+PASS flame_nova L5 @60 accepted
+PASS flame_nova pays cost once
+PASS flame_nova rejects duplicate input
+PASS flame_nova does not release at animation start
+PASS flame_nova releases once
+PASS flame_nova release aligns to animation frame
+PASS flame_nova returns to idle
+PASS soul_vortex L5 @60 accepted
+PASS soul_vortex pays cost once
+PASS soul_vortex rejects duplicate input
+PASS soul_vortex does not release at animation start
+PASS soul_vortex releases once
+PASS soul_vortex release aligns to animation frame
+PASS soul_vortex returns to idle
+PASS sword_cleave L5 @60 accepted
+PASS sword_cleave pays cost once
+PASS sword_cleave rejects duplicate input
+PASS sword_cleave does not release at animation start
+PASS sword_cleave releases once
+PASS sword_cleave release aligns to animation frame
+PASS sword_cleave returns to idle
+PASS sword_dash L5 @60 accepted
+PASS sword_dash pays cost once
+PASS sword_dash rejects duplicate input
+PASS sword_dash releases once
+PASS sword_dash returns to idle
+PASS sword_whirlwind L5 @60 accepted
+PASS sword_whirlwind pays cost once
+PASS sword_whirlwind rejects duplicate input
+PASS sword_whirlwind releases once
+PASS sword_whirlwind returns to idle
+PASS sword_soul_wave L5 @60 accepted
+PASS sword_soul_wave pays cost once
+PASS sword_soul_wave rejects duplicate input
+PASS sword_soul_wave does not release at animation start
+PASS sword_soul_wave releases once
+PASS sword_soul_wave release aligns to animation frame
+PASS sword_soul_wave returns to idle
+PASS bow_multishot L5 @60 accepted
+PASS bow_multishot pays cost once
+PASS bow_multishot rejects duplicate input
+PASS bow_multishot does not release at animation start
+PASS bow_multishot releases once
+PASS bow_multishot release aligns to animation frame
+PASS bow_multishot returns to idle
+PASS bow_backstep L5 @60 accepted
+PASS bow_backstep pays cost once
+PASS bow_backstep rejects duplicate input
+PASS bow_backstep releases once
+PASS bow_backstep returns to idle
+PASS bow_pierce L5 @60 accepted
+PASS bow_pierce pays cost once
+PASS bow_pierce rejects duplicate input
+PASS bow_pierce does not release at animation start
+PASS bow_pierce releases once
+PASS bow_pierce release aligns to animation frame
+PASS bow_pierce returns to idle
+PASS bow_soul_rain L5 @60 accepted
+PASS bow_soul_rain pays cost once
+PASS bow_soul_rain rejects duplicate input
+PASS bow_soul_rain does not release at animation start
+PASS bow_soul_rain releases once
+PASS bow_soul_rain release aligns to animation frame
+PASS bow_soul_rain returns to idle
+PASS Whirlwind exact hit count @60
+PASS Rain exact waves and no decorative hits @60
+PASS Rain damage waits for landing @60
+PASS fireball L1 @120 accepted
+PASS fireball pays cost once
+PASS fireball rejects duplicate input
+PASS fireball does not release at animation start
+PASS fireball releases once
+PASS fireball release aligns to animation frame
+PASS fireball returns to idle
+PASS ice_shard L1 @120 accepted
+PASS ice_shard pays cost once
+PASS ice_shard rejects duplicate input
+PASS ice_shard does not release at animation start
+PASS ice_shard releases once
+PASS ice_shard release aligns to animation frame
+PASS ice_shard returns to idle
+PASS arcane_barrier L1 @120 accepted
+PASS arcane_barrier pays cost once
+PASS arcane_barrier rejects duplicate input
+PASS arcane_barrier does not release at animation start
+PASS arcane_barrier releases once
+PASS arcane_barrier release aligns to animation frame
+PASS arcane_barrier returns to idle
+PASS shockwave L1 @120 accepted
+PASS shockwave pays cost once
+PASS shockwave rejects duplicate input
+PASS shockwave does not release at animation start
+PASS shockwave releases once
+PASS shockwave release aligns to animation frame
+PASS shockwave returns to idle
+PASS shadow_bolt L1 @120 accepted
+PASS shadow_bolt pays cost once
+PASS shadow_bolt rejects duplicate input
+PASS shadow_bolt does not release at animation start
+PASS shadow_bolt releases once
+PASS shadow_bolt release aligns to animation frame
+PASS shadow_bolt returns to idle
+PASS wind_haste L1 @120 accepted
+PASS wind_haste pays cost once
+PASS wind_haste rejects duplicate input
+PASS wind_haste does not release at animation start
+PASS wind_haste releases once
+PASS wind_haste release aligns to animation frame
+PASS wind_haste returns to idle
+PASS flame_nova L1 @120 accepted
+PASS flame_nova pays cost once
+PASS flame_nova rejects duplicate input
+PASS flame_nova does not release at animation start
+PASS flame_nova releases once
+PASS flame_nova release aligns to animation frame
+PASS flame_nova returns to idle
+PASS soul_vortex L1 @120 accepted
+PASS soul_vortex pays cost once
+PASS soul_vortex rejects duplicate input
+PASS soul_vortex does not release at animation start
+PASS soul_vortex releases once
+PASS soul_vortex release aligns to animation frame
+PASS soul_vortex returns to idle
+PASS sword_cleave L1 @120 accepted
+PASS sword_cleave pays cost once
+PASS sword_cleave rejects duplicate input
+PASS sword_cleave does not release at animation start
+PASS sword_cleave releases once
+PASS sword_cleave release aligns to animation frame
+PASS sword_cleave returns to idle
+PASS sword_dash L1 @120 accepted
+PASS sword_dash pays cost once
+PASS sword_dash rejects duplicate input
+PASS sword_dash releases once
+PASS sword_dash returns to idle
+PASS sword_whirlwind L1 @120 accepted
+PASS sword_whirlwind pays cost once
+PASS sword_whirlwind rejects duplicate input
+PASS sword_whirlwind releases once
+PASS sword_whirlwind returns to idle
+PASS sword_soul_wave L1 @120 accepted
+PASS sword_soul_wave pays cost once
+PASS sword_soul_wave rejects duplicate input
+PASS sword_soul_wave does not release at animation start
+PASS sword_soul_wave releases once
+PASS sword_soul_wave release aligns to animation frame
+PASS sword_soul_wave returns to idle
+PASS bow_multishot L1 @120 accepted
+PASS bow_multishot pays cost once
+PASS bow_multishot rejects duplicate input
+PASS bow_multishot does not release at animation start
+PASS bow_multishot releases once
+PASS bow_multishot release aligns to animation frame
+PASS bow_multishot returns to idle
+PASS bow_backstep L1 @120 accepted
+PASS bow_backstep pays cost once
+PASS bow_backstep rejects duplicate input
+PASS bow_backstep releases once
+PASS bow_backstep returns to idle
+PASS bow_pierce L1 @120 accepted
+PASS bow_pierce pays cost once
+PASS bow_pierce rejects duplicate input
+PASS bow_pierce does not release at animation start
+PASS bow_pierce releases once
+PASS bow_pierce release aligns to animation frame
+PASS bow_pierce returns to idle
+PASS bow_soul_rain L1 @120 accepted
+PASS bow_soul_rain pays cost once
+PASS bow_soul_rain rejects duplicate input
+PASS bow_soul_rain does not release at animation start
+PASS bow_soul_rain releases once
+PASS bow_soul_rain release aligns to animation frame
+PASS bow_soul_rain returns to idle
+PASS fireball L3 @120 accepted
+PASS fireball pays cost once
+PASS fireball rejects duplicate input
+PASS fireball does not release at animation start
+PASS fireball releases once
+PASS fireball release aligns to animation frame
+PASS fireball returns to idle
+PASS ice_shard L3 @120 accepted
+PASS ice_shard pays cost once
+PASS ice_shard rejects duplicate input
+PASS ice_shard does not release at animation start
+PASS ice_shard releases once
+PASS ice_shard release aligns to animation frame
+PASS ice_shard returns to idle
+PASS arcane_barrier L3 @120 accepted
+PASS arcane_barrier pays cost once
+PASS arcane_barrier rejects duplicate input
+PASS arcane_barrier does not release at animation start
+PASS arcane_barrier releases once
+PASS arcane_barrier release aligns to animation frame
+PASS arcane_barrier returns to idle
+PASS shockwave L3 @120 accepted
+PASS shockwave pays cost once
+PASS shockwave rejects duplicate input
+PASS shockwave does not release at animation start
+PASS shockwave releases once
+PASS shockwave release aligns to animation frame
+PASS shockwave returns to idle
+PASS shadow_bolt L3 @120 accepted
+PASS shadow_bolt pays cost once
+PASS shadow_bolt rejects duplicate input
+PASS shadow_bolt does not release at animation start
+PASS shadow_bolt releases once
+PASS shadow_bolt release aligns to animation frame
+PASS shadow_bolt returns to idle
+PASS wind_haste L3 @120 accepted
+PASS wind_haste pays cost once
+PASS wind_haste rejects duplicate input
+PASS wind_haste does not release at animation start
+PASS wind_haste releases once
+PASS wind_haste release aligns to animation frame
+PASS wind_haste returns to idle
+PASS flame_nova L3 @120 accepted
+PASS flame_nova pays cost once
+PASS flame_nova rejects duplicate input
+PASS flame_nova does not release at animation start
+PASS flame_nova releases once
+PASS flame_nova release aligns to animation frame
+PASS flame_nova returns to idle
+PASS soul_vortex L3 @120 accepted
+PASS soul_vortex pays cost once
+PASS soul_vortex rejects duplicate input
+PASS soul_vortex does not release at animation start
+PASS soul_vortex releases once
+PASS soul_vortex release aligns to animation frame
+PASS soul_vortex returns to idle
+PASS sword_cleave L3 @120 accepted
+PASS sword_cleave pays cost once
+PASS sword_cleave rejects duplicate input
+PASS sword_cleave does not release at animation start
+PASS sword_cleave releases once
+PASS sword_cleave release aligns to animation frame
+PASS sword_cleave returns to idle
+PASS sword_dash L3 @120 accepted
+PASS sword_dash pays cost once
+PASS sword_dash rejects duplicate input
+PASS sword_dash releases once
+PASS sword_dash returns to idle
+PASS sword_whirlwind L3 @120 accepted
+PASS sword_whirlwind pays cost once
+PASS sword_whirlwind rejects duplicate input
+PASS sword_whirlwind releases once
+PASS sword_whirlwind returns to idle
+PASS sword_soul_wave L3 @120 accepted
+PASS sword_soul_wave pays cost once
+PASS sword_soul_wave rejects duplicate input
+PASS sword_soul_wave does not release at animation start
+PASS sword_soul_wave releases once
+PASS sword_soul_wave release aligns to animation frame
+PASS sword_soul_wave returns to idle
+PASS bow_multishot L3 @120 accepted
+PASS bow_multishot pays cost once
+PASS bow_multishot rejects duplicate input
+PASS bow_multishot does not release at animation start
+PASS bow_multishot releases once
+PASS bow_multishot release aligns to animation frame
+PASS bow_multishot returns to idle
+PASS bow_backstep L3 @120 accepted
+PASS bow_backstep pays cost once
+PASS bow_backstep rejects duplicate input
+PASS bow_backstep releases once
+PASS bow_backstep returns to idle
+PASS bow_pierce L3 @120 accepted
+PASS bow_pierce pays cost once
+PASS bow_pierce rejects duplicate input
+PASS bow_pierce does not release at animation start
+PASS bow_pierce releases once
+PASS bow_pierce release aligns to animation frame
+PASS bow_pierce returns to idle
+PASS bow_soul_rain L3 @120 accepted
+PASS bow_soul_rain pays cost once
+PASS bow_soul_rain rejects duplicate input
+PASS bow_soul_rain does not release at animation start
+PASS bow_soul_rain releases once
+PASS bow_soul_rain release aligns to animation frame
+PASS bow_soul_rain returns to idle
+PASS fireball L5 @120 accepted
+PASS fireball pays cost once
+PASS fireball rejects duplicate input
+PASS fireball does not release at animation start
+PASS fireball releases once
+PASS fireball release aligns to animation frame
+PASS fireball returns to idle
+PASS ice_shard L5 @120 accepted
+PASS ice_shard pays cost once
+PASS ice_shard rejects duplicate input
+PASS ice_shard does not release at animation start
+PASS ice_shard releases once
+PASS ice_shard release aligns to animation frame
+PASS ice_shard returns to idle
+PASS arcane_barrier L5 @120 accepted
+PASS arcane_barrier pays cost once
+PASS arcane_barrier rejects duplicate input
+PASS arcane_barrier does not release at animation start
+PASS arcane_barrier releases once
+PASS arcane_barrier release aligns to animation frame
+PASS arcane_barrier returns to idle
+PASS shockwave L5 @120 accepted
+PASS shockwave pays cost once
+PASS shockwave rejects duplicate input
+PASS shockwave does not release at animation start
+PASS shockwave releases once
+PASS shockwave release aligns to animation frame
+PASS shockwave returns to idle
+PASS shadow_bolt L5 @120 accepted
+PASS shadow_bolt pays cost once
+PASS shadow_bolt rejects duplicate input
+PASS shadow_bolt does not release at animation start
+PASS shadow_bolt releases once
+PASS shadow_bolt release aligns to animation frame
+PASS shadow_bolt returns to idle
+PASS wind_haste L5 @120 accepted
+PASS wind_haste pays cost once
+PASS wind_haste rejects duplicate input
+PASS wind_haste does not release at animation start
+PASS wind_haste releases once
+PASS wind_haste release aligns to animation frame
+PASS wind_haste returns to idle
+PASS flame_nova L5 @120 accepted
+PASS flame_nova pays cost once
+PASS flame_nova rejects duplicate input
+PASS flame_nova does not release at animation start
+PASS flame_nova releases once
+PASS flame_nova release aligns to animation frame
+PASS flame_nova returns to idle
+PASS soul_vortex L5 @120 accepted
+PASS soul_vortex pays cost once
+PASS soul_vortex rejects duplicate input
+PASS soul_vortex does not release at animation start
+PASS soul_vortex releases once
+PASS soul_vortex release aligns to animation frame
+PASS soul_vortex returns to idle
+PASS sword_cleave L5 @120 accepted
+PASS sword_cleave pays cost once
+PASS sword_cleave rejects duplicate input
+PASS sword_cleave does not release at animation start
+PASS sword_cleave releases once
+PASS sword_cleave release aligns to animation frame
+PASS sword_cleave returns to idle
+PASS sword_dash L5 @120 accepted
+PASS sword_dash pays cost once
+PASS sword_dash rejects duplicate input
+PASS sword_dash releases once
+PASS sword_dash returns to idle
+PASS sword_whirlwind L5 @120 accepted
+PASS sword_whirlwind pays cost once
+PASS sword_whirlwind rejects duplicate input
+PASS sword_whirlwind releases once
+PASS sword_whirlwind returns to idle
+PASS sword_soul_wave L5 @120 accepted
+PASS sword_soul_wave pays cost once
+PASS sword_soul_wave rejects duplicate input
+PASS sword_soul_wave does not release at animation start
+PASS sword_soul_wave releases once
+PASS sword_soul_wave release aligns to animation frame
+PASS sword_soul_wave returns to idle
+PASS bow_multishot L5 @120 accepted
+PASS bow_multishot pays cost once
+PASS bow_multishot rejects duplicate input
+PASS bow_multishot does not release at animation start
+PASS bow_multishot releases once
+PASS bow_multishot release aligns to animation frame
+PASS bow_multishot returns to idle
+PASS bow_backstep L5 @120 accepted
+PASS bow_backstep pays cost once
+PASS bow_backstep rejects duplicate input
+PASS bow_backstep releases once
+PASS bow_backstep returns to idle
+PASS bow_pierce L5 @120 accepted
+PASS bow_pierce pays cost once
+PASS bow_pierce rejects duplicate input
+PASS bow_pierce does not release at animation start
+PASS bow_pierce releases once
+PASS bow_pierce release aligns to animation frame
+PASS bow_pierce returns to idle
+PASS bow_soul_rain L5 @120 accepted
+PASS bow_soul_rain pays cost once
+PASS bow_soul_rain rejects duplicate input
+PASS bow_soul_rain does not release at animation start
+PASS bow_soul_rain releases once
+PASS bow_soul_rain release aligns to animation frame
+PASS bow_soul_rain returns to idle
+PASS Whirlwind exact hit count @120
+PASS Rain exact waves and no decorative hits @120
+PASS Rain damage waits for landing @120
+PASS Early HUD bootstrap resolves late-created player dependencies
+PASS Hurt cancels pre-release spell and clears busy state
+PASS Pause freezes release and rejects casting
+PASS Resume completes spell once
+PASS Barrier remains visible beyond six seconds
+PASS Disable clears busy and owned aura
+PASS Recasting refreshes aura without stacking
+PASS Aura end follows actual buff expiry
+PASS Death cancels pending release and rejects casting
+PASS Piercing deduplicates colliders, direction 0
+PASS Piercing deduplicates colliders, direction 1
+PASS Piercing deduplicates colliders, direction 2
+PASS Piercing deduplicates colliders, direction 3
+PASS Piercing deduplicates colliders, direction 4
+PASS Piercing deduplicates colliders, direction 5
+PASS Piercing deduplicates colliders, direction 6
+PASS Piercing deduplicates colliders, direction 7
+PASS Dash clamps to map edge and releases motion state
+PASS Dash stops at solid wall without tunneling
+PASS Pool increments lease and resets state
+PASS Pool returns to bounded idle
+PASS Stress stage returns to idle: old
+PASS Stress stage returns to idle: new
+PASS Stress stage returns to idle: new
+PASS Stress stage returns to idle: old
+PASS Stress stage returns to idle: old
+PASS Stress stage returns to idle: new
+PASS Stress median p95 regression <=10% (ratio 0.814)

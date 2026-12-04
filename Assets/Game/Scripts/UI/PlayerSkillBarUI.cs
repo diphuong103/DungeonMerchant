@@ -11,15 +11,19 @@ namespace DungeonMerchant.UI
 {
     /// <summary>Binds HUD - Skills slots to Q / E / R / T (avoiding W movement conflict) driven by PlayerSpellbook & SpellCatalog.</summary>
     [DisallowMultipleComponent]
+    [DefaultExecutionOrder(-50)]
     public sealed class PlayerSkillBarUI : MonoBehaviour
     {
         private static readonly string[] KeyLabels = { "Q", "E", "R", "T" };
 
-        private readonly float[] readyAt = new float[SpellCatalog.SkillBarSlotCount];
+        private PlayerSkillCaster caster;
         private readonly TMP_Text[] keyTexts = new TMP_Text[SpellCatalog.SkillBarSlotCount];
         private readonly TMP_Text[] nameTexts = new TMP_Text[SpellCatalog.SkillBarSlotCount];
         private readonly Image[] slotBackgrounds = new Image[SpellCatalog.SkillBarSlotCount];
         private readonly Image[] slotIcons = new Image[SpellCatalog.SkillBarSlotCount];
+        private TMP_Text weaponActionHint;
+        private string lastWeaponHint;
+        private string lastWeaponTooltipId;
 
         private TopDownCharacterController controller;
         private PlayerStats stats;
@@ -49,6 +53,7 @@ namespace DungeonMerchant.UI
         private void ResolveReferences()
         {
             if (controller == null) controller = FindFirstObjectByType<TopDownCharacterController>();
+            if (caster == null && controller != null) caster = controller.GetComponent<PlayerSkillCaster>() ?? controller.gameObject.AddComponent<PlayerSkillCaster>();
             if (stats == null && controller != null) stats = controller.GetComponent<PlayerStats>();
             PlayerSpellbook currentBook = controller != null ? controller.GetComponent<PlayerSpellbook>() : FindFirstObjectByType<PlayerSpellbook>();
             if (currentBook == null && controller != null)
@@ -139,6 +144,21 @@ namespace DungeonMerchant.UI
                 btn.onClick.AddListener(() => TryCastSkill(index));
             }
 
+            var hintObject = new GameObject("Weapon Action Hint", typeof(RectTransform), typeof(TextMeshProUGUI));
+            hintObject.transform.SetParent(bar, false);
+            var hintRect = (RectTransform)hintObject.transform;
+            hintRect.anchorMin = new Vector2(0.48f, 0.76f);
+            hintRect.anchorMax = new Vector2(0.99f, 0.99f);
+            hintRect.offsetMin = Vector2.zero;
+            hintRect.offsetMax = Vector2.zero;
+            weaponActionHint = hintObject.GetComponent<TextMeshProUGUI>();
+            weaponActionHint.font = bar.GetComponentInChildren<TMP_Text>(true)?.font ?? TMP_Settings.defaultFontAsset;
+            weaponActionHint.fontSize = 14f;
+            weaponActionHint.alignment = TextAlignmentOptions.Right;
+            weaponActionHint.color = new Color(1f, 0.84f, 0.48f, 1f);
+            weaponActionHint.raycastTarget = true;
+            weaponActionHint.text = string.Empty;
+
             built = true;
         }
 
@@ -159,10 +179,11 @@ namespace DungeonMerchant.UI
                     if (def != null)
                     {
                         int lv = spellbook.GetSpellLevel(def.id);
-                        string costPart = def.manaCost > 0 ? $"Mana: {def.manaCost}" : $"Thể lực: {def.staminaCost:0}";
+                        string costPart = def.manaCost > 0 ? $"Mana: {SpellCatalog.GetManaCost(def)}" : $"Thể lực: {SpellCatalog.GetStaminaCost(def):0}";
                         string extra = string.Empty;
                         if (controller != null && !controller.CanUseSkillWithCurrentWeapon(def, out string reqReason))
                             extra = $"\n<color=#FF7B7B>{reqReason}</color>";
+                        if (SpellCatalog.IsGroundTargeted(def)) extra += "\nChọn vùng · Chuột trái xác nhận · Chuột phải / Esc hủy";
                         UIHoverTooltipTrigger.Set(slotBackgrounds[i].transform, $"{def.name} (Cấp {lv})", $"Phím [{KeyLabels[i]}] • {costPart}{extra}");
                     }
                     else
@@ -201,10 +222,11 @@ namespace DungeonMerchant.UI
 
         private void UpdateCooldownVisuals()
         {
+            UpdateWeaponActionHint();
             for (int i = 0; i < SpellCatalog.SkillBarSlotCount; i++)
             {
                 SpellDefinition def = spellbook != null ? spellbook.GetEquippedSpell(i) : null;
-                float remaining = readyAt[i] - Time.time;
+                float remaining = caster != null ? caster.GetCooldownRemaining(i) : 0f;
                 if (keyTexts[i] != null)
                     keyTexts[i].text = remaining > 0.05f ? Mathf.CeilToInt(remaining).ToString() : KeyLabels[i];
                 bool weaponBlocked = def != null && controller != null && !controller.CanUseSkillWithCurrentWeapon(def, out _);
@@ -216,6 +238,8 @@ namespace DungeonMerchant.UI
                         slotBackgrounds[i].color = new Color(0.75f, 0.36f, 0.36f, 0.80f);
                     else if (remaining > 0.05f)
                         slotBackgrounds[i].color = new Color(0.55f, 0.55f, 0.65f, 0.85f);
+                    else if (caster != null && caster.TargetingSlot == i)
+                        slotBackgrounds[i].color = Color.Lerp(def.GetAccentColor(),Color.white,0.3f);
                     else
                         slotBackgrounds[i].color = Color.white;
                 }
@@ -229,225 +253,34 @@ namespace DungeonMerchant.UI
             }
         }
 
-        public void TryCastSkill(int index)
+        private void UpdateWeaponActionHint()
         {
-            if (index < 0 || index >= SpellCatalog.SkillBarSlotCount || HubMenuHotkeys.WorldInputBlocked)
-                return;
-
-            ResolveReferences();
-            if (controller == null || stats == null || spellbook == null || controller.IsBusy)
-                return;
-
-            SpellDefinition def = spellbook.GetEquippedSpell(index);
-            if (def == null)
-                return;
-
-            int level = spellbook.GetSpellLevel(def.id);
-            if (level <= 0)
-                return;
-
-            if (Time.time < readyAt[index])
-                return;
-
-            if (!controller.CanUseSkillWithCurrentWeapon(def, out _))
-                return;
-
-            if ((def.manaCost > 0 && stats.CurrentMana < def.manaCost) || !stats.HasStamina(def.staminaCost))
-                return;
-
-            if (def.manaCost > 0 && !stats.TrySpendMana(def.manaCost))
-                return;
-            stats.TrySpendStamina(def.staminaCost, 0.65f);
-
-            PlayerQuestLog quests = controller.GetComponent<PlayerQuestLog>();
-            if (quests != null)
-                quests.NotifyEvent("combat:cast_skill");
-
-            float cdReduction = Mathf.Clamp(stats.CooldownRate, 0f, 0.5f);
-            float baseCd = SpellCatalog.GetCooldown(def, level);
-            readyAt[index] = Time.time + baseCd * (1f - cdReduction);
-
-            Vector2 aim = controller.GetAimDirection();
-            Color tint = def.GetAccentColor();
-            int dmg = SpellCatalog.GetEstimatedDamage(def, level, stats.Attack, stats.MagicPower);
-            if (def.IsPhysical && dmg > 0 && Random.value < stats.CritRate)
-                dmg = Mathf.Max(1, Mathf.RoundToInt(dmg * stats.CritDamage));
-
-            if (!def.IsPhysical)
-                controller.PlayCastAnimation();
-
-            switch (def.castType)
+            if (weaponActionHint == null || caster == null) return;
+            SpellDefinition def = caster.WeaponAction;
+            string value = def == null ? string.Empty : $"Chuột phải · {(def.RequiresSword ? "Kiếm" : "Cung")} · {def.shortName}";
+            float remaining = caster.GetWeaponActionCooldownRemaining();
+            if (remaining > 0.05f) value += $"  {remaining:0.0}s";
+            if (value != lastWeaponHint)
             {
-                case "SingleProjectile":
-                {
-                    int maxHits = SpellCatalog.GetMaxHits(def, level);
-                    controller.SpawnAnimatedSkillProjectile(aim, def.projectileSpeed, dmg, def.knockback, tint, maxHits,
-                        "SpellFX/fireball_projectile", 12f, "SpellFX/fireball_impact", 16f);
-                    break;
-                }
-                case "PiercingProjectile":
-                {
-                    int maxHits = SpellCatalog.GetMaxHits(def, level);
-                    controller.SpawnAnimatedSkillProjectile(aim, def.projectileSpeed, dmg, def.knockback, tint, maxHits,
-                        "SpellFX/shadow_bolt_projectile", 12f, "SpellFX/shadow_bolt_impact", 14f);
-                    break;
-                }
-                case "FanProjectile":
-                {
-                    int count = Mathf.Max(3, SpellCatalog.GetProjectileCount(def, level));
-                    float spread = count >= 5 ? 28f : 16f;
-                    int shardDmg = Mathf.Max(4, dmg);
-                    for (int a = 0; a < count; a++)
-                    {
-                        float t = count > 1 ? (float)a / (count - 1) : 0.5f;
-                        float angle = Mathf.Lerp(-spread, spread, t);
-                        Vector2 dir = Rotate(aim, angle);
-                        controller.SpawnAnimatedSkillProjectile(dir, def.projectileSpeed, shardDmg, def.knockback, tint, SpellCatalog.GetMaxHits(def, level),
-                            "SpellFX/ice_shard_projectile", 12f, "SpellFX/ice_shard_impact", 14f);
-                    }
-                    break;
-                }
-                case "RadialNova":
-                {
-                    controller.SpawnVfxAtPlayer("SpellFX/flame_nova_burst", 14f, 1, false);
-                    int count = Mathf.Max(6, SpellCatalog.GetProjectileCount(def, level));
-                    int orbDmg = Mathf.Max(4, dmg);
-                    for (int a = 0; a < count; a++)
-                    {
-                        float angle = (360f / count) * a;
-                        Vector2 dir = Rotate(aim, angle);
-                        controller.SpawnAnimatedSkillProjectile(dir, def.projectileSpeed, orbDmg, def.knockback, tint, 1,
-                            "SpellFX/flame_nova_ball", 12f, "SpellFX/flame_nova_ball_impact", 14f);
-                    }
-                    break;
-                }
-                case "BarrierHeal":
-                {
-                    int heal = SpellCatalog.GetHealAmount(def, level, stats.MagicPower);
-                    float defBuff = SpellCatalog.GetBuffValue(def, level);
-                    float duration = SpellCatalog.GetBuffDuration(def, level);
-                    stats.RestoreHealth(heal);
-                    stats.AddTimedBuff(ItemEffectType.IncreaseDefense, defBuff, duration);
-                    controller.SpawnPhasedAuraAtPlayer(
-                        "SpellFX/arcane_barrier_cast", 14f,
-                        "SpellFX/arcane_barrier_loop", 10f,
-                        "SpellFX/arcane_barrier_break", 12f,
-                        Mathf.Min(duration, 6f), 2, true);
-                    break;
-                }
-                case "WindBuff":
-                {
-                    float atkBuff = SpellCatalog.GetBuffValue(def, level);
-                    float duration = SpellCatalog.GetBuffDuration(def, level);
-                    stats.AddTimedBuff(ItemEffectType.IncreaseAttack, atkBuff, duration);
-                    stats.AddTimedBuff(ItemEffectType.IncreaseMoveSpeed, 1.0f + 0.12f * (level - 1), duration);
-                    stats.AddTimedBuff(ItemEffectType.IncreaseCritRate, 0.10f + 0.02f * (level - 1), duration);
-                    controller.SpawnPhasedAuraAtPlayer(
-                        "SpellFX/wind_haste_cast", 14f,
-                        "SpellFX/wind_haste_loop", 12f,
-                        null, 10f,
-                        Mathf.Min(duration, 6f), 2, true);
-                    break;
-                }
-                case "AreaShockwave":
-                {
-                    float radius = SpellCatalog.GetAreaRadius(def, level);
-                    controller.SpawnVfxAtPlayer("SpellFX/shockwave_burst", 16f, 2, false);
-                    controller.DealAreaSkillDamage(radius, dmg, def.knockback);
-                    break;
-                }
-                case "SoulVortex":
-                {
-                    float radius = SpellCatalog.GetAreaRadius(def, level);
-                    controller.SpawnPhasedAuraAtPlayer(
-                        "SpellFX/soul_vortex_start", 12f,
-                        "SpellFX/soul_vortex_loop", 10f,
-                        "SpellFX/soul_vortex_end", 10f,
-                        1.1f, -1, false);
-                    int hitCount = controller.DealAreaSkillDamage(radius, dmg, def.knockback);
-                    int baseHeal = SpellCatalog.GetHealAmount(def, level, stats.MagicPower);
-                    int totalHeal = baseHeal + hitCount * (4 + level * 2);
-                    stats.RestoreHealth(totalHeal);
-                    break;
-                }
-                case "SwordArcSlash":
-                {
-                    float radius = SpellCatalog.GetAreaRadius(def, level);
-                    controller.ExecuteSwordArcSlash(aim, radius, dmg, def.knockback);
-                    break;
-                }
-                case "SwordDashStrike":
-                {
-                    float radius = SpellCatalog.GetAreaRadius(def, level);
-                    float dashDist = 3.2f + 0.35f * (level - 1);
-                    controller.ExecuteSwordDashStrike(aim, dashDist, radius, dmg, def.knockback);
-                    break;
-                }
-                case "SwordWhirlwind":
-                {
-                    float radius = SpellCatalog.GetAreaRadius(def, level);
-                    int hitsCount = Mathf.Max(3, def.projectileCount + (level >= 4 ? 1 : 0));
-                    controller.ExecuteSwordWhirlwind(hitsCount, radius, dmg, def.knockback);
-                    break;
-                }
-                case "SwordWaveProjectile":
-                {
-                    controller.PlaySkillCharacterAnimation("sword_soul_wave", aim, 13f);
-                    int maxHits = SpellCatalog.GetMaxHits(def, level);
-                    controller.SpawnAnimatedSkillProjectile(aim, def.projectileSpeed, dmg, def.knockback, tint, maxHits,
-                        "SkillFX/FX/fx_sword_soul_wave_proj", 12f, null, 14f);
-                    int heal = SpellCatalog.GetHealAmount(def, level, stats.MagicPower);
-                    if (heal > 0) stats.RestoreHealth(heal);
-                    break;
-                }
-                case "BowFanVolley":
-                {
-                    controller.PlaySkillCharacterAnimation("bow_multishot", aim, 13f);
-                    int count = Mathf.Max(3, SpellCatalog.GetProjectileCount(def, level));
-                    float spread = count >= 5 ? 24f : 14f;
-                    int arrowDmg = Mathf.Max(4, dmg);
-                    int mid = count / 2;
-                    for (int a = 0; a < count; a++)
-                    {
-                        float t = count > 1 ? (float)a / (count - 1) : 0.5f;
-                        float angle = Mathf.Lerp(-spread, spread, t);
-                        Vector2 dir = Rotate(aim, angle);
-                        string arrowFx = (a == mid) ? "SkillFX/FX/fx_bow_multishot_arrow_cream" : "SkillFX/FX/fx_bow_multishot_arrow_green";
-                        controller.SpawnAnimatedSkillProjectile(dir, def.projectileSpeed, arrowDmg, def.knockback, tint, SpellCatalog.GetMaxHits(def, level),
-                            arrowFx, 12f, null, 14f);
-                    }
-                    break;
-                }
-                case "BowBackstepShot":
-                {
-                    controller.ExecuteBowBackstepShot(aim, def.projectileSpeed, dmg, def.knockback, tint);
-                    break;
-                }
-                case "BowPiercingShot":
-                {
-                    controller.PlaySkillCharacterAnimation("bow_pierce", aim, 13f);
-                    int maxHits = SpellCatalog.GetMaxHits(def, level);
-                    controller.SpawnAnimatedSkillProjectile(aim, def.projectileSpeed, dmg, def.knockback, tint, maxHits,
-                        "SkillFX/FX/fx_bow_pierce_arrow", 12f, "SkillFX/FX/fx_bow_pierce_ring", 14f);
-                    break;
-                }
-                case "BowArrowRain":
-                {
-                    Vector2 targetCenter = controller.GetAimWorldPoint(6.5f);
-                    int waves = Mathf.Max(3, SpellCatalog.GetProjectileCount(def, level));
-                    float radius = SpellCatalog.GetAreaRadius(def, level);
-                    controller.ExecuteBowArrowRain(targetCenter, waves, radius, dmg, def.knockback, tint);
-                    break;
-                }
+                lastWeaponHint = value;
+                weaponActionHint.text = value;
+            }
+            string id = def != null ? def.id : string.Empty;
+            if (id == lastWeaponTooltipId) return;
+            lastWeaponTooltipId = id;
+            if (def == null) UIHoverTooltipTrigger.Set(weaponActionHint.transform, null);
+            else
+            {
+                int level = Mathf.Max(1, spellbook != null ? spellbook.GetSpellLevel(def.id) : 1);
+                UIHoverTooltipTrigger.Set(weaponActionHint.transform, def.name,
+                    $"Chuột phải: {def.description}\nMana: {SpellCatalog.GetManaCost(def)} · Thể lực: {SpellCatalog.GetStaminaCost(def):0} · Hồi chiêu: {SpellCatalog.GetCooldown(def, level):0.#} giây.");
             }
         }
 
-        private static Vector2 Rotate(Vector2 v, float degrees)
+        public void TryCastSkill(int index)
         {
-            float rad = degrees * Mathf.Deg2Rad;
-            float c = Mathf.Cos(rad);
-            float s = Mathf.Sin(rad);
-            return new Vector2(v.x * c - v.y * s, v.x * s + v.y * c).normalized;
+            ResolveReferences();
+            if (caster != null) caster.TryCastSkill(index);
         }
 
         private static bool SkillKeyPressed(int index)

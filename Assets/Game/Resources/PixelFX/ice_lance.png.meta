@@ -1,0 +1,563 @@
+fileFormatVersion: 2
+guid: 086cf1f2f43eaca4e8421d48dc5a5387
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4609780584700730977
+    second: ice_lance_0
+  - first:
+      213: -3809713936046143918
+    second: ice_lance_1
+  - first:
+      213: 2600474856011532366
+    second: ice_lance_2
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 80
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ice_lance_0000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 216
+        width: 142
+        height: 36
+      alignment: 9
+      pivot: {x: 0.92253524, y: 0.5555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4013af89f4fdfa2f09e10cbb010164ea
+      internalID: -1723679501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice_lance_0001
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 216
+        width: 142
+        height: 36
+      alignment: 9
+      pivot: {x: 0.92253524, y: 0.5555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca08b42f3ef6e8748b201a73bc201b57
+      internalID: 1581033636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice_lance_0002
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 216
+        width: 142
+        height: 36
+      alignment: 9
+      pivot: {x: 0.92253524, y: 0.5555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c4623ed0ae9aa911e91cb181e484843
+      internalID: 1785749674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice_lance_0003
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 180
+        width: 142
+        height: 36
+      alignment: 9
+      pivot: {x: 0.92253524, y: 0.5555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4ecc477ea3cd33977708cf3ef6d78b7
+      internalID: 2118500354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice_lance_0004
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 180
+        width: 142
+        height: 36
+      alignment: 9
+      pivot: {x: 0.92253524, y: 0.5555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 304fb3eb92d554d7b397e91d4670ace6
+      internalID: 1850408781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice_lance_0005
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 180
+        width: 142
+        height: 36
+      alignment: 9
+      pivot: {x: 0.92253524, y: 0.5555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8141750fb2a8cc7f0054c53c4c086e6
+      internalID: 272022801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice_lance_0006
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 144
+        width: 142
+        height: 36
+      alignment: 9
+      pivot: {x: 0.92253524, y: 0.5555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d02723bfdaf450b95e44ade4e6aa3d9
+      internalID: -1905684423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice_lance_0007
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 144
+        width: 142
+        height: 36
+      alignment: 9
+      pivot: {x: 0.92253524, y: 0.5555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64a05d9d96c6fe9cde442363aecf6afd
+      internalID: -1437580492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice_lance_0008
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 144
+        width: 142
+        height: 36
+      alignment: 9
+      pivot: {x: 0.92253524, y: 0.5555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3d03405ca8216868fd99276cfa9522c
+      internalID: -484123137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice_lance_0009
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 108
+        width: 142
+        height: 36
+      alignment: 9
+      pivot: {x: 0.92253524, y: 0.5555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ae344d35fcf47664b26723741d27cc3
+      internalID: 289681617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice_lance_0010
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 108
+        width: 142
+        height: 36
+      alignment: 9
+      pivot: {x: 0.92253524, y: 0.5555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63827a4a8c0e9c507c1f7586e9d971fe
+      internalID: -63090181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice_lance_0011
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 108
+        width: 142
+        height: 36
+      alignment: 9
+      pivot: {x: 0.92253524, y: 0.5555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f46a30b8ae6a0f3005528580ab4bea3
+      internalID: 1500984056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice_lance_0012
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 72
+        width: 142
+        height: 36
+      alignment: 9
+      pivot: {x: 0.92253524, y: 0.5555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4782f3abad3ad563b3fc164e13d213a
+      internalID: 1308497968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice_lance_0013
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 72
+        width: 142
+        height: 36
+      alignment: 9
+      pivot: {x: 0.92253524, y: 0.5555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: adf3377e1526133728312996ada83a87
+      internalID: -2000284805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice_lance_0014
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 72
+        width: 142
+        height: 36
+      alignment: 9
+      pivot: {x: 0.92253524, y: 0.5555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b19fcbf315a93048b1e756c73a3c0a3
+      internalID: 2098681660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice_lance_0015
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 36
+        width: 142
+        height: 36
+      alignment: 9
+      pivot: {x: 0.92253524, y: 0.5555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6a2dbb682bd7b31b944d3bd25750b5d
+      internalID: 1634220631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice_lance_0016
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 36
+        width: 142
+        height: 36
+      alignment: 9
+      pivot: {x: 0.92253524, y: 0.5555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 819296813f43d450d9833494e6730eec
+      internalID: -235073468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice_lance_0017
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 36
+        width: 142
+        height: 36
+      alignment: 9
+      pivot: {x: 0.92253524, y: 0.5555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0a4cdfb5a013863d77ed1a9822eddd9
+      internalID: -757957274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ice_lance_0018
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 142
+        height: 36
+      alignment: 9
+      pivot: {x: 0.92253524, y: 0.5555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 941e1d0a2e6fa6ab42fd2f2b320467fc
+      internalID: -839074656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d6b162662306aba45b13f365d671177b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ice_lance_0000: -1723679501
+      ice_lance_0001: 1581033636
+      ice_lance_0002: 1785749674
+      ice_lance_0003: 2118500354
+      ice_lance_0004: 1850408781
+      ice_lance_0005: 272022801
+      ice_lance_0006: -1905684423
+      ice_lance_0007: -1437580492
+      ice_lance_0008: -484123137
+      ice_lance_0009: 289681617
+      ice_lance_0010: -63090181
+      ice_lance_0011: 1500984056
+      ice_lance_0012: 1308497968
+      ice_lance_0013: -2000284805
+      ice_lance_0014: 2098681660
+      ice_lance_0015: 1634220631
+      ice_lance_0016: -235073468
+      ice_lance_0017: -757957274
+      ice_lance_0018: -839074656
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: PixelFX:B3CD995A5687E4B9A7F619A6EA6A7F1A
+  assetBundleName: 
+  assetBundleVariant: 

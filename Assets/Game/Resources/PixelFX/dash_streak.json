@@ -1,0 +1,360 @@
+{
+  "frames": [
+    {
+      "filename": "dash_streak 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 145,
+        "h": 58
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 145,
+        "h": 58
+      },
+      "sourceSize": {
+        "w": 145,
+        "h": 58
+      },
+      "duration": 42
+    },
+    {
+      "filename": "dash_streak 1",
+      "frame": {
+        "x": 145,
+        "y": 0,
+        "w": 145,
+        "h": 58
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 145,
+        "h": 58
+      },
+      "sourceSize": {
+        "w": 145,
+        "h": 58
+      },
+      "duration": 42
+    },
+    {
+      "filename": "dash_streak 2",
+      "frame": {
+        "x": 0,
+        "y": 58,
+        "w": 145,
+        "h": 58
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 145,
+        "h": 58
+      },
+      "sourceSize": {
+        "w": 145,
+        "h": 58
+      },
+      "duration": 42
+    },
+    {
+      "filename": "dash_streak 3",
+      "frame": {
+        "x": 145,
+        "y": 58,
+        "w": 145,
+        "h": 58
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 145,
+        "h": 58
+      },
+      "sourceSize": {
+        "w": 145,
+        "h": 58
+      },
+      "duration": 42
+    },
+    {
+      "filename": "dash_streak 4",
+      "frame": {
+        "x": 0,
+        "y": 116,
+        "w": 145,
+        "h": 58
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 145,
+        "h": 58
+      },
+      "sourceSize": {
+        "w": 145,
+        "h": 58
+      },
+      "duration": 42
+    },
+    {
+      "filename": "dash_streak 5",
+      "frame": {
+        "x": 145,
+        "y": 116,
+        "w": 145,
+        "h": 58
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 145,
+        "h": 58
+      },
+      "sourceSize": {
+        "w": 145,
+        "h": 58
+      },
+      "duration": 42
+    },
+    {
+      "filename": "dash_streak 6",
+      "frame": {
+        "x": 0,
+        "y": 174,
+        "w": 145,
+        "h": 58
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 145,
+        "h": 58
+      },
+      "sourceSize": {
+        "w": 145,
+        "h": 58
+      },
+      "duration": 42
+    },
+    {
+      "filename": "dash_streak 7",
+      "frame": {
+        "x": 145,
+        "y": 174,
+        "w": 145,
+        "h": 58
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 145,
+        "h": 58
+      },
+      "sourceSize": {
+        "w": 145,
+        "h": 58
+      },
+      "duration": 42
+    }
+  ],
+  "meta": {
+    "app": "https://github.com/patch-gg/pixelfx",
+    "version": "1",
+    "image": "dash_streak.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 290,
+      "h": 232
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "dash_streak",
+        "from": 0,
+        "to": 7,
+        "direction": "forward"
+      }
+    ],
+    "pixelfx": {
+      "id": "dash_streak",
+      "name": "dash_streak",
+      "fps": 24,
+      "loop": false,
+      "frames": 8,
+      "frameSize": [
+        145,
+        58
+      ],
+      "pivot": [
+        12,
+        49
+      ],
+      "columns": 2,
+      "act": {
+        "windup": 0.46,
+        "recovery": 0,
+        "onBody": false,
+        "targets": [
+          80
+        ],
+        "hits": [
+          {
+            "t": 0.07,
+            "freeze": 0.12,
+            "shake": 0.14,
+            "amp": 2,
+            "push": 2.8
+          }
+        ],
+        "poses": [
+          {
+            "t": -0.46,
+            "how": "smooth",
+            "pose": {
+              "crouch": 3,
+              "fx": 12,
+              "fy": -21,
+              "bx": 9,
+              "by": -21,
+              "ffx": 7,
+              "fbx": -7,
+              "weapon": "sword",
+              "x": -14,
+              "sa": -0.3
+            }
+          },
+          {
+            "t": -0.24,
+            "how": "smooth",
+            "pose": {
+              "crouch": 5,
+              "fx": -3,
+              "fy": -19,
+              "bx": 8,
+              "by": -30,
+              "ffx": 10,
+              "fbx": -8,
+              "weapon": "sword",
+              "x": -14,
+              "sa": -0.05,
+              "lean": -3,
+              "armsFront": true
+            }
+          },
+          {
+            "t": -0.05,
+            "how": "smooth",
+            "pose": {
+              "crouch": 6,
+              "fx": -5,
+              "fy": -19,
+              "bx": 8,
+              "by": -30,
+              "ffx": 10,
+              "fbx": -8,
+              "weapon": "sword",
+              "x": -14,
+              "sa": -0.05,
+              "lean": -3,
+              "armsFront": true
+            }
+          },
+          {
+            "t": 0,
+            "how": "snap",
+            "pose": {
+              "crouch": 6,
+              "fx": 23,
+              "fy": -20,
+              "bx": -8,
+              "by": -24,
+              "ffx": 15,
+              "fbx": -11,
+              "weapon": "sword",
+              "x": -14,
+              "sa": 0,
+              "lean": 6,
+              "toeB": true,
+              "ghost": 1
+            }
+          },
+          {
+            "t": 0.07,
+            "how": "snap",
+            "pose": {
+              "crouch": 6,
+              "fx": 23,
+              "fy": -20,
+              "bx": -8,
+              "by": -24,
+              "ffx": 15,
+              "fbx": -11,
+              "weapon": "sword",
+              "x": -14,
+              "sa": 0,
+              "lean": 6,
+              "toeB": true
+            }
+          },
+          {
+            "t": 0.3,
+            "how": "smooth",
+            "pose": {
+              "crouch": 5,
+              "fx": 23,
+              "fy": -20,
+              "bx": -8,
+              "by": -24,
+              "ffx": 15,
+              "fbx": -11,
+              "weapon": "sword",
+              "x": -14,
+              "sa": 0,
+              "lean": 5,
+              "toeB": true
+            }
+          },
+          {
+            "t": 0.7,
+            "how": "smooth",
+            "pose": {
+              "crouch": 3,
+              "fx": 12,
+              "fy": -21,
+              "bx": 9,
+              "by": -21,
+              "ffx": 7,
+              "fbx": -7,
+              "weapon": "sword",
+              "x": -14,
+              "sa": -0.3
+            }
+          }
+        ]
+      },
+      "source": "melee/thrust",
+      "commit": "5294518ce7c72e48b6100a744596e0acf57f2826",
+      "width": 2.4
+    }
+  }
+}

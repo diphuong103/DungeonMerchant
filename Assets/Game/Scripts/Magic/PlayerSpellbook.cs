@@ -65,7 +65,9 @@ public sealed class PlayerSpellbook : MonoBehaviour
     {
         Initialize();
         if (slotIndex < 0 || slotIndex >= equippedSlots.Length) return null;
-        return equippedSlots[slotIndex];
+        string id = equippedSlots[slotIndex];
+        // Also handles an old slot surviving a script reload in Play mode.
+        return SpellCatalog.Get(id)?.IsWeaponDefault == true ? null : id;
     }
 
     public SpellDefinition GetEquippedSpell(int slotIndex)
@@ -79,6 +81,7 @@ public sealed class PlayerSpellbook : MonoBehaviour
         if (string.IsNullOrEmpty(spellId)) return -1;
         for (int i = 0; i < equippedSlots.Length; i++)
         {
+            if (SpellCatalog.Get(equippedSlots[i])?.IsWeaponDefault == true) equippedSlots[i] = null;
             if (string.Equals(equippedSlots[i], spellId, StringComparison.OrdinalIgnoreCase))
                 return i;
         }
@@ -90,7 +93,7 @@ public sealed class PlayerSpellbook : MonoBehaviour
         Initialize();
         if (slotIndex < 0 || slotIndex >= equippedSlots.Length) return false;
         SpellDefinition def = SpellCatalog.Get(spellId);
-        if (def == null || !IsLearned(def.id)) return false;
+        if (def == null || def.IsWeaponDefault || !IsLearned(def.id)) return false;
 
         int existingSlot = FindEquippedSlot(def.id);
         if (existingSlot == slotIndex) return true;
@@ -112,6 +115,12 @@ public sealed class PlayerSpellbook : MonoBehaviour
         if (def == null)
         {
             reason = "Không tìm thấy phép thuật này.";
+            return false;
+        }
+
+        if (def.IsWeaponDefault)
+        {
+            reason = "Chiêu mặc định của vũ khí: dùng chuột phải, không cần học hoặc trang bị ô chiêu.";
             return false;
         }
 
@@ -268,7 +277,9 @@ public sealed class PlayerSpellbook : MonoBehaviour
     public string[] CaptureEquippedSlots()
     {
         Initialize();
-        return (string[])equippedSlots.Clone();
+        var slots = new string[equippedSlots.Length];
+        for (int i = 0; i < slots.Length; i++) slots[i] = GetEquippedSpellId(i);
+        return slots;
     }
 
     public void Restore(List<SavedSpellProgress> savedSpells, string[] savedEquipped)
@@ -295,7 +306,7 @@ public sealed class PlayerSpellbook : MonoBehaviour
             for (int i = 0; i < equippedSlots.Length; i++)
             {
                 string id = savedEquipped[i];
-                if (!string.IsNullOrEmpty(id) && IsLearned(id) && seen.Add(id))
+                if (!string.IsNullOrEmpty(id) && SpellCatalog.Get(id)?.IsWeaponDefault == false && IsLearned(id) && seen.Add(id))
                     equippedSlots[i] = SpellCatalog.Get(id).id;
                 else
                     equippedSlots[i] = null;

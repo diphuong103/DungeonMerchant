@@ -23,6 +23,7 @@ namespace Cainos.PixelArtTopDown_Basic
         private void Awake()
         {
             Instance = this;
+            DungeonMerchant.UI.SkillEffectsSettings.Install(settingsPanel);
             BindCloseButton(inventoryPanel, CloseInventory);
             BindCloseButton(characterPanel, CloseCharacter);
             BindCloseButton(settingsPanel, CloseSettings);
@@ -79,6 +80,7 @@ namespace Cainos.PixelArtTopDown_Basic
 
         private void HandleEscape()
         {
+            if (DungeonMerchant.Player.PlayerGroundTargeting.EscapeConsumedThisFrame) return;
             if (WorldMapScreen.Instance != null && WorldMapScreen.Instance.IsOpen)
             {
                 WorldMapScreen.Instance.Close();

@@ -1,248 +1,104 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace DungeonMerchant.Player
 {
-    /// <summary>Loads, caches, and spawns pixel-art sprite animations for all 8 magic spells and 8 sword/bow skills.</summary>
     public static class SkillVfxLibrary
     {
         private static readonly Dictionary<string, Sprite[]> cache = new Dictionary<string, Sprite[]>(StringComparer.OrdinalIgnoreCase);
+        private static readonly Stack<SpriteEffectRunner> pool = new Stack<SpriteEffectRunner>();
+        private static readonly HashSet<SpriteEffectRunner> active = new HashSet<SpriteEffectRunner>();
+        private static Transform root;
+        public static int ActiveCount => active.Count;
+        public static int PooledCount => pool.Count;
+        public static int SortingOrder(SpriteRenderer reference)
+        {
+            if (reference == null) return 0;
+            var group = reference.GetComponentInParent<SortingGroup>();
+            return group != null ? group.sortingOrder : reference.sortingOrder;
+        }
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics() { cache.Clear(); pool.Clear(); active.Clear(); root = null; }
 
+        public static int CompareFrameNames(string a, string b)
+        {
+            int ai = a.LastIndexOf('_'), bi = b.LastIndexOf('_');
+            if (ai >= 0 && bi >= 0 && string.Equals(a.Substring(0, ai), b.Substring(0, bi), StringComparison.Ordinal)
+                && int.TryParse(a.Substring(ai + 1), out int an) && int.TryParse(b.Substring(bi + 1), out int bn))
+                return an.CompareTo(bn);
+            return string.CompareOrdinal(a, b);
+        }
         public static Sprite[] GetFrames(string resourcePath)
         {
-            if (string.IsNullOrEmpty(resourcePath)) return null;
-            if (cache.TryGetValue(resourcePath, out Sprite[] frames))
-                return frames;
-
+            if (string.IsNullOrEmpty(resourcePath)) return Array.Empty<Sprite>();
+            if (cache.TryGetValue(resourcePath, out Sprite[] frames)) return frames;
             Sprite[] loaded = Resources.LoadAll<Sprite>(resourcePath);
-            if (loaded != null && loaded.Length > 1)
-                Array.Sort(loaded, (a, b) => string.CompareOrdinal(a.name, b.name));
-
-            cache[resourcePath] = loaded;
-            return loaded;
+            Array.Sort(loaded, (a, b) => CompareFrameNames(a.name, b.name));
+            cache[resourcePath] = loaded; return loaded;
         }
-
-        public static SpriteEffectRunner SpawnOneShot(
-            string resourcePath,
-            Vector3 position,
-            float fps,
-            int sortingLayerId,
-            int sortingOrder,
-            float angleDeg = 0f,
-            bool flipX = false,
-            Transform followTarget = null,
-            Vector3 followOffset = default)
+        internal static SpriteEffectRunner Rent(Vector3 position, int layer, int order, float angle = 0f, bool flip = false)
         {
-            Sprite[] frames = GetFrames(resourcePath);
-            if (frames == null || frames.Length == 0) return null;
-
-            GameObject go = new GameObject("VFX_" + resourcePath);
-            go.transform.position = followTarget != null ? followTarget.position + followOffset : position;
-            go.transform.rotation = Quaternion.Euler(0f, 0f, angleDeg);
-
-            SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = frames[0];
-            sr.flipX = flipX;
-            sr.sortingLayerID = sortingLayerId;
-            sr.sortingOrder = sortingOrder;
-
-            SpriteEffectRunner runner = go.AddComponent<SpriteEffectRunner>();
-            runner.InitializeOneShot(frames, fps, followTarget, followOffset);
-            return runner;
-        }
-
-        public static SpriteEffectRunner SpawnPhasedAura(
-            string startPath,
-            float startFps,
-            string loopPath,
-            float loopFps,
-            string endPath,
-            float endFps,
-            float loopDuration,
-            Transform followTarget,
-            Vector3 positionOrOffset,
-            int sortingLayerId,
-            int sortingOrder)
-        {
-            Sprite[] startFrames = GetFrames(startPath);
-            Sprite[] loopFrames = GetFrames(loopPath);
-            Sprite[] endFrames = GetFrames(endPath);
-            if ((startFrames == null || startFrames.Length == 0) && (loopFrames == null || loopFrames.Length == 0))
-                return null;
-
-            GameObject go = new GameObject("VFX_Aura_" + (loopPath ?? startPath));
-            go.transform.position = followTarget != null ? followTarget.position + positionOrOffset : positionOrOffset;
-
-            SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = (startFrames != null && startFrames.Length > 0) ? startFrames[0] : loopFrames[0];
-            sr.sortingLayerID = sortingLayerId;
-            sr.sortingOrder = sortingOrder;
-
-            SpriteEffectRunner runner = go.AddComponent<SpriteEffectRunner>();
-            runner.InitializePhased(startFrames, startFps, loopFrames, loopFps, endFrames, endFps, loopDuration, followTarget, positionOrOffset);
-            return runner;
-        }
-
-        public static SpriteEffectRunner SpawnGhostFrame(
-            string resourcePath,
-            int frameIndex,
-            Vector3 position,
-            float lifetime,
-            int sortingLayerId,
-            int sortingOrder,
-            bool flipX = false)
-        {
-            Sprite[] frames = GetFrames(resourcePath);
-            if (frames == null || frames.Length == 0) return null;
-
-            int idx = Mathf.Clamp(frameIndex, 0, frames.Length - 1);
-            GameObject go = new GameObject("VFX_Ghost");
-            go.transform.position = position;
-
-            SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = frames[idx];
-            sr.flipX = flipX;
-            sr.sortingLayerID = sortingLayerId;
-            sr.sortingOrder = sortingOrder;
-
-            SpriteEffectRunner runner = go.AddComponent<SpriteEffectRunner>();
-            runner.InitializeFade(lifetime);
-            return runner;
-        }
-    }
-
-    /// <summary>Drives one-shot, phased (start->loop->end), or fade-out sprite VFX.</summary>
-    [DisallowMultipleComponent]
-    public sealed class SpriteEffectRunner : MonoBehaviour
-    {
-        private enum Mode { OneShot, Phased, Fade }
-
-        private Mode mode;
-        private SpriteRenderer sr;
-        private Transform followTarget;
-        private Vector3 followOffset;
-
-        private Sprite[] startFrames;
-        private float startFps;
-        private Sprite[] loopFrames;
-        private float loopFps;
-        private Sprite[] endFrames;
-        private float endFps;
-        private float loopDuration;
-
-        private int phase; // 0 = start, 1 = loop, 2 = end
-        private float elapsed;
-        private float fadeDuration;
-
-        private void Awake()
-        {
-            sr = GetComponent<SpriteRenderer>();
-        }
-
-        public void InitializeOneShot(Sprite[] frames, float fps, Transform follow, Vector3 offset)
-        {
-            mode = Mode.OneShot;
-            startFrames = frames;
-            startFps = Mathf.Max(1f, fps);
-            followTarget = follow;
-            followOffset = offset;
-            elapsed = 0f;
-        }
-
-        public void InitializePhased(
-            Sprite[] start, float sFps,
-            Sprite[] loop, float lFps,
-            Sprite[] end, float eFps,
-            float duration, Transform follow, Vector3 offset)
-        {
-            mode = Mode.Phased;
-            startFrames = start;
-            startFps = Mathf.Max(1f, sFps);
-            loopFrames = loop;
-            loopFps = Mathf.Max(1f, lFps);
-            endFrames = end;
-            endFps = Mathf.Max(1f, eFps);
-            loopDuration = Mathf.Max(0.1f, duration);
-            followTarget = follow;
-            followOffset = offset;
-            phase = (startFrames != null && startFrames.Length > 0) ? 0 : 1;
-            elapsed = 0f;
-        }
-
-        public void InitializeFade(float duration)
-        {
-            mode = Mode.Fade;
-            fadeDuration = Mathf.Max(0.05f, duration);
-            elapsed = 0f;
-        }
-
-        private void Update()
-        {
-            if (followTarget != null)
-                transform.position = followTarget.position + followOffset;
-
-            elapsed += Time.deltaTime;
-
-            if (mode == Mode.Fade)
+            if (root == null) root = new GameObject("Skill VFX Pool").transform;
+            SpriteEffectRunner runner = null;
+            while (pool.Count > 0 && runner == null) runner = pool.Pop();
+            if (runner == null)
             {
-                if (sr != null)
-                {
-                    Color c = sr.color;
-                    c.a = Mathf.Clamp01(1f - elapsed / fadeDuration);
-                    sr.color = c;
-                }
-                if (elapsed >= fadeDuration) Destroy(gameObject);
-                return;
+                GameObject go = new GameObject("Skill VFX", typeof(SpriteRenderer));
+                go.transform.SetParent(root, false);
+                runner = go.AddComponent<SpriteEffectRunner>();
             }
-
-            if (mode == Mode.OneShot)
-            {
-                if (startFrames == null || startFrames.Length == 0) { Destroy(gameObject); return; }
-                int idx = Mathf.FloorToInt(elapsed * startFps);
-                if (idx >= startFrames.Length) { Destroy(gameObject); return; }
-                if (sr != null) sr.sprite = startFrames[idx];
-                return;
-            }
-
-            // Phased: Start -> Loop -> End
-            if (phase == 0)
-            {
-                int idx = Mathf.FloorToInt(elapsed * startFps);
-                if (idx >= startFrames.Length)
-                {
-                    phase = (loopFrames != null && loopFrames.Length > 0) ? 1 : 2;
-                    elapsed = 0f;
-                }
-                else if (sr != null) sr.sprite = startFrames[idx];
-            }
-            else if (phase == 1)
-            {
-                if (elapsed >= loopDuration)
-                {
-                    if (endFrames != null && endFrames.Length > 0)
-                    {
-                        phase = 2;
-                        elapsed = 0f;
-                    }
-                    else
-                    {
-                        Destroy(gameObject);
-                    }
-                }
-                else if (sr != null && loopFrames != null && loopFrames.Length > 0)
-                {
-                    int idx = Mathf.FloorToInt(elapsed * loopFps) % loopFrames.Length;
-                    sr.sprite = loopFrames[idx];
-                }
-            }
-            else
-            {
-                if (endFrames == null || endFrames.Length == 0) { Destroy(gameObject); return; }
-                int idx = Mathf.FloorToInt(elapsed * endFps);
-                if (idx >= endFrames.Length) { Destroy(gameObject); return; }
-                if (sr != null) sr.sprite = endFrames[idx];
-            }
+            runner.ResetForLease(position, layer, order, angle, flip);
+            active.Add(runner); runner.gameObject.SetActive(true); return runner;
+        }
+        internal static void Return(SpriteEffectRunner runner)
+        {
+            if (!active.Remove(runner) || runner == null) return;
+            runner.gameObject.SetActive(false);
+            if (pool.Count < 128) pool.Push(runner);
+            else UnityEngine.Object.Destroy(runner.gameObject);
+        }
+        internal static void Forget(SpriteEffectRunner runner) { active.Remove(runner); }
+        public static void ReleaseOwned(Transform owner)
+        {
+            var copy = new List<SpriteEffectRunner>(active);
+            foreach (var runner in copy) if (runner != null && runner.Owner == owner) runner.Stop(false);
+        }
+        public static SpriteEffectRunner SpawnClip(SkillVfxClip clip, Vector3 position, SpriteRenderer reference,
+            Transform owner = null, Transform follow = null, float angle = 0f, float width = 0f, float duration = 0f)
+        {
+            if (clip == null || !clip.IsValid) return null;
+            var runner = Rent(position + (Vector3)clip.offset, reference != null ? reference.sortingLayerID : 0,
+                SortingOrder(reference) + clip.orderOffset, angle);
+            if (duration > 0f) runner.InitializePhased(null, clip.fps, clip.frames, clip.fps, null, clip.fps, duration, follow, clip.offset);
+            else runner.InitializeOneShot(clip.frames, clip.fps, follow, clip.offset);
+            runner.Owner = owner; runner.SetWidth(width > 0f ? width : clip.width); return runner;
+        }
+        public static SpriteEffectRunner SpawnOneShot(string resourcePath, Vector3 position, float fps,
+            int sortingLayerId, int sortingOrder, float angleDeg = 0f, bool flipX = false,
+            Transform followTarget = null, Vector3 followOffset = default)
+        {
+            Sprite[] frames = GetFrames(resourcePath); if (frames.Length == 0) return null;
+            var runner = Rent(followTarget != null ? followTarget.position + followOffset : position, sortingLayerId, sortingOrder, angleDeg, flipX);
+            runner.InitializeOneShot(frames, fps, followTarget, followOffset); runner.Owner = followTarget; return runner;
+        }
+        public static SpriteEffectRunner SpawnPhasedAura(string startPath, float startFps, string loopPath,
+            float loopFps, string endPath, float endFps, float loopDuration, Transform followTarget,
+            Vector3 positionOrOffset, int sortingLayerId, int sortingOrder)
+        {
+            var start = GetFrames(startPath); var loop = GetFrames(loopPath); var end = GetFrames(endPath);
+            if (start.Length == 0 && loop.Length == 0) return null;
+            var runner = Rent(followTarget != null ? followTarget.position + positionOrOffset : positionOrOffset, sortingLayerId, sortingOrder);
+            runner.InitializePhased(start, startFps, loop, loopFps, end, endFps, loopDuration, followTarget, followTarget != null ? positionOrOffset : Vector3.zero);
+            runner.Owner = followTarget; return runner;
+        }
+        public static SpriteEffectRunner SpawnGhostFrame(string resourcePath, int frameIndex, Vector3 position,
+            float lifetime, int sortingLayerId, int sortingOrder, bool flipX = false)
+        {
+            Sprite[] frames = GetFrames(resourcePath); if (frames.Length == 0) return null;
+            var runner = Rent(position, sortingLayerId, sortingOrder, 0f, flipX);
+            runner.SetSprite(frames[Mathf.Clamp(frameIndex, 0, frames.Length - 1)]); runner.InitializeFade(lifetime); return runner;
         }
     }
 }

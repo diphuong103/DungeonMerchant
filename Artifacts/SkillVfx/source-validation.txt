@@ -1,0 +1,21 @@
+Pinned upstream revision: 5294518ce7c72e48b6100a744596e0acf57f2826
+Command: node ../pixelfx/tools/check.mjs <unique source IDs from Tools/PixelFX/manifest.json>
+Result: 15 effects, 15 pass, 0 fail, 0 with warnings.
+
+arcane/rune-circle
+fire/fireball
+fire/fire-ring
+holy/divine-shield
+ice/ice-lance
+ice/snowflake-burst
+impacts/ground-slam
+impacts/heavy-landing
+impacts/hit-spark
+melee/scythe-reap
+melee/thrust
+nature/tornado
+projectiles/arrow
+shadow/black-hole
+shadow/void-orb
+
+These checks cover the upstream defaults. Exported palettes, envelopes, crops and timing are checked separately in generated-validation.txt and reviewed in Generated/ and Comparisons/.

@@ -1,0 +1,196 @@
+{
+  "frames": [
+    {
+      "filename": "arrow_hit 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 85,
+        "h": 48
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 85,
+        "h": 48
+      },
+      "sourceSize": {
+        "w": 85,
+        "h": 48
+      },
+      "duration": 42
+    },
+    {
+      "filename": "arrow_hit 1",
+      "frame": {
+        "x": 85,
+        "y": 0,
+        "w": 85,
+        "h": 48
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 85,
+        "h": 48
+      },
+      "sourceSize": {
+        "w": 85,
+        "h": 48
+      },
+      "duration": 42
+    },
+    {
+      "filename": "arrow_hit 2",
+      "frame": {
+        "x": 0,
+        "y": 48,
+        "w": 85,
+        "h": 48
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 85,
+        "h": 48
+      },
+      "sourceSize": {
+        "w": 85,
+        "h": 48
+      },
+      "duration": 42
+    },
+    {
+      "filename": "arrow_hit 3",
+      "frame": {
+        "x": 85,
+        "y": 48,
+        "w": 85,
+        "h": 48
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 85,
+        "h": 48
+      },
+      "sourceSize": {
+        "w": 85,
+        "h": 48
+      },
+      "duration": 42
+    },
+    {
+      "filename": "arrow_hit 4",
+      "frame": {
+        "x": 0,
+        "y": 96,
+        "w": 85,
+        "h": 48
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 85,
+        "h": 48
+      },
+      "sourceSize": {
+        "w": 85,
+        "h": 48
+      },
+      "duration": 42
+    },
+    {
+      "filename": "arrow_hit 5",
+      "frame": {
+        "x": 85,
+        "y": 96,
+        "w": 85,
+        "h": 48
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 85,
+        "h": 48
+      },
+      "sourceSize": {
+        "w": 85,
+        "h": 48
+      },
+      "duration": 42
+    },
+    {
+      "filename": "arrow_hit 6",
+      "frame": {
+        "x": 0,
+        "y": 144,
+        "w": 85,
+        "h": 48
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 85,
+        "h": 48
+      },
+      "sourceSize": {
+        "w": 85,
+        "h": 48
+      },
+      "duration": 42
+    }
+  ],
+  "meta": {
+    "app": "https://github.com/patch-gg/pixelfx",
+    "version": "1",
+    "image": "arrow_hit.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 170,
+      "h": 192
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "arrow_hit",
+        "from": 0,
+        "to": 6,
+        "direction": "forward"
+      }
+    ],
+    "pixelfx": {
+      "id": "arrow_hit",
+      "name": "arrow_hit",
+      "fps": 24,
+      "loop": false,
+      "frames": 7,
+      "frameSize": [
+        85,
+        48
+      ],
+      "pivot": [
+        26,
+        32
+      ],
+      "columns": 2,
+      "source": "impacts/hit-spark",
+      "commit": "5294518ce7c72e48b6100a744596e0acf57f2826",
+      "width": 0.65
+    }
+  }
+}

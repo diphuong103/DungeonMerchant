@@ -1,0 +1,488 @@
+{
+  "commit": "5294518ce7c72e48b6100a744596e0acf57f2826",
+  "effects": [
+    {
+      "name": "fireball",
+      "source": "fire/fireball",
+      "duration": 1.2,
+      "width": 1.35,
+      "options": {
+        "radius": 5
+      }
+    },
+    {
+      "name": "fire_explosion",
+      "source": "explosions/small-explosion",
+      "duration": 0.65,
+      "sourceDuration": 1.2,
+      "fps": 30,
+      "width": 1.5,
+      "loop": false,
+      "options": { "size": 0.55, "stone": "#7A3520" }
+    },
+    {
+      "name": "fire_hit",
+      "source": "impacts/hit-spark",
+      "duration": 0.35,
+      "width": 0.9,
+      "options": {
+        "height": 0
+      }
+    },
+    {
+      "name": "ice_lance",
+      "source": "ice/ice-lance",
+      "duration": 0.8,
+      "width": 1.3
+    },
+    {
+      "name": "ice_hit",
+      "source": "ice/snowflake-burst",
+      "duration": 0.45,
+      "width": 0.95,
+      "options": {
+        "palette": [
+          "#142238",
+          "#24557D",
+          "#368FBC",
+          "#6EE0FF",
+          "#B3F5FF",
+          "#FFFFFF"
+        ]
+      }
+    },
+    {
+      "name": "shield_front",
+      "source": "holy/divine-shield",
+      "part": "front",
+      "duration": 2.4,
+      "width": 1.65,
+      "opacity": 0.7,
+      "options": {
+        "palette": [
+          "#123A32",
+          "#1B6952",
+          "#28A878",
+          "#5CE6A8",
+          "#A1FFD6",
+          "#E2FFF2"
+        ]
+      },
+      "fps": 30
+    },
+    {
+      "name": "shield_back",
+      "source": "holy/divine-shield",
+      "part": "back",
+      "duration": 2.4,
+      "width": 1.65,
+      "opacity": 0.55,
+      "options": {
+        "palette": [
+          "#123A32",
+          "#1B6952",
+          "#28A878",
+          "#5CE6A8",
+          "#A1FFD6",
+          "#E2FFF2"
+        ]
+      },
+      "fps": 30
+    },
+    {
+      "name": "shield_start",
+      "source": "holy/divine-shield",
+      "part": "front",
+      "duration": 0.25,
+      "envelope": "in",
+      "width": 1.65,
+      "opacity": 0.7,
+      "loop": false,
+      "options": {
+        "palette": [
+          "#123A32",
+          "#1B6952",
+          "#28A878",
+          "#5CE6A8",
+          "#A1FFD6",
+          "#E2FFF2"
+        ]
+      }
+    },
+    {
+      "name": "shield_end",
+      "source": "holy/divine-shield",
+      "part": "front",
+      "duration": 0.3,
+      "envelope": "out",
+      "width": 1.65,
+      "opacity": 0.7,
+      "loop": false,
+      "options": {
+        "palette": [
+          "#123A32",
+          "#1B6952",
+          "#28A878",
+          "#5CE6A8",
+          "#A1FFD6",
+          "#E2FFF2"
+        ]
+      }
+    },
+    {
+      "name": "shockwave",
+      "source": "impacts/ground-slam",
+      "duration": 0.75,
+      "width": 4.8,
+      "options": {
+        "palette": [
+          "#3C2C1B",
+          "#826040",
+          "#CDA456",
+          "#FFD25C",
+          "#FFF1B7",
+          "#FFFFFF"
+        ]
+      }
+    },
+    {
+      "name": "shadow_bolt",
+      "source": "shadow/void-orb",
+      "duration": 1.6,
+      "width": 1.1,
+      "pivotShift": [
+        0,
+        -62
+      ],
+      "options": {
+        "palette": [
+          "#140E25",
+          "#2C174A",
+          "#62308E",
+          "#B86BFF",
+          "#DBABFF",
+          "#F6E7FF"
+        ]
+      },
+      "squashY": 0.4
+    },
+    {
+      "name": "shadow_hit",
+      "source": "impacts/hit-spark",
+      "duration": 0.35,
+      "width": 0.85,
+      "options": {
+        "height": 0,
+        "palette": [
+          "#241133",
+          "#512173",
+          "#8A44C8",
+          "#B86BFF",
+          "#E2BAFF",
+          "#FFFFFF"
+        ]
+      }
+    },
+    {
+      "name": "wind_loop",
+      "source": "nature/tornado",
+      "duration": 2,
+      "width": 1.65,
+      "opacity": 0.6,
+      "options": {
+        "height": 18,
+        "palette": [
+          "#123B38",
+          "#256F61",
+          "#389D83",
+          "#66F0C2",
+          "#B8FFE7",
+          "#FFFFFF"
+        ],
+        "dust": [
+          "#163C32",
+          "#347A66",
+          "#66B99D",
+          "#B3EBD8",
+          "#DEFFF0"
+        ],
+        "leaves": [
+          "#1A483F",
+          "#2A7863",
+          "#48B68C",
+          "#93EACC",
+          "#173C33",
+          "#2D6E55",
+          "#58B890",
+          "#B1EED6"
+        ]
+      }
+    },
+    {
+      "name": "wind_start",
+      "source": "nature/tornado",
+      "duration": 0.25,
+      "envelope": "in",
+      "loop": false,
+      "width": 1.65,
+      "opacity": 0.6,
+      "options": {
+        "height": 18,
+        "palette": [
+          "#123B38",
+          "#256F61",
+          "#389D83",
+          "#66F0C2",
+          "#B8FFE7",
+          "#FFFFFF"
+        ],
+        "leaves": [
+          "#1A483F",
+          "#2A7863",
+          "#48B68C",
+          "#93EACC",
+          "#173C33",
+          "#2D6E55",
+          "#58B890",
+          "#B1EED6"
+        ]
+      }
+    },
+    {
+      "name": "wind_end",
+      "source": "nature/tornado",
+      "duration": 0.25,
+      "envelope": "out",
+      "loop": false,
+      "width": 1.65,
+      "opacity": 0.6,
+      "options": {
+        "height": 18,
+        "palette": [
+          "#123B38",
+          "#256F61",
+          "#389D83",
+          "#66F0C2",
+          "#B8FFE7",
+          "#FFFFFF"
+        ],
+        "leaves": [
+          "#1A483F",
+          "#2A7863",
+          "#48B68C",
+          "#93EACC",
+          "#173C33",
+          "#2D6E55",
+          "#58B890",
+          "#B1EED6"
+        ]
+      }
+    },
+    {
+      "name": "flame_nova",
+      "source": "fire/fire-ring",
+      "duration": 0.7,
+      "width": 4.8
+    },
+    {
+      "name": "soul_vortex",
+      "source": "shadow/black-hole",
+      "remix": "soul-ground",
+      "duration": 1.1,
+      "loop": false,
+      "width": 6,
+      "options": {
+        "palette": [
+          "#21102E",
+          "#4D2463",
+          "#8244A2",
+          "#C87DFF",
+          "#E1B4FF",
+          "#F8EBFF"
+        ]
+      }
+    },
+    {
+      "name": "soul_impact",
+      "source": "shadow/black-hole",
+      "remix": "soul-impact",
+      "duration": 0.25,
+      "loop": false,
+      "width": 0.5,
+      "options": { "palette": ["#21102E", "#4D2463", "#8244A2", "#C87DFF", "#E1B4FF", "#F8EBFF"] }
+    },
+    {
+      "name": "soul_wisp",
+      "source": "shadow/black-hole",
+      "remix": "soul-wisp",
+      "duration": 0.4,
+      "loop": true,
+      "width": 0.24,
+      "options": { "palette": ["#21102E", "#4D2463", "#8244A2", "#C87DFF", "#E1B4FF", "#F8EBFF"] }
+    },
+    {
+      "name": "sword_dust",
+      "source": "impacts/heavy-landing",
+      "duration": 0.3,
+      "width": 2,
+      "opacity": 0.5
+    },
+    {
+      "name": "sword_hit",
+      "source": "impacts/hit-spark",
+      "duration": 0.3,
+      "width": 0.75,
+      "options": {
+        "height": 0,
+        "palette": [
+          "#163D32",
+          "#27735B",
+          "#44AF87",
+          "#6EE7B7",
+          "#C4FFE4",
+          "#FFFFFF"
+        ]
+      }
+    },
+    {
+      "name": "dash_streak",
+      "source": "melee/thrust",
+      "duration": 0.28,
+      "width": 2.4,
+      "opacity": 0.6,
+      "options": {
+        "palette": [
+          "#252C38",
+          "#455367",
+          "#73859C",
+          "#94A3B8",
+          "#D7E4EF",
+          "#FFFFFF"
+        ]
+      }
+    },
+    {
+      "name": "soul_wave",
+      "source": "melee/scythe-reap",
+      "duration": 0.8,
+      "width": 1.7,
+      "pivotShift": [
+        60,
+        -20
+      ],
+      "options": {
+        "palette": [
+          "#251235",
+          "#51256F",
+          "#803CB4",
+          "#A855F7",
+          "#D6A1FF",
+          "#F9EFFF"
+        ]
+      },
+      "timeWindow": [
+        0.42,
+        0.54
+      ],
+      "loop": true
+    },
+    {
+      "name": "arrow_green",
+      "source": "projectiles/arrow",
+      "duration": 0.6,
+      "width": 1.05,
+      "options": {
+        "palette": [
+          "#203D2B",
+          "#41734E",
+          "#6DB478",
+          "#86EFAC",
+          "#D7FFE3",
+          "#FFFFFF"
+        ]
+      }
+    },
+    {
+      "name": "arrow_cream",
+      "source": "projectiles/arrow",
+      "duration": 0.6,
+      "width": 1.05,
+      "options": {
+        "palette": [
+          "#493827",
+          "#8B7050",
+          "#C8AB75",
+          "#FFE2A1",
+          "#FFF4D6",
+          "#FFFFFF"
+        ]
+      }
+    },
+    {
+      "name": "arrow_red",
+      "source": "projectiles/arrow",
+      "duration": 0.6,
+      "width": 1.2,
+      "options": {
+        "palette": [
+          "#3B1620",
+          "#802A39",
+          "#BC3A4B",
+          "#EF4444",
+          "#FFAC9C",
+          "#FFFFFF"
+        ]
+      }
+    },
+    {
+      "name": "arrow_cyan",
+      "source": "projectiles/arrow",
+      "duration": 0.6,
+      "width": 0.9,
+      "options": {
+        "palette": [
+          "#17304D",
+          "#285E8A",
+          "#319ACA",
+          "#38BDF8",
+          "#B3EBFF",
+          "#FFFFFF"
+        ]
+      }
+    },
+    {
+      "name": "arrow_hit",
+      "source": "impacts/hit-spark",
+      "duration": 0.25,
+      "width": 0.65,
+      "options": {
+        "height": 0,
+        "palette": [
+          "#47321C",
+          "#8F642D",
+          "#D7A34D",
+          "#FFD98A",
+          "#FFF1CF",
+          "#FFFFFF"
+        ]
+      }
+    },
+    {
+      "name": "rain_ring",
+      "source": "arcane/rune-circle",
+      "duration": 1.2,
+      "width": 4,
+      "opacity": 0.55,
+      "options": {
+        "palette": [
+          "#14243D",
+          "#205B80",
+          "#299BC2",
+          "#38BDF8",
+          "#AFE6FF",
+          "#FFFFFF"
+        ]
+      }
+    }
+  ]
+}

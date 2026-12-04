@@ -10,8 +10,10 @@ namespace DungeonMerchant.Enemies
     public sealed class EnemyBrain : MonoBehaviour, IDamageable
     {
         [Header("Identity and balance")]
-        [SerializeField] private string enemyId = "skeleton_warrior";
+        [SerializeField] private string enemyId;
+        [SerializeField] private bool isBoss;
         [SerializeField, Min(0)] private int experienceReward;
+        [SerializeField, Min(0)] private int goldReward;
         [SerializeField, Min(1)] private int maxHealth = 40;
         [SerializeField, Min(0)] private int damage = 8;
         [SerializeField, Min(0.1f)] private float moveSpeed = 2f;
@@ -46,10 +48,11 @@ namespace DungeonMerchant.Enemies
         private Vector2 patrolGoal;
         private Vector2 home;
         private bool initialized;
+        private readonly RaycastHit2D[] obstacleHits = new RaycastHit2D[32];
         public string EnemyId => enemyId;
         public int CurrentHealth => currentHealth;
         public int MaxHealth => maxHealth;
-        public bool IsBoss => enemyId == "boss_death_lord";
+        public bool IsBoss => isBoss;
 
         private void Awake()
         {
@@ -216,19 +219,28 @@ namespace DungeonMerchant.Enemies
         private bool CanMove(Vector2 direction)
         {
             if (direction.sqrMagnitude < 0.001f) return false;
-            RaycastHit2D hit = Physics2D.CircleCast(transform.position, 0.22f, direction, 0.48f, Physics2D.DefaultRaycastLayers);
-            return hit.collider == null || hit.collider == hitCollider || hit.collider.CompareTag("Player");
+            var filter = new ContactFilter2D { useTriggers = false };
+            filter.SetLayerMask(Physics2D.GetLayerCollisionMask(gameObject.layer));
+            return body.Cast(direction, filter, obstacleHits, 0.48f) == 0;
         }
         private bool IsWalkable(Vector2 point)
         {
-            Collider2D hit = Physics2D.OverlapCircle(point, 0.22f, Physics2D.DefaultRaycastLayers);
-            return hit == null || hit == hitCollider || hit.CompareTag("Player");
+            foreach (var hit in Physics2D.OverlapCircleAll(point, 0.22f, Physics2D.DefaultRaycastLayers))
+                if (!hit.isTrigger && hit != hitCollider && !hit.transform.IsChildOf(transform) && !hit.CompareTag("Player")) return false;
+            return true;
         }
         private bool HasLineOfSight(Vector2 point)
         {
             Vector2 delta = point - (Vector2)transform.position;
-            RaycastHit2D hit = Physics2D.Raycast(transform.position, delta.normalized, delta.magnitude, Physics2D.DefaultRaycastLayers);
-            return hit.collider == null || hit.collider.CompareTag("Player") || hit.collider == hitCollider;
+            int count = Physics2D.RaycastNonAlloc(transform.position, delta.normalized, obstacleHits, delta.magnitude, Physics2D.DefaultRaycastLayers);
+            for (int i = 0; i < count; i++)
+            {
+                var hit = obstacleHits[i].collider;
+                if (hit == null || hit.isTrigger || hit == hitCollider || hit.transform.IsChildOf(transform)
+                    || hit.CompareTag("Player") || hit.GetComponentInParent<EnemyBrain>() != null) continue;
+                return false;
+            }
+            return true;
         }
         private static Vector2 Rotate(Vector2 v, float degrees)
         {
@@ -253,30 +265,26 @@ namespace DungeonMerchant.Enemies
         }
         private void Die()
         {
-            int rewardExp = experienceReward > 0 ? experienceReward : (IsBoss ? 100 : 18);
             if (player != null)
             {
                 PlayerStats stats = player.GetComponent<PlayerStats>();
-                if (stats != null) stats.AddExperience(rewardExp);
+                if (stats != null && experienceReward > 0) stats.AddExperience(experienceReward);
 
                 PlayerInventory inv = player.GetComponent<PlayerInventory>();
                 if (inv != null)
                 {
-                    inv.AddGold(IsBoss ? 80 : Random.Range(8, 18));
-                    string[] dropPool = IsBoss
-                        ? new[] { "I104", "I106", "I110" }
-                        : new[] { "I101", "I102", "I103", "I105", "I107", "I108", "I109" };
-                    string dropId = dropPool[Random.Range(0, dropPool.Length)];
-                    inv.AddItem(dropId, IsBoss ? 2 : 1);
+                    if (goldReward > 0) inv.AddGold(goldReward);
                 }
 
                 PlayerQuestLog quests = player.GetComponent<PlayerQuestLog>();
                 if (quests != null)
                 {
-                    quests.NotifyEvent("kill:any");
                     if (!string.IsNullOrEmpty(enemyId))
+                    {
+                        quests.NotifyEvent("kill:any");
                         quests.NotifyEvent("kill:" + enemyId);
-                    if (IsBoss)
+                    }
+                    if (IsBoss && !string.IsNullOrEmpty(enemyId))
                         quests.NotifyEvent("boss:" + enemyId);
                 }
             }
@@ -291,7 +299,6 @@ namespace DungeonMerchant.Enemies
             Invoke(nameof(ReturnToPool), Mathf.Max(0.45f, (animationView.FrameCount / 8f) + 0.15f));
         }
 
-        private bool isBoss => IsBoss;
         private void ReturnToPool()
         {
             if (ownerPool != null) ownerPool.Return(this);
