@@ -1,0 +1,731 @@
+{
+  "frames": [
+    {
+      "filename": "crow_archer_hurt_down_00",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "down",
+      "index": 0,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 101,
+        "y": 92,
+        "w": 129,
+        "h": 181
+      },
+      "raw_copy_offset": [
+        72,
+        38
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 102,
+        "y": 93,
+        "w": 127,
+        "h": 179
+      }
+    },
+    {
+      "filename": "crow_archer_hurt_down_01",
+      "frame": {
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "down",
+      "index": 1,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 412,
+        "y": 105,
+        "w": 133,
+        "h": 168
+      },
+      "raw_copy_offset": [
+        70,
+        51
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 413,
+        "y": 106,
+        "w": 131,
+        "h": 166
+      }
+    },
+    {
+      "filename": "crow_archer_hurt_down_02",
+      "frame": {
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "down",
+      "index": 2,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 723,
+        "y": 112,
+        "w": 136,
+        "h": 161
+      },
+      "raw_copy_offset": [
+        67,
+        58
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 724,
+        "y": 113,
+        "w": 134,
+        "h": 159
+      }
+    },
+    {
+      "filename": "crow_archer_hurt_down_03",
+      "frame": {
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "down",
+      "index": 3,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 1045,
+        "y": 92,
+        "w": 126,
+        "h": 181
+      },
+      "raw_copy_offset": [
+        76,
+        38
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 1046,
+        "y": 93,
+        "w": 124,
+        "h": 179
+      }
+    },
+    {
+      "filename": "crow_archer_hurt_left_00",
+      "frame": {
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "left",
+      "index": 0,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 89,
+        "y": 412,
+        "w": 125,
+        "h": 174
+      },
+      "raw_copy_offset": [
+        60,
+        45
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 90,
+        "y": 413,
+        "w": 123,
+        "h": 172
+      }
+    },
+    {
+      "filename": "crow_archer_hurt_left_01",
+      "frame": {
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "left",
+      "index": 1,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 403,
+        "y": 419,
+        "w": 128,
+        "h": 167
+      },
+      "raw_copy_offset": [
+        61,
+        52
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 404,
+        "y": 420,
+        "w": 126,
+        "h": 165
+      }
+    },
+    {
+      "filename": "crow_archer_hurt_left_02",
+      "frame": {
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "left",
+      "index": 2,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 723,
+        "y": 435,
+        "w": 135,
+        "h": 151
+      },
+      "raw_copy_offset": [
+        67,
+        68
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 724,
+        "y": 436,
+        "w": 133,
+        "h": 149
+      }
+    },
+    {
+      "filename": "crow_archer_hurt_left_03",
+      "frame": {
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "left",
+      "index": 3,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 1031,
+        "y": 412,
+        "w": 123,
+        "h": 174
+      },
+      "raw_copy_offset": [
+        62,
+        45
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 1032,
+        "y": 413,
+        "w": 121,
+        "h": 172
+      }
+    },
+    {
+      "filename": "crow_archer_hurt_right_00",
+      "frame": {
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "right",
+      "index": 0,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 100,
+        "y": 723,
+        "w": 125,
+        "h": 177
+      },
+      "raw_copy_offset": [
+        71,
+        42
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 101,
+        "y": 724,
+        "w": 123,
+        "h": 175
+      }
+    },
+    {
+      "filename": "crow_archer_hurt_right_01",
+      "frame": {
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "right",
+      "index": 1,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 411,
+        "y": 733,
+        "w": 127,
+        "h": 167
+      },
+      "raw_copy_offset": [
+        69,
+        52
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 412,
+        "y": 734,
+        "w": 125,
+        "h": 165
+      }
+    },
+    {
+      "filename": "crow_archer_hurt_right_02",
+      "frame": {
+        "x": 512,
+        "y": 512,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "right",
+      "index": 2,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 714,
+        "y": 750,
+        "w": 135,
+        "h": 150
+      },
+      "raw_copy_offset": [
+        58,
+        69
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 715,
+        "y": 751,
+        "w": 133,
+        "h": 148
+      }
+    },
+    {
+      "filename": "crow_archer_hurt_right_03",
+      "frame": {
+        "x": 768,
+        "y": 512,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "right",
+      "index": 3,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 1043,
+        "y": 723,
+        "w": 122,
+        "h": 177
+      },
+      "raw_copy_offset": [
+        74,
+        42
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 1044,
+        "y": 724,
+        "w": 120,
+        "h": 175
+      }
+    },
+    {
+      "filename": "crow_archer_hurt_up_00",
+      "frame": {
+        "x": 0,
+        "y": 768,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "up",
+      "index": 0,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 90,
+        "y": 1043,
+        "w": 129,
+        "h": 170
+      },
+      "raw_copy_offset": [
+        61,
+        49
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 91,
+        "y": 1044,
+        "w": 127,
+        "h": 168
+      }
+    },
+    {
+      "filename": "crow_archer_hurt_up_01",
+      "frame": {
+        "x": 256,
+        "y": 768,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "up",
+      "index": 1,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 405,
+        "y": 1057,
+        "w": 129,
+        "h": 156
+      },
+      "raw_copy_offset": [
+        63,
+        63
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 406,
+        "y": 1058,
+        "w": 127,
+        "h": 154
+      }
+    },
+    {
+      "filename": "crow_archer_hurt_up_02",
+      "frame": {
+        "x": 512,
+        "y": 768,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "up",
+      "index": 2,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 720,
+        "y": 1073,
+        "w": 131,
+        "h": 140
+      },
+      "raw_copy_offset": [
+        64,
+        79
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 721,
+        "y": 1074,
+        "w": 129,
+        "h": 138
+      }
+    },
+    {
+      "filename": "crow_archer_hurt_up_03",
+      "frame": {
+        "x": 768,
+        "y": 768,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "up",
+      "index": 3,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 1031,
+        "y": 1044,
+        "w": 129,
+        "h": 169
+      },
+      "raw_copy_offset": [
+        62,
+        50
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 1032,
+        "y": 1045,
+        "w": 127,
+        "h": 167
+      }
+    }
+  ],
+  "clips": [
+    {
+      "name": "crow_archer_hurt_down",
+      "state": "hurt",
+      "direction": "down",
+      "frame_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fps": 10,
+      "loop": false,
+      "release_frame": null,
+      "release_frame_status": "not_applicable"
+    },
+    {
+      "name": "crow_archer_hurt_left",
+      "state": "hurt",
+      "direction": "left",
+      "frame_indices": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "fps": 10,
+      "loop": false,
+      "release_frame": null,
+      "release_frame_status": "not_applicable"
+    },
+    {
+      "name": "crow_archer_hurt_right",
+      "state": "hurt",
+      "direction": "right",
+      "frame_indices": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "fps": 10,
+      "loop": false,
+      "release_frame": null,
+      "release_frame_status": "not_applicable"
+    },
+    {
+      "name": "crow_archer_hurt_up",
+      "state": "hurt",
+      "direction": "up",
+      "frame_indices": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "fps": 10,
+      "loop": false,
+      "release_frame": null,
+      "release_frame_status": "not_applicable"
+    }
+  ],
+  "meta": {
+    "image": "crow_archer_hurt_four_direction_sheet_v1.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1024,
+      "h": 1024
+    },
+    "character_id": "crow_archer",
+    "frame_size": [
+      256,
+      256
+    ],
+    "coordinate_system": "frame rects top-left; pivots Unity normalized bottom-left",
+    "slice_mode": "grid_by_cell_size_with_json_clip_mapping",
+    "columns": 4,
+    "rows": 4,
+    "ppu_proposed": 160,
+    "raw_image": "Raw/crow_archer_hurt_four_direction_sheet_v1.png",
+    "raw_size": [
+      1254,
+      1254
+    ],
+    "pixel_processing": "copied_frame_rectangles_no_resampling",
+    "sha256": "637b58e3a10008308106acbeadba2dc2f8c938eb44eb1bb31ee87302ed5bf41b",
+    "raw_source_sha256": "21ebe514ef3d56a284c78f149c9025c3c220a532d9088ec599af3916ec02cc73",
+    "art_review": "pending",
+    "geometry_validation": "passed",
+    "import_settings": {
+      "texture_type": "Sprite",
+      "sprite_mode": "Multiple",
+      "filter": "Point",
+      "compression": "None",
+      "mipmap": false,
+      "max_texture_size": 4096
+    },
+    "ordinary_has_skills": false,
+    "warnings": [
+      "Art poses, facing directions and silhouette continuity require human/Unity motion review; geometry checks do not validate these.",
+      "Ground anchors are estimated from image bounds per clip/direction, not artist-authored foot sockets."
+    ]
+  }
+}

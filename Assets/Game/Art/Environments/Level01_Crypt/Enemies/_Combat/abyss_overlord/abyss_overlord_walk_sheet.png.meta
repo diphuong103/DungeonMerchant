@@ -1,0 +1,533 @@
+fileFormatVersion: 2
+guid: 630004c29159a114a93ed9dd6a429c04
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -949089838946279975
+    second: abyss_overlord_walk_sheet_0
+  - first:
+      213: -335168260476244051
+    second: abyss_overlord_walk_sheet_1
+  - first:
+      213: -6746103067230325626
+    second: abyss_overlord_walk_sheet_2
+  - first:
+      213: 3676744316127043546
+    second: abyss_overlord_walk_sheet_3
+  - first:
+      213: 8315677780973835539
+    second: abyss_overlord_walk_sheet_4
+  - first:
+      213: 218916922894555147
+    second: abyss_overlord_walk_sheet_5
+  - first:
+      213: 566450290447541835
+    second: abyss_overlord_walk_sheet_6
+  - first:
+      213: 2311364064236981918
+    second: abyss_overlord_walk_sheet_7
+  - first:
+      213: -8157316350829913781
+    second: abyss_overlord_walk_sheet_8
+  - first:
+      213: 4461231280777204766
+    second: abyss_overlord_walk_sheet_9
+  - first:
+      213: -6156290230633730405
+    second: abyss_overlord_walk_sheet_10
+  - first:
+      213: -1673118076269855782
+    second: abyss_overlord_walk_sheet_11
+  - first:
+      213: -2857450600884171241
+    second: abyss_overlord_walk_sheet_12
+  - first:
+      213: 786546624858775856
+    second: abyss_overlord_walk_sheet_13
+  - first:
+      213: 1276258093335300302
+    second: abyss_overlord_walk_sheet_14
+  - first:
+      213: 9184766594477550355
+    second: abyss_overlord_walk_sheet_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 84.19355
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: abyss_overlord_walk_down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 831
+        width: 284
+        height: 277
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78f19fa2543e89c325756fca5872fa64
+      internalID: 1308764481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: abyss_overlord_walk_down_01
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 831
+        width: 284
+        height: 277
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05cfbf38d43d4da78ad0e8c08193a23c
+      internalID: -779525179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: abyss_overlord_walk_down_02
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 831
+        width: 284
+        height: 277
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c91551aa8c1e4fb8a8efcac81dc1d04c
+      internalID: -669714153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: abyss_overlord_walk_down_03
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 831
+        width: 284
+        height: 277
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6539b31b1c94674df2fd11e6c316575
+      internalID: 515198594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: abyss_overlord_walk_left_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 554
+        width: 284
+        height: 277
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82747155dc07a7f98446c414b29a7f5d
+      internalID: -1619208034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: abyss_overlord_walk_left_01
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 554
+        width: 284
+        height: 277
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02a4ee314b27ff9edb827c09990b28dd
+      internalID: 503964284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: abyss_overlord_walk_left_02
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 554
+        width: 284
+        height: 277
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 953b33c8fcb85aed642c39a43a23cd08
+      internalID: 1148320151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: abyss_overlord_walk_left_03
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 554
+        width: 284
+        height: 277
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50e62060fa8581885bee879110f6fea8
+      internalID: -1661937594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: abyss_overlord_walk_right_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 277
+        width: 284
+        height: 277
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce1b8b67576bc02f2484417d5771fb2f
+      internalID: 222521918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: abyss_overlord_walk_right_01
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 277
+        width: 284
+        height: 277
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 750910267e1bb3b3a9d7e6402bdb95ff
+      internalID: -1342356228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: abyss_overlord_walk_right_02
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 277
+        width: 284
+        height: 277
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a72b674e71936b0fe229e02d369cf157
+      internalID: 1031072480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: abyss_overlord_walk_right_03
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 277
+        width: 284
+        height: 277
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f97d9c392b81a52724882f4e082f5bfb
+      internalID: -239907165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: abyss_overlord_walk_up_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 284
+        height: 277
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9397a5820de7cb16568e9d4cd8728f0b
+      internalID: -190409655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: abyss_overlord_walk_up_01
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 0
+        width: 284
+        height: 277
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d82729a0591aeae8195b0c76e129edb0
+      internalID: 393326695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: abyss_overlord_walk_up_02
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 0
+        width: 284
+        height: 277
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb135c2a016a4e76b216d766e83308f1
+      internalID: -1053982478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: abyss_overlord_walk_up_03
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 0
+        width: 284
+        height: 277
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29511eb8a55a2ebb4a314511e34b9019
+      internalID: -339643398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0a6c58a1923da854f99e38832ce92aaa
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      abyss_overlord_walk_down_00: 1308764481
+      abyss_overlord_walk_down_01: -779525179
+      abyss_overlord_walk_down_02: -669714153
+      abyss_overlord_walk_down_03: 515198594
+      abyss_overlord_walk_left_00: -1619208034
+      abyss_overlord_walk_left_01: 503964284
+      abyss_overlord_walk_left_02: 1148320151
+      abyss_overlord_walk_left_03: -1661937594
+      abyss_overlord_walk_right_00: 222521918
+      abyss_overlord_walk_right_01: -1342356228
+      abyss_overlord_walk_right_02: 1031072480
+      abyss_overlord_walk_right_03: -239907165
+      abyss_overlord_walk_up_00: -190409655
+      abyss_overlord_walk_up_01: 393326695
+      abyss_overlord_walk_up_02: -1053982478
+      abyss_overlord_walk_up_03: -339643398
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: CryptCombat:v1:3b89f1537ba2be7cf016d5c8385b87d537f6c6d5ce2f227d7b4dcb71b295b9c7:84.19355
+  assetBundleName: 
+  assetBundleVariant: 

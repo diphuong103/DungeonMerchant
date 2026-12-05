@@ -51,7 +51,7 @@ public static class CryptDarknessSetup
         var settings = new SerializedObject(darkness);
         settings.FindProperty("darknessMaterial").objectReferenceValue = material;
         settings.FindProperty("player").objectReferenceValue = player.transform;
-        settings.FindProperty("darkness").floatValue = 1f;
+        settings.FindProperty("darkness").floatValue = 0.65f;
         settings.FindProperty("ambientVisibility").floatValue = 0f;
         var array = settings.FindProperty("lightSources"); array.arraySize = sources.Count;
         for (int i = 0; i < sources.Count; i++) array.GetArrayElementAtIndex(i).objectReferenceValue = sources[i];

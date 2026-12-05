@@ -1,0 +1,1090 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 567b6675a7ee8fb48aef6de5fa808951, type: 3}
+  m_Name: Level01Definition
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.Levels.CryptLevelDefinition
+  enemies:
+  - id: bone_rat
+    displayName: "Chu\u1ED9t X\u01B0\u01A1ng"
+    tier: 0
+    prefab: {fileID: 6913298020819113385, guid: e5ddcfab9244cb0408e821ac0a341cb9,
+      type: 3}
+    health: 32
+    damage: 8
+    experience: 3
+    gold: 2
+    speed: 2.8
+    cooldown: 1.4
+    radius: 0.3
+    ranged: 0
+    tint: {r: 0.9, g: 0.3, b: 0.7, a: 1}
+  - id: crypt_acolyte
+    displayName: "T\xEDn \u0110\u1ED3 H\u1EA7m M\u1ED9"
+    tier: 0
+    prefab: {fileID: 7632746829154943903, guid: f738013b8548c454da286f56c0aae5c1,
+      type: 3}
+    health: 45
+    damage: 10
+    experience: 3
+    gold: 2
+    speed: 2.2
+    cooldown: 1.6
+    radius: 0.3
+    ranged: 0
+    tint: {r: 0.9, g: 0.3, b: 0.7, a: 1}
+  - id: crow_archer
+    displayName: "Qu\u1EA1 X\u1EA1 Th\u1EE7"
+    tier: 0
+    prefab: {fileID: 2062638468642205823, guid: 3ce0cfa08f4774e4b8d7f48a617d9dbc,
+      type: 3}
+    health: 38
+    damage: 9
+    experience: 3
+    gold: 2
+    speed: 2
+    cooldown: 1.8
+    radius: 0.3
+    ranged: 1
+    tint: {r: 0.4, g: 0.7, b: 1, a: 1}
+  - id: bat_mage
+    displayName: "D\u01A1i Ph\xE1p S\u01B0"
+    tier: 0
+    prefab: {fileID: 1978887097097990765, guid: 796ca5f7458be7f4da6dfef4c9280c4c,
+      type: 3}
+    health: 34
+    damage: 10
+    experience: 3
+    gold: 2
+    speed: 2.4
+    cooldown: 2
+    radius: 0.3
+    ranged: 1
+    tint: {r: 0.4, g: 0.7, b: 1, a: 1}
+  - id: corpse_maggot
+    displayName: "Gi\xF2i Nu\u1ED1t X\xE1c"
+    tier: 0
+    prefab: {fileID: 7142590940814853239, guid: c688d1b46e4413a4f8cafc2c51bef347,
+      type: 3}
+    health: 42
+    damage: 10
+    experience: 3
+    gold: 2
+    speed: 2.3
+    cooldown: 1.6
+    radius: 0.3
+    ranged: 0
+    tint: {r: 0.9, g: 0.3, b: 0.7, a: 1}
+  - id: poison_toad
+    displayName: "C\xF3c \u0110\u1ED9c"
+    tier: 0
+    prefab: {fileID: 6829097787257502042, guid: 6bae01a881a49ae40b6955590c8f79e6,
+      type: 3}
+    health: 50
+    damage: 11
+    experience: 3
+    gold: 2
+    speed: 1.6
+    cooldown: 2
+    radius: 0.3
+    ranged: 1
+    tint: {r: 0, g: 1, b: 0, a: 1}
+  - id: blood_spider
+    displayName: "Nh\u1EC7n Ch\xFAa M\xE1u"
+    tier: 1
+    prefab: {fileID: 7173682606310832819, guid: 1c9a044e914c8b34db093fa4deccc7de,
+      type: 3}
+    health: 110
+    damage: 14
+    experience: 8
+    gold: 8
+    speed: 2.6
+    cooldown: 1.7
+    radius: 0.45
+    ranged: 0
+    tint: {r: 0.9, g: 0.3, b: 0.7, a: 1}
+  - id: hellhound
+    displayName: "S\xF3i \u0110\u1ECBa Ng\u1EE5c"
+    tier: 1
+    prefab: {fileID: 5026012289890617398, guid: c27f1d257ea909d4e91f71103c82ea85,
+      type: 3}
+    health: 110
+    damage: 15
+    experience: 8
+    gold: 8
+    speed: 3.1
+    cooldown: 1.6
+    radius: 0.45
+    ranged: 0
+    tint: {r: 0.9, g: 0.3, b: 0.7, a: 1}
+  - id: evil_eye
+    displayName: "Nh\xE3n Ma"
+    tier: 0
+    prefab: {fileID: 7805101103200934016, guid: baa22d98365246549b307f73b762e058,
+      type: 3}
+    health: 45
+    damage: 12
+    experience: 3
+    gold: 2
+    speed: 1.8
+    cooldown: 2
+    radius: 0.3
+    ranged: 1
+    tint: {r: 0.4, g: 0.7, b: 1, a: 1}
+  - id: chain_executioner
+    displayName: "\u0110ao Ph\u1EE7 Xi\u1EC1ng X\xEDch"
+    tier: 2
+    prefab: {fileID: 5901505789225358110, guid: 4ab0a9f4a0879d24e86f263436444c72,
+      type: 3}
+    health: 180
+    damage: 14
+    experience: 15
+    gold: 15
+    speed: 2
+    cooldown: 1.8
+    radius: 0.55
+    ranged: 0
+    tint: {r: 0.9, g: 0.3, b: 0.7, a: 1}
+  - id: night_witch
+    displayName: "D\u1EA1 N\u1EEF Vu"
+    tier: 2
+    prefab: {fileID: 5053360441915465375, guid: 742d6d17f777da04c9eb83c52b93e005,
+      type: 3}
+    health: 200
+    damage: 12
+    experience: 15
+    gold: 15
+    speed: 1.8
+    cooldown: 1.9
+    radius: 0.55
+    ranged: 1
+    tint: {r: 0.4, g: 0.7, b: 1, a: 1}
+  - id: venom_serpent_priestess
+    displayName: "X\xE0 N\u1EEF \u0110\u1ED9c"
+    tier: 2
+    prefab: {fileID: 2848019827305146707, guid: 6710b143490083344865204115269fe9,
+      type: 3}
+    health: 220
+    damage: 14
+    experience: 15
+    gold: 15
+    speed: 2.1
+    cooldown: 1.8
+    radius: 0.55
+    ranged: 0
+    tint: {r: 0.9, g: 0.3, b: 0.7, a: 1}
+  - id: four_armed_demon
+    displayName: "Ma V\u01B0\u01A1ng B\u1ED1n Tay"
+    tier: 2
+    prefab: {fileID: 852540589687812852, guid: f396e6c02043b244b8615647b808cc27, type: 3}
+    health: 240
+    damage: 16
+    experience: 15
+    gold: 15
+    speed: 1.8
+    cooldown: 2
+    radius: 0.55
+    ranged: 0
+    tint: {r: 0.9, g: 0.3, b: 0.7, a: 1}
+  - id: abyss_overlord
+    displayName: "L\xE3nh Ch\xFAa V\u1EF1c Th\u1EB3m"
+    tier: 3
+    prefab: {fileID: 1940451831455721652, guid: 369781e1a338a9147a43939dd550c604,
+      type: 3}
+    health: 650
+    damage: 18
+    experience: 40
+    gold: 60
+    speed: 2.2
+    cooldown: 1.8
+    radius: 0.7
+    ranged: 0
+    tint: {r: 0.9, g: 0.3, b: 0.7, a: 1}
+  zones:
+  - displayName: "L\u1ED1i v\xE0o"
+    sealName: "\u1EA4n C\u1ED5ng"
+    rewardItem: I127
+    triggerCell: {x: 6, y: -12}
+    sealCell: {x: 7, y: -18}
+    triggerSize: {x: 10.2, y: 1.2}
+    markers:
+    - {x: 6, y: -14}
+    - {x: 8, y: -14}
+    - {x: 5, y: -17}
+    - {x: 9, y: -19}
+    - {x: 7, y: -18}
+    - {x: 6, y: -20}
+    floorCells:
+    - {x: 2, y: -9}
+    - {x: 2, y: -8}
+    - {x: 2, y: -7}
+    - {x: 2, y: -6}
+    - {x: 3, y: -19}
+    - {x: 3, y: -18}
+    - {x: 3, y: -17}
+    - {x: 3, y: -16}
+    - {x: 3, y: -9}
+    - {x: 3, y: -8}
+    - {x: 3, y: -7}
+    - {x: 3, y: -6}
+    - {x: 4, y: -22}
+    - {x: 4, y: -21}
+    - {x: 4, y: -20}
+    - {x: 4, y: -19}
+    - {x: 4, y: -18}
+    - {x: 4, y: -17}
+    - {x: 4, y: -16}
+    - {x: 4, y: -15}
+    - {x: 4, y: -14}
+    - {x: 4, y: -13}
+    - {x: 4, y: -12}
+    - {x: 4, y: -11}
+    - {x: 4, y: -10}
+    - {x: 4, y: -9}
+    - {x: 4, y: -8}
+    - {x: 4, y: -7}
+    - {x: 4, y: -6}
+    - {x: 5, y: -22}
+    - {x: 5, y: -21}
+    - {x: 5, y: -20}
+    - {x: 5, y: -19}
+    - {x: 5, y: -18}
+    - {x: 5, y: -17}
+    - {x: 5, y: -16}
+    - {x: 5, y: -15}
+    - {x: 5, y: -14}
+    - {x: 5, y: -13}
+    - {x: 5, y: -12}
+    - {x: 5, y: -11}
+    - {x: 5, y: -10}
+    - {x: 5, y: -9}
+    - {x: 5, y: -8}
+    - {x: 5, y: -7}
+    - {x: 5, y: -6}
+    - {x: 5, y: -5}
+    - {x: 6, y: -22}
+    - {x: 6, y: -21}
+    - {x: 6, y: -20}
+    - {x: 6, y: -19}
+    - {x: 6, y: -18}
+    - {x: 6, y: -17}
+    - {x: 6, y: -16}
+    - {x: 6, y: -15}
+    - {x: 6, y: -14}
+    - {x: 6, y: -13}
+    - {x: 6, y: -12}
+    - {x: 6, y: -11}
+    - {x: 6, y: -10}
+    - {x: 6, y: -9}
+    - {x: 6, y: -8}
+    - {x: 6, y: -7}
+    - {x: 6, y: -6}
+    - {x: 6, y: -5}
+    - {x: 7, y: -22}
+    - {x: 7, y: -21}
+    - {x: 7, y: -20}
+    - {x: 7, y: -19}
+    - {x: 7, y: -18}
+    - {x: 7, y: -17}
+    - {x: 7, y: -16}
+    - {x: 7, y: -15}
+    - {x: 7, y: -14}
+    - {x: 7, y: -13}
+    - {x: 7, y: -12}
+    - {x: 7, y: -11}
+    - {x: 7, y: -10}
+    - {x: 7, y: -9}
+    - {x: 7, y: -8}
+    - {x: 7, y: -7}
+    - {x: 7, y: -6}
+    - {x: 7, y: -5}
+    - {x: 8, y: -22}
+    - {x: 8, y: -21}
+    - {x: 8, y: -20}
+    - {x: 8, y: -19}
+    - {x: 8, y: -18}
+    - {x: 8, y: -17}
+    - {x: 8, y: -16}
+    - {x: 8, y: -15}
+    - {x: 8, y: -14}
+    - {x: 8, y: -13}
+    - {x: 8, y: -12}
+    - {x: 8, y: -11}
+    - {x: 8, y: -10}
+    - {x: 8, y: -9}
+    - {x: 8, y: -8}
+    - {x: 8, y: -7}
+    - {x: 8, y: -6}
+    - {x: 8, y: -5}
+    - {x: 9, y: -22}
+    - {x: 9, y: -21}
+    - {x: 9, y: -20}
+    - {x: 9, y: -19}
+    - {x: 9, y: -18}
+    - {x: 9, y: -17}
+    - {x: 9, y: -16}
+    - {x: 9, y: -15}
+    - {x: 9, y: -14}
+    - {x: 9, y: -13}
+    - {x: 9, y: -11}
+    - {x: 9, y: -10}
+    - {x: 9, y: -9}
+    - {x: 9, y: -8}
+    - {x: 9, y: -7}
+    - {x: 9, y: -6}
+    - {x: 10, y: -22}
+    - {x: 10, y: -21}
+    - {x: 10, y: -20}
+    - {x: 10, y: -15}
+    - {x: 10, y: -14}
+    - {x: 10, y: -13}
+    - {x: 10, y: -9}
+    - {x: 10, y: -8}
+    - {x: 10, y: -7}
+    - {x: 10, y: -6}
+    - {x: 11, y: -22}
+    - {x: 11, y: -21}
+    - {x: 11, y: -20}
+    - {x: 11, y: -15}
+    - {x: 11, y: -14}
+    - {x: 11, y: -13}
+    - {x: 12, y: -22}
+    - {x: 12, y: -21}
+    - {x: 12, y: -20}
+    - {x: 12, y: -15}
+    - {x: 12, y: -14}
+    - {x: 12, y: -13}
+    waves:
+    - enemies:
+      - enemyId: bone_rat
+        cell: {x: 6, y: -14}
+      - enemyId: bone_rat
+        cell: {x: 8, y: -14}
+      delay: 0
+      needsInteraction: 0
+    - enemies:
+      - enemyId: bone_rat
+        cell: {x: 8, y: -14}
+      - enemyId: crypt_acolyte
+        cell: {x: 5, y: -17}
+      delay: 1.5
+      needsInteraction: 0
+    - enemies:
+      - enemyId: chain_executioner
+        cell: {x: 9, y: -19}
+      - enemyId: bone_rat
+        cell: {x: 5, y: -17}
+      - enemyId: crypt_acolyte
+        cell: {x: 7, y: -18}
+      delay: 2
+      needsInteraction: 0
+  - displayName: "H\xE0nh lang c\u1ED5"
+    sealName: "\u1EA4n B\xF3ng"
+    rewardItem: I130
+    triggerCell: {x: 17, y: -12}
+    sealCell: {x: 19, y: -17}
+    triggerSize: {x: 10.2, y: 2.2}
+    markers:
+    - {x: 16, y: -10}
+    - {x: 17, y: -13}
+    - {x: 19, y: -17}
+    - {x: 20, y: -18}
+    - {x: 18, y: -10}
+    - {x: 19, y: -18}
+    floorCells:
+    - {x: 13, y: -15}
+    - {x: 13, y: -14}
+    - {x: 13, y: -13}
+    - {x: 14, y: -15}
+    - {x: 14, y: -14}
+    - {x: 14, y: -13}
+    - {x: 15, y: -15}
+    - {x: 15, y: -14}
+    - {x: 15, y: -13}
+    - {x: 15, y: -12}
+    - {x: 15, y: -11}
+    - {x: 15, y: -10}
+    - {x: 15, y: -9}
+    - {x: 15, y: -8}
+    - {x: 16, y: -15}
+    - {x: 16, y: -14}
+    - {x: 16, y: -13}
+    - {x: 16, y: -12}
+    - {x: 16, y: -11}
+    - {x: 16, y: -10}
+    - {x: 16, y: -9}
+    - {x: 16, y: -8}
+    - {x: 17, y: -15}
+    - {x: 17, y: -14}
+    - {x: 17, y: -13}
+    - {x: 17, y: -12}
+    - {x: 17, y: -11}
+    - {x: 17, y: -10}
+    - {x: 17, y: -9}
+    - {x: 17, y: -8}
+    - {x: 18, y: -19}
+    - {x: 18, y: -18}
+    - {x: 18, y: -17}
+    - {x: 18, y: -16}
+    - {x: 18, y: -15}
+    - {x: 18, y: -14}
+    - {x: 18, y: -13}
+    - {x: 18, y: -12}
+    - {x: 18, y: -11}
+    - {x: 18, y: -10}
+    - {x: 18, y: -9}
+    - {x: 18, y: -8}
+    - {x: 19, y: -19}
+    - {x: 19, y: -18}
+    - {x: 19, y: -17}
+    - {x: 19, y: -16}
+    - {x: 19, y: -15}
+    - {x: 19, y: -14}
+    - {x: 19, y: -13}
+    - {x: 19, y: -12}
+    - {x: 19, y: -11}
+    - {x: 19, y: -10}
+    - {x: 19, y: -9}
+    - {x: 19, y: -8}
+    - {x: 20, y: -19}
+    - {x: 20, y: -18}
+    - {x: 20, y: -17}
+    - {x: 20, y: -16}
+    - {x: 20, y: -9}
+    - {x: 20, y: -8}
+    - {x: 21, y: -19}
+    - {x: 21, y: -18}
+    - {x: 21, y: -17}
+    - {x: 21, y: -16}
+    - {x: 21, y: -9}
+    - {x: 21, y: -8}
+    - {x: 22, y: -9}
+    - {x: 22, y: -8}
+    - {x: 23, y: -9}
+    - {x: 23, y: -8}
+    - {x: 24, y: -9}
+    - {x: 24, y: -8}
+    waves:
+    - enemies:
+      - enemyId: crow_archer
+        cell: {x: 16, y: -10}
+      - enemyId: bat_mage
+        cell: {x: 17, y: -13}
+      delay: 0
+      needsInteraction: 0
+    - enemies:
+      - enemyId: crow_archer
+        cell: {x: 19, y: -17}
+      - enemyId: bat_mage
+        cell: {x: 20, y: -18}
+      delay: 1.5
+      needsInteraction: 0
+    - enemies:
+      - enemyId: night_witch
+        cell: {x: 19, y: -17}
+      delay: 2
+      needsInteraction: 0
+  - displayName: "Ph\xF2ng nguy\u1EC1n r\u1EE7a"
+    sealName: "\u1EA4n Nguy\u1EC1n"
+    rewardItem: I127
+    triggerCell: {x: 20, y: -21}
+    sealCell: {x: 22, y: -24}
+    triggerSize: {x: 6, y: 1.2}
+    markers:
+    - {x: 18, y: -23}
+    - {x: 24, y: -23}
+    - {x: 27, y: -24}
+    - {x: 21, y: -20}
+    - {x: 22, y: -24}
+    - {x: 22, y: -22}
+    floorCells:
+    - {x: 13, y: -26}
+    - {x: 13, y: -25}
+    - {x: 13, y: -24}
+    - {x: 13, y: -23}
+    - {x: 13, y: -22}
+    - {x: 13, y: -21}
+    - {x: 13, y: -20}
+    - {x: 14, y: -26}
+    - {x: 14, y: -25}
+    - {x: 14, y: -24}
+    - {x: 14, y: -23}
+    - {x: 14, y: -22}
+    - {x: 14, y: -21}
+    - {x: 14, y: -20}
+    - {x: 15, y: -26}
+    - {x: 15, y: -25}
+    - {x: 15, y: -24}
+    - {x: 15, y: -23}
+    - {x: 15, y: -22}
+    - {x: 15, y: -21}
+    - {x: 15, y: -20}
+    - {x: 16, y: -26}
+    - {x: 16, y: -25}
+    - {x: 16, y: -24}
+    - {x: 16, y: -23}
+    - {x: 16, y: -22}
+    - {x: 16, y: -21}
+    - {x: 16, y: -20}
+    - {x: 17, y: -26}
+    - {x: 17, y: -25}
+    - {x: 17, y: -24}
+    - {x: 17, y: -23}
+    - {x: 17, y: -22}
+    - {x: 17, y: -21}
+    - {x: 17, y: -20}
+    - {x: 18, y: -28}
+    - {x: 18, y: -27}
+    - {x: 18, y: -26}
+    - {x: 18, y: -25}
+    - {x: 18, y: -24}
+    - {x: 18, y: -23}
+    - {x: 18, y: -22}
+    - {x: 18, y: -21}
+    - {x: 18, y: -20}
+    - {x: 19, y: -28}
+    - {x: 19, y: -27}
+    - {x: 19, y: -26}
+    - {x: 19, y: -25}
+    - {x: 19, y: -24}
+    - {x: 19, y: -23}
+    - {x: 19, y: -22}
+    - {x: 19, y: -21}
+    - {x: 19, y: -20}
+    - {x: 20, y: -28}
+    - {x: 20, y: -27}
+    - {x: 20, y: -26}
+    - {x: 20, y: -25}
+    - {x: 20, y: -24}
+    - {x: 20, y: -23}
+    - {x: 20, y: -22}
+    - {x: 20, y: -21}
+    - {x: 20, y: -20}
+    - {x: 21, y: -28}
+    - {x: 21, y: -27}
+    - {x: 21, y: -26}
+    - {x: 21, y: -25}
+    - {x: 21, y: -24}
+    - {x: 21, y: -23}
+    - {x: 21, y: -22}
+    - {x: 21, y: -21}
+    - {x: 21, y: -20}
+    - {x: 22, y: -28}
+    - {x: 22, y: -27}
+    - {x: 22, y: -26}
+    - {x: 22, y: -25}
+    - {x: 22, y: -24}
+    - {x: 22, y: -23}
+    - {x: 22, y: -22}
+    - {x: 22, y: -21}
+    - {x: 22, y: -20}
+    - {x: 22, y: -19}
+    - {x: 22, y: -18}
+    - {x: 22, y: -17}
+    - {x: 23, y: -28}
+    - {x: 23, y: -27}
+    - {x: 23, y: -26}
+    - {x: 23, y: -25}
+    - {x: 23, y: -24}
+    - {x: 23, y: -23}
+    - {x: 23, y: -22}
+    - {x: 23, y: -21}
+    - {x: 23, y: -20}
+    - {x: 23, y: -19}
+    - {x: 23, y: -18}
+    - {x: 23, y: -17}
+    - {x: 24, y: -28}
+    - {x: 24, y: -27}
+    - {x: 24, y: -26}
+    - {x: 24, y: -25}
+    - {x: 24, y: -24}
+    - {x: 24, y: -23}
+    - {x: 24, y: -22}
+    - {x: 24, y: -21}
+    - {x: 24, y: -20}
+    - {x: 24, y: -19}
+    - {x: 24, y: -18}
+    - {x: 24, y: -17}
+    - {x: 25, y: -26}
+    - {x: 25, y: -25}
+    - {x: 25, y: -24}
+    - {x: 25, y: -23}
+    - {x: 25, y: -22}
+    - {x: 25, y: -21}
+    - {x: 25, y: -20}
+    - {x: 25, y: -19}
+    - {x: 25, y: -18}
+    - {x: 25, y: -17}
+    - {x: 26, y: -26}
+    - {x: 26, y: -25}
+    - {x: 26, y: -24}
+    - {x: 26, y: -23}
+    - {x: 26, y: -22}
+    - {x: 26, y: -21}
+    - {x: 26, y: -20}
+    - {x: 26, y: -19}
+    - {x: 26, y: -18}
+    - {x: 26, y: -17}
+    - {x: 27, y: -26}
+    - {x: 27, y: -25}
+    - {x: 27, y: -24}
+    - {x: 27, y: -23}
+    - {x: 27, y: -22}
+    - {x: 27, y: -21}
+    - {x: 27, y: -20}
+    - {x: 27, y: -19}
+    - {x: 27, y: -18}
+    - {x: 27, y: -17}
+    - {x: 28, y: -26}
+    - {x: 28, y: -25}
+    - {x: 28, y: -24}
+    - {x: 28, y: -23}
+    - {x: 28, y: -22}
+    - {x: 28, y: -21}
+    - {x: 28, y: -20}
+    - {x: 28, y: -19}
+    - {x: 28, y: -18}
+    - {x: 28, y: -17}
+    - {x: 29, y: -26}
+    - {x: 29, y: -25}
+    - {x: 29, y: -24}
+    - {x: 29, y: -23}
+    - {x: 29, y: -22}
+    - {x: 29, y: -21}
+    - {x: 29, y: -20}
+    - {x: 29, y: -19}
+    - {x: 29, y: -18}
+    - {x: 29, y: -17}
+    - {x: 30, y: -26}
+    - {x: 30, y: -25}
+    - {x: 30, y: -24}
+    - {x: 30, y: -23}
+    - {x: 30, y: -22}
+    - {x: 30, y: -21}
+    - {x: 30, y: -20}
+    - {x: 30, y: -19}
+    - {x: 30, y: -18}
+    - {x: 30, y: -17}
+    - {x: 31, y: -20}
+    - {x: 31, y: -19}
+    - {x: 31, y: -18}
+    - {x: 31, y: -17}
+    - {x: 31, y: -16}
+    - {x: 32, y: -20}
+    - {x: 32, y: -19}
+    - {x: 32, y: -18}
+    - {x: 32, y: -17}
+    - {x: 32, y: -16}
+    - {x: 33, y: -20}
+    - {x: 33, y: -19}
+    - {x: 33, y: -18}
+    - {x: 33, y: -17}
+    - {x: 34, y: -20}
+    - {x: 34, y: -19}
+    - {x: 34, y: -18}
+    - {x: 35, y: -20}
+    - {x: 35, y: -19}
+    - {x: 35, y: -18}
+    - {x: 36, y: -20}
+    - {x: 36, y: -19}
+    - {x: 36, y: -18}
+    - {x: 37, y: -20}
+    - {x: 37, y: -19}
+    - {x: 37, y: -18}
+    - {x: 38, y: -20}
+    - {x: 38, y: -19}
+    - {x: 38, y: -18}
+    waves:
+    - enemies:
+      - enemyId: corpse_maggot
+        cell: {x: 18, y: -23}
+      - enemyId: corpse_maggot
+        cell: {x: 22, y: -22}
+      - enemyId: poison_toad
+        cell: {x: 24, y: -23}
+      delay: 0.8
+      needsInteraction: 0
+    - enemies:
+      - enemyId: blood_spider
+        cell: {x: 27, y: -24}
+      - enemyId: poison_toad
+        cell: {x: 24, y: -23}
+      delay: 1.5
+      needsInteraction: 0
+    - enemies:
+      - enemyId: venom_serpent_priestess
+        cell: {x: 22, y: -24}
+      delay: 2
+      needsInteraction: 0
+  - displayName: "\u0110i\u1EC7n th\u1EDD c\u1ED5"
+    sealName: "\u1EA4n \u0110i\u1EC7n"
+    rewardItem: I127
+    triggerCell: {x: 31, y: -10}
+    sealCell: {x: 33, y: -9}
+    triggerSize: {x: 2, y: 2}
+    markers:
+    - {x: 28, y: -9}
+    - {x: 32, y: -6}
+    - {x: 36, y: -8}
+    - {x: 31, y: -10}
+    - {x: 33, y: -9}
+    - {x: 34, y: -7}
+    floorCells:
+    - {x: 26, y: -12}
+    - {x: 26, y: -11}
+    - {x: 26, y: -10}
+    - {x: 26, y: -9}
+    - {x: 26, y: -8}
+    - {x: 26, y: -7}
+    - {x: 26, y: -6}
+    - {x: 26, y: -5}
+    - {x: 27, y: -12}
+    - {x: 27, y: -11}
+    - {x: 27, y: -10}
+    - {x: 27, y: -9}
+    - {x: 27, y: -8}
+    - {x: 27, y: -7}
+    - {x: 27, y: -6}
+    - {x: 27, y: -5}
+    - {x: 28, y: -12}
+    - {x: 28, y: -11}
+    - {x: 28, y: -10}
+    - {x: 28, y: -9}
+    - {x: 28, y: -8}
+    - {x: 28, y: -7}
+    - {x: 28, y: -6}
+    - {x: 28, y: -5}
+    - {x: 29, y: -12}
+    - {x: 29, y: -11}
+    - {x: 29, y: -10}
+    - {x: 29, y: -9}
+    - {x: 29, y: -8}
+    - {x: 29, y: -7}
+    - {x: 29, y: -6}
+    - {x: 29, y: -5}
+    - {x: 30, y: -13}
+    - {x: 30, y: -12}
+    - {x: 30, y: -11}
+    - {x: 30, y: -10}
+    - {x: 30, y: -9}
+    - {x: 30, y: -8}
+    - {x: 30, y: -7}
+    - {x: 30, y: -6}
+    - {x: 30, y: -5}
+    - {x: 30, y: -4}
+    - {x: 30, y: -3}
+    - {x: 31, y: -15}
+    - {x: 31, y: -14}
+    - {x: 31, y: -13}
+    - {x: 31, y: -12}
+    - {x: 31, y: -11}
+    - {x: 31, y: -10}
+    - {x: 31, y: -9}
+    - {x: 31, y: -8}
+    - {x: 31, y: -7}
+    - {x: 31, y: -6}
+    - {x: 31, y: -5}
+    - {x: 31, y: -4}
+    - {x: 31, y: -3}
+    - {x: 32, y: -15}
+    - {x: 32, y: -14}
+    - {x: 32, y: -13}
+    - {x: 32, y: -12}
+    - {x: 32, y: -11}
+    - {x: 32, y: -10}
+    - {x: 32, y: -9}
+    - {x: 32, y: -8}
+    - {x: 32, y: -7}
+    - {x: 32, y: -6}
+    - {x: 32, y: -5}
+    - {x: 32, y: -4}
+    - {x: 32, y: -3}
+    - {x: 33, y: -13}
+    - {x: 33, y: -12}
+    - {x: 33, y: -11}
+    - {x: 33, y: -10}
+    - {x: 33, y: -9}
+    - {x: 33, y: -8}
+    - {x: 33, y: -7}
+    - {x: 33, y: -6}
+    - {x: 33, y: -5}
+    - {x: 33, y: -4}
+    - {x: 33, y: -3}
+    - {x: 34, y: -12}
+    - {x: 34, y: -11}
+    - {x: 34, y: -10}
+    - {x: 34, y: -9}
+    - {x: 34, y: -8}
+    - {x: 34, y: -7}
+    - {x: 34, y: -6}
+    - {x: 34, y: -5}
+    - {x: 34, y: -4}
+    - {x: 34, y: -3}
+    - {x: 35, y: -12}
+    - {x: 35, y: -11}
+    - {x: 35, y: -10}
+    - {x: 35, y: -9}
+    - {x: 35, y: -8}
+    - {x: 35, y: -7}
+    - {x: 35, y: -6}
+    - {x: 35, y: -5}
+    - {x: 36, y: -12}
+    - {x: 36, y: -11}
+    - {x: 36, y: -10}
+    - {x: 36, y: -9}
+    - {x: 36, y: -8}
+    - {x: 36, y: -7}
+    - {x: 36, y: -6}
+    - {x: 36, y: -5}
+    - {x: 37, y: -12}
+    - {x: 37, y: -11}
+    - {x: 37, y: -10}
+    - {x: 37, y: -9}
+    - {x: 37, y: -8}
+    - {x: 37, y: -7}
+    - {x: 37, y: -6}
+    - {x: 37, y: -5}
+    - {x: 38, y: -12}
+    - {x: 38, y: -11}
+    - {x: 38, y: -10}
+    - {x: 38, y: -9}
+    - {x: 38, y: -8}
+    - {x: 38, y: -7}
+    - {x: 38, y: -6}
+    - {x: 38, y: -5}
+    - {x: 39, y: -12}
+    - {x: 39, y: -11}
+    - {x: 39, y: -10}
+    - {x: 40, y: -12}
+    - {x: 40, y: -11}
+    - {x: 40, y: -10}
+    - {x: 41, y: -12}
+    - {x: 41, y: -11}
+    - {x: 41, y: -10}
+    - {x: 42, y: -12}
+    - {x: 42, y: -11}
+    - {x: 42, y: -10}
+    waves:
+    - enemies:
+      - enemyId: crypt_acolyte
+        cell: {x: 31, y: -10}
+      - enemyId: evil_eye
+        cell: {x: 28, y: -9}
+      delay: 0
+      needsInteraction: 0
+    - enemies:
+      - enemyId: hellhound
+        cell: {x: 28, y: -9}
+      - enemyId: evil_eye
+        cell: {x: 33, y: -9}
+      delay: 1.5
+      needsInteraction: 1
+    - enemies:
+      - enemyId: four_armed_demon
+        cell: {x: 32, y: -6}
+      - enemyId: evil_eye
+        cell: {x: 34, y: -7}
+      delay: 2
+      needsInteraction: 0
+  - displayName: "Ph\xF2ng Boss"
+    sealName: 
+    rewardItem: 
+    triggerCell: {x: 44, y: -12}
+    sealCell: {x: 0, y: 0}
+    triggerSize: {x: 2, y: 2}
+    markers:
+    - {x: 45, y: -10}
+    - {x: 48, y: -12}
+    - {x: 46, y: -15}
+    - {x: 49, y: -7}
+    - {x: 46, y: -12}
+    - {x: 47, y: -14}
+    floorCells:
+    - {x: 43, y: -17}
+    - {x: 43, y: -16}
+    - {x: 43, y: -15}
+    - {x: 43, y: -14}
+    - {x: 43, y: -13}
+    - {x: 43, y: -12}
+    - {x: 43, y: -11}
+    - {x: 43, y: -10}
+    - {x: 43, y: -9}
+    - {x: 44, y: -17}
+    - {x: 44, y: -16}
+    - {x: 44, y: -15}
+    - {x: 44, y: -14}
+    - {x: 44, y: -13}
+    - {x: 44, y: -12}
+    - {x: 44, y: -11}
+    - {x: 44, y: -10}
+    - {x: 44, y: -9}
+    - {x: 44, y: -8}
+    - {x: 44, y: -7}
+    - {x: 44, y: -6}
+    - {x: 45, y: -17}
+    - {x: 45, y: -16}
+    - {x: 45, y: -15}
+    - {x: 45, y: -14}
+    - {x: 45, y: -13}
+    - {x: 45, y: -12}
+    - {x: 45, y: -11}
+    - {x: 45, y: -10}
+    - {x: 45, y: -9}
+    - {x: 45, y: -8}
+    - {x: 45, y: -7}
+    - {x: 45, y: -6}
+    - {x: 46, y: -21}
+    - {x: 46, y: -20}
+    - {x: 46, y: -19}
+    - {x: 46, y: -18}
+    - {x: 46, y: -17}
+    - {x: 46, y: -16}
+    - {x: 46, y: -15}
+    - {x: 46, y: -14}
+    - {x: 46, y: -13}
+    - {x: 46, y: -12}
+    - {x: 46, y: -11}
+    - {x: 46, y: -10}
+    - {x: 46, y: -9}
+    - {x: 46, y: -8}
+    - {x: 46, y: -7}
+    - {x: 46, y: -6}
+    - {x: 47, y: -21}
+    - {x: 47, y: -20}
+    - {x: 47, y: -19}
+    - {x: 47, y: -18}
+    - {x: 47, y: -17}
+    - {x: 47, y: -16}
+    - {x: 47, y: -15}
+    - {x: 47, y: -14}
+    - {x: 47, y: -13}
+    - {x: 47, y: -12}
+    - {x: 47, y: -11}
+    - {x: 47, y: -10}
+    - {x: 47, y: -9}
+    - {x: 47, y: -8}
+    - {x: 47, y: -7}
+    - {x: 47, y: -6}
+    - {x: 48, y: -21}
+    - {x: 48, y: -20}
+    - {x: 48, y: -19}
+    - {x: 48, y: -18}
+    - {x: 48, y: -17}
+    - {x: 48, y: -16}
+    - {x: 48, y: -15}
+    - {x: 48, y: -14}
+    - {x: 48, y: -13}
+    - {x: 48, y: -12}
+    - {x: 48, y: -11}
+    - {x: 48, y: -10}
+    - {x: 48, y: -9}
+    - {x: 48, y: -8}
+    - {x: 48, y: -7}
+    - {x: 48, y: -6}
+    - {x: 49, y: -17}
+    - {x: 49, y: -16}
+    - {x: 49, y: -15}
+    - {x: 49, y: -14}
+    - {x: 49, y: -13}
+    - {x: 49, y: -12}
+    - {x: 49, y: -11}
+    - {x: 49, y: -10}
+    - {x: 49, y: -9}
+    - {x: 49, y: -8}
+    - {x: 49, y: -7}
+    - {x: 49, y: -6}
+    - {x: 50, y: -17}
+    - {x: 50, y: -16}
+    - {x: 50, y: -15}
+    - {x: 50, y: -14}
+    - {x: 50, y: -13}
+    - {x: 50, y: -12}
+    - {x: 50, y: -11}
+    - {x: 50, y: -10}
+    - {x: 50, y: -9}
+    - {x: 50, y: -8}
+    - {x: 50, y: -7}
+    - {x: 50, y: -6}
+    - {x: 51, y: -17}
+    - {x: 51, y: -16}
+    - {x: 51, y: -15}
+    - {x: 51, y: -14}
+    - {x: 51, y: -13}
+    - {x: 51, y: -12}
+    - {x: 51, y: -11}
+    - {x: 51, y: -10}
+    - {x: 51, y: -9}
+    - {x: 51, y: -8}
+    - {x: 51, y: -7}
+    - {x: 51, y: -6}
+    waves: []
+  gates:
+  - id: Entry arena
+    center: {x: 13, y: -22}
+    size: {x: 10.2, y: 0.35}
+    opensAfterZone: 0
+    sideA: 0
+    sideB: 1
+  - id: G12
+    center: {x: 26, y: -27}
+    size: {x: 0.4, y: 6.2}
+    opensAfterZone: 1
+    sideA: 1
+    sideB: 2
+  - id: G13
+    center: {x: 26, y: -41}
+    size: {x: 0.4, y: 6.2}
+    opensAfterZone: 2
+    sideA: 1
+    sideB: 3
+  - id: G23
+    center: {x: 40, y: -38}
+    size: {x: 8.2, y: 0.4}
+    opensAfterZone: 2
+    sideA: 2
+    sideB: 3
+  - id: G23b
+    center: {x: 44, y: -35}
+    size: {x: 0.4, y: 6.2}
+    opensAfterZone: 2
+    sideA: 2
+    sideB: 3
+  - id: G34
+    center: {x: 64, y: -30}
+    size: {x: 4.2, y: 0.4}
+    opensAfterZone: 3
+    sideA: 3
+    sideB: 4
+  - id: G45
+    center: {x: 86, y: -21}
+    size: {x: 0.4, y: 6.2}
+    opensAfterZone: 4
+    sideA: 4
+    sideB: 5
+  brazierSprite: {fileID: 356653774079171029, guid: 0258226ca03db2242a7989b5285c1ff0,
+    type: 3}
+  pillarSprite: {fileID: -4623686716008785523, guid: 095675844d5102247a0f97e2b6274fa6,
+    type: 3}
+  chestSprite: {fileID: 3585194248103084266, guid: e1f2187407b59ab43ac4c452b2c42727,
+    type: 3}
+  secondCorridorTrigger: {x: 17, y: -15}
+  ritualCell: {x: 44, y: -12}
+  bossCell: {x: 48, y: -12}
+  chestCell: {x: 29, y: -23}
+  restCells:
+  - {x: 19, y: -18}
+  - {x: 37, y: -9}
+  beamCells:
+  - {x: 45, y: -10}
+  - {x: 46, y: -15}
+  bossPillarCells:
+  - {x: 46, y: -10}
+  - {x: 48, y: -14}

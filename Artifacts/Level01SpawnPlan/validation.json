@@ -1,0 +1,51 @@
+{
+  "scene_sha256": "4aab980025062143895afa284946e17f5bea78acf8c2a7e96ff56d9b20142a4f",
+  "ground_cells": 658,
+  "wall_cells": 416,
+  "active_scene_solid_boxes": 83,
+  "markers_passed": 30,
+  "markers_total": 30,
+  "gate_partition_floor_graph": {
+    "independent_zones_with_all_gates_closed": 5,
+    "cells_by_zone": {
+      "Z1": 139,
+      "Z2": 72,
+      "Z3": 196,
+      "Z4": 134,
+      "Z5": 117
+    },
+    "all_markers_in_assigned_zone": true,
+    "scope": "4-neighbor Ground cell graph only; does not simulate actor movement/physics."
+  },
+  "marker_references_valid": true,
+  "counts": {
+    "base_without_boss_adds": 27,
+    "conditional_boss_adds": 2,
+    "maximum_per_run": 29,
+    "by_enemy": {
+      "bone_rat": 4,
+      "crypt_acolyte": 6,
+      "chain_executioner": 1,
+      "crow_archer": 3,
+      "bat_mage": 2,
+      "night_witch": 1,
+      "corpse_maggot": 2,
+      "poison_toad": 2,
+      "blood_spider": 1,
+      "venom_serpent_priestess": 1,
+      "evil_eye": 3,
+      "hellhound": 1,
+      "four_armed_demon": 1,
+      "abyss_overlord": 1
+    },
+    "by_role_including_boss_adds": {
+      "regular": 22,
+      "miniboss": 4,
+      "elite": 2,
+      "final_boss": 1
+    }
+  },
+  "excluded_skill_roles": true,
+  "unity_playtest": "NOT_RUN",
+  "scope": "Serialized active non-trigger BoxCollider2D AABBs plus Ground/Walls tiles. Excludes prefab-internal colliders, runtime geometry, stair surfaces, navigation and Unity contacts."
+}

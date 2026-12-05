@@ -2,13 +2,14 @@
   "schemaVersion": 1,
   "sourceDirectory": "C:/Users/Admin/Downloads/quai-pixel-sprites",
   "assetRoot": "Assets/Game/Art/Environments/Level01_Crypt/Enemies",
-  "scope": "Ph?n nh?m t?i nguy?n cho 5 khu m?n 1. Qu? X? Th? v? S?i ??a Ng?c ?? c? prefab, animation v? spawn th? ? Khu 1; c?c lo?i c?n l?i m?i l? t?i nguy?n h?nh ?nh.",
+  "scope": "Playable Level 01: 14 combat enemy types, four seal encounters and a two-phase final Boss; maximum 27 actors per run.",
   "naming": "Tên tệp ASCII snake_case; ảnh đơn dùng _portrait hoặc _idle_down, animation nhiều frame dùng _sheet.",
   "notes": [
-    "Các mẫu m1/m2/b1 cũ được giữ riêng; bốn miniboss dùng bản v2 và boss cuối dùng Chúa Tể Gai Sắt.",
+    "Các mẫu m1/m2/b1 cũ được giữ riêng; bốn miniboss dùng bản v2 và boss cuối dùng Lãnh Chúa Vực Thẳm (abyss_overlord), đã chốt theo yêu cầu người dùng.",
     "Tên cho e1/e2 và mẫu cũ được đặt theo hình ảnh. Vai trò chiến đấu là đề xuất bố trí, chưa phải hành vi đã lập trình.",
     "Hai spritesheet có lưới 6 cột × 20 hàng, 120 frame mỗi sheet. Các ảnh còn lại là tư thế đơn, không có đầy đủ animation chiến đấu.",
-    "PPU ảnh phóng lớn là 256, ảnh gốc/spritesheet là 32 để giữ mật độ pixel gần nhau; kích thước gameplay sẽ chốt khi tạo prefab."
+    "PPU ảnh phóng lớn là 256, ảnh gốc/spritesheet là 32 để giữ mật độ pixel gần nhau; kích thước gameplay sẽ chốt khi tạo prefab.",
+    "Quái thường và tinh anh chỉ đánh thường (cận chiến hoặc đạn đơn); không có skill riêng. Chỉ miniboss và Boss cuối có chiêu thức. Dải special có sẵn của Quạ/Sói không sử dụng."
   ],
   "sheetLayout": {
     "directions": [
@@ -79,7 +80,7 @@
       "folder": "Area05_FinalBoss",
       "name": "Phòng Boss",
       "theme": "Boss cuối sau bốn Ấn",
-      "boss": "iron_thorn_overlord",
+      "boss": "abyss_overlord",
       "regular": []
     }
   ],
@@ -96,7 +97,8 @@
       "sha256": "2c04a89499137594cc3d8fcd7a8b17c390dadce721c7732e515d08488239af95",
       "width": 256,
       "height": 256,
-      "hasTransparency": true
+      "hasTransparency": true,
+      "hasSkills": false
     },
     {
       "source": "e1_idle_down.png",
@@ -111,7 +113,8 @@
       "sha256": "ccf1e9645e3afcb14b79b16e95493ec0c0430a707b349cd24dc2987ff873154b",
       "width": 32,
       "height": 32,
-      "hasTransparency": true
+      "hasTransparency": true,
+      "hasSkills": false
     },
     {
       "source": "e2_idle_down.png",
@@ -126,7 +129,8 @@
       "sha256": "1ef8f337e1d04ef17d6648698389a2cf451c2db5c903837ee545660ec043f2ce",
       "width": 32,
       "height": 32,
-      "hasTransparency": true
+      "hasTransparency": true,
+      "hasSkills": false
     },
     {
       "source": "miniboss_v2_1_Dao_Phu_Xieng_Xich.png",
@@ -140,7 +144,8 @@
       "sha256": "82e2f57276b9318742065d0956e38878481b1800e506764b3e1f4673c794b95b",
       "width": 512,
       "height": 512,
-      "hasTransparency": true
+      "hasTransparency": true,
+      "hasSkills": true
     },
     {
       "source": "Qua-Xa-Thu.png",
@@ -154,7 +159,8 @@
       "sha256": "98b1a3234ad4a8c0f6e23baea59913a50abc546404392b2c19fe3642b0acb7dc",
       "width": 256,
       "height": 256,
-      "hasTransparency": true
+      "hasTransparency": true,
+      "hasSkills": false
     },
     {
       "source": "Quathu_spritesheet.png",
@@ -171,7 +177,8 @@
       "sha256": "f852c6c342d5b18ff6e5ed93a9229fe634b6e237113882fd8c6bac9ee5705384",
       "width": 384,
       "height": 1280,
-      "hasTransparency": true
+      "hasTransparency": true,
+      "hasSkills": false
     },
     {
       "source": "Doi-Phap-Su.png",
@@ -185,7 +192,8 @@
       "sha256": "c3ac3a3898c56a8811e6f79e23db8c18b121986f9415b53a40287efbb7582fbf",
       "width": 256,
       "height": 256,
-      "hasTransparency": true
+      "hasTransparency": true,
+      "hasSkills": false
     },
     {
       "source": "miniboss_v2_2_Da_Nu_Vu.png",
@@ -199,7 +207,8 @@
       "sha256": "934c065f6719cf86b92d2c0a692c2f35edc451a02e74631ab5e6ccf7bbbb7548",
       "width": 512,
       "height": 512,
-      "hasTransparency": true
+      "hasTransparency": true,
+      "hasSkills": true
     },
     {
       "source": "Coc-Doc.png",
@@ -213,7 +222,8 @@
       "sha256": "c433df1281f7695934c7ba3b778a973a479fdb027c9fb8bb0d5747e808a66654",
       "width": 256,
       "height": 256,
-      "hasTransparency": true
+      "hasTransparency": true,
+      "hasSkills": false
     },
     {
       "source": "Gioi-Nuot-Xac.png",
@@ -227,7 +237,8 @@
       "sha256": "75589fac3453769dc0d9464fc4aabef53076633904cce1a18d7907a617a34f4b",
       "width": 256,
       "height": 256,
-      "hasTransparency": true
+      "hasTransparency": true,
+      "hasSkills": false
     },
     {
       "source": "Nhen-Chua-Mau.png",
@@ -243,7 +254,8 @@
       "sha256": "553bfd95ee78c653bb935bfe30ecea1d82db9cb3128c8aed4a5ec90d1fe1622d",
       "width": 512,
       "height": 512,
-      "hasTransparency": true
+      "hasTransparency": true,
+      "hasSkills": false
     },
     {
       "source": "miniboss_v2_3_Xa_Nu_Doc.png",
@@ -257,7 +269,8 @@
       "sha256": "9799734506f99f13abaaa275891db690f9d43251c37b51e4f517fe14d1e97c55",
       "width": 512,
       "height": 512,
-      "hasTransparency": true
+      "hasTransparency": true,
+      "hasSkills": true
     },
     {
       "source": "Soi-Dia-Nguc.png",
@@ -271,7 +284,8 @@
       "sha256": "9828983a0e3875218452c635f4d4003b1e1ea1c80a52cf2f8e6659f2e7d9b89d",
       "width": 512,
       "height": 512,
-      "hasTransparency": true
+      "hasTransparency": true,
+      "hasSkills": false
     },
     {
       "source": "SoiDiaNguc_spritesheet.png",
@@ -288,7 +302,8 @@
       "sha256": "062f2f8991547d9d3d4151afab42bef7f232ce9758422a907d5957ac120b7228",
       "width": 576,
       "height": 1920,
-      "hasTransparency": true
+      "hasTransparency": true,
+      "hasSkills": false
     },
     {
       "source": "Nhan-Ma.png",
@@ -303,7 +318,8 @@
       "sha256": "29fb1286f4bc2e762715f1927527c3b2b03caa29676b2f2480921f4423b7f23a",
       "width": 256,
       "height": 256,
-      "hasTransparency": true
+      "hasTransparency": true,
+      "hasSkills": false
     },
     {
       "source": "miniboss_v2_4_Ma_Vuong_Bon_Tay.png",
@@ -317,21 +333,24 @@
       "sha256": "983358b227083552f902630b21051dcc7f625fe1b94cec9d17b72fbbb3ecd142",
       "width": 512,
       "height": 512,
-      "hasTransparency": true
+      "hasTransparency": true,
+      "hasSkills": true
     },
     {
-      "source": "boss_cuoi_Chua_Te_Gai_Sat.png",
-      "destination": "Area05_FinalBoss/Boss/IronThornOverlord/iron_thorn_overlord_portrait.png",
+      "source": "Lãnh chúa vực thẳm pixel.png",
+      "destination": "Area05_FinalBoss/Boss/AbyssOverlord/abyss_overlord_portrait.png",
       "area": 5,
       "role": "final_boss",
-      "id": "iron_thorn_overlord",
-      "displayName": "Chúa Tể Gai Sắt",
+      "id": "abyss_overlord",
+      "displayName": "Lãnh Chúa Vực Thẳm",
       "kind": "portrait",
       "pixelsPerUnit": 256,
-      "sha256": "42a2e62bc3eef293ce059354006e2a93d13306f6dffefd8159e15ecf674ff214",
-      "width": 768,
-      "height": 768,
-      "hasTransparency": true
+      "sha256": "204ee34b271131d59421e3dd7d34b231d14839d089280cadfc52d299817648f8",
+      "width": 1254,
+      "height": 1254,
+      "hasTransparency": true,
+      "note": "Boss cuối đã chốt. Portrait đã import; Set B làm nền walk/melee/ranged/death, Set A bổ sung AoE/chém đất/triệu hồi. Chưa nối gameplay.",
+      "hasSkills": true
     },
     {
       "source": "m1_idle_down.png",
@@ -455,5 +474,155 @@
     ],
     "animationNotes": "Idle, Walk, Attack, Special, Death c? ?? 4 h??ng; Hurt d?ng frame l?e s?ng ??u d?i Attack. AI th??ng d?ng Idle/Walk/Attack/Hurt/Death; Special ???c g?n ?? s?n cho h?nh vi sau.",
     "spawnPlacement": "Lower landing of Entry Stairway: 3 world units below its bottom edge."
+  },
+  "bossSelection": {
+    "id": "abyss_overlord",
+    "displayName": "Lãnh Chúa Vực Thẳm",
+    "status": "confirmed",
+    "portraitImported": true,
+    "animationIntegrationStatus": "bound_to_combat_prefab",
+    "primaryAnimationSource": "boss",
+    "additionalSkillsSource": "279f61894cfdce03a334-character-animations",
+    "excludedSourceFiles": [
+      "boss_cuoi_Chua_Te_Gai_Sat.png",
+      "boss_cuoi_Chua_Te_Gai_Sat_2048px.png"
+    ],
+    "remainingGaps": [
+      "Human review of generated animation continuity and combat balance"
+    ],
+    "generatedCandidateSheets": [
+      "Artifacts/GeneratedEnemies/Level01_v1/abyss_overlord_idle_hurt_four_direction_sheet_v1.png",
+      "Artifacts/GeneratedEnemies/Level01_v1/abyss_overlord_actions_four_direction_sheet_v1.png"
+    ]
+  },
+  "combatPolicy": {
+    "status": "confirmed_by_user",
+    "regularAndEliteBasicAttackOnly": true,
+    "specialAllowedRoles": [
+      "miniboss",
+      "final_boss"
+    ],
+    "basicAttackTypes": [
+      "melee",
+      "projectile"
+    ],
+    "ordinarySkillAnimationsRequired": false,
+    "unusedSpecialAnimationRows": "Keep source images and slice layout intact; do not bind or activate special for regular/elite enemies.",
+    "implementationStatus": "Implemented by CryptEnemyCombat; Regular and Elite use basic melee or one straight projectile only."
+  },
+  "generatedAssetCandidates": {
+    "tool": "built-in image_gen",
+    "directory": "Artifacts/GeneratedEnemies/Level01_v1",
+    "preview": "Artifacts/GeneratedEnemies/Level01_v1/index.html",
+    "validation": "Artifacts/GeneratedEnemies/Level01_v1/validation.json",
+    "status": "format_checked_art_and_motion_review_required",
+    "sheets": 10,
+    "frames": 608,
+    "runtimeImported": true,
+    "assets": [
+      {
+        "id": "bone_rat",
+        "sheet": "Artifacts/GeneratedEnemies/Level01_v1/bone_rat_four_direction_sheet_v1.png",
+        "metadata": "Artifacts/GeneratedEnemies/Level01_v1/bone_rat_four_direction_sheet_v1.json"
+      },
+      {
+        "id": "poison_toad",
+        "sheet": "Artifacts/GeneratedEnemies/Level01_v1/poison_toad_four_direction_sheet_v1.png",
+        "metadata": "Artifacts/GeneratedEnemies/Level01_v1/poison_toad_four_direction_sheet_v1.json"
+      },
+      {
+        "id": "bat_mage",
+        "sheet": "Artifacts/GeneratedEnemies/Level01_v1/bat_mage_four_direction_sheet_v1.png",
+        "metadata": "Artifacts/GeneratedEnemies/Level01_v1/bat_mage_four_direction_sheet_v1.json"
+      },
+      {
+        "id": "corpse_maggot",
+        "sheet": "Artifacts/GeneratedEnemies/Level01_v1/corpse_maggot_four_direction_sheet_v1.png",
+        "metadata": "Artifacts/GeneratedEnemies/Level01_v1/corpse_maggot_four_direction_sheet_v1.json"
+      },
+      {
+        "id": "crow_archer",
+        "sheet": "Artifacts/GeneratedEnemies/Level01_v1/crow_archer_hurt_four_direction_sheet_v1.png",
+        "metadata": "Artifacts/GeneratedEnemies/Level01_v1/crow_archer_hurt_four_direction_sheet_v1.json"
+      },
+      {
+        "id": "hellhound",
+        "sheet": "Artifacts/GeneratedEnemies/Level01_v1/hellhound_hurt_four_direction_sheet_v1.png",
+        "metadata": "Artifacts/GeneratedEnemies/Level01_v1/hellhound_hurt_four_direction_sheet_v1.json"
+      },
+      {
+        "id": "blood_spider",
+        "sheet": "Artifacts/GeneratedEnemies/Level01_v1/blood_spider_idle_four_direction_sheet_v1.png",
+        "metadata": "Artifacts/GeneratedEnemies/Level01_v1/blood_spider_idle_four_direction_sheet_v1.json"
+      },
+      {
+        "id": "evil_eye",
+        "sheet": "Artifacts/GeneratedEnemies/Level01_v1/evil_eye_idle_four_direction_sheet_v1.png",
+        "metadata": "Artifacts/GeneratedEnemies/Level01_v1/evil_eye_idle_four_direction_sheet_v1.json"
+      },
+      {
+        "id": "abyss_overlord",
+        "sheet": "Artifacts/GeneratedEnemies/Level01_v1/abyss_overlord_idle_hurt_four_direction_sheet_v1.png",
+        "metadata": "Artifacts/GeneratedEnemies/Level01_v1/abyss_overlord_idle_hurt_four_direction_sheet_v1.json"
+      },
+      {
+        "id": "abyss_overlord",
+        "sheet": "Artifacts/GeneratedEnemies/Level01_v1/abyss_overlord_actions_four_direction_sheet_v1.png",
+        "metadata": "Artifacts/GeneratedEnemies/Level01_v1/abyss_overlord_actions_four_direction_sheet_v1.json"
+      }
+    ],
+    "importedSheetCount": 7,
+    "notImportedSheetCount": 3,
+    "importPurpose": "Historical overview import retained; full combat imports are described by playableEncounter and crypt-combat-import.json.",
+    "overviewImportedCharacterIds": [
+      "bone_rat",
+      "bat_mage",
+      "corpse_maggot",
+      "poison_toad",
+      "blood_spider",
+      "evil_eye",
+      "abyss_overlord"
+    ],
+    "combatRuntimeBound": true
+  },
+  "visualOverview": {
+    "scene": "Assets/Game/Scenes/Gameplay/Level01_Crypt.unity",
+    "root": "Level01_EnemyOverview",
+    "enabled": false,
+    "actors": 29,
+    "enemyTypes": 14,
+    "countsByZone": [
+      7,
+      6,
+      6,
+      7,
+      3
+    ],
+    "idleOnly": true,
+    "combatEnabled": false,
+    "legacyTestHidden": true,
+    "documentation": "Artifacts/EnemyOverview/README.md"
+  },
+  "playableEncounter": {
+    "scene": "Assets/Game/Scenes/Gameplay/Level01_Crypt.unity",
+    "root": "Level01_Run",
+    "enabled": true,
+    "definition": "Assets/Game/Data/Levels/Level01Definition.asset",
+    "prefabRoot": "Assets/Game/Prefabs/Enemies/Level01_Crypt/Combat",
+    "enemyTypes": 14,
+    "maximumActors": 27,
+    "preBossActors": 24,
+    "maximumAlive": 3,
+    "countsByZone": [
+      7,
+      5,
+      6,
+      6,
+      3
+    ],
+    "combatSheetCount": 16,
+    "combatFrameCount": 1500,
+    "validationReport": "Artifacts/Level01Validation/flow-smoke.json",
+    "humanBalanceTested": false
   }
 }

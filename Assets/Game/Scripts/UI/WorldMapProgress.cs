@@ -74,6 +74,8 @@ namespace Cainos.PixelArtTopDown_Basic
         /// <summary>Wire this to the exit/return button in a dungeon scene.</summary>
         public static bool ReturnToVillage()
         {
+            var run = DungeonMerchant.Levels.CryptLevelController.Instance;
+            if (run != null && !run.PrepareDeparture()) return false;
             string sceneName = PlayerPrefs.GetString(ReturnSceneKey, string.Empty);
             if (!string.IsNullOrWhiteSpace(sceneName) && Application.CanStreamedLevelBeLoaded(sceneName))
             {

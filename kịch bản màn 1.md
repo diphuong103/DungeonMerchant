@@ -1,236 +1,120 @@
-# Kịch bản màn 1 — Khung điền nội dung
+﻿# Kịch bản màn 1 — Ngai Vàng Ám Tím
 
-> Trạng thái: Đang soạn — đợt phát triển 1.
->
-> Thay `[Điền]` bằng nội dung của bạn. Nếu chưa quyết định, ghi `Chưa chốt`; nếu không cần, ghi `Không dùng`.
-> Khung 5 khu, tên tạm và tuyến 4 Ấn bên dưới được lấy từ bản v2 để tiện chỉnh sửa, chưa phải quyết định cuối cùng.
-> Các phần ưu tiên điền trước: diễn biến 5 khu, trận Boss, hồi sinh và phạm vi đợt 1.
+Bản triển khai đầu tiên trong `Assets/Game/Scenes/Gameplay/Level01_Crypt.unity`. Cấu hình chơi nằm ở `Assets/Game/Data/Levels/Level01Definition.asset`; thông số dưới đây là điểm xuất phát để playtest, chưa xác nhận cân bằng cấp 2–3 hoặc thời lượng 4–5 phút.
 
-## 1. Tổng quan và câu chuyện
+## Câu chuyện và mục tiêu
 
-| Nội dung | Bạn điền |
-|---|---|
-| Tên màn | Ngai Vàng Ám Tím — tên tạm, có thể đổi |
-| Scene phát triển | `Assets/Game/Scenes/Gameplay/Level01_Crypt.unity` |
-| Mục đích người chơi vào hầm mộ | [Tiêu diệt hết quái nhặt vật phẩm và đánh bại boss cuối cùng] |
-| Chuyện gì đã xảy ra tại đây? | [Bạn vào hầm ngục sau đó đánh bại lần lượt các quái nhặt ấn đến mở cửa triệu hồi boss cuối tiêu diệt và qua màn] |
-| Boss cuối là ai, muốn gì? | [Điền sau] |
-| Vì sao phải gom Ấn và đánh thức Boss? | [Để ràng buộc logic game người chơi phải đánh hết quái ở các khu vực khác nhận đủ ấn mới gặp (mở cửa hoặc triệu hồi được boss cuối của map để đánh nó (Để loại trường hợp người chơi vào chơi chạy 1 mạch tới chỗ boss đánh boss luôn))] |
-| Chi tiết kể chuyện qua tượng, quan tài, điện thờ, ngai vàng | [Làm cảnh] |
-| Kết quả của màn này ảnh hưởng gì tới Hub/cốt truyện? | [Chỉ làm màn đầu tiên (Nhưng yêu cầu làm đầy đủ ý )] |
-| Cảm giác muốn tạo cho người chơi | [Lôi cuốn, hấp dẫn, thích thú...] |
-| Cấp độ, trang bị và kỹ năng dự kiến khi vào màn | [Tùy chọn (Lúc demo tôi sẽ yêu cầu sau) Đúng logic game sẽ là tầm lv 2, 3] |
-| Thời lượng mục tiêu lần đầu, chưa tính chết và chơi lại | [Màn chơi khoảng 4 - 5 phút (trung bình mỗi khu vực trong màn chơi 1 phút (boss có thể lâu hơn))] |
-| Điều kiện thắng / điều kiện thất bại | [Đánh bại boss = thắng, hp = 0 = thua, thoát giữa chừng = thua] |
+Lãnh Chúa Vực Thẳm tích trữ linh lực trong hầm mộ. Bốn thuộc hạ giữ bốn Ấn bảo hộ ngai vàng. Người chơi phải dọn từng khu, nhận đủ bốn Ấn, dâng tại bệ nghi thức và tiêu diệt Lãnh Chúa. Tượng, xương, quan tài và bàn thờ kể chuyện bằng bối cảnh và lời dẫn ngắn.
 
-**Tuyến chính dự kiến:** Khu 1 → Khu 2 → Khu 3 → Khu 4 → đủ 4 Ấn → Khu 5 → Boss → nhặt đồ → tương tác cửa về Hub.
+> “Bốn kẻ giữ Ấn còn sống, ngai vàng vẫn bất khả xâm phạm. Hãy đoạt lấy Ấn của chúng.”
 
-**Điều muốn thay đổi trong tuyến trên:** [Điền]
+Tuyến: **Lối vào → Ấn Cổng → Hành lang cổ → Ấn Bóng/Lõi → Phòng nguyền rủa → Ấn Nguyền → Điện thờ cổ → Ấn Điện → nghi thức → Boss → nhặt đồ → tương tác cổng về Hub.**
 
-## 2. Diễn biến từng khu
+HP Boss về 0 là chiến thắng. Không tự chuyển scene; người chơi tiếp tục di chuyển, mở túi và nhặt đồ. Chết hoặc rời màn trước chiến thắng kết thúc lượt. Chơi lại bắt đầu từ Khu 1, đầy HP/mana/stamina, giữ vàng, EXP, vật phẩm đã nhận và hao mòn/tiêu hao đã phát sinh. Không có checkpoint và không lưu encounter để tiếp tục sau khi đóng game.
 
-### Khu 1 — Lối vào
-- **Khi người chơi vừa vào:** [Map xung quanh tối đen Chỉ có vài đốm sáng của các đèn, đốm lửa và xòng tròn sáng đi theo player]
-- **Diễn biến theo thứ tự, gồm nhóm quái và số lượng:** [quái tầm 5, 6 con nhỏ, spawn 2 turn sau đó turn cuối kèm miniboss]
-- **Mini-Boss #1:** tên, cách kích hoạt, các đòn đánh, báo đòn và sơ hở: [Chưa đặt tên, chiêu đánh gần, + 1 chiêu thức đặc biệt (Chưa thiết kế)]
-- **Nếu bỏ qua hoặc kéo Mini-Boss ra khỏi khu:** [Cần thêm logic để xử lý điều này (tôi chưa nghĩ ra)]
-- **Phần thưởng / Ấn / cửa hoặc lối tắt được mở:** [Đánh chết miniboss rơi 1 ấn, sau khi nhận ấn thì map sáng lên]
-- **Hướng dẫn, hồi phục, điểm nghỉ:** [hướng dẫn di chuyển, đánh thường, mana lên thì hướng dẫn dùng chiêu, tiêu hao mana, mất máu hướng dẫn dùng bình để hồi phục (Lần đầu chơi), chiêu thức khi đủ mana (Các hướng dẫn lần đầu)]
-- **Thời lượng mục tiêu:** [khu vực 1 tầm 1 phút quay đầu tùy người chơi]
+## Năm khu và wave
 
-### Khu 2 — Hành lang cổ
+| Khu | Wave 1 | Wave 2 | Wave 3 / Boss | Tổng |
+|---|---|---|---|---:|
+| 1 — Lối vào | 2 Chuột Xương | 1 Chuột + 1 Tín Đồ | Đao Phủ + 1 Chuột + 1 Tín Đồ | 7 |
+| 2 — Hành lang cổ | 1 Quạ + 1 Dơi | 1 Quạ + 1 Dơi | Dạ Nữ Vu | 5 |
+| 3 — Phòng nguyền rủa | 2 Giòi + 1 Cóc | Nhện tinh anh + 1 Cóc | Xà Nữ Độc | 6 |
+| 4 — Điện thờ cổ | 1 Tín Đồ + 1 Nhãn Ma | Sói tinh anh + 1 Nhãn Ma | Ma Vương + 1 Nhãn Ma | 6 |
+| 5 — Ngai vàng | Nghi thức | Lãnh Chúa | Tối đa 2 Tín Đồ gọi đúng một lần | 3 |
+| **Tổng tối đa** | | | | **27** |
 
-- **Vai trò / điều muốn dạy:** [Điền]
-- **Lối vào, lối ra, đường bị chặn:** [Điền]
-- **Thời điểm bắt đầu bóng tối và cách giới thiệu luật:** [Điền]
-- **Diễn biến theo thứ tự, gồm nhóm quái và số lượng:** [Điền]
-- **Đài lửa / Hạt Sáng / phục kích được đặt ở đâu:** [Điền]
-- **Mini-Boss #2:** tên, cách kích hoạt, các đòn đánh, báo đòn và sơ hở: [Điền]
-- **Phần thưởng / Ấn / Lõi Lửa Xanh / điều kiện mở cửa:** [Điền]
-- **Khi quay lại khu này hoặc lùi về Khu 1:** [Điền]
-- **Hồi phục, điểm nghỉ và thời lượng mục tiêu:** [Điền]
+### Khu 1 — Học đánh và đọc đòn
 
-### Khu 3 — Phòng nguyền rủa
+Xuống hết cầu thang rồi mới khóa cửa và báo spawn hai Chuột; không sinh quái ngay tại điểm xuất phát. Wave 2 nghỉ 1,5 giây; wave 3 nghỉ 2 giây. Đao Phủ xuất hiện trước, hai hộ vệ tới sau, lệch nhau 0,4 giây. Chỉ khi cả Mini-Boss và hộ vệ đã chết, không còn spawn chờ, mới xuất hiện Ấn Cổng và một bình HP.
 
-- **Vai trò / điều muốn dạy:** [Điền]
-- **Lối vào, lối ra, đường bị chặn:** [Điền]
-- **Điểm kích hoạt giao tranh, cảnh báo và các cửa bị khóa:** [Điền]
-- **Các đợt quái, điều kiện chuyển đợt và khoảng nghỉ:** [Điền]
-- **Mini-Boss #3:** tên, các đòn đánh, báo đòn và sơ hở: [Điền]
-- **Cột đá chặn được gì? Có thể vỡ không? Nếu hết cột thì sao?** [Điền]
-- **Phần thưởng / Ấn / lối tắt / điều kiện kết thúc giao tranh:** [Điền]
-- **Nhánh rương tùy chọn: cách vào, thử thách, thưởng, có rút lui được không:** [Điền]
-- **Hồi phục, điểm nghỉ và thời lượng mục tiêu:** [Điền]
+Đao Phủ: bổ đao 14 damage, báo 0,6 giây, quạt 70°/2,2 unit, sơ hở 0,7 giây; quét xiềng 18 damage, báo 1 giây, quạt 180°/3 unit, sơ hở 1,2 giây, hồi 7 giây và không dùng trong 3 giây đầu. Hộ vệ hoãn bắt đầu đòn khi Mini-Boss dùng chiêu lớn. Gợi ý di chuyển, đánh, bình và kỹ năng xuất hiện từng thông báo; không giả định mọi vũ khí hồi mana khi đánh.
 
-### Khu 4 — Điện thờ cổ
+### Khu 2 — Né đường đạn và tìm ánh sáng
 
-- **Vai trò / điểm khác với Khu 3:** [Điền]
-- **Lối vào, lối ra, đường bị chặn:** [Điền]
-- **Cách bắt đầu thử thách:** [Điền]
-- **Các đợt quái, điều kiện chuyển đợt và khoảng nghỉ:** [Điền]
-- **Người chơi tự bắt đầu đợt nào? Đài lửa thể hiện tiến độ ra sao?** [Điền]
-- **Mini-Boss #4:** tên, các đòn đánh, báo đòn và sơ hở: [Điền]
-- **Phần thưởng / Ấn / điều kiện mở đường tới Boss:** [Điền]
-- **Lối tắt về Khu 2: có dùng không, cần sửa địa hình không:** [Điền]
-- **Hồi phục, điểm nghỉ và thời lượng mục tiêu:** [Điền]
+Qua trigger bắc thì khóa toàn khu. Hạ nhóm đầu, đi xuống trigger giữa hành lang để bắt đầu nhóm thứ hai; giữ tối thiểu 1,5 giây nghỉ. Hạ nhóm thứ hai, nghỉ 2 giây rồi Dạ Nữ Vu xuất hiện. Có đài lửa cố định để mở rộng tầm nhìn.
 
-### Khu 5 — Phòng Boss
+Dạ Nữ Vu: đạn thẳng 12 damage, báo 0,55 giây, sơ hở 0,6 giây; vòng nguyền bán kính 1,8 unit, khóa vị trí người chơi ngay khi báo, nổ 18 damage sau 1,1 giây, hồi 6 giây, sơ hở 1,2 giây. Không có vòng đuổi theo người chơi.
 
-- **Vai trò / cảm giác khi bước vào:** [Điền]
-- **Lối vào, khu chuẩn bị và cửa thoát:** [Điền]
-- **Cách bắt đầu nghi thức; người chơi có cần bấm tương tác không:** [Điền]
-- **Thời điểm tiêu thụ Ấn, khóa cửa và bắt đầu chiến đấu:** [Điền]
-- **Phần thưởng khi Boss chết:** [Điền]
-- **Sau chiến thắng: ánh sáng, điều khiển, nhặt đồ, cửa thoát:** [Điền]
-- **Tương tác nào hoàn thành màn và đưa về Hub:** [Điền]
-- **Thời lượng mục tiêu:** [Điền]
+Thưởng: Ấn Bóng, Lõi Lửa Xanh tự kích hoạt và một bình mana. Đài nghỉ sau khu hồi trực tiếp 25 HP/15 mana, một lần mỗi lượt; ánh sáng vẫn hoạt động sau khi dùng.
 
-## 3. Thiết kế trận Boss cuối
+### Khu 3 — Chọn mục tiêu và giữ khoảng trống
 
-| Nội dung | Bạn điền |
-|---|---|
-| Tên / hình tượng / liên hệ với bốn Mini-Boss | [Điền] |
-| Các đòn phase 1 | [Điền] |
-| Ngưỡng HP và diễn biến chuyển phase | [Điền] |
-| Các đòn phase 2; thay đổi so với phase 1 | [Điền] |
-| Luật bắn tia: số đài cùng bắn, hướng bắn, thứ tự | [Điền] |
-| Cột chặn được đòn gì? Có vùng an toàn cố định không? | [Điền] |
-| Những đòn được phép / không được phép diễn ra đồng thời | [Điền] |
-| Bóng tối ở phase 2; quan hệ với Lõi Lửa Xanh | [Điền] |
-| Quái phụ: loại, số lượng, lúc xuất hiện, thưởng khi hạ | [Điền] |
-| Nguồn hồi phục và nguồn ánh sáng chắc chắn trong trận | [Điền] |
-| Chết hoặc thoát game giữa trận rồi quay lại | [Điền] |
+Giòi áp sát, Cóc bắn từ phía sau. Nhện tinh anh chỉ đánh thường. Sau hai wave, Xà Nữ xuất hiện một mình. Đồ độc được dọn trước khi nhận Ấn Nguyền; thưởng một bình HP. Rương nhánh đông mở một lần, thêm 20 vàng và một bình mana, không bắt buộc để gọi Boss.
 
-**Mẫu mô tả đòn đánh** — sao chép cho các đòn quan trọng của Boss và Mini-Boss:
+Xà Nữ: chém hai nhát 14 damage/nhát, báo 0,65 giây, hai nhát cách 0,45 giây, sơ hở 0,9 giây sau nhát hai. Độc địa báo 1 giây tại một điểm cố định, bán kính 1,5 unit, tồn tại 3 giây, 6 damage/giây, hồi 5 giây, sơ hở 1 giây. Tối đa hai vũng; kiểm tra đường né và cột chắn, không cộng nhiều tick trong cùng một giây.
 
-| Đòn | Dấu hiệu báo trước / thời gian | Vùng gây sát thương | Cách né hoặc chặn | Sơ hở sau đòn / thời gian |
-|---|---|---|---|---|
-| [Điền] | [Điền] | [Điền] | [Điền] | [Điền] |
+### Khu 4 — Chủ động bắt đầu và né tia
 
-## 4. Quy tắc dùng chung
+Tới bàn thờ chưa sinh quái. **E** bắt đầu wave 1; dọn xong phải **E lần nữa** để tiếp tục wave 2 sau 1,5 giây. Cửa vẫn khóa trong khoảng nghỉ giữa hai wave, có thể mở túi hoặc dùng bình. Wave 3 tự bắt đầu sau khi wave 2 sạch và nghỉ 2 giây. Chỉ khi Ma Vương và Nhãn Ma cùng chết mới xuất hiện Ấn Điện và một bình HP.
 
-### 4.1. Ấn Ký, cửa và tiến độ
+Ma Vương: nện tay 16 damage, báo 0,7 giây, quạt 100°/2,5 unit, sơ hở 0,9 giây; tia lõi 22 damage, báo 1,2 giây, khóa hướng trong 0,6 giây cuối, rộng 1 unit/dài tối đa 10 unit, hoạt động 0,5 giây, sơ hở 1,4 giây, hồi 7 giây. Tường/cột chặn tia. Nhãn Ma hoãn phát đạn trong chiêu lớn.
 
-| Nội dung | Bạn điền |
-|---|---|
-| Bốn Ấn và nguồn nhận | Tạm: Ấn Cổng (#1), Ấn Bóng (#2), Ấn Nguyền (#3), Ấn Điện (#4). Thay đổi: [Điền] |
-| Cách nhận Ấn, xử lý túi đầy, hiển thị HUD | [Điền] |
-| Có thể bán, bỏ hoặc mang Ấn về Hub không? | [Điền] |
-| Rào #1: vị trí và điều kiện mở | [Điền] |
-| Rào #2: vị trí và điều kiện mở | [Điền] |
-| Rào #3: kiểm tra gì, có tiêu thụ Ấn không? | [Điền] |
-| Cửa Khu 2 → Khu 3: điều kiện mở | [Điền] |
-| Khi thiếu Ấn: chỉ dẫn bằng HUD, chữ, mũi tên hay minimap? | [Điền] |
-| Đã dâng Ấn nhưng Boss chưa chết: cách lưu và thử lại | [Điền] |
+Đài chuẩn bị trước Boss hồi 40 HP/20 mana trực tiếp, một lần mỗi lượt.
 
-### 4.2. Ánh sáng và công bằng chiến đấu
+### Khu 5 — Nghi thức và hai phase
 
-| Nội dung | Bạn điền |
-|---|---|
-| Khu nào chịu bóng tối? Khi nào bật/tắt? | [Điền] |
-| Vòng sáng: kích thước ban đầu, tối thiểu, tốc độ co | [Điền] |
-| Cách nạp sáng; mỗi nguồn dùng được bao nhiêu lần? | [Điền] |
-| Điều kiện tạm dừng co sáng; quái chưa xuất hiện có được tính không? | [Điền] |
-| Lõi Lửa Xanh: cách nhận, kích hoạt, tác dụng và ngoại lệ | [Điền] |
-| Quái, đạn và báo đòn nào luôn nhìn thấy trong tối? | [Điền] |
-| Né là di chuyển tránh đòn hay có thời gian miễn sát thương? | [Điền] |
-| Giới hạn quái xuất hiện / quái tấn công đồng thời | [Điền] |
-| Khi quái mắc kẹt hoặc rời khỏi khu khiến trận chưa kết thúc | [Điền] |
+Cầu chỉ mở khi đã nhận đủ bốn Ấn sau bốn encounter hoàn chỉnh. Tới bệ, **E** dâng Ấn; kiểm tra không đóng cửa đè lên người chơi. Khóa điều khiển 1,5 giây, báo spawn Boss 1 giây và cho thời gian an toàn 0,8 giây sau khi hiện. Các Ấn là trạng thái lượt, không phải vật phẩm bán/vứt được.
 
-### 4.3. Vật phẩm và hồi phục
+> “Ngươi mang bốn Ấn đến đây… để tự chọn nơi chôn mình?”
 
-| Nội dung | Bạn điền |
-|---|---|
-| Vật phẩm người chơi được bảo đảm có khi bắt đầu | [Điền] |
-| Đồ rơi từ quái thường: loại, xác suất, cơ chế bảo hiểm | [Điền] |
-| Các lần rơi bình hồi phục chắc chắn, tách khỏi đồ hỗ trợ | [Điền] |
-| Bình hồi bao nhiêu? Giới hạn mang theo / thời gian dùng? | [Điền] |
-| Đài nghỉ hồi HP/mana/bình như thế nào? Có giới hạn không? | [Điền] |
-| Khi giao tranh có được dùng đài nghỉ hoặc rút lui không? | [Điền] |
-| Nhận thưởng lại khi chơi lại trận / quay lại khu đã clear | [Điền] |
+**Phase 1:** trảm ngai 18 damage, báo 0,7 giây, quạt 100°/2,8 unit, sơ hở 0,9 giây; đạn thẳng 14 damage, báo 0,6 giây, sơ hở 0,7 giây; vết nứt sàn 24 damage, báo 1,2 giây, dải 8 × 1,2 unit, nổ một lần, sơ hở 1,3 giây, hồi 7 giây. Cột chặn đạn nhưng không chặn vết nứt trên sàn.
 
-## 5. Checkpoint, chết và lưu lượt chơi
+**Chuyển phase:** khi HP ≤ 50%, chờ đòn hiện tại kết thúc, xóa hazard, bất động/miễn damage 1,5 giây với màu bảo hộ rõ ràng. Người chơi vẫn được di chuyển. Phòng tối lại; Lõi giữ vùng nhìn tối thiểu. Hai cổng gọi đúng hai Tín Đồ, báo trước 1 giây, lệch 0,4 giây. Không gọi lại.
 
-| Điểm nghỉ | Vị trí | Điều kiện kích hoạt | Khi chết sẽ quay về đây trong trường hợp nào? |
-|---|---|---|---|
-| A | Khu 1 — [Điền] | [Điền] | [Điền] |
-| B | Khu 2 — [Điền] | [Điền] | [Điền] |
-| C | Khu 3 — [Điền] | [Điền] | [Điền] |
-| D | Trước Boss — [Điền] | [Điền] | [Điền] |
+**Phase 2:** giữ bộ đòn cũ, thêm tia điện thờ luân phiên từ hai đài. Mỗi lần một tia, báo 1,3 giây, khóa hướng trước khi bắn 0,6 giây, rộng 1 unit, hoạt động 0,6 giây, 20 damage, hồi 8 giây. Cách chiêu lớn khác tối thiểu 2 giây; Boss và Tín Đồ hoãn bắt đầu đòn tới khi tia tắt thêm 0,5 giây. Hai cột cố định chặn tia. Mỗi Tín Đồ bị hạ hồi trực tiếp 5 mana và rơi một Hạt Sáng.
 
-| Trạng thái | Khi chết và thử lại | Khi thoát game rồi tiếp tục |
-|---|---|---|
-| HP, mana, stamina | [Điền] | [Điền] |
-| Bình đã dùng, vàng, XP, đồ nhặt và độ bền trang bị | [Điền] | [Điền] |
-| Ấn đã nhận / nghi thức đã hoàn thành | [Điền] | [Điền] |
-| Mini-Boss đã hạ / cửa và lối tắt đã mở | [Điền] | [Điền] |
-| Đợt quái đang đánh / trận đã hoàn thành | [Điền] | [Điền] |
-| Đài lửa đã dùng / Lõi Lửa Xanh | [Điền] | [Điền] |
-| Boss cuối và phần thưởng chưa nhặt | [Điền] | [Điền] |
+**Boss chết:** lập tức thắng, hủy đạn/hazard/spawn chờ và thu hồi quái phụ không thưởng. Chạy chết, phòng sáng lên trong 1,5 giây, lưu EXP/vàng và cờ clear đúng một lần, bật cổng về Hub. Người chơi phải tương tác để rời màn.
 
-- **Khi nào lưu tự động:** [Điền]
-- **Về Hub giữa chừng: giữ lượt, hủy lượt hay cho người chơi chọn:** [Điền]
-- **Phân biệt tiếp tục lượt cũ và bắt đầu lượt mới:** [Điền]
-- **Khi nào xóa bản lưu lượt chơi; dữ liệu nhân vật nào vẫn giữ:** [Điền]
-- **Cách tránh nhận trùng thưởng hoặc bị kẹt vì hết hồi phục:** [Điền]
+## Cấu hình quái ban đầu
 
-## 6. HUD, hướng dẫn và lời thoại
+Damage là giá trị trước phòng thủ. Tốc độ tính theo world unit/giây.
 
-| Thời điểm | Nội dung hiển thị / lời thoại | Cách hiển thị, có dừng điều khiển không? |
-|---|---|---|
-| Vừa vào màn | [Điền] | [Điền] |
-| Giới thiệu bốn Ấn | [Điền] | [Điền] |
-| Lần đầu dùng bình / né đòn | [Điền] | [Điền] |
-| Vào vùng tối / nhận Lõi Lửa Xanh | [Điền] | [Điền] |
-| Mở lối tắt / thiếu Ấn | [Điền] | [Điền] |
-| Nghi thức / Boss chuyển phase | [Điền] | [Điền] |
-| Thắng / chết / tiếp tục lượt chơi | [Điền] | [Điền] |
+| ID | HP | Damage thường | Tốc độ | Nhịp đánh (giây) |
+|---|---:|---:|---:|---:|
+| `bone_rat` | 32 | 8 | 2,8 | 1,4 |
+| `crypt_acolyte` | 45 | 10 | 2,2 | 1,6 |
+| `crow_archer` | 38 | 9 | 2,0 | 1,8 |
+| `bat_mage` | 34 | 10 | 2,4 | 2,0 |
+| `corpse_maggot` | 42 | 10 | 2,3 | 1,6 |
+| `poison_toad` | 50 | 11 | 1,6 | 2,0 |
+| `blood_spider` | 110 | 14 | 2,6 | 1,7 |
+| `hellhound` | 110 | 15 | 3,1 | 1,6 |
+| `evil_eye` | 45 | 12 | 1,8 | 2,0 |
+| `chain_executioner` | 180 | 14 | 2,0 | 1,8 |
+| `night_witch` | 200 | 12 | 1,8 | 1,9 |
+| `venom_serpent_priestess` | 220 | 14 | 2,1 | 1,8 |
+| `four_armed_demon` | 240 | 16 | 1,8 | 2,0 |
+| `abyss_overlord` | 650 | 18 | 2,2 | 1,8 |
 
-## 7. Phạm vi phát triển đợt 1
+Chuột/Tín Đồ/Giòi/Nhện/Sói chỉ áp sát đánh thường. Quạ/Dơi/Cóc/Nhãn Ma chỉ bắn một đạn thẳng, tốc độ 4,5, không tự đuổi; Cóc không có độc kéo dài. Tầm xa giữ khoảng cách 4–6 unit, cần đường nhìn, đạn bị tường/cột chặn. Quái bay vẫn đi theo sàn và rào khu. Các mẫu dự phòng không tham gia lượt này.
 
-> Ghi rõ tính năng phải có để chơi từ đầu đến cuối; tính năng làm đơn giản trước; tính năng hoãn lại.
+Tối đa ba địch sống, hai đòn cận chiến đồng thời, tám đạn và một chiêu lớn. Quái thường báo spawn 0,6 giây, tinh anh 0,8 giây, Mini-Boss/Boss 1 giây; sau hiện thêm 0,8 giây an toàn. Đánh thường báo tối thiểu 0,35 giây cận chiến/0,45 giây bắn, khóa hướng khi hết báo. Né bằng di chuyển được, không yêu cầu miễn sát thương khi lăn.
 
-| Hạng mục | Mức độ: Bắt buộc / Bản đơn giản / Để sau / Bỏ | Nội dung cụ thể |
-|---|---|---|
-| Bố cục map, cửa và lối tắt | [Điền] | [Điền] |
-| Quái thường và các đợt giao tranh | [Điền] | [Điền] |
-| Bốn Mini-Boss và bốn Ấn | [Điền] | [Điền] |
-| Bóng tối, đài lửa và Lõi Lửa Xanh | [Điền] | [Điền] |
-| Boss cuối, tia và chuyển phase | [Điền] | [Điền] |
-| Checkpoint và lưu lượt chơi | [Điền] | [Điền] |
-| Nhánh rương, cột vỡ, dịch chuyển | [Điền] | [Điền] |
-| HUD Ấn, chỉ đường và minimap | [Điền] | [Điền] |
-| Camera, hoạt cảnh, âm thanh, lời thoại | [Điền] | [Điền] |
-| Loot, kết màn và trở về Hub | [Điền] | [Điền] |
+## Ánh sáng, phần thưởng và lưu
 
-**Thứ tự ưu tiên triển khai:** [Điền]
+Đầu màn vòng sáng bán kính 4,5. Khu 2 khi có địch sống co 0,08/giây tới sàn 3,4; gần đài lửa 0,5 giây phục hồi 4,5. Hạt Sáng tăng một unit, không quá 4,5. Nhận Lõi nâng sàn lên 3,8; Khu 3–4 giữ 4,5. Boss phase 2 co về 3,8. Đứng chờ, menu hoặc không còn địch sống không co sáng. Tường/cột che nguồn sáng theo đường nhìn. Bóng tối không tự gây mất HP.
 
-## 8. Điều kiện nghiệm thu và playtest
+Bình `I127` hồi 25 HP, `I130` hồi 15 mana, dùng hệ consumable hiện có, cooldown 5 giây/stack 10. Ba bình HP bảo đảm từ Khu 1/3/4; một mana từ Khu 2, một từ rương phụ. Túi đầy thì đồ thường chờ trên sàn, Ấn vẫn nhận được. Đồ chưa nhặt mất khi lượt kết thúc. Không thêm bình/trang bị ngẫu nhiên.
 
-> Đây là danh sách kiểm tra dự kiến, chưa phải kết quả đã kiểm thử. Có thể thêm hoặc bỏ mục theo phạm vi đã chốt.
+| Loại | EXP | Vàng |
+|---|---:|---:|
+| Thường | 3 | 2 |
+| Tinh anh | 8 | 8 |
+| Mini-Boss | 15 | 15 |
+| Boss | 40 | 60 |
 
-- [ ] Chơi được từ lúc vào màn đến khi về Hub.
-- [ ] Mỗi khu có mục tiêu và điều kiện hoàn thành rõ ràng.
-- [ ] Có thể bỏ qua Mini-Boss #1 rồi quay lại lấy Ấn mà không bị kẹt.
-- [ ] Cửa mở đúng điều kiện; thiếu Ấn có chỉ dẫn phù hợp.
-- [ ] Mọi đòn nguy hiểm có dấu hiệu báo trước và đường né khả thi.
-- [ ] Quái mắc kẹt không làm khóa tiến độ vĩnh viễn.
-- [ ] Chết ở từng khu và ở Boss đều thử lại được theo quy tắc đã chốt.
-- [ ] Thoát và tiếp tục trước/sau khi dâng Ấn không làm mất tiến độ hoặc nhân thưởng.
-- [ ] Boss chết vẫn cho nhặt đồ; chỉ rời màn khi người chơi tương tác.
-- [ ] Về Hub giữ đúng thưởng và kết thúc đúng bản lưu lượt chơi.
+Lượt đủ 27 quái: 176 EXP/176 vàng; mở rương thêm 20 vàng. Quái được thu hồi không thưởng. Chết không xóa tài sản đã nhận. Lưu nhân vật bằng hệ save hiện có; cờ clear và thưởng được ghi trước khi rời màn. Không lưu lại wave/Ấn/Lõi/đài nghỉ giữa các lần mở game. Không tự cấp loadout mỗi lần thử lại.
 
-| Chỉ số cần theo dõi | Mục tiêu của bạn | Kết quả sau playtest |
-|---|---|---|
-| Thời gian hoàn thành từng khu / cả màn | [Điền] | Chưa kiểm thử |
-| Thời gian đánh mỗi Mini-Boss / Boss cuối | [Điền] | Chưa kiểm thử |
-| Số lần chết, nơi chết và nguyên nhân | [Điền] | Chưa kiểm thử |
-| Bình nhận được / đã dùng / còn trước Boss | [Điền] | Chưa kiểm thử |
-| Đoạn người chơi lạc đường hoặc không hiểu mục tiêu | [Điền] | Chưa kiểm thử |
+## Chạy và kiểm tra
 
-## 9. Ghi chú và quyết định còn mở
+1. Mở `Assets/Game/Scenes/Gameplay/Level01_Crypt.unity` và Play. Scene đã bật `Level01_Run`, tắt nhóm overview/nhóm combat thử cũ.
+2. **B** mở túi, **Tab** mở nhân vật, **P** tạm dừng, **E** tương tác, **1–4** dùng ô bình đã gán. Skill dùng phím hiển thị trên thanh kỹ năng.
+3. Chỉnh quái/wave/marker/cửa trong `Level01Definition.asset`. Menu **Dungeon Merchant → Levels → Build Playable Level 01** dựng lại từ cấu hình mặc định trong `CryptLevelSetup.cs`; thao tác này ghi đè các chỉnh tay trên asset/prefab sinh ra.
+4. **Preview Level 01 With Isolated Save** chơi thử bằng bản sao save trong `Library/CryptValidation`, không dùng profile chính. Hai menu **Validate Level 01 Flow** và **Validate Boss Summon Cancellation** tự kiểm tra tiến độ và ghi báo cáo ở `Artifacts/Level01Validation`.
+5. Camera đang giữ tùy chọn debug `CryptDarkness → Full Bright For Testing` của scene cũ. Bỏ chọn khi đo ánh sáng; preview ảnh nghiệm thu đã tắt tùy chọn này trong Play Mode.
 
-- **Chi tiết muốn giữ chắc chắn từ bản v2:** [Điền]
-- **Chi tiết muốn thay đổi hoặc bỏ:** [Điền]
-- **Ảnh/map tham chiếu, vị trí cần sửa bằng Tile Palette:** [Điền]
-- **Nội dung cần mình tư vấn sau khi bạn điền:** [Điền]
+Báo cáo: [luồng hoàn chỉnh](Artifacts/Level01Validation/flow-smoke.json), [hủy triệu hồi khi Boss chết](Artifacts/Level01Validation/boss-cancellation.json). Kiểm thử dùng di chuyển tự động/kill mô phỏng để xác minh state, không đại diện chiến đấu của người chơi. Tham chiếu cân bằng khi playtest: cấp 2, Kiếm Linh Mộc `I111`, đầy chỉ số, 2 HP và 1 mana; chỉ áp dụng profile test.
+
+Ngân sách mục tiêu: 50/45/45/45/70 giây cho năm khu, thêm 20 giây nhặt đồ/chuyển khu = 275 giây. Cần playtest thủ công để chốt damage, HP, đường né, motion sprite và nhịp 4–5 phút. VFX hình học và âm báo tổng hợp là bản đầu; chưa có bản nhạc/VFX mỹ thuật cuối. Cột không vỡ; minimap đầy đủ, NPC hội thoại, dịch chuyển nội màn và trang bị rơi ngẫu nhiên để sau.
+
+Bản khung trước triển khai được giữ tại `Artifacts/Level01IntegrationPlan/kich-ban-truoc-trien-khai.md`. Dữ liệu marker/grid cũ vẫn ở `Artifacts/Level01SpawnPlan`; bảng wave đang dùng xem [LEVEL01_SPAWN_PLAN.md](LEVEL01_SPAWN_PLAN.md).

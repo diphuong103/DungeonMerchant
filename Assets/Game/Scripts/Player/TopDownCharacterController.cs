@@ -395,7 +395,8 @@ namespace Cainos.PixelArtTopDown_Basic
             Vector2 dir = direction.sqrMagnitude > 0.0001f ? direction.normalized : lastFacing;
             Vector3 spawnPos = transform.position + (Vector3)(dir * 0.4f);
             int layerId = spriteRenderer != null ? spriteRenderer.sortingLayerID : 0;
-            int order = spriteRenderer != null ? spriteRenderer.sortingOrder : 0;
+            // Detached effects need the character's world order, not its order inside a SortingGroup.
+            int order = SkillVfxLibrary.SortingOrder(spriteRenderer);
 
             PlayerArrowProjectile proj = PlayerArrowProjectile.Spawn(
                 spawnPos,
@@ -418,14 +419,14 @@ namespace Cainos.PixelArtTopDown_Basic
         public void SpawnVfxAtPlayer(string resourcePath, float fps, int orderOffset = 2, bool follow = false)
         {
             int layerId = spriteRenderer != null ? spriteRenderer.sortingLayerID : 0;
-            int order = (spriteRenderer != null ? spriteRenderer.sortingOrder : 0) + orderOffset;
+            int order = SkillVfxLibrary.SortingOrder(spriteRenderer) + orderOffset;
             SkillVfxLibrary.SpawnOneShot(resourcePath, transform.position, fps, layerId, order, 0f, false, follow ? transform : null);
         }
 
         public void SpawnPhasedAuraAtPlayer(string startPath, float startFps, string loopPath, float loopFps, string endPath, float endFps, float duration, int orderOffset = 2, bool follow = true)
         {
             int layerId = spriteRenderer != null ? spriteRenderer.sortingLayerID : 0;
-            int order = (spriteRenderer != null ? spriteRenderer.sortingOrder : 0) + orderOffset;
+            int order = SkillVfxLibrary.SortingOrder(spriteRenderer) + orderOffset;
             SkillVfxLibrary.SpawnPhasedAura(startPath, startFps, loopPath, loopFps, endPath, endFps, duration, follow ? transform : null, follow ? Vector3.zero : transform.position, layerId, order);
         }
 
@@ -504,7 +505,7 @@ namespace Cainos.PixelArtTopDown_Basic
             Vector2 dir = direction.sqrMagnitude > 0.0001f ? direction.normalized : lastFacing;
             Vector3 spawnPos = transform.position + (Vector3)(dir * 0.4f);
             int layerId = spriteRenderer != null ? spriteRenderer.sortingLayerID : 0;
-            int order = spriteRenderer != null ? spriteRenderer.sortingOrder : 0;
+            int order = SkillVfxLibrary.SortingOrder(spriteRenderer);
             Sprite arrowSprite = activeProfile != null ? activeProfile.customArrowSprite : null;
 
             PlayerArrowProjectile.Spawn(
@@ -544,7 +545,7 @@ namespace Cainos.PixelArtTopDown_Basic
             bool flipLeft = dir.x < -0.01f;
             Sprite[] charFrames = SkillVfxLibrary.GetFrames("SkillFX/Character/sword_dash_char");
             int layerId = spriteRenderer != null ? spriteRenderer.sortingLayerID : 0;
-            int order = spriteRenderer != null ? spriteRenderer.sortingOrder : 0;
+            int order = SkillVfxLibrary.SortingOrder(spriteRenderer);
 
             isSkillMotion = true;
             const float duration = 0.28f;
@@ -668,7 +669,7 @@ namespace Cainos.PixelArtTopDown_Basic
             Vector2 dir = aimDir.sqrMagnitude > 0.0001f ? aimDir.normalized : lastFacing;
             lastFacing = dir;
             int layerId = spriteRenderer != null ? spriteRenderer.sortingLayerID : 0;
-            int order = spriteRenderer != null ? spriteRenderer.sortingOrder : 0;
+            int order = SkillVfxLibrary.SortingOrder(spriteRenderer);
             bool flipLeft = dir.x < -0.01f;
 
             if (presentation == null) SkillVfxLibrary.SpawnOneShot("SkillFX/FX/fx_bow_backstep_chevron", transform.position, 14f, layerId, order + 1, 0f, flipLeft);
@@ -1516,7 +1517,7 @@ namespace Cainos.PixelArtTopDown_Basic
                     int blastDamage = Mathf.Max(1, Mathf.RoundToInt(ComputeAttackDamage() * comboCastDamageMultiplier) + magicBonus);
                     Vector3 spawnPos = transform.position + (Vector3)(castDir * 0.42f);
                     int layerId = spriteRenderer.sortingLayerID;
-                    int order = spriteRenderer.sortingOrder;
+                    int order = SkillVfxLibrary.SortingOrder(spriteRenderer);
 
                     PlayerArrowProjectile wave = PlayerArrowProjectile.Spawn(
                         spawnPos,
@@ -1598,7 +1599,7 @@ namespace Cainos.PixelArtTopDown_Basic
             Sprite customArrow = activeProfile != null ? activeProfile.customArrowSprite : null;
             int pierce = activeProfile != null ? Mathf.Max(1, activeProfile.arrowPierceCount) : 1;
             int layerId = spriteRenderer != null ? spriteRenderer.sortingLayerID : 0;
-            int order = spriteRenderer != null ? spriteRenderer.sortingOrder : 0;
+            int order = SkillVfxLibrary.SortingOrder(spriteRenderer);
 
             PlayerArrowProjectile.Spawn(
                 spawnPos,

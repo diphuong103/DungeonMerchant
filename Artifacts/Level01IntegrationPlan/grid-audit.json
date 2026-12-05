@@ -1,0 +1,121 @@
+{
+  "miniboss": [
+    {
+      "sheet": "da_nu_vu_sheet.json",
+      "valid_frames": 132,
+      "empty_expected": 0,
+      "nonempty_padding": []
+    },
+    {
+      "sheet": "dao_phu_xieng_xich_sheet.json",
+      "valid_frames": 132,
+      "empty_expected": 0,
+      "nonempty_padding": []
+    },
+    {
+      "sheet": "ma_vuong_bon_tay_sheet.json",
+      "valid_frames": 132,
+      "empty_expected": 0,
+      "nonempty_padding": []
+    },
+    {
+      "sheet": "xa_nu_doc_sheet.json",
+      "valid_frames": 132,
+      "empty_expected": 0,
+      "nonempty_padding": []
+    }
+  ],
+  "proposed_spawn_cells": {
+    "Z1": [
+      [
+        6,
+        -13
+      ],
+      [
+        8,
+        -14
+      ],
+      [
+        5,
+        -17
+      ],
+      [
+        9,
+        -19
+      ]
+    ],
+    "Z2": [
+      [
+        16,
+        -10
+      ],
+      [
+        17,
+        -13
+      ],
+      [
+        19,
+        -17
+      ],
+      [
+        20,
+        -18
+      ]
+    ],
+    "Z3": [
+      [
+        18,
+        -23
+      ],
+      [
+        23,
+        -22
+      ],
+      [
+        27,
+        -24
+      ],
+      [
+        21,
+        -20
+      ]
+    ],
+    "Z4": [
+      [
+        28,
+        -7
+      ],
+      [
+        32,
+        -6
+      ],
+      [
+        36,
+        -8
+      ],
+      [
+        31,
+        -10
+      ]
+    ],
+    "Z5": [
+      [
+        45,
+        -10
+      ],
+      [
+        48,
+        -12
+      ],
+      [
+        46,
+        -15
+      ],
+      [
+        49,
+        -7
+      ]
+    ]
+  },
+  "coordinate_note": "Tilemap local cell size 1; Dungeon Grid scale=(2,2,1); world cell center=(2*x+1,2*y+1). Positions in transforms are LOCAL and must be transformed through all parents."
+}

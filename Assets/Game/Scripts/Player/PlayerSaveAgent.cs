@@ -55,7 +55,20 @@ public sealed class PlayerSaveAgent : MonoBehaviour
 
     public bool HasSavedQuickSlots { get; private set; }
     public string[] QuickSlots => (string[])quickSlots.Clone();
-    public static string SavePath => Path.Combine(Application.persistentDataPath, "player-save-v1.json");
+    #if UNITY_EDITOR
+    // Editor smoke tests use an isolated profile; never redirect a shipped player's save.
+    public static string EditorSavePathOverride;
+    #endif
+    public static string SavePath
+    {
+        get
+        {
+            #if UNITY_EDITOR
+            if (!string.IsNullOrWhiteSpace(EditorSavePathOverride)) return EditorSavePathOverride;
+            #endif
+            return Path.Combine(Application.persistentDataPath, "player-save-v1.json");
+        }
+    }
 
     private void Awake()
     {

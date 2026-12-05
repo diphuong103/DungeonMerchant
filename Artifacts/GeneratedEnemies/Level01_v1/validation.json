@@ -1,0 +1,251 @@
+{
+  "generator": "built-in image_gen",
+  "packaging": "crop_and_pack_no_resampling_raw_preserved",
+  "review_status": "format_checked_art_and_motion_review_required",
+  "assets": [
+    {
+      "name": "bone_rat_four_direction_sheet_v1",
+      "enemy": "bone_rat",
+      "png_size": [
+        1024,
+        1536
+      ],
+      "raw_png_size": [
+        1024,
+        1536
+      ],
+      "frame_size": [
+        128,
+        128
+      ],
+      "frames": 96,
+      "clips": 20,
+      "format": "RGBA PNG uniform grid + JSON",
+      "geometry_validation": "passed",
+      "warnings": [
+        "Art poses, facing directions and silhouette continuity require human/Unity motion review; geometry checks do not validate these.",
+        "Ground anchors are estimated from image bounds per clip/direction, not artist-authored foot sockets."
+      ]
+    },
+    {
+      "name": "poison_toad_four_direction_sheet_v1",
+      "enemy": "poison_toad",
+      "png_size": [
+        1024,
+        1536
+      ],
+      "raw_png_size": [
+        1024,
+        1536
+      ],
+      "frame_size": [
+        128,
+        128
+      ],
+      "frames": 96,
+      "clips": 20,
+      "format": "RGBA PNG uniform grid + JSON",
+      "geometry_validation": "passed",
+      "warnings": [
+        "Art poses, facing directions and silhouette continuity require human/Unity motion review; geometry checks do not validate these.",
+        "Ground anchors are estimated from image bounds per clip/direction, not artist-authored foot sockets."
+      ]
+    },
+    {
+      "name": "bat_mage_four_direction_sheet_v1",
+      "enemy": "bat_mage",
+      "png_size": [
+        1024,
+        1536
+      ],
+      "raw_png_size": [
+        1024,
+        1536
+      ],
+      "frame_size": [
+        128,
+        128
+      ],
+      "frames": 96,
+      "clips": 20,
+      "format": "RGBA PNG uniform grid + JSON",
+      "geometry_validation": "passed",
+      "warnings": [
+        "Art poses, facing directions and silhouette continuity require human/Unity motion review; geometry checks do not validate these.",
+        "Ground anchors are estimated from image bounds per clip/direction, not artist-authored foot sockets."
+      ]
+    },
+    {
+      "name": "corpse_maggot_four_direction_sheet_v1",
+      "enemy": "corpse_maggot",
+      "png_size": [
+        1024,
+        1536
+      ],
+      "raw_png_size": [
+        1024,
+        1536
+      ],
+      "frame_size": [
+        128,
+        128
+      ],
+      "frames": 96,
+      "clips": 20,
+      "format": "RGBA PNG uniform grid + JSON",
+      "geometry_validation": "passed",
+      "warnings": [
+        "Art poses, facing directions and silhouette continuity require human/Unity motion review; geometry checks do not validate these.",
+        "Ground anchors are estimated from image bounds per clip/direction, not artist-authored foot sockets."
+      ]
+    },
+    {
+      "name": "crow_archer_hurt_four_direction_sheet_v1",
+      "enemy": "crow_archer",
+      "png_size": [
+        1024,
+        1024
+      ],
+      "raw_png_size": [
+        1254,
+        1254
+      ],
+      "frame_size": [
+        256,
+        256
+      ],
+      "frames": 16,
+      "clips": 4,
+      "format": "RGBA PNG uniform grid + JSON",
+      "geometry_validation": "passed",
+      "warnings": [
+        "Art poses, facing directions and silhouette continuity require human/Unity motion review; geometry checks do not validate these.",
+        "Ground anchors are estimated from image bounds per clip/direction, not artist-authored foot sockets."
+      ]
+    },
+    {
+      "name": "hellhound_hurt_four_direction_sheet_v1",
+      "enemy": "hellhound",
+      "png_size": [
+        1024,
+        1024
+      ],
+      "raw_png_size": [
+        1254,
+        1254
+      ],
+      "frame_size": [
+        256,
+        256
+      ],
+      "frames": 16,
+      "clips": 4,
+      "format": "RGBA PNG uniform grid + JSON",
+      "geometry_validation": "passed",
+      "warnings": [
+        "Art poses, facing directions and silhouette continuity require human/Unity motion review; geometry checks do not validate these.",
+        "Ground anchors are estimated from image bounds per clip/direction, not artist-authored foot sockets."
+      ]
+    },
+    {
+      "name": "blood_spider_idle_four_direction_sheet_v1",
+      "enemy": "blood_spider",
+      "png_size": [
+        1024,
+        1024
+      ],
+      "raw_png_size": [
+        1254,
+        1254
+      ],
+      "frame_size": [
+        256,
+        256
+      ],
+      "frames": 16,
+      "clips": 4,
+      "format": "RGBA PNG uniform grid + JSON",
+      "geometry_validation": "passed",
+      "warnings": [
+        "Art poses, facing directions and silhouette continuity require human/Unity motion review; geometry checks do not validate these.",
+        "Ground anchors are estimated from image bounds per clip/direction, not artist-authored foot sockets."
+      ]
+    },
+    {
+      "name": "evil_eye_idle_four_direction_sheet_v1",
+      "enemy": "evil_eye",
+      "png_size": [
+        1024,
+        1024
+      ],
+      "raw_png_size": [
+        1254,
+        1254
+      ],
+      "frame_size": [
+        256,
+        256
+      ],
+      "frames": 16,
+      "clips": 4,
+      "format": "RGBA PNG uniform grid + JSON",
+      "geometry_validation": "passed",
+      "warnings": [
+        "Art poses, facing directions and silhouette continuity require human/Unity motion review; geometry checks do not validate these.",
+        "Ground anchors are estimated from image bounds per clip/direction, not artist-authored foot sockets."
+      ]
+    },
+    {
+      "name": "abyss_overlord_idle_hurt_four_direction_sheet_v1",
+      "enemy": "abyss_overlord",
+      "png_size": [
+        1280,
+        1280
+      ],
+      "raw_png_size": [
+        1254,
+        1254
+      ],
+      "frame_size": [
+        160,
+        160
+      ],
+      "frames": 64,
+      "clips": 8,
+      "format": "RGBA PNG uniform grid + JSON",
+      "geometry_validation": "passed",
+      "warnings": [
+        "Art poses, facing directions and silhouette continuity require human/Unity motion review; geometry checks do not validate these.",
+        "Ground anchors are estimated from image bounds per clip/direction, not artist-authored foot sockets."
+      ]
+    },
+    {
+      "name": "abyss_overlord_actions_four_direction_sheet_v1",
+      "enemy": "abyss_overlord",
+      "png_size": [
+        1152,
+        1728
+      ],
+      "raw_png_size": [
+        1024,
+        1536
+      ],
+      "frame_size": [
+        144,
+        144
+      ],
+      "frames": 96,
+      "clips": 24,
+      "format": "RGBA PNG uniform grid + JSON",
+      "geometry_validation": "passed",
+      "warnings": [
+        "Art poses, facing directions and silhouette continuity require human/Unity motion review; geometry checks do not validate these.",
+        "Ground anchors are estimated from image bounds per clip/direction, not artist-authored foot sockets.",
+        "New actions have FOUR frames per direction; they are not drop-in replacements for existing EIGHT-frame clips. Retiming is required."
+      ]
+    }
+  ],
+  "total_sheets": 10,
+  "total_frames": 608,
+  "total_clips": 128
+}

@@ -1,0 +1,33 @@
+{
+    "passed": true,
+    "error": "",
+    "spawned": 25,
+    "experience": 170,
+    "gold": 192,
+    "checks": [
+        "14 combat definitions",
+        "24 pre-Boss spawns",
+        "Cannot skip zones or ritual conditions",
+        "Inventory menus and quick potion HUD are available",
+        "Quick potion HUD builds its actual slot icons",
+        "Inventory menu pauses dungeon simulation",
+        "Closing inventory resumes simulation",
+        "Mini-Boss death cannot grant seal while guards are pending",
+        "Full bag leaves guaranteed potion on ground",
+        "Z1 clears and grants seal only after all enemies",
+        "Duplicate seal ignored",
+        "Mini-Boss does not trigger victory overlay",
+        "Z2 grants seal and permanent run light core",
+        "Rest has one use per run",
+        "Z3 seal granted",
+        "Chest opens once",
+        "Sanctum starts only by interaction",
+        "Sanctum second wave requires new interaction",
+        "Four unique seals obtained",
+        "Pre-Boss rest is one-shot",
+        "Ritual cannot start twice",
+        "Boss death cancels telegraphed summons immediately",
+        "Cancelled summons never spawn or grant rewards",
+        "Victory leaves no enemy hazards after cancellation"
+    ]
+}

@@ -1,0 +1,258 @@
+fileFormatVersion: 2
+guid: 8ffdfe661b130af4c85b76d0f6124e1a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4698897030642620924
+    second: blood_spider_sheet_0
+  - first:
+      213: -8806235831567408510
+    second: blood_spider_sheet_1
+  - first:
+      213: -4135033877387912449
+    second: blood_spider_sheet_2
+  - first:
+      213: 4411901604247161400
+    second: blood_spider_sheet_3
+  - first:
+      213: -7180875462210752730
+    second: blood_spider_sheet_4
+  - first:
+      213: 2425643934128903616
+    second: blood_spider_sheet_5
+  - first:
+      213: 3885767182734503056
+    second: blood_spider_sheet_6
+  - first:
+      213: -6237505836651811088
+    second: blood_spider_sheet_7
+  - first:
+      213: -7954623452557176957
+    second: blood_spider_sheet_8
+  - first:
+      213: -1383421911623830996
+    second: blood_spider_sheet_9
+  - first:
+      213: 7564117005463009306
+    second: blood_spider_sheet_10
+  - first:
+      213: -5798061262824311721
+    second: blood_spider_sheet_11
+  - first:
+      213: -2278636826954195337
+    second: blood_spider_sheet_12
+  - first:
+      213: -3722070647172614345
+    second: blood_spider_sheet_13
+  - first:
+      213: 7853284215008938271
+    second: blood_spider_sheet_14
+  - first:
+      213: 8804740662402386532
+    second: blood_spider_sheet_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: blood_spider_idle_down_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.148438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54c6adfb8f701b5d569b96b8c5f0e765
+      internalID: -56062692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_spider_idle_down_01
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.148438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0bfe15c20c2e48aded6b3e488db68116
+      internalID: -1461665522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_spider_idle_down_02
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.148438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ba7470cf7a08db206df469a5798cbc3
+      internalID: 1638872427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_spider_idle_down_03
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.148438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddeb23ed03907f2aef376f55121603ed
+      internalID: -220760914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 722e9ddb239a7034abca5bd7f0bebdfe
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      blood_spider_idle_down_00: -56062692
+      blood_spider_idle_down_01: -1461665522
+      blood_spider_idle_down_02: 1638872427
+      blood_spider_idle_down_03: -220760914
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: "CryptOverview:{\"id\":\"blood_spider\",\"displayName\":\"Nh\u1EC7n Ch\xFAa
+    M\xE1u\",\"role\":\"elite\",\"assetPath\":\"Assets/Game/Art/Environments/Level01_Crypt/Enemies/_Overview/blood_spider/blood_spider_sheet.png\",\"existing\":false,\"textureHeight\":1024,\"ppu\":128.0,\"fps\":6.0,\"scale\":0.9504950046539307,\"frames\":[{\"name\":\"blood_spider_idle_down_00\",\"x\":0,\"y\":0,\"w\":256,\"h\":256,\"pivotX\":0.5,\"pivotY\":0.1484380066394806},{\"name\":\"blood_spider_idle_down_01\",\"x\":256,\"y\":0,\"w\":256,\"h\":256,\"pivotX\":0.5,\"pivotY\":0.1484380066394806},{\"name\":\"blood_spider_idle_down_02\",\"x\":512,\"y\":0,\"w\":256,\"h\":256,\"pivotX\":0.5,\"pivotY\":0.1484380066394806},{\"name\":\"blood_spider_idle_down_03\",\"x\":768,\"y\":0,\"w\":256,\"h\":256,\"pivotX\":0.5,\"pivotY\":0.1484380066394806}]}"
+  assetBundleName: 
+  assetBundleVariant: 

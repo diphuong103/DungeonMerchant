@@ -53,6 +53,21 @@ namespace DungeonMerchant.Enemies
         public int CurrentHealth => currentHealth;
         public int MaxHealth => maxHealth;
         public bool IsBoss => isBoss;
+        public bool ManagedCombat { get; private set; }
+        public bool Invulnerable { get; set; }
+        public bool IsDead => currentHealth <= 0 || state == EnemyMotionState.Dead;
+        public event System.Action<EnemyBrain> Died;
+
+        // The crypt encounter owns movement/attacks; this component remains the shared damage target.
+        public void ConfigureEncounter(string id, int hp, int hitDamage, int xp, int gold, bool finalBoss)
+        {
+            ManagedCombat = true;
+            enemyId = id; maxHealth = hp; damage = hitDamage;
+            experienceReward = xp; goldReward = gold; isBoss = finalBoss;
+            Initialize(null);
+            state = EnemyMotionState.Idle;
+            Invulnerable = false;
+        }
 
         private void Awake()
         {
@@ -79,6 +94,7 @@ namespace DungeonMerchant.Enemies
         }
         private void Update()
         {
+            if (ManagedCombat) return;
             if (player == null)
             {
                 var p = GameObject.FindGameObjectWithTag("Player");
@@ -255,10 +271,11 @@ namespace DungeonMerchant.Enemies
         }
         public void TakeDamage(int amount, Vector2 hitDirection, float knockback = 0f)
         {
-            if (state == EnemyMotionState.Dead || amount <= 0) return;
+            if (state == EnemyMotionState.Dead || Invulnerable || amount <= 0) return;
             currentHealth = Mathf.Max(0, currentHealth - amount);
             if (currentHealth == 0) { Die(); return; }
             if (hitEffectPrefab != null) Instantiate(hitEffectPrefab, transform.position, Quaternion.identity);
+            if (ManagedCombat) return;
             if (hitDirection.sqrMagnitude > 0.001f) facing = hitDirection.normalized;
             if (body != null) body.AddForce(facing * (knockback > 0f ? knockback : knockbackForce), ForceMode2D.Impulse);
             hurtUntil = Time.time + 0.22f; SetState(EnemyMotionState.Hurt);
@@ -293,8 +310,9 @@ namespace DungeonMerchant.Enemies
             body.linearVelocity = Vector2.zero; body.simulated = false;
             if (hitCollider != null) hitCollider.enabled = false;
             if (lootPrefab != null) Instantiate(lootPrefab, transform.position, Quaternion.identity);
-            if (isBoss)
+            if (isBoss && !ManagedCombat)
                 DungeonOverlayUI.NotifyBossDefeated(lootPrefab != null ? lootPrefab.name : null);
+            Died?.Invoke(this);
             CancelInvoke(nameof(ReturnToPool));
             Invoke(nameof(ReturnToPool), Mathf.Max(0.45f, (animationView.FrameCount / 8f) + 0.15f));
         }

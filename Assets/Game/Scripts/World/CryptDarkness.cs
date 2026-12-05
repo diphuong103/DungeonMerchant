@@ -16,8 +16,13 @@ namespace DungeonMerchant.World
         [SerializeField, Min(0.1f)] private float playerRadius = 3.4f;
         [SerializeField] private Vector2 playerOffset = new Vector2(0f, 0.25f);
         [SerializeField, Range(0.05f, 0.8f)] private float edgeSoftness = 0.24f;
-        [SerializeField, Range(0f, 1f)] private float darkness = 1f;
+        [SerializeField, Range(0f, 1f), Tooltip("Dark overlay opacity; 0.65 keeps the unlit map faintly visible.")]
+        private float darkness = 0.65f;
         [SerializeField, Range(0f, 0.2f)] private float ambientVisibility;
+
+        [Header("Testing")]
+        [SerializeField, Tooltip("Show the map at full brightness while testing. Uncheck to restore the configured darkness. Takes effect in Play Mode.")]
+        private bool fullBrightForTesting;
 
         private readonly Vector4[] positions = new Vector4[MaxLights];
         private readonly Vector4[] colors = new Vector4[MaxLights];
@@ -27,9 +32,13 @@ namespace DungeonMerchant.World
         private Mesh mesh;
         private MeshRenderer maskRenderer;
         private GameObject mask;
+        private Texture2D sightTexture;
+        private readonly Color[] sightSamples = new Color[256];
+        private float nextSightUpdate;
         public float Darkness => darkness;
         public float PlayerRadius => playerRadius;
         public void SetDarkness(float amount) { darkness = Mathf.Clamp01(amount); }
+        public void SetPlayerRadius(float radius) { playerRadius = Mathf.Max(0.1f, radius); }
 
         private void OnEnable()
         {
@@ -61,7 +70,8 @@ namespace DungeonMerchant.World
         private void OnPreCull()
         {
             if (instanceMaterial == null || maskRenderer == null) return;
-            maskRenderer.enabled = darkness > 0f;
+            maskRenderer.enabled = !fullBrightForTesting && darkness > 0f;
+            if (!maskRenderer.enabled) return;
             float halfHeight = view.orthographicSize, halfWidth = halfHeight * view.aspect;
             mask.transform.localPosition = new Vector3(0f, 0f, view.nearClipPlane + 0.1f);
             mask.transform.localScale = new Vector3(halfWidth * 2.01f, halfHeight * 2.01f, 1f);
@@ -79,6 +89,15 @@ namespace DungeonMerchant.World
                     AddLight(ref count, p, light.Radius, light.Tint, light.Intensity, light.EdgeSoftness);
                 }
             // Keep fixtures stable during dense casts, then prioritize flight over impact lights.
+            foreach (var light in DungeonMerchant.Levels.CryptReadability.Active)
+            {
+                if (count >= MaxLights) break;
+                if (light == null || !light.isActiveAndEnabled || light.gameObject.scene != gameObject.scene) continue;
+                Vector2 p = light.transform.position;
+                if (Mathf.Abs(p.x - view.transform.position.x) <= halfWidth + light.Radius
+                    && Mathf.Abs(p.y - view.transform.position.y) <= halfHeight + light.Radius)
+                    AddLight(ref count, p, light.Radius, Color.white, 1f, 0.35f);
+            }
             AddSkillLights(ref count, halfWidth, halfHeight, true);
             AddSkillLights(ref count, halfWidth, halfHeight, false);
             instanceMaterial.SetInt("_LightCount", count);
@@ -87,6 +106,33 @@ namespace DungeonMerchant.World
             instanceMaterial.SetVectorArray("_LightEnds", ends);
             instanceMaterial.SetFloat("_Darkness", darkness);
             instanceMaterial.SetFloat("_AmbientVisibility", ambientVisibility);
+            UpdateSight();
+        }
+
+        private void UpdateSight()
+        {
+            var run = DungeonMerchant.Levels.CryptLevelController.Instance;
+            if (run == null || run.Player == null) { instanceMaterial.SetFloat("_HasSightMask", 0f); return; }
+            if (sightTexture == null)
+            {
+                sightTexture = new Texture2D(256, 1, TextureFormat.RFloat, false, true)
+                    { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Repeat, hideFlags = HideFlags.HideAndDontSave };
+                instanceMaterial.SetTexture("_SightDistances", sightTexture);
+            }
+            if (Time.unscaledTime >= nextSightUpdate)
+            {
+                nextSightUpdate = Time.unscaledTime + 0.075f;
+                Vector2 origin = run.Player.position;
+                for (int i = 0; i < sightSamples.Length; i++)
+                {
+                    float angle = i * Mathf.PI * 2f / sightSamples.Length;
+                    float length = run.LightSightLength(origin, new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)), 50f);
+                    sightSamples[i] = new Color(length, 0f, 0f, 1f);
+                }
+                sightTexture.SetPixels(sightSamples); sightTexture.Apply(false);
+                instanceMaterial.SetVector("_SightOrigin", new Vector4(origin.x, origin.y, 0f, 0f));
+            }
+            instanceMaterial.SetFloat("_HasSightMask", 1f);
         }
 
         private void AddLight(ref int count, Vector2 position, float radius, Color color, float intensity, float softness)
@@ -116,7 +162,8 @@ namespace DungeonMerchant.World
         private void OnDisable()
         {
             if (maskRenderer != null) maskRenderer.enabled = false;
-            Release(mask); Release(mesh); Release(instanceMaterial);
+            Release(mask); Release(mesh); Release(instanceMaterial); Release(sightTexture);
+            sightTexture = null;
             mask = null; mesh = null; instanceMaterial = null; maskRenderer = null;
         }
 

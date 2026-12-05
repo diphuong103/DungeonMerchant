@@ -1,0 +1,731 @@
+{
+  "frames": [
+    {
+      "filename": "blood_spider_idle_down_00",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 167,
+      "state": "idle",
+      "direction": "down",
+      "index": 0,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 65,
+        "y": 81,
+        "w": 196,
+        "h": 201
+      },
+      "raw_copy_offset": [
+        36,
+        18
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 66,
+        "y": 82,
+        "w": 194,
+        "h": 199
+      }
+    },
+    {
+      "filename": "blood_spider_idle_down_01",
+      "frame": {
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 167,
+      "state": "idle",
+      "direction": "down",
+      "index": 1,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 371,
+        "y": 79,
+        "w": 200,
+        "h": 202
+      },
+      "raw_copy_offset": [
+        29,
+        16
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 372,
+        "y": 80,
+        "w": 198,
+        "h": 200
+      }
+    },
+    {
+      "filename": "blood_spider_idle_down_02",
+      "frame": {
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 167,
+      "state": "idle",
+      "direction": "down",
+      "index": 2,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 680,
+        "y": 79,
+        "w": 204,
+        "h": 202
+      },
+      "raw_copy_offset": [
+        24,
+        16
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 681,
+        "y": 80,
+        "w": 202,
+        "h": 200
+      }
+    },
+    {
+      "filename": "blood_spider_idle_down_03",
+      "frame": {
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 167,
+      "state": "idle",
+      "direction": "down",
+      "index": 3,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 992,
+        "y": 80,
+        "w": 198,
+        "h": 201
+      },
+      "raw_copy_offset": [
+        23,
+        17
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 993,
+        "y": 81,
+        "w": 196,
+        "h": 199
+      }
+    },
+    {
+      "filename": "blood_spider_idle_left_00",
+      "frame": {
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 167,
+      "state": "idle",
+      "direction": "left",
+      "index": 0,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 65,
+        "y": 397,
+        "w": 203,
+        "h": 184
+      },
+      "raw_copy_offset": [
+        36,
+        34
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 66,
+        "y": 398,
+        "w": 201,
+        "h": 182
+      }
+    },
+    {
+      "filename": "blood_spider_idle_left_01",
+      "frame": {
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 167,
+      "state": "idle",
+      "direction": "left",
+      "index": 1,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 371,
+        "y": 395,
+        "w": 208,
+        "h": 187
+      },
+      "raw_copy_offset": [
+        29,
+        32
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 372,
+        "y": 396,
+        "w": 206,
+        "h": 185
+      }
+    },
+    {
+      "filename": "blood_spider_idle_left_02",
+      "frame": {
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 167,
+      "state": "idle",
+      "direction": "left",
+      "index": 2,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 676,
+        "y": 395,
+        "w": 214,
+        "h": 186
+      },
+      "raw_copy_offset": [
+        20,
+        32
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 677,
+        "y": 396,
+        "w": 212,
+        "h": 184
+      }
+    },
+    {
+      "filename": "blood_spider_idle_left_03",
+      "frame": {
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 167,
+      "state": "idle",
+      "direction": "left",
+      "index": 3,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 987,
+        "y": 398,
+        "w": 206,
+        "h": 182
+      },
+      "raw_copy_offset": [
+        18,
+        35
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 988,
+        "y": 399,
+        "w": 204,
+        "h": 180
+      }
+    },
+    {
+      "filename": "blood_spider_idle_right_00",
+      "frame": {
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 167,
+      "state": "idle",
+      "direction": "right",
+      "index": 0,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 65,
+        "y": 705,
+        "w": 202,
+        "h": 182
+      },
+      "raw_copy_offset": [
+        36,
+        37
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 66,
+        "y": 706,
+        "w": 200,
+        "h": 180
+      }
+    },
+    {
+      "filename": "blood_spider_idle_right_01",
+      "frame": {
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 167,
+      "state": "idle",
+      "direction": "right",
+      "index": 1,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 368,
+        "y": 700,
+        "w": 209,
+        "h": 187
+      },
+      "raw_copy_offset": [
+        26,
+        32
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 369,
+        "y": 701,
+        "w": 207,
+        "h": 185
+      }
+    },
+    {
+      "filename": "blood_spider_idle_right_02",
+      "frame": {
+        "x": 512,
+        "y": 512,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 167,
+      "state": "idle",
+      "direction": "right",
+      "index": 2,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 675,
+        "y": 700,
+        "w": 209,
+        "h": 186
+      },
+      "raw_copy_offset": [
+        19,
+        32
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 676,
+        "y": 701,
+        "w": 207,
+        "h": 184
+      }
+    },
+    {
+      "filename": "blood_spider_idle_right_03",
+      "frame": {
+        "x": 768,
+        "y": 512,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 167,
+      "state": "idle",
+      "direction": "right",
+      "index": 3,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 986,
+        "y": 705,
+        "w": 206,
+        "h": 182
+      },
+      "raw_copy_offset": [
+        17,
+        37
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 987,
+        "y": 706,
+        "w": 204,
+        "h": 180
+      }
+    },
+    {
+      "filename": "blood_spider_idle_up_00",
+      "frame": {
+        "x": 0,
+        "y": 768,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 167,
+      "state": "idle",
+      "direction": "up",
+      "index": 0,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 65,
+        "y": 1000,
+        "w": 195,
+        "h": 200
+      },
+      "raw_copy_offset": [
+        36,
+        19
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 66,
+        "y": 1001,
+        "w": 193,
+        "h": 198
+      }
+    },
+    {
+      "filename": "blood_spider_idle_up_01",
+      "frame": {
+        "x": 256,
+        "y": 768,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 167,
+      "state": "idle",
+      "direction": "up",
+      "index": 1,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 373,
+        "y": 993,
+        "w": 198,
+        "h": 207
+      },
+      "raw_copy_offset": [
+        31,
+        12
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 374,
+        "y": 994,
+        "w": 196,
+        "h": 205
+      }
+    },
+    {
+      "filename": "blood_spider_idle_up_02",
+      "frame": {
+        "x": 512,
+        "y": 768,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 167,
+      "state": "idle",
+      "direction": "up",
+      "index": 2,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 683,
+        "y": 993,
+        "w": 200,
+        "h": 207
+      },
+      "raw_copy_offset": [
+        27,
+        12
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 684,
+        "y": 994,
+        "w": 198,
+        "h": 205
+      }
+    },
+    {
+      "filename": "blood_spider_idle_up_03",
+      "frame": {
+        "x": 768,
+        "y": 768,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 167,
+      "state": "idle",
+      "direction": "up",
+      "index": 3,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 994,
+        "y": 999,
+        "w": 195,
+        "h": 201
+      },
+      "raw_copy_offset": [
+        25,
+        18
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 995,
+        "y": 1000,
+        "w": 193,
+        "h": 199
+      }
+    }
+  ],
+  "clips": [
+    {
+      "name": "blood_spider_idle_down",
+      "state": "idle",
+      "direction": "down",
+      "frame_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fps": 6,
+      "loop": true,
+      "release_frame": null,
+      "release_frame_status": "not_applicable"
+    },
+    {
+      "name": "blood_spider_idle_left",
+      "state": "idle",
+      "direction": "left",
+      "frame_indices": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "fps": 6,
+      "loop": true,
+      "release_frame": null,
+      "release_frame_status": "not_applicable"
+    },
+    {
+      "name": "blood_spider_idle_right",
+      "state": "idle",
+      "direction": "right",
+      "frame_indices": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "fps": 6,
+      "loop": true,
+      "release_frame": null,
+      "release_frame_status": "not_applicable"
+    },
+    {
+      "name": "blood_spider_idle_up",
+      "state": "idle",
+      "direction": "up",
+      "frame_indices": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "fps": 6,
+      "loop": true,
+      "release_frame": null,
+      "release_frame_status": "not_applicable"
+    }
+  ],
+  "meta": {
+    "image": "blood_spider_idle_four_direction_sheet_v1.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1024,
+      "h": 1024
+    },
+    "character_id": "blood_spider",
+    "frame_size": [
+      256,
+      256
+    ],
+    "coordinate_system": "frame rects top-left; pivots Unity normalized bottom-left",
+    "slice_mode": "grid_by_cell_size_with_json_clip_mapping",
+    "columns": 4,
+    "rows": 4,
+    "ppu_proposed": 128,
+    "raw_image": "Raw/blood_spider_idle_four_direction_sheet_v1.png",
+    "raw_size": [
+      1254,
+      1254
+    ],
+    "pixel_processing": "copied_frame_rectangles_no_resampling",
+    "sha256": "cae198f7e550723d482d6856df4289c9b2880b250f23c6d8bcd8f739c16c0933",
+    "raw_source_sha256": "c246e807fb20fcdf60e0fe063ddbad18d14137ac899ebaa1d4a9ef9aead559b0",
+    "art_review": "pending",
+    "geometry_validation": "passed",
+    "import_settings": {
+      "texture_type": "Sprite",
+      "sprite_mode": "Multiple",
+      "filter": "Point",
+      "compression": "None",
+      "mipmap": false,
+      "max_texture_size": 4096
+    },
+    "ordinary_has_skills": false,
+    "warnings": [
+      "Art poses, facing directions and silhouette continuity require human/Unity motion review; geometry checks do not validate these.",
+      "Ground anchors are estimated from image bounds per clip/direction, not artist-authored foot sockets."
+    ]
+  }
+}

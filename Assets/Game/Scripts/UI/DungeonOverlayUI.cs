@@ -108,6 +108,8 @@ namespace DungeonMerchant.UI
 
         public void RestartLevel()
         {
+            if (DungeonMerchant.Levels.CryptLevelController.Instance != null)
+            { DungeonMerchant.Levels.CryptLevelController.Instance.Retry(); return; }
             if (!PlayerSaveAgent.SaveBeforeTransition()) return;
             Time.timeScale = 1f;
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
@@ -115,6 +117,8 @@ namespace DungeonMerchant.UI
 
         public void ReturnToVillage()
         {
+            if (DungeonMerchant.Levels.CryptLevelController.Instance != null)
+            { DungeonMerchant.Levels.CryptLevelController.Instance.ReturnToHub(); return; }
             float previousTimeScale = Time.timeScale;
             Time.timeScale = 1f;
             if (!Cainos.PixelArtTopDown_Basic.WorldMapProgress.ReturnToVillage())

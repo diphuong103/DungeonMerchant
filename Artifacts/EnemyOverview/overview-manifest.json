@@ -1,0 +1,1114 @@
+{
+  "status": "VISUAL_OVERVIEW_ONLY_NO_COMBAT",
+  "visuals": [
+    {
+      "id": "bone_rat",
+      "displayName": "Chuột Xương",
+      "role": "regular",
+      "assetPath": "Assets/Game/Art/Environments/Level01_Crypt/Enemies/_Overview/bone_rat/bone_rat_sheet.png",
+      "sourcePath": "D:\\Game\\DungeonMerchant\\Artifacts\\GeneratedEnemies\\Level01_v1\\bone_rat_four_direction_sheet_v1.png",
+      "existing": false,
+      "textureHeight": 1536,
+      "ppu": 64,
+      "fps": 6,
+      "scale": 0.689231,
+      "frames": [
+        {
+          "name": "bone_rat_idle_down_00",
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "pivotX": 0.5,
+          "pivotY": 0.148438
+        },
+        {
+          "name": "bone_rat_idle_down_01",
+          "x": 128,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "pivotX": 0.5,
+          "pivotY": 0.148438
+        },
+        {
+          "name": "bone_rat_idle_down_02",
+          "x": 256,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "pivotX": 0.5,
+          "pivotY": 0.148438
+        },
+        {
+          "name": "bone_rat_idle_down_03",
+          "x": 384,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "pivotX": 0.5,
+          "pivotY": 0.148438
+        }
+      ],
+      "sourceSha256": "6e43d854b3f197c400d5463134bdc70865b5a6afae0090026181211062d1bed8"
+    },
+    {
+      "id": "crypt_acolyte",
+      "displayName": "Tín Đồ Hầm Mộ",
+      "role": "regular",
+      "assetPath": "Assets/Game/Art/Environments/Level01_Crypt/Enemies/Area01_Entrance/Regular/CryptAcolyte/crypt_acolyte_idle_down.png",
+      "sourcePath": "D:\\Game\\DungeonMerchant\\Assets\\Game\\Art\\Environments\\Level01_Crypt\\Enemies\\Area01_Entrance\\Regular\\CryptAcolyte\\crypt_acolyte_idle_down.png",
+      "existing": true,
+      "textureHeight": 32,
+      "ppu": 32,
+      "fps": 6,
+      "scale": 1.12,
+      "frames": [
+        {
+          "name": "crypt_acolyte_idle_down",
+          "x": 0,
+          "y": 0,
+          "w": 32,
+          "h": 32,
+          "pivotX": 0.5,
+          "pivotY": 0
+        }
+      ],
+      "sourceSha256": "ccf1e9645e3afcb14b79b16e95493ec0c0430a707b349cd24dc2987ff873154b"
+    },
+    {
+      "id": "crow_archer",
+      "displayName": "Quạ Xạ Thủ",
+      "role": "regular",
+      "assetPath": "Assets/Game/Art/Environments/Level01_Crypt/Enemies/Area02_AncientCorridor/Regular/CrowArcher/crow_archer_sheet.png",
+      "sourcePath": "D:\\Game\\DungeonMerchant\\Assets\\Game\\Art\\Environments\\Level01_Crypt\\Enemies\\Area02_AncientCorridor\\Regular\\CrowArcher\\crow_archer_sheet.png",
+      "existing": true,
+      "textureHeight": 1280,
+      "ppu": 32,
+      "fps": 6,
+      "scale": 1.15,
+      "frames": [
+        {
+          "name": "crow_archer_idle_down_00",
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "pivotX": 0.5,
+          "pivotY": 0.08
+        },
+        {
+          "name": "crow_archer_idle_down_01",
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "pivotX": 0.5,
+          "pivotY": 0.08
+        },
+        {
+          "name": "crow_archer_idle_down_02",
+          "x": 128,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "pivotX": 0.5,
+          "pivotY": 0.08
+        },
+        {
+          "name": "crow_archer_idle_down_03",
+          "x": 192,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "pivotX": 0.5,
+          "pivotY": 0.08
+        },
+        {
+          "name": "crow_archer_idle_down_04",
+          "x": 256,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "pivotX": 0.5,
+          "pivotY": 0.08
+        },
+        {
+          "name": "crow_archer_idle_down_05",
+          "x": 320,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "pivotX": 0.5,
+          "pivotY": 0.08
+        }
+      ],
+      "sourceSha256": "f852c6c342d5b18ff6e5ed93a9229fe634b6e237113882fd8c6bac9ee5705384"
+    },
+    {
+      "id": "bat_mage",
+      "displayName": "Dơi Pháp Sư",
+      "role": "regular",
+      "assetPath": "Assets/Game/Art/Environments/Level01_Crypt/Enemies/_Overview/bat_mage/bat_mage_sheet.png",
+      "sourcePath": "D:\\Game\\DungeonMerchant\\Artifacts\\GeneratedEnemies\\Level01_v1\\bat_mage_four_direction_sheet_v1.png",
+      "existing": false,
+      "textureHeight": 1536,
+      "ppu": 64,
+      "fps": 6,
+      "scale": 0.988235,
+      "frames": [
+        {
+          "name": "bat_mage_idle_down_00",
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "pivotX": 0.5,
+          "pivotY": 0.148438
+        },
+        {
+          "name": "bat_mage_idle_down_01",
+          "x": 128,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "pivotX": 0.5,
+          "pivotY": 0.148438
+        },
+        {
+          "name": "bat_mage_idle_down_02",
+          "x": 256,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "pivotX": 0.5,
+          "pivotY": 0.148438
+        },
+        {
+          "name": "bat_mage_idle_down_03",
+          "x": 384,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "pivotX": 0.5,
+          "pivotY": 0.148438
+        }
+      ],
+      "sourceSha256": "d9f7dda1d92ef876bdea6b893993578e4f9cd07b2248447a14ef63206222b8f5"
+    },
+    {
+      "id": "corpse_maggot",
+      "displayName": "Giòi Nuốt Xác",
+      "role": "regular",
+      "assetPath": "Assets/Game/Art/Environments/Level01_Crypt/Enemies/_Overview/corpse_maggot/corpse_maggot_sheet.png",
+      "sourcePath": "D:\\Game\\DungeonMerchant\\Artifacts\\GeneratedEnemies\\Level01_v1\\corpse_maggot_four_direction_sheet_v1.png",
+      "existing": false,
+      "textureHeight": 1536,
+      "ppu": 64,
+      "fps": 6,
+      "scale": 0.668657,
+      "frames": [
+        {
+          "name": "corpse_maggot_idle_down_00",
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "pivotX": 0.5,
+          "pivotY": 0.148438
+        },
+        {
+          "name": "corpse_maggot_idle_down_01",
+          "x": 128,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "pivotX": 0.5,
+          "pivotY": 0.148438
+        },
+        {
+          "name": "corpse_maggot_idle_down_02",
+          "x": 256,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "pivotX": 0.5,
+          "pivotY": 0.148438
+        },
+        {
+          "name": "corpse_maggot_idle_down_03",
+          "x": 384,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "pivotX": 0.5,
+          "pivotY": 0.148438
+        }
+      ],
+      "sourceSha256": "e3e87f994444d2a5fb0fffb6deb93fc485fb3c937466cc2d48d85936b40270b8"
+    },
+    {
+      "id": "poison_toad",
+      "displayName": "Cóc Độc",
+      "role": "regular",
+      "assetPath": "Assets/Game/Art/Environments/Level01_Crypt/Enemies/_Overview/poison_toad/poison_toad_sheet.png",
+      "sourcePath": "D:\\Game\\DungeonMerchant\\Artifacts\\GeneratedEnemies\\Level01_v1\\poison_toad_four_direction_sheet_v1.png",
+      "existing": false,
+      "textureHeight": 1536,
+      "ppu": 64,
+      "fps": 6,
+      "scale": 0.824242,
+      "frames": [
+        {
+          "name": "poison_toad_idle_down_00",
+          "x": 0,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "pivotX": 0.5,
+          "pivotY": 0.148438
+        },
+        {
+          "name": "poison_toad_idle_down_01",
+          "x": 128,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "pivotX": 0.5,
+          "pivotY": 0.148438
+        },
+        {
+          "name": "poison_toad_idle_down_02",
+          "x": 256,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "pivotX": 0.5,
+          "pivotY": 0.148438
+        },
+        {
+          "name": "poison_toad_idle_down_03",
+          "x": 384,
+          "y": 0,
+          "w": 128,
+          "h": 128,
+          "pivotX": 0.5,
+          "pivotY": 0.148438
+        }
+      ],
+      "sourceSha256": "48fd549bf8e6c635f178792e639d294193df6216b8e1a659c396abba052ece58"
+    },
+    {
+      "id": "blood_spider",
+      "displayName": "Nhện Chúa Máu",
+      "role": "elite",
+      "assetPath": "Assets/Game/Art/Environments/Level01_Crypt/Enemies/_Overview/blood_spider/blood_spider_sheet.png",
+      "sourcePath": "D:\\Game\\DungeonMerchant\\Artifacts\\GeneratedEnemies\\Level01_v1\\blood_spider_idle_four_direction_sheet_v1.png",
+      "existing": false,
+      "textureHeight": 1024,
+      "ppu": 128,
+      "fps": 6,
+      "scale": 0.950495,
+      "frames": [
+        {
+          "name": "blood_spider_idle_down_00",
+          "x": 0,
+          "y": 0,
+          "w": 256,
+          "h": 256,
+          "pivotX": 0.5,
+          "pivotY": 0.148438
+        },
+        {
+          "name": "blood_spider_idle_down_01",
+          "x": 256,
+          "y": 0,
+          "w": 256,
+          "h": 256,
+          "pivotX": 0.5,
+          "pivotY": 0.148438
+        },
+        {
+          "name": "blood_spider_idle_down_02",
+          "x": 512,
+          "y": 0,
+          "w": 256,
+          "h": 256,
+          "pivotX": 0.5,
+          "pivotY": 0.148438
+        },
+        {
+          "name": "blood_spider_idle_down_03",
+          "x": 768,
+          "y": 0,
+          "w": 256,
+          "h": 256,
+          "pivotX": 0.5,
+          "pivotY": 0.148438
+        }
+      ],
+      "sourceSha256": "cae198f7e550723d482d6856df4289c9b2880b250f23c6d8bcd8f739c16c0933"
+    },
+    {
+      "id": "hellhound",
+      "displayName": "Sói Địa Ngục",
+      "role": "elite",
+      "assetPath": "Assets/Game/Art/Environments/Level01_Crypt/Enemies/Area04_AncientSanctum/Regular/Hellhound/hellhound_sheet.png",
+      "sourcePath": "D:\\Game\\DungeonMerchant\\Assets\\Game\\Art\\Environments\\Level01_Crypt\\Enemies\\Area04_AncientSanctum\\Regular\\Hellhound\\hellhound_sheet.png",
+      "existing": true,
+      "textureHeight": 1920,
+      "ppu": 32,
+      "fps": 6,
+      "scale": 1.454545,
+      "frames": [
+        {
+          "name": "hellhound_idle_down_00",
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "pivotX": 0.5,
+          "pivotY": 0.08
+        },
+        {
+          "name": "hellhound_idle_down_01",
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "pivotX": 0.5,
+          "pivotY": 0.08
+        },
+        {
+          "name": "hellhound_idle_down_02",
+          "x": 128,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "pivotX": 0.5,
+          "pivotY": 0.08
+        },
+        {
+          "name": "hellhound_idle_down_03",
+          "x": 192,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "pivotX": 0.5,
+          "pivotY": 0.08
+        },
+        {
+          "name": "hellhound_idle_down_04",
+          "x": 256,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "pivotX": 0.5,
+          "pivotY": 0.08
+        },
+        {
+          "name": "hellhound_idle_down_05",
+          "x": 320,
+          "y": 0,
+          "w": 64,
+          "h": 64,
+          "pivotX": 0.5,
+          "pivotY": 0.08
+        }
+      ],
+      "sourceSha256": "062f2f8991547d9d3d4151afab42bef7f232ce9758422a907d5957ac120b7228"
+    },
+    {
+      "id": "evil_eye",
+      "displayName": "Nhãn Ma",
+      "role": "regular",
+      "assetPath": "Assets/Game/Art/Environments/Level01_Crypt/Enemies/_Overview/evil_eye/evil_eye_sheet.png",
+      "sourcePath": "D:\\Game\\DungeonMerchant\\Artifacts\\GeneratedEnemies\\Level01_v1\\evil_eye_idle_four_direction_sheet_v1.png",
+      "existing": false,
+      "textureHeight": 1024,
+      "ppu": 128,
+      "fps": 6,
+      "scale": 1.103448,
+      "frames": [
+        {
+          "name": "evil_eye_idle_down_00",
+          "x": 0,
+          "y": 0,
+          "w": 256,
+          "h": 256,
+          "pivotX": 0.5,
+          "pivotY": 0.148438
+        },
+        {
+          "name": "evil_eye_idle_down_01",
+          "x": 256,
+          "y": 0,
+          "w": 256,
+          "h": 256,
+          "pivotX": 0.5,
+          "pivotY": 0.148438
+        },
+        {
+          "name": "evil_eye_idle_down_02",
+          "x": 512,
+          "y": 0,
+          "w": 256,
+          "h": 256,
+          "pivotX": 0.5,
+          "pivotY": 0.148438
+        },
+        {
+          "name": "evil_eye_idle_down_03",
+          "x": 768,
+          "y": 0,
+          "w": 256,
+          "h": 256,
+          "pivotX": 0.5,
+          "pivotY": 0.148438
+        }
+      ],
+      "sourceSha256": "f887db9fc041c3e467f5c684a273d626de7cd4ead559c030d959881376d22ea5"
+    },
+    {
+      "id": "chain_executioner",
+      "displayName": "Đao Phủ Xiềng Xích",
+      "role": "miniboss",
+      "assetPath": "Assets/Game/Art/Environments/Level01_Crypt/Enemies/_Overview/chain_executioner/chain_executioner_sheet.png",
+      "sourcePath": "C:\\Users\\Admin\\Downloads\\quai-pixel-sprites\\files_miniboss\\dao_phu_xieng_xich_sheet.png",
+      "existing": false,
+      "textureHeight": 2688,
+      "ppu": 48,
+      "fps": 6,
+      "scale": 1.664516,
+      "frames": [
+        {
+          "name": "chain_executioner_idle_down_00",
+          "x": 0,
+          "y": 0,
+          "w": 112,
+          "h": 112,
+          "pivotX": 0.5,
+          "pivotY": 0.1160714285714286
+        },
+        {
+          "name": "chain_executioner_idle_down_01",
+          "x": 112,
+          "y": 0,
+          "w": 112,
+          "h": 112,
+          "pivotX": 0.5,
+          "pivotY": 0.1160714285714286
+        },
+        {
+          "name": "chain_executioner_idle_down_02",
+          "x": 224,
+          "y": 0,
+          "w": 112,
+          "h": 112,
+          "pivotX": 0.5,
+          "pivotY": 0.1160714285714286
+        },
+        {
+          "name": "chain_executioner_idle_down_03",
+          "x": 336,
+          "y": 0,
+          "w": 112,
+          "h": 112,
+          "pivotX": 0.5,
+          "pivotY": 0.1160714285714286
+        }
+      ],
+      "sourceSha256": "565782920c22dfcce9e420be77a0153088b0f1df5b30ad012a6e17c0bb966401"
+    },
+    {
+      "id": "night_witch",
+      "displayName": "Dạ Nữ Vu",
+      "role": "miniboss",
+      "assetPath": "Assets/Game/Art/Environments/Level01_Crypt/Enemies/_Overview/night_witch/night_witch_sheet.png",
+      "sourcePath": "C:\\Users\\Admin\\Downloads\\quai-pixel-sprites\\files_miniboss\\da_nu_vu_sheet.png",
+      "existing": false,
+      "textureHeight": 2688,
+      "ppu": 48,
+      "fps": 6,
+      "scale": 1.5375,
+      "frames": [
+        {
+          "name": "night_witch_idle_down_00",
+          "x": 0,
+          "y": 0,
+          "w": 112,
+          "h": 112,
+          "pivotX": 0.5,
+          "pivotY": 0.1160714285714286
+        },
+        {
+          "name": "night_witch_idle_down_01",
+          "x": 112,
+          "y": 0,
+          "w": 112,
+          "h": 112,
+          "pivotX": 0.5,
+          "pivotY": 0.1160714285714286
+        },
+        {
+          "name": "night_witch_idle_down_02",
+          "x": 224,
+          "y": 0,
+          "w": 112,
+          "h": 112,
+          "pivotX": 0.5,
+          "pivotY": 0.1160714285714286
+        },
+        {
+          "name": "night_witch_idle_down_03",
+          "x": 336,
+          "y": 0,
+          "w": 112,
+          "h": 112,
+          "pivotX": 0.5,
+          "pivotY": 0.1160714285714286
+        }
+      ],
+      "sourceSha256": "b7cfd4cebb9bebd38d8b75062153dfb166a1300a981aa492aebae42e4c3411f8"
+    },
+    {
+      "id": "venom_serpent_priestess",
+      "displayName": "Xà Nữ Độc",
+      "role": "miniboss",
+      "assetPath": "Assets/Game/Art/Environments/Level01_Crypt/Enemies/_Overview/venom_serpent_priestess/venom_serpent_priestess_sheet.png",
+      "sourcePath": "C:\\Users\\Admin\\Downloads\\quai-pixel-sprites\\files_miniboss\\xa_nu_doc_sheet.png",
+      "existing": false,
+      "textureHeight": 2688,
+      "ppu": 48,
+      "fps": 6,
+      "scale": 1.6,
+      "frames": [
+        {
+          "name": "venom_serpent_priestess_idle_down_00",
+          "x": 0,
+          "y": 0,
+          "w": 112,
+          "h": 112,
+          "pivotX": 0.5,
+          "pivotY": 0.1160714285714286
+        },
+        {
+          "name": "venom_serpent_priestess_idle_down_01",
+          "x": 112,
+          "y": 0,
+          "w": 112,
+          "h": 112,
+          "pivotX": 0.5,
+          "pivotY": 0.1160714285714286
+        },
+        {
+          "name": "venom_serpent_priestess_idle_down_02",
+          "x": 224,
+          "y": 0,
+          "w": 112,
+          "h": 112,
+          "pivotX": 0.5,
+          "pivotY": 0.1160714285714286
+        },
+        {
+          "name": "venom_serpent_priestess_idle_down_03",
+          "x": 336,
+          "y": 0,
+          "w": 112,
+          "h": 112,
+          "pivotX": 0.5,
+          "pivotY": 0.1160714285714286
+        }
+      ],
+      "sourceSha256": "31c4f0811d9c20764ef9c9e4f61fdf8f6dcb16e02f0e6476871617decc6df5ed"
+    },
+    {
+      "id": "four_armed_demon",
+      "displayName": "Ma Vương Bốn Tay",
+      "role": "miniboss",
+      "assetPath": "Assets/Game/Art/Environments/Level01_Crypt/Enemies/_Overview/four_armed_demon/four_armed_demon_sheet.png",
+      "sourcePath": "C:\\Users\\Admin\\Downloads\\quai-pixel-sprites\\files_miniboss\\ma_vuong_bon_tay_sheet.png",
+      "existing": false,
+      "textureHeight": 2688,
+      "ppu": 48,
+      "fps": 6,
+      "scale": 1.725,
+      "frames": [
+        {
+          "name": "four_armed_demon_idle_down_00",
+          "x": 0,
+          "y": 0,
+          "w": 112,
+          "h": 112,
+          "pivotX": 0.5,
+          "pivotY": 0.1160714285714286
+        },
+        {
+          "name": "four_armed_demon_idle_down_01",
+          "x": 112,
+          "y": 0,
+          "w": 112,
+          "h": 112,
+          "pivotX": 0.5,
+          "pivotY": 0.1160714285714286
+        },
+        {
+          "name": "four_armed_demon_idle_down_02",
+          "x": 224,
+          "y": 0,
+          "w": 112,
+          "h": 112,
+          "pivotX": 0.5,
+          "pivotY": 0.1160714285714286
+        },
+        {
+          "name": "four_armed_demon_idle_down_03",
+          "x": 336,
+          "y": 0,
+          "w": 112,
+          "h": 112,
+          "pivotX": 0.5,
+          "pivotY": 0.1160714285714286
+        }
+      ],
+      "sourceSha256": "d4e4772ae377d791f2144b40377e59f5ae07954ae1dfada3f21575355edc05dd"
+    },
+    {
+      "id": "abyss_overlord",
+      "displayName": "Lãnh Chúa Vực Thẳm",
+      "role": "final_boss",
+      "assetPath": "Assets/Game/Art/Environments/Level01_Crypt/Enemies/_Overview/abyss_overlord/abyss_overlord_sheet.png",
+      "sourcePath": "D:\\Game\\DungeonMerchant\\Artifacts\\GeneratedEnemies\\Level01_v1\\abyss_overlord_idle_hurt_four_direction_sheet_v1.png",
+      "existing": false,
+      "textureHeight": 1280,
+      "ppu": 48,
+      "fps": 6,
+      "scale": 1.305263,
+      "frames": [
+        {
+          "name": "abyss_overlord_idle_down_00",
+          "x": 0,
+          "y": 0,
+          "w": 160,
+          "h": 160,
+          "pivotX": 0.5,
+          "pivotY": 0.15
+        },
+        {
+          "name": "abyss_overlord_idle_down_01",
+          "x": 160,
+          "y": 0,
+          "w": 160,
+          "h": 160,
+          "pivotX": 0.5,
+          "pivotY": 0.15
+        },
+        {
+          "name": "abyss_overlord_idle_down_02",
+          "x": 320,
+          "y": 0,
+          "w": 160,
+          "h": 160,
+          "pivotX": 0.5,
+          "pivotY": 0.15
+        },
+        {
+          "name": "abyss_overlord_idle_down_03",
+          "x": 480,
+          "y": 0,
+          "w": 160,
+          "h": 160,
+          "pivotX": 0.5,
+          "pivotY": 0.15
+        },
+        {
+          "name": "abyss_overlord_idle_down_04",
+          "x": 640,
+          "y": 0,
+          "w": 160,
+          "h": 160,
+          "pivotX": 0.5,
+          "pivotY": 0.15
+        },
+        {
+          "name": "abyss_overlord_idle_down_05",
+          "x": 800,
+          "y": 0,
+          "w": 160,
+          "h": 160,
+          "pivotX": 0.5,
+          "pivotY": 0.15
+        },
+        {
+          "name": "abyss_overlord_idle_down_06",
+          "x": 960,
+          "y": 0,
+          "w": 160,
+          "h": 160,
+          "pivotX": 0.5,
+          "pivotY": 0.15
+        },
+        {
+          "name": "abyss_overlord_idle_down_07",
+          "x": 1120,
+          "y": 0,
+          "w": 160,
+          "h": 160,
+          "pivotX": 0.5,
+          "pivotY": 0.15
+        }
+      ],
+      "sourceSha256": "331572caae9b9d6afa0a7d027e5ab422e02a27730c2a25827b92119f0b741359"
+    }
+  ],
+  "placements": [
+    {
+      "enemyId": "bone_rat",
+      "zone": "Z1",
+      "wave": "Z1-W1",
+      "sourceMarker": "1A",
+      "cellX": 6,
+      "cellY": -14,
+      "x": 13,
+      "y": -27,
+      "clearanceRadius": 0.4,
+      "instanceId": "Z1-W1_bone_rat_06"
+    },
+    {
+      "enemyId": "bone_rat",
+      "zone": "Z1",
+      "wave": "Z1-W1",
+      "sourceMarker": "1B",
+      "cellX": 8,
+      "cellY": -14,
+      "x": 17,
+      "y": -27,
+      "clearanceRadius": 0.4,
+      "instanceId": "Z1-W1_bone_rat_07"
+    },
+    {
+      "enemyId": "bone_rat",
+      "zone": "Z1",
+      "wave": "Z1-W2",
+      "sourceMarker": "1B",
+      "cellX": 7,
+      "cellY": -18,
+      "x": 15,
+      "y": -35,
+      "clearanceRadius": 0.4,
+      "instanceId": "Z1-W2_bone_rat_08"
+    },
+    {
+      "enemyId": "crypt_acolyte",
+      "zone": "Z1",
+      "wave": "Z1-W2",
+      "sourceMarker": "1C",
+      "cellX": 5,
+      "cellY": -17,
+      "x": 11,
+      "y": -33,
+      "clearanceRadius": 0.4,
+      "instanceId": "Z1-W2_crypt_acolyte_09"
+    },
+    {
+      "enemyId": "bone_rat",
+      "zone": "Z1",
+      "wave": "Z1-W3",
+      "sourceMarker": "1C",
+      "cellX": 6,
+      "cellY": -20,
+      "x": 13,
+      "y": -39,
+      "clearanceRadius": 0.4,
+      "instanceId": "Z1-W3_bone_rat_10"
+    },
+    {
+      "enemyId": "chain_executioner",
+      "zone": "Z1",
+      "wave": "Z1-W3",
+      "sourceMarker": "1D",
+      "cellX": 9,
+      "cellY": -19,
+      "x": 19,
+      "y": -37,
+      "clearanceRadius": 0.75,
+      "instanceId": "Z1-W3_chain_executioner_01"
+    },
+    {
+      "enemyId": "crypt_acolyte",
+      "zone": "Z1",
+      "wave": "Z1-W3",
+      "sourceMarker": "1E",
+      "cellX": 6,
+      "cellY": -18,
+      "x": 13,
+      "y": -35,
+      "clearanceRadius": 0.4,
+      "instanceId": "Z1-W3_crypt_acolyte_11"
+    },
+    {
+      "enemyId": "bat_mage",
+      "zone": "Z2",
+      "wave": "Z2-W1",
+      "sourceMarker": "2B",
+      "cellX": 17,
+      "cellY": -13,
+      "x": 35,
+      "y": -25,
+      "clearanceRadius": 0.4,
+      "instanceId": "Z2-W1_bat_mage_14"
+    },
+    {
+      "enemyId": "crow_archer",
+      "zone": "Z2",
+      "wave": "Z2-W1",
+      "sourceMarker": "2A",
+      "cellX": 16,
+      "cellY": -10,
+      "x": 33,
+      "y": -19,
+      "clearanceRadius": 0.4,
+      "instanceId": "Z2-W1_crow_archer_12"
+    },
+    {
+      "enemyId": "crow_archer",
+      "zone": "Z2",
+      "wave": "Z2-W1",
+      "sourceMarker": "2E",
+      "cellX": 18,
+      "cellY": -10,
+      "x": 37,
+      "y": -19,
+      "clearanceRadius": 0.4,
+      "instanceId": "Z2-W1_crow_archer_13"
+    },
+    {
+      "enemyId": "bat_mage",
+      "zone": "Z2",
+      "wave": "Z2-W2",
+      "sourceMarker": "2D",
+      "cellX": 20,
+      "cellY": -18,
+      "x": 41,
+      "y": -35,
+      "clearanceRadius": 0.4,
+      "instanceId": "Z2-W2_bat_mage_16"
+    },
+    {
+      "enemyId": "crow_archer",
+      "zone": "Z2",
+      "wave": "Z2-W2",
+      "sourceMarker": "2C",
+      "cellX": 19,
+      "cellY": -18,
+      "x": 39,
+      "y": -35,
+      "clearanceRadius": 0.4,
+      "instanceId": "Z2-W2_crow_archer_15"
+    },
+    {
+      "enemyId": "night_witch",
+      "zone": "Z2",
+      "wave": "Z2-W3",
+      "sourceMarker": "2C",
+      "cellX": 19,
+      "cellY": -17,
+      "x": 39,
+      "y": -33,
+      "clearanceRadius": 0.75,
+      "instanceId": "Z2-W3_night_witch_02"
+    },
+    {
+      "enemyId": "corpse_maggot",
+      "zone": "Z3",
+      "wave": "Z3-W1",
+      "sourceMarker": "3A",
+      "cellX": 18,
+      "cellY": -23,
+      "x": 37,
+      "y": -45,
+      "clearanceRadius": 0.4,
+      "instanceId": "Z3-W1_corpse_maggot_17"
+    },
+    {
+      "enemyId": "corpse_maggot",
+      "zone": "Z3",
+      "wave": "Z3-W1",
+      "sourceMarker": "3F",
+      "cellX": 22,
+      "cellY": -22,
+      "x": 45,
+      "y": -43,
+      "clearanceRadius": 0.4,
+      "instanceId": "Z3-W1_corpse_maggot_18"
+    },
+    {
+      "enemyId": "poison_toad",
+      "zone": "Z3",
+      "wave": "Z3-W1",
+      "sourceMarker": "3B",
+      "cellX": 24,
+      "cellY": -23,
+      "x": 49,
+      "y": -45,
+      "clearanceRadius": 0.4,
+      "instanceId": "Z3-W1_poison_toad_19"
+    },
+    {
+      "enemyId": "blood_spider",
+      "zone": "Z3",
+      "wave": "Z3-W2",
+      "sourceMarker": "3C",
+      "cellX": 27,
+      "cellY": -24,
+      "x": 55,
+      "y": -47,
+      "clearanceRadius": 0.55,
+      "instanceId": "Z3-W2_blood_spider_21"
+    },
+    {
+      "enemyId": "poison_toad",
+      "zone": "Z3",
+      "wave": "Z3-W2",
+      "sourceMarker": "3B",
+      "cellX": 23,
+      "cellY": -23,
+      "x": 47,
+      "y": -45,
+      "clearanceRadius": 0.4,
+      "instanceId": "Z3-W2_poison_toad_20"
+    },
+    {
+      "enemyId": "venom_serpent_priestess",
+      "zone": "Z3",
+      "wave": "Z3-W3",
+      "sourceMarker": "3E",
+      "cellX": 22,
+      "cellY": -24,
+      "x": 45,
+      "y": -47,
+      "clearanceRadius": 0.75,
+      "instanceId": "Z3-W3_venom_serpent_priestess_03"
+    },
+    {
+      "enemyId": "crypt_acolyte",
+      "zone": "Z4",
+      "wave": "Z4-W1",
+      "sourceMarker": "4D",
+      "cellX": 31,
+      "cellY": -10,
+      "x": 63,
+      "y": -19,
+      "clearanceRadius": 0.4,
+      "instanceId": "Z4-W1_crypt_acolyte_23"
+    },
+    {
+      "enemyId": "crypt_acolyte",
+      "zone": "Z4",
+      "wave": "Z4-W1",
+      "sourceMarker": "4E",
+      "cellX": 33,
+      "cellY": -9,
+      "x": 67,
+      "y": -17,
+      "clearanceRadius": 0.4,
+      "instanceId": "Z4-W1_crypt_acolyte_24"
+    },
+    {
+      "enemyId": "evil_eye",
+      "zone": "Z4",
+      "wave": "Z4-W1",
+      "sourceMarker": "4A",
+      "cellX": 28,
+      "cellY": -9,
+      "x": 57,
+      "y": -17,
+      "clearanceRadius": 0.4,
+      "instanceId": "Z4-W1_evil_eye_22"
+    },
+    {
+      "enemyId": "evil_eye",
+      "zone": "Z4",
+      "wave": "Z4-W2",
+      "sourceMarker": "4E",
+      "cellX": 34,
+      "cellY": -7,
+      "x": 69,
+      "y": -13,
+      "clearanceRadius": 0.4,
+      "instanceId": "Z4-W2_evil_eye_26"
+    },
+    {
+      "enemyId": "hellhound",
+      "zone": "Z4",
+      "wave": "Z4-W2",
+      "sourceMarker": "4A",
+      "cellX": 27,
+      "cellY": -9,
+      "x": 55,
+      "y": -17,
+      "clearanceRadius": 0.55,
+      "instanceId": "Z4-W2_hellhound_25"
+    },
+    {
+      "enemyId": "evil_eye",
+      "zone": "Z4",
+      "wave": "Z4-W3",
+      "sourceMarker": "4F",
+      "cellX": 36,
+      "cellY": -8,
+      "x": 73,
+      "y": -15,
+      "clearanceRadius": 0.4,
+      "instanceId": "Z4-W3_evil_eye_27"
+    },
+    {
+      "enemyId": "four_armed_demon",
+      "zone": "Z4",
+      "wave": "Z4-W3",
+      "sourceMarker": "4B",
+      "cellX": 32,
+      "cellY": -6,
+      "x": 65,
+      "y": -11,
+      "clearanceRadius": 0.75,
+      "instanceId": "Z4-W3_four_armed_demon_04"
+    },
+    {
+      "enemyId": "abyss_overlord",
+      "zone": "Z5",
+      "wave": "Z5-P1",
+      "sourceMarker": "5B",
+      "cellX": 48,
+      "cellY": -12,
+      "x": 97,
+      "y": -23,
+      "clearanceRadius": 1.1,
+      "instanceId": "Z5-P1_abyss_overlord_05"
+    },
+    {
+      "enemyId": "crypt_acolyte",
+      "zone": "Z5",
+      "wave": "Z5-P2",
+      "sourceMarker": "5A",
+      "cellX": 45,
+      "cellY": -10,
+      "x": 91,
+      "y": -19,
+      "clearanceRadius": 0.4,
+      "instanceId": "Z5-P2_crypt_acolyte_28"
+    },
+    {
+      "enemyId": "crypt_acolyte",
+      "zone": "Z5",
+      "wave": "Z5-P2",
+      "sourceMarker": "5C",
+      "cellX": 46,
+      "cellY": -15,
+      "x": 93,
+      "y": -29,
+      "clearanceRadius": 0.4,
+      "instanceId": "Z5-P2_crypt_acolyte_29"
+    }
+  ]
+}

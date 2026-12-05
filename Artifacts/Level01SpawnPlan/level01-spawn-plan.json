@@ -1,0 +1,4630 @@
+{
+  "status": "PROPOSAL_NOT_IMPLEMENTED",
+  "schema": "planning-only; not a Unity runtime importer schema",
+  "scene": "Assets/Game/Scenes/Gameplay/Level01_Crypt.unity",
+  "scene_sha256": "4aab980025062143895afa284946e17f5bea78acf8c2a7e96ff56d9b20142a4f",
+  "coordinate_system": {
+    "cell": "Ground Tilemap cell (x,y)",
+    "world": "(2*x+1,2*y+1) for current Grid only",
+    "implementation": "Ground.GetCellCenterWorld; actor root outside scaled Grid"
+  },
+  "policy": {
+    "regular_and_elite_basic_only": true,
+    "special_roles": [
+      "miniboss",
+      "final_boss"
+    ],
+    "final_boss": "abyss_overlord",
+    "max_alive_global": 3,
+    "max_concurrent_encounters": 1,
+    "min_spawn_player_distance_world": 3,
+    "min_actor_edge_gap_world": 0.6,
+    "spawn_requires_current_camera_visibility": true,
+    "first_attack_grace_seconds": 0.8,
+    "regular_min_telegraph_seconds": 0.6,
+    "blocked_marker_retry_seconds": 0.25,
+    "blocked_marker_relocate_prompt_after_seconds": 2,
+    "no_spawn_overlap_or_forced_spawn": true,
+    "retreat": "Suspend active encounter outside its authored leash polygon; preserve IDs, HP, wave and dead count; return survivors home without respawning copies.",
+    "one_time_only_per_run": true,
+    "normal_wave_waits_for_all_dead_and_no_pending": true
+  },
+  "counts": {
+    "base_without_boss_adds": 27,
+    "conditional_boss_adds": 2,
+    "maximum_per_run": 29,
+    "by_enemy": {
+      "bone_rat": 4,
+      "crypt_acolyte": 6,
+      "chain_executioner": 1,
+      "crow_archer": 3,
+      "bat_mage": 2,
+      "night_witch": 1,
+      "corpse_maggot": 2,
+      "poison_toad": 2,
+      "blood_spider": 1,
+      "venom_serpent_priestess": 1,
+      "evil_eye": 3,
+      "hellhound": 1,
+      "four_armed_demon": 1,
+      "abyss_overlord": 1
+    },
+    "by_role_including_boss_adds": {
+      "regular": 22,
+      "miniboss": 4,
+      "elite": 2,
+      "final_boss": 1
+    }
+  },
+  "enemies": {
+    "bone_rat": {
+      "display_name": "Chuột Xương",
+      "role": "regular",
+      "special_allowed": false
+    },
+    "crypt_acolyte": {
+      "display_name": "Tín Đồ Hầm Mộ",
+      "role": "regular",
+      "special_allowed": false
+    },
+    "crow_archer": {
+      "display_name": "Quạ Xạ Thủ",
+      "role": "regular",
+      "special_allowed": false
+    },
+    "bat_mage": {
+      "display_name": "Dơi Pháp Sư",
+      "role": "regular",
+      "special_allowed": false
+    },
+    "corpse_maggot": {
+      "display_name": "Giòi Nuốt Xác",
+      "role": "regular",
+      "special_allowed": false
+    },
+    "poison_toad": {
+      "display_name": "Cóc Độc",
+      "role": "regular",
+      "special_allowed": false
+    },
+    "blood_spider": {
+      "display_name": "Nhện Chúa Máu",
+      "role": "elite",
+      "special_allowed": false
+    },
+    "hellhound": {
+      "display_name": "Sói Địa Ngục",
+      "role": "elite",
+      "special_allowed": false
+    },
+    "evil_eye": {
+      "display_name": "Nhãn Ma",
+      "role": "regular",
+      "special_allowed": false
+    },
+    "chain_executioner": {
+      "display_name": "Đao Phủ Xiềng Xích",
+      "role": "miniboss",
+      "special_allowed": true
+    },
+    "night_witch": {
+      "display_name": "Dạ Nữ Vu",
+      "role": "miniboss",
+      "special_allowed": true
+    },
+    "venom_serpent_priestess": {
+      "display_name": "Xà Nữ Độc",
+      "role": "miniboss",
+      "special_allowed": true
+    },
+    "four_armed_demon": {
+      "display_name": "Ma Vương Bốn Tay",
+      "role": "miniboss",
+      "special_allowed": true
+    },
+    "abyss_overlord": {
+      "display_name": "Lãnh Chúa Vực Thẳm",
+      "role": "final_boss",
+      "special_allowed": true
+    }
+  },
+  "zones": [
+    {
+      "id": "Z1",
+      "name": "Lối vào",
+      "waves": [
+        "Z1-W1",
+        "Z1-W2",
+        "Z1-W3"
+      ],
+      "total_spawn_count": 7,
+      "target_seconds": 55
+    },
+    {
+      "id": "Z2",
+      "name": "Hành lang cổ",
+      "waves": [
+        "Z2-W1",
+        "Z2-W2",
+        "Z2-W3"
+      ],
+      "total_spawn_count": 6,
+      "target_seconds": 50
+    },
+    {
+      "id": "Z3",
+      "name": "Phòng nguyền rủa",
+      "waves": [
+        "Z3-W1",
+        "Z3-W2",
+        "Z3-W3"
+      ],
+      "total_spawn_count": 6,
+      "target_seconds": 50
+    },
+    {
+      "id": "Z4",
+      "name": "Điện thờ cổ",
+      "waves": [
+        "Z4-W1",
+        "Z4-W2",
+        "Z4-W3"
+      ],
+      "total_spawn_count": 7,
+      "target_seconds": 50
+    },
+    {
+      "id": "Z5",
+      "name": "Phòng Boss",
+      "waves": [
+        "Z5-P1",
+        "Z5-P2"
+      ],
+      "total_spawn_count": 3,
+      "target_seconds": 65
+    }
+  ],
+  "markers": [
+    {
+      "id": "1A",
+      "zone": "Z1",
+      "cell": [
+        6,
+        -14
+      ],
+      "world": [
+        13,
+        -27
+      ],
+      "use": "primary_or_fallback",
+      "geometry_audit": {
+        "cell": [
+          6,
+          -14
+        ],
+        "world": [
+          13,
+          -27
+        ],
+        "test_radius_world": 0.85,
+        "ground_center": true,
+        "ground_perimeter_samples": true,
+        "solid_box_hits": [],
+        "wall_hits": [],
+        "nearest_boxes": [
+          [
+            2.0,
+            "Brazier_Blue_1"
+          ],
+          [
+            2.441,
+            "Barrel_A"
+          ]
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "1B",
+      "zone": "Z1",
+      "cell": [
+        8,
+        -14
+      ],
+      "world": [
+        17,
+        -27
+      ],
+      "use": "primary_or_fallback",
+      "geometry_audit": {
+        "cell": [
+          8,
+          -14
+        ],
+        "world": [
+          17,
+          -27
+        ],
+        "test_radius_world": 0.85,
+        "ground_center": true,
+        "ground_perimeter_samples": true,
+        "solid_box_hits": [],
+        "wall_hits": [],
+        "nearest_boxes": [
+          [
+            1.818,
+            "Pot_B"
+          ],
+          [
+            3.456,
+            "Pillar_Dark"
+          ]
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "1C",
+      "zone": "Z1",
+      "cell": [
+        5,
+        -17
+      ],
+      "world": [
+        11,
+        -33
+      ],
+      "use": "primary_or_fallback",
+      "geometry_audit": {
+        "cell": [
+          5,
+          -17
+        ],
+        "world": [
+          11,
+          -33
+        ],
+        "test_radius_world": 0.85,
+        "ground_center": true,
+        "ground_perimeter_samples": true,
+        "solid_box_hits": [],
+        "wall_hits": [],
+        "nearest_boxes": [
+          [
+            1.32,
+            "Table_Wood"
+          ],
+          [
+            2.0,
+            "Candelabra_0"
+          ]
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "1D",
+      "zone": "Z1",
+      "cell": [
+        9,
+        -19
+      ],
+      "world": [
+        19,
+        -37
+      ],
+      "use": "primary_or_fallback",
+      "geometry_audit": {
+        "cell": [
+          9,
+          -19
+        ],
+        "world": [
+          19,
+          -37
+        ],
+        "test_radius_world": 0.85,
+        "ground_center": true,
+        "ground_perimeter_samples": true,
+        "solid_box_hits": [],
+        "wall_hits": [],
+        "nearest_boxes": [
+          [
+            2.441,
+            "Pillar_Dark"
+          ],
+          [
+            3.16,
+            "Barrel_Open"
+          ]
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "1E",
+      "zone": "Z1",
+      "cell": [
+        7,
+        -18
+      ],
+      "world": [
+        15,
+        -35
+      ],
+      "use": "primary_or_fallback",
+      "geometry_audit": {
+        "cell": [
+          7,
+          -18
+        ],
+        "world": [
+          15,
+          -35
+        ],
+        "test_radius_world": 0.85,
+        "ground_center": true,
+        "ground_perimeter_samples": true,
+        "solid_box_hits": [],
+        "wall_hits": [],
+        "nearest_boxes": [
+          [
+            1.818,
+            "Crate_Small"
+          ],
+          [
+            3.4,
+            "Candelabra_0"
+          ]
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "1F",
+      "zone": "Z1",
+      "cell": [
+        6,
+        -20
+      ],
+      "world": [
+        13,
+        -39
+      ],
+      "use": "primary_or_fallback",
+      "geometry_audit": {
+        "cell": [
+          6,
+          -20
+        ],
+        "world": [
+          13,
+          -39
+        ],
+        "test_radius_world": 0.85,
+        "ground_center": true,
+        "ground_perimeter_samples": true,
+        "solid_box_hits": [],
+        "wall_hits": [],
+        "nearest_boxes": [
+          [
+            3.4,
+            "Pillar_Dark"
+          ],
+          [
+            3.456,
+            "Candelabra_0"
+          ]
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "2A",
+      "zone": "Z2",
+      "cell": [
+        16,
+        -10
+      ],
+      "world": [
+        33,
+        -19
+      ],
+      "use": "primary_or_fallback",
+      "geometry_audit": {
+        "cell": [
+          16,
+          -10
+        ],
+        "world": [
+          33,
+          -19
+        ],
+        "test_radius_world": 0.85,
+        "ground_center": true,
+        "ground_perimeter_samples": true,
+        "solid_box_hits": [],
+        "wall_hits": [],
+        "nearest_boxes": [
+          [
+            8.0,
+            "Pillar_Ruined"
+          ],
+          [
+            11.459,
+            "Statue_Knight"
+          ]
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "2B",
+      "zone": "Z2",
+      "cell": [
+        17,
+        -13
+      ],
+      "world": [
+        35,
+        -25
+      ],
+      "use": "primary_or_fallback",
+      "geometry_audit": {
+        "cell": [
+          17,
+          -13
+        ],
+        "world": [
+          35,
+          -25
+        ],
+        "test_radius_world": 0.85,
+        "ground_center": true,
+        "ground_perimeter_samples": true,
+        "solid_box_hits": [],
+        "wall_hits": [],
+        "nearest_boxes": [
+          [
+            2.441,
+            "Pillar_Ruined"
+          ],
+          [
+            15.193,
+            "Statue_Knight"
+          ]
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "2C",
+      "zone": "Z2",
+      "cell": [
+        19,
+        -17
+      ],
+      "world": [
+        39,
+        -33
+      ],
+      "use": "primary_or_fallback",
+      "geometry_audit": {
+        "cell": [
+          19,
+          -17
+        ],
+        "world": [
+          39,
+          -33
+        ],
+        "test_radius_world": 0.85,
+        "ground_center": true,
+        "ground_perimeter_samples": true,
+        "solid_box_hits": [],
+        "wall_hits": [],
+        "nearest_boxes": [
+          [
+            7.469,
+            "Pillar_Ruined"
+          ],
+          [
+            9.831,
+            "Obelisk_Dark"
+          ]
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "2D",
+      "zone": "Z2",
+      "cell": [
+        20,
+        -18
+      ],
+      "world": [
+        41,
+        -35
+      ],
+      "use": "primary_or_fallback",
+      "geometry_audit": {
+        "cell": [
+          20,
+          -18
+        ],
+        "world": [
+          41,
+          -35
+        ],
+        "test_radius_world": 0.85,
+        "ground_center": true,
+        "ground_perimeter_samples": true,
+        "solid_box_hits": [],
+        "wall_hits": [],
+        "nearest_boxes": [
+          [
+            7.7,
+            "Obelisk_Dark"
+          ],
+          [
+            9.335,
+            "Brazier_Blue_1"
+          ]
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "2E",
+      "zone": "Z2",
+      "cell": [
+        18,
+        -10
+      ],
+      "world": [
+        37,
+        -19
+      ],
+      "use": "primary_or_fallback",
+      "geometry_audit": {
+        "cell": [
+          18,
+          -10
+        ],
+        "world": [
+          37,
+          -19
+        ],
+        "test_radius_world": 0.85,
+        "ground_center": true,
+        "ground_perimeter_samples": true,
+        "solid_box_hits": [],
+        "wall_hits": [],
+        "nearest_boxes": [
+          [
+            8.693,
+            "Pillar_Ruined"
+          ],
+          [
+            15.444,
+            "Statue_Knight"
+          ]
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "2F",
+      "zone": "Z2",
+      "cell": [
+        19,
+        -18
+      ],
+      "world": [
+        39,
+        -35
+      ],
+      "use": "primary_or_fallback",
+      "geometry_audit": {
+        "cell": [
+          19,
+          -18
+        ],
+        "world": [
+          39,
+          -35
+        ],
+        "test_radius_world": 0.85,
+        "ground_center": true,
+        "ground_perimeter_samples": true,
+        "solid_box_hits": [],
+        "wall_hits": [],
+        "nearest_boxes": [
+          [
+            7.864,
+            "Obelisk_Dark"
+          ],
+          [
+            8.968,
+            "Pillar_Ruined"
+          ]
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "3A",
+      "zone": "Z3",
+      "cell": [
+        18,
+        -23
+      ],
+      "world": [
+        37,
+        -45
+      ],
+      "use": "primary_or_fallback",
+      "geometry_audit": {
+        "cell": [
+          18,
+          -23
+        ],
+        "world": [
+          37,
+          -45
+        ],
+        "test_radius_world": 0.85,
+        "ground_center": true,
+        "ground_perimeter_samples": true,
+        "solid_box_hits": [],
+        "wall_hits": [],
+        "nearest_boxes": [
+          [
+            3.4,
+            "Pillar_Dark"
+          ],
+          [
+            3.885,
+            "Obelisk_Dark"
+          ]
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "3B",
+      "zone": "Z3",
+      "cell": [
+        24,
+        -23
+      ],
+      "world": [
+        49,
+        -45
+      ],
+      "use": "primary_or_fallback",
+      "geometry_audit": {
+        "cell": [
+          24,
+          -23
+        ],
+        "world": [
+          49,
+          -45
+        ],
+        "test_radius_world": 0.85,
+        "ground_center": true,
+        "ground_perimeter_samples": true,
+        "solid_box_hits": [],
+        "wall_hits": [],
+        "nearest_boxes": [
+          [
+            2.083,
+            "Brazier_Blue_1"
+          ],
+          [
+            3.4,
+            "Pillar_Dark"
+          ]
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "3C",
+      "zone": "Z3",
+      "cell": [
+        27,
+        -24
+      ],
+      "world": [
+        55,
+        -47
+      ],
+      "use": "primary_or_fallback",
+      "geometry_audit": {
+        "cell": [
+          27,
+          -24
+        ],
+        "world": [
+          55,
+          -47
+        ],
+        "test_radius_world": 0.85,
+        "ground_center": true,
+        "ground_perimeter_samples": true,
+        "solid_box_hits": [],
+        "wall_hits": [],
+        "nearest_boxes": [
+          [
+            1.818,
+            "Pillar_Dark"
+          ],
+          [
+            1.818,
+            "Crystal_Blue_Small"
+          ]
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "3D",
+      "zone": "Z3",
+      "cell": [
+        21,
+        -20
+      ],
+      "world": [
+        43,
+        -39
+      ],
+      "use": "primary_or_fallback",
+      "geometry_audit": {
+        "cell": [
+          21,
+          -20
+        ],
+        "world": [
+          43,
+          -39
+        ],
+        "test_radius_world": 0.85,
+        "ground_center": true,
+        "ground_perimeter_samples": true,
+        "solid_box_hits": [],
+        "wall_hits": [],
+        "nearest_boxes": [
+          [
+            3.89,
+            "Obelisk_Dark"
+          ],
+          [
+            4.966,
+            "Brazier_Blue_1"
+          ]
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "3E",
+      "zone": "Z3",
+      "cell": [
+        22,
+        -24
+      ],
+      "world": [
+        45,
+        -47
+      ],
+      "use": "primary_or_fallback",
+      "geometry_audit": {
+        "cell": [
+          22,
+          -24
+        ],
+        "world": [
+          45,
+          -47
+        ],
+        "test_radius_world": 0.85,
+        "ground_center": true,
+        "ground_perimeter_samples": true,
+        "solid_box_hits": [],
+        "wall_hits": [],
+        "nearest_boxes": [
+          [
+            2.474,
+            "Coffin_Wood_Closed"
+          ],
+          [
+            3.833,
+            "Brazier_Blue_1"
+          ]
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "3F",
+      "zone": "Z3",
+      "cell": [
+        22,
+        -22
+      ],
+      "world": [
+        45,
+        -43
+      ],
+      "use": "primary_or_fallback",
+      "geometry_audit": {
+        "cell": [
+          22,
+          -22
+        ],
+        "world": [
+          45,
+          -43
+        ],
+        "test_radius_world": 0.85,
+        "ground_center": true,
+        "ground_perimeter_samples": true,
+        "solid_box_hits": [],
+        "wall_hits": [],
+        "nearest_boxes": [
+          [
+            1.42,
+            "Brazier_Blue_1"
+          ],
+          [
+            3.2,
+            "Obelisk_Dark"
+          ]
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "4A",
+      "zone": "Z4",
+      "cell": [
+        28,
+        -9
+      ],
+      "world": [
+        57,
+        -17
+      ],
+      "use": "primary_or_fallback",
+      "geometry_audit": {
+        "cell": [
+          28,
+          -9
+        ],
+        "world": [
+          57,
+          -17
+        ],
+        "test_radius_world": 0.85,
+        "ground_center": true,
+        "ground_perimeter_samples": true,
+        "solid_box_hits": [],
+        "wall_hits": [],
+        "nearest_boxes": [
+          [
+            1.818,
+            "Statue_Gargoyle"
+          ],
+          [
+            2.441,
+            "Statue_Knight"
+          ]
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "4B",
+      "zone": "Z4",
+      "cell": [
+        32,
+        -6
+      ],
+      "world": [
+        65,
+        -11
+      ],
+      "use": "primary_or_fallback",
+      "geometry_audit": {
+        "cell": [
+          32,
+          -6
+        ],
+        "world": [
+          65,
+          -11
+        ],
+        "test_radius_world": 0.85,
+        "ground_center": true,
+        "ground_perimeter_samples": true,
+        "solid_box_hits": [],
+        "wall_hits": [],
+        "nearest_boxes": [
+          [
+            1.54,
+            "Altar_Ancient"
+          ],
+          [
+            3.16,
+            "Pedestal_Glow_Blue"
+          ]
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "4C",
+      "zone": "Z4",
+      "cell": [
+        36,
+        -8
+      ],
+      "world": [
+        73,
+        -15
+      ],
+      "use": "primary_or_fallback",
+      "geometry_audit": {
+        "cell": [
+          36,
+          -8
+        ],
+        "world": [
+          73,
+          -15
+        ],
+        "test_radius_world": 0.85,
+        "ground_center": true,
+        "ground_perimeter_samples": true,
+        "solid_box_hits": [],
+        "wall_hits": [],
+        "nearest_boxes": [
+          [
+            1.818,
+            "Brazier_Blue_2"
+          ],
+          [
+            1.99,
+            "Pillar_Stone"
+          ]
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "4D",
+      "zone": "Z4",
+      "cell": [
+        31,
+        -10
+      ],
+      "world": [
+        63,
+        -19
+      ],
+      "use": "primary_or_fallback",
+      "geometry_audit": {
+        "cell": [
+          31,
+          -10
+        ],
+        "world": [
+          63,
+          -19
+        ],
+        "test_radius_world": 0.85,
+        "ground_center": true,
+        "ground_perimeter_samples": true,
+        "solid_box_hits": [],
+        "wall_hits": [],
+        "nearest_boxes": [
+          [
+            4.642,
+            "Statue_Gargoyle"
+          ],
+          [
+            5.16,
+            "Altar_Ancient"
+          ]
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "4E",
+      "zone": "Z4",
+      "cell": [
+        33,
+        -9
+      ],
+      "world": [
+        67,
+        -17
+      ],
+      "use": "primary_or_fallback",
+      "geometry_audit": {
+        "cell": [
+          33,
+          -9
+        ],
+        "world": [
+          67,
+          -17
+        ],
+        "test_radius_world": 0.85,
+        "ground_center": true,
+        "ground_perimeter_samples": true,
+        "solid_box_hits": [],
+        "wall_hits": [],
+        "nearest_boxes": [
+          [
+            1.818,
+            "Statue_Gargoyle"
+          ],
+          [
+            3.425,
+            "Altar_Ancient"
+          ]
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "4F",
+      "zone": "Z4",
+      "cell": [
+        34,
+        -7
+      ],
+      "world": [
+        69,
+        -13
+      ],
+      "use": "primary_or_fallback",
+      "geometry_audit": {
+        "cell": [
+          34,
+          -7
+        ],
+        "world": [
+          69,
+          -13
+        ],
+        "test_radius_world": 0.85,
+        "ground_center": true,
+        "ground_perimeter_samples": true,
+        "solid_box_hits": [],
+        "wall_hits": [],
+        "nearest_boxes": [
+          [
+            1.4,
+            "Brazier_Blue_2"
+          ],
+          [
+            2.0,
+            "Statue_Gargoyle"
+          ]
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "5A",
+      "zone": "Z5",
+      "cell": [
+        45,
+        -10
+      ],
+      "world": [
+        91,
+        -19
+      ],
+      "use": "primary_or_fallback",
+      "geometry_audit": {
+        "cell": [
+          45,
+          -10
+        ],
+        "world": [
+          91,
+          -19
+        ],
+        "test_radius_world": 0.85,
+        "ground_center": true,
+        "ground_perimeter_samples": true,
+        "solid_box_hits": [],
+        "wall_hits": [],
+        "nearest_boxes": [
+          [
+            1.389,
+            "Statue_Gargoyle_Purple"
+          ],
+          [
+            2.358,
+            "Pillar_Dark"
+          ]
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "5B",
+      "zone": "Z5",
+      "cell": [
+        48,
+        -12
+      ],
+      "world": [
+        97,
+        -23
+      ],
+      "use": "primary_or_fallback",
+      "geometry_audit": {
+        "cell": [
+          48,
+          -12
+        ],
+        "world": [
+          97,
+          -23
+        ],
+        "test_radius_world": 1.1,
+        "ground_center": true,
+        "ground_perimeter_samples": true,
+        "solid_box_hits": [],
+        "wall_hits": [],
+        "nearest_boxes": [
+          [
+            5.523,
+            "Pillar_Dark"
+          ],
+          [
+            5.931,
+            "Statue_Gargoyle_Purple"
+          ]
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "5C",
+      "zone": "Z5",
+      "cell": [
+        46,
+        -15
+      ],
+      "world": [
+        93,
+        -29
+      ],
+      "use": "primary_or_fallback",
+      "geometry_audit": {
+        "cell": [
+          46,
+          -15
+        ],
+        "world": [
+          93,
+          -29
+        ],
+        "test_radius_world": 0.85,
+        "ground_center": true,
+        "ground_perimeter_samples": true,
+        "solid_box_hits": [],
+        "wall_hits": [],
+        "nearest_boxes": [
+          [
+            3.4,
+            "Pillar_Dark"
+          ],
+          [
+            3.945,
+            "Brazier_Purple_1"
+          ]
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "5D",
+      "zone": "Z5",
+      "cell": [
+        49,
+        -7
+      ],
+      "world": [
+        99,
+        -13
+      ],
+      "use": "primary_or_fallback",
+      "geometry_audit": {
+        "cell": [
+          49,
+          -7
+        ],
+        "world": [
+          99,
+          -13
+        ],
+        "test_radius_world": 0.85,
+        "ground_center": true,
+        "ground_perimeter_samples": true,
+        "solid_box_hits": [],
+        "wall_hits": [],
+        "nearest_boxes": [
+          [
+            1.28,
+            "Boss_Throne"
+          ],
+          [
+            3.838,
+            "Statue_Gargoyle_Purple"
+          ]
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "5E",
+      "zone": "Z5",
+      "cell": [
+        46,
+        -12
+      ],
+      "world": [
+        93,
+        -23
+      ],
+      "use": "primary_or_fallback",
+      "geometry_audit": {
+        "cell": [
+          46,
+          -12
+        ],
+        "world": [
+          93,
+          -23
+        ],
+        "test_radius_world": 0.85,
+        "ground_center": true,
+        "ground_perimeter_samples": true,
+        "solid_box_hits": [],
+        "wall_hits": [],
+        "nearest_boxes": [
+          [
+            3.748,
+            "Pillar_Dark"
+          ],
+          [
+            5.286,
+            "Statue_Gargoyle_Purple"
+          ]
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "5F",
+      "zone": "Z5",
+      "cell": [
+        47,
+        -14
+      ],
+      "world": [
+        95,
+        -27
+      ],
+      "use": "primary_or_fallback",
+      "geometry_audit": {
+        "cell": [
+          47,
+          -14
+        ],
+        "world": [
+          95,
+          -27
+        ],
+        "test_radius_world": 0.85,
+        "ground_center": true,
+        "ground_perimeter_samples": true,
+        "solid_box_hits": [],
+        "wall_hits": [],
+        "nearest_boxes": [
+          [
+            5.758,
+            "Pillar_Dark"
+          ],
+          [
+            6.72,
+            "Brazier_Purple_1"
+          ]
+        ],
+        "pass": true
+      }
+    }
+  ],
+  "triggers": [
+    {
+      "id": "T1",
+      "cell": [
+        6,
+        -12
+      ],
+      "size_world": [
+        10.2,
+        1.2
+      ],
+      "event": "player_enter",
+      "requires": [],
+      "starts": "Z1-W1",
+      "world": [
+        13,
+        -23
+      ]
+    },
+    {
+      "id": "T2a",
+      "cell": [
+        17,
+        -12
+      ],
+      "size_world": [
+        10.2,
+        2.2
+      ],
+      "event": "player_enter",
+      "requires": [
+        "Z1_CLEARED"
+      ],
+      "starts": "Z2-W1",
+      "world": [
+        35,
+        -23
+      ]
+    },
+    {
+      "id": "T2b",
+      "cell": [
+        17,
+        -15
+      ],
+      "size_world": [
+        10.2,
+        2.2
+      ],
+      "event": "player_enter",
+      "requires": [
+        "Z2_ENCOUNTER_STARTED"
+      ],
+      "latch_until_W1_clear": true,
+      "starts": "Z2-W2 after W1 clear",
+      "world": [
+        35,
+        -29
+      ]
+    },
+    {
+      "id": "T3",
+      "cell": [
+        20,
+        -21
+      ],
+      "size_world": [
+        6,
+        1.2
+      ],
+      "event": "player_enter",
+      "requires": [
+        "Z2_CLEARED"
+      ],
+      "starts": "Z3-W1",
+      "world": [
+        41,
+        -41
+      ]
+    },
+    {
+      "id": "T4",
+      "cell": [
+        31,
+        -10
+      ],
+      "size_world": [
+        2,
+        2
+      ],
+      "event": "player_interact",
+      "requires": [
+        "Z3_CLEARED"
+      ],
+      "starts": "Z4-W1 / Z4-W2",
+      "world": [
+        63,
+        -19
+      ]
+    },
+    {
+      "id": "T5",
+      "cell": [
+        44,
+        -12
+      ],
+      "size_world": [
+        2,
+        2
+      ],
+      "event": "player_interact",
+      "requires": [
+        "Z1_CLEARED",
+        "Z2_CLEARED",
+        "Z3_CLEARED",
+        "Z4_CLEARED",
+        "FOUR_UNIQUE_SEALS"
+      ],
+      "starts": "Z5-P1",
+      "world": [
+        89,
+        -23
+      ]
+    }
+  ],
+  "proposed_gates": [
+    {
+      "id": "G12",
+      "world": [
+        26,
+        -27
+      ],
+      "size_world": [
+        0.4,
+        6.2
+      ],
+      "opens_when": [
+        "Z1_CLEARED"
+      ],
+      "purpose": "Main west-to-corridor passage"
+    },
+    {
+      "id": "G13",
+      "world": [
+        26,
+        -41
+      ],
+      "size_world": [
+        0.4,
+        6.2
+      ],
+      "opens_when": [
+        "Z2_CLEARED"
+      ],
+      "purpose": "Block lower west-to-cursed-room shortcut until Z2 clear"
+    },
+    {
+      "id": "G23",
+      "world": [
+        40,
+        -38
+      ],
+      "size_world": [
+        8.2,
+        0.4
+      ],
+      "opens_when": [
+        "Z2_CLEARED"
+      ],
+      "purpose": "South corridor exit below the Night Witch arena; never between T2b and W2"
+    },
+    {
+      "id": "G23b",
+      "world": [
+        44,
+        -35
+      ],
+      "size_world": [
+        0.4,
+        6.2
+      ],
+      "opens_when": [
+        "Z2_CLEARED"
+      ],
+      "purpose": "Eastern side opening of the Night Witch arena; closes the bypass around G23"
+    },
+    {
+      "id": "G34",
+      "world": [
+        64,
+        -30
+      ],
+      "size_world": [
+        4.2,
+        0.4
+      ],
+      "opens_when": [
+        "Z3_CLEARED"
+      ],
+      "purpose": "Two-cell neck below Sanctum Stairway"
+    },
+    {
+      "id": "G45",
+      "world": [
+        86,
+        -21
+      ],
+      "size_world": [
+        0.4,
+        6.2
+      ],
+      "opens_when": [
+        "Z1_CLEARED",
+        "Z2_CLEARED",
+        "Z3_CLEARED",
+        "Z4_CLEARED",
+        "FOUR_UNIQUE_SEALS"
+      ],
+      "purpose": "Eastern bridge; closes during final ritual after player is inside"
+    }
+  ],
+  "waves": [
+    {
+      "id": "Z1-W1",
+      "start_condition": "T1 first entry",
+      "intermission_seconds": 0,
+      "telegraph_seconds": 0.6,
+      "spawn_stagger_seconds": 0.25,
+      "entries": [
+        {
+          "enemy": "bone_rat",
+          "marker": "1A",
+          "fallback_markers": [
+            "1C",
+            "1F"
+          ],
+          "count": 1
+        },
+        {
+          "enemy": "bone_rat",
+          "marker": "1B",
+          "fallback_markers": [
+            "1E",
+            "1F"
+          ],
+          "count": 1
+        }
+      ],
+      "alive_cap": 3,
+      "complete_condition": "All registered enemies dead AND pending spawns == 0; death events are deduplicated."
+    },
+    {
+      "id": "Z1-W2",
+      "start_condition": "Z1-W1 clear",
+      "intermission_seconds": 1.5,
+      "telegraph_seconds": 0.6,
+      "spawn_stagger_seconds": 0.25,
+      "entries": [
+        {
+          "enemy": "bone_rat",
+          "marker": "1B",
+          "fallback_markers": [
+            "1E",
+            "1F"
+          ],
+          "count": 1
+        },
+        {
+          "enemy": "crypt_acolyte",
+          "marker": "1C",
+          "fallback_markers": [
+            "1E",
+            "1F"
+          ],
+          "count": 1
+        }
+      ],
+      "alive_cap": 3,
+      "complete_condition": "All registered enemies dead AND pending spawns == 0; death events are deduplicated."
+    },
+    {
+      "id": "Z1-W3",
+      "start_condition": "Z1-W2 clear",
+      "intermission_seconds": 2,
+      "telegraph_seconds": 1,
+      "spawn_stagger_seconds": 0.4,
+      "entries": [
+        {
+          "enemy": "chain_executioner",
+          "marker": "1D",
+          "fallback_markers": [
+            "1F"
+          ],
+          "count": 1
+        },
+        {
+          "enemy": "bone_rat",
+          "marker": "1C",
+          "fallback_markers": [
+            "1E",
+            "1F"
+          ],
+          "count": 1
+        },
+        {
+          "enemy": "crypt_acolyte",
+          "marker": "1E",
+          "fallback_markers": [
+            "1F",
+            "1B"
+          ],
+          "count": 1
+        }
+      ],
+      "alive_cap": 3,
+      "complete_condition": "All registered enemies dead AND pending spawns == 0; death events are deduplicated."
+    },
+    {
+      "id": "Z2-W1",
+      "start_condition": "T2a first entry after Z1 clear",
+      "intermission_seconds": 0,
+      "telegraph_seconds": 0.6,
+      "spawn_stagger_seconds": 0.25,
+      "entries": [
+        {
+          "enemy": "crow_archer",
+          "marker": "2A",
+          "fallback_markers": [
+            "2E"
+          ],
+          "count": 1
+        },
+        {
+          "enemy": "crow_archer",
+          "marker": "2E",
+          "fallback_markers": [
+            "2A"
+          ],
+          "count": 1
+        },
+        {
+          "enemy": "bat_mage",
+          "marker": "2B",
+          "fallback_markers": [
+            "2F"
+          ],
+          "count": 1
+        }
+      ],
+      "alive_cap": 3,
+      "complete_condition": "All registered enemies dead AND pending spawns == 0; death events are deduplicated."
+    },
+    {
+      "id": "Z2-W2",
+      "start_condition": "Z2-W1 clear AND player crosses T2b; latch the crossing if it occurred during W1",
+      "intermission_seconds": 1.5,
+      "telegraph_seconds": 0.6,
+      "spawn_stagger_seconds": 0.25,
+      "entries": [
+        {
+          "enemy": "crow_archer",
+          "marker": "2C",
+          "fallback_markers": [
+            "2F"
+          ],
+          "count": 1
+        },
+        {
+          "enemy": "bat_mage",
+          "marker": "2D",
+          "fallback_markers": [
+            "2F"
+          ],
+          "count": 1
+        }
+      ],
+      "alive_cap": 3,
+      "complete_condition": "All registered enemies dead AND pending spawns == 0; death events are deduplicated."
+    },
+    {
+      "id": "Z2-W3",
+      "start_condition": "Z2-W2 clear",
+      "intermission_seconds": 2,
+      "telegraph_seconds": 1,
+      "spawn_stagger_seconds": 0.25,
+      "entries": [
+        {
+          "enemy": "night_witch",
+          "marker": "2C",
+          "fallback_markers": [
+            "2F",
+            "2D"
+          ],
+          "count": 1
+        }
+      ],
+      "alive_cap": 3,
+      "complete_condition": "All registered enemies dead AND pending spawns == 0; death events are deduplicated."
+    },
+    {
+      "id": "Z3-W1",
+      "start_condition": "T3 first entry after Z2 clear",
+      "intermission_seconds": 0,
+      "telegraph_seconds": 0.8,
+      "spawn_stagger_seconds": 0.25,
+      "entries": [
+        {
+          "enemy": "corpse_maggot",
+          "marker": "3A",
+          "fallback_markers": [
+            "3D"
+          ],
+          "count": 1
+        },
+        {
+          "enemy": "corpse_maggot",
+          "marker": "3F",
+          "fallback_markers": [
+            "3E"
+          ],
+          "count": 1
+        },
+        {
+          "enemy": "poison_toad",
+          "marker": "3B",
+          "fallback_markers": [
+            "3C"
+          ],
+          "count": 1
+        }
+      ],
+      "alive_cap": 3,
+      "complete_condition": "All registered enemies dead AND pending spawns == 0; death events are deduplicated."
+    },
+    {
+      "id": "Z3-W2",
+      "start_condition": "Z3-W1 clear",
+      "intermission_seconds": 1.5,
+      "telegraph_seconds": 0.8,
+      "spawn_stagger_seconds": 0.25,
+      "entries": [
+        {
+          "enemy": "poison_toad",
+          "marker": "3B",
+          "fallback_markers": [
+            "3F"
+          ],
+          "count": 1
+        },
+        {
+          "enemy": "blood_spider",
+          "marker": "3C",
+          "fallback_markers": [
+            "3E"
+          ],
+          "count": 1
+        }
+      ],
+      "alive_cap": 3,
+      "complete_condition": "All registered enemies dead AND pending spawns == 0; death events are deduplicated."
+    },
+    {
+      "id": "Z3-W3",
+      "start_condition": "Z3-W2 clear",
+      "intermission_seconds": 2,
+      "telegraph_seconds": 1,
+      "spawn_stagger_seconds": 0.25,
+      "entries": [
+        {
+          "enemy": "venom_serpent_priestess",
+          "marker": "3E",
+          "fallback_markers": [
+            "3B",
+            "3D"
+          ],
+          "count": 1
+        }
+      ],
+      "alive_cap": 3,
+      "complete_condition": "All registered enemies dead AND pending spawns == 0; death events are deduplicated."
+    },
+    {
+      "id": "Z4-W1",
+      "start_condition": "Interact T4 after Z3 clear",
+      "intermission_seconds": 0,
+      "telegraph_seconds": 0.6,
+      "spawn_stagger_seconds": 0.25,
+      "entries": [
+        {
+          "enemy": "evil_eye",
+          "marker": "4A",
+          "fallback_markers": [
+            "4C",
+            "4F"
+          ],
+          "count": 1
+        },
+        {
+          "enemy": "crypt_acolyte",
+          "marker": "4D",
+          "fallback_markers": [
+            "4E"
+          ],
+          "count": 1
+        },
+        {
+          "enemy": "crypt_acolyte",
+          "marker": "4E",
+          "fallback_markers": [
+            "4F"
+          ],
+          "count": 1
+        }
+      ],
+      "alive_cap": 3,
+      "complete_condition": "All registered enemies dead AND pending spawns == 0; death events are deduplicated."
+    },
+    {
+      "id": "Z4-W2",
+      "start_condition": "Z4-W1 clear AND new interaction at T4; interaction cannot be buffered from W1",
+      "intermission_seconds": 1.5,
+      "telegraph_seconds": 0.6,
+      "spawn_stagger_seconds": 0.25,
+      "entries": [
+        {
+          "enemy": "hellhound",
+          "marker": "4A",
+          "fallback_markers": [
+            "4E"
+          ],
+          "count": 1
+        },
+        {
+          "enemy": "evil_eye",
+          "marker": "4E",
+          "fallback_markers": [
+            "4F",
+            "4C"
+          ],
+          "count": 1
+        }
+      ],
+      "alive_cap": 3,
+      "complete_condition": "All registered enemies dead AND pending spawns == 0; death events are deduplicated."
+    },
+    {
+      "id": "Z4-W3",
+      "start_condition": "Z4-W2 clear",
+      "intermission_seconds": 2,
+      "telegraph_seconds": 1,
+      "spawn_stagger_seconds": 0.4,
+      "entries": [
+        {
+          "enemy": "four_armed_demon",
+          "marker": "4B",
+          "fallback_markers": [
+            "4E"
+          ],
+          "count": 1
+        },
+        {
+          "enemy": "evil_eye",
+          "marker": "4F",
+          "fallback_markers": [
+            "4C",
+            "4A"
+          ],
+          "count": 1
+        }
+      ],
+      "alive_cap": 3,
+      "complete_condition": "All registered enemies dead AND pending spawns == 0; death events are deduplicated."
+    },
+    {
+      "id": "Z5-P1",
+      "start_condition": "Interact T5 with four cleared zones and four unique seals; close G45 safely; ritual 1.5s",
+      "intermission_seconds": 0,
+      "telegraph_seconds": 1,
+      "spawn_stagger_seconds": 0.25,
+      "entries": [
+        {
+          "enemy": "abyss_overlord",
+          "marker": "5B",
+          "fallback_markers": [
+            "5E"
+          ],
+          "count": 1
+        }
+      ],
+      "alive_cap": 3,
+      "complete_condition": "All registered enemies dead AND pending spawns == 0; death events are deduplicated."
+    },
+    {
+      "id": "Z5-P2",
+      "start_condition": "Boss alive crosses HP <= 50% once; cancel pending adds when boss dies",
+      "intermission_seconds": 0,
+      "telegraph_seconds": 1,
+      "spawn_stagger_seconds": 0.4,
+      "entries": [
+        {
+          "enemy": "crypt_acolyte",
+          "marker": "5A",
+          "fallback_markers": [
+            "5E",
+            "5D"
+          ],
+          "count": 1
+        },
+        {
+          "enemy": "crypt_acolyte",
+          "marker": "5C",
+          "fallback_markers": [
+            "5F",
+            "5D"
+          ],
+          "count": 1
+        }
+      ],
+      "alive_cap": 3,
+      "complete_condition": "All registered enemies dead AND pending spawns == 0; death events are deduplicated."
+    }
+  ],
+  "proposed_zone_floor_cells": {
+    "Z1": [
+      [
+        2,
+        -9
+      ],
+      [
+        2,
+        -8
+      ],
+      [
+        2,
+        -7
+      ],
+      [
+        2,
+        -6
+      ],
+      [
+        3,
+        -19
+      ],
+      [
+        3,
+        -18
+      ],
+      [
+        3,
+        -17
+      ],
+      [
+        3,
+        -16
+      ],
+      [
+        3,
+        -9
+      ],
+      [
+        3,
+        -8
+      ],
+      [
+        3,
+        -7
+      ],
+      [
+        3,
+        -6
+      ],
+      [
+        4,
+        -22
+      ],
+      [
+        4,
+        -21
+      ],
+      [
+        4,
+        -20
+      ],
+      [
+        4,
+        -19
+      ],
+      [
+        4,
+        -18
+      ],
+      [
+        4,
+        -17
+      ],
+      [
+        4,
+        -16
+      ],
+      [
+        4,
+        -15
+      ],
+      [
+        4,
+        -14
+      ],
+      [
+        4,
+        -13
+      ],
+      [
+        4,
+        -12
+      ],
+      [
+        4,
+        -11
+      ],
+      [
+        4,
+        -10
+      ],
+      [
+        4,
+        -9
+      ],
+      [
+        4,
+        -8
+      ],
+      [
+        4,
+        -7
+      ],
+      [
+        4,
+        -6
+      ],
+      [
+        5,
+        -22
+      ],
+      [
+        5,
+        -21
+      ],
+      [
+        5,
+        -20
+      ],
+      [
+        5,
+        -19
+      ],
+      [
+        5,
+        -18
+      ],
+      [
+        5,
+        -17
+      ],
+      [
+        5,
+        -16
+      ],
+      [
+        5,
+        -15
+      ],
+      [
+        5,
+        -14
+      ],
+      [
+        5,
+        -13
+      ],
+      [
+        5,
+        -12
+      ],
+      [
+        5,
+        -11
+      ],
+      [
+        5,
+        -10
+      ],
+      [
+        5,
+        -9
+      ],
+      [
+        5,
+        -8
+      ],
+      [
+        5,
+        -7
+      ],
+      [
+        5,
+        -6
+      ],
+      [
+        5,
+        -5
+      ],
+      [
+        6,
+        -22
+      ],
+      [
+        6,
+        -21
+      ],
+      [
+        6,
+        -20
+      ],
+      [
+        6,
+        -19
+      ],
+      [
+        6,
+        -18
+      ],
+      [
+        6,
+        -17
+      ],
+      [
+        6,
+        -16
+      ],
+      [
+        6,
+        -15
+      ],
+      [
+        6,
+        -14
+      ],
+      [
+        6,
+        -13
+      ],
+      [
+        6,
+        -12
+      ],
+      [
+        6,
+        -11
+      ],
+      [
+        6,
+        -10
+      ],
+      [
+        6,
+        -9
+      ],
+      [
+        6,
+        -8
+      ],
+      [
+        6,
+        -7
+      ],
+      [
+        6,
+        -6
+      ],
+      [
+        6,
+        -5
+      ],
+      [
+        7,
+        -22
+      ],
+      [
+        7,
+        -21
+      ],
+      [
+        7,
+        -20
+      ],
+      [
+        7,
+        -19
+      ],
+      [
+        7,
+        -18
+      ],
+      [
+        7,
+        -17
+      ],
+      [
+        7,
+        -16
+      ],
+      [
+        7,
+        -15
+      ],
+      [
+        7,
+        -14
+      ],
+      [
+        7,
+        -13
+      ],
+      [
+        7,
+        -12
+      ],
+      [
+        7,
+        -11
+      ],
+      [
+        7,
+        -10
+      ],
+      [
+        7,
+        -9
+      ],
+      [
+        7,
+        -8
+      ],
+      [
+        7,
+        -7
+      ],
+      [
+        7,
+        -6
+      ],
+      [
+        7,
+        -5
+      ],
+      [
+        8,
+        -22
+      ],
+      [
+        8,
+        -21
+      ],
+      [
+        8,
+        -20
+      ],
+      [
+        8,
+        -19
+      ],
+      [
+        8,
+        -18
+      ],
+      [
+        8,
+        -17
+      ],
+      [
+        8,
+        -16
+      ],
+      [
+        8,
+        -15
+      ],
+      [
+        8,
+        -14
+      ],
+      [
+        8,
+        -13
+      ],
+      [
+        8,
+        -12
+      ],
+      [
+        8,
+        -11
+      ],
+      [
+        8,
+        -10
+      ],
+      [
+        8,
+        -9
+      ],
+      [
+        8,
+        -8
+      ],
+      [
+        8,
+        -7
+      ],
+      [
+        8,
+        -6
+      ],
+      [
+        8,
+        -5
+      ],
+      [
+        9,
+        -22
+      ],
+      [
+        9,
+        -21
+      ],
+      [
+        9,
+        -20
+      ],
+      [
+        9,
+        -19
+      ],
+      [
+        9,
+        -18
+      ],
+      [
+        9,
+        -17
+      ],
+      [
+        9,
+        -16
+      ],
+      [
+        9,
+        -15
+      ],
+      [
+        9,
+        -14
+      ],
+      [
+        9,
+        -13
+      ],
+      [
+        9,
+        -11
+      ],
+      [
+        9,
+        -10
+      ],
+      [
+        9,
+        -9
+      ],
+      [
+        9,
+        -8
+      ],
+      [
+        9,
+        -7
+      ],
+      [
+        9,
+        -6
+      ],
+      [
+        10,
+        -22
+      ],
+      [
+        10,
+        -21
+      ],
+      [
+        10,
+        -20
+      ],
+      [
+        10,
+        -15
+      ],
+      [
+        10,
+        -14
+      ],
+      [
+        10,
+        -13
+      ],
+      [
+        10,
+        -9
+      ],
+      [
+        10,
+        -8
+      ],
+      [
+        10,
+        -7
+      ],
+      [
+        10,
+        -6
+      ],
+      [
+        11,
+        -22
+      ],
+      [
+        11,
+        -21
+      ],
+      [
+        11,
+        -20
+      ],
+      [
+        11,
+        -15
+      ],
+      [
+        11,
+        -14
+      ],
+      [
+        11,
+        -13
+      ],
+      [
+        12,
+        -22
+      ],
+      [
+        12,
+        -21
+      ],
+      [
+        12,
+        -20
+      ],
+      [
+        12,
+        -15
+      ],
+      [
+        12,
+        -14
+      ],
+      [
+        12,
+        -13
+      ]
+    ],
+    "Z2": [
+      [
+        13,
+        -15
+      ],
+      [
+        13,
+        -14
+      ],
+      [
+        13,
+        -13
+      ],
+      [
+        14,
+        -15
+      ],
+      [
+        14,
+        -14
+      ],
+      [
+        14,
+        -13
+      ],
+      [
+        15,
+        -15
+      ],
+      [
+        15,
+        -14
+      ],
+      [
+        15,
+        -13
+      ],
+      [
+        15,
+        -12
+      ],
+      [
+        15,
+        -11
+      ],
+      [
+        15,
+        -10
+      ],
+      [
+        15,
+        -9
+      ],
+      [
+        15,
+        -8
+      ],
+      [
+        16,
+        -15
+      ],
+      [
+        16,
+        -14
+      ],
+      [
+        16,
+        -13
+      ],
+      [
+        16,
+        -12
+      ],
+      [
+        16,
+        -11
+      ],
+      [
+        16,
+        -10
+      ],
+      [
+        16,
+        -9
+      ],
+      [
+        16,
+        -8
+      ],
+      [
+        17,
+        -15
+      ],
+      [
+        17,
+        -14
+      ],
+      [
+        17,
+        -13
+      ],
+      [
+        17,
+        -12
+      ],
+      [
+        17,
+        -11
+      ],
+      [
+        17,
+        -10
+      ],
+      [
+        17,
+        -9
+      ],
+      [
+        17,
+        -8
+      ],
+      [
+        18,
+        -19
+      ],
+      [
+        18,
+        -18
+      ],
+      [
+        18,
+        -17
+      ],
+      [
+        18,
+        -16
+      ],
+      [
+        18,
+        -15
+      ],
+      [
+        18,
+        -14
+      ],
+      [
+        18,
+        -13
+      ],
+      [
+        18,
+        -12
+      ],
+      [
+        18,
+        -11
+      ],
+      [
+        18,
+        -10
+      ],
+      [
+        18,
+        -9
+      ],
+      [
+        18,
+        -8
+      ],
+      [
+        19,
+        -19
+      ],
+      [
+        19,
+        -18
+      ],
+      [
+        19,
+        -17
+      ],
+      [
+        19,
+        -16
+      ],
+      [
+        19,
+        -15
+      ],
+      [
+        19,
+        -14
+      ],
+      [
+        19,
+        -13
+      ],
+      [
+        19,
+        -12
+      ],
+      [
+        19,
+        -11
+      ],
+      [
+        19,
+        -10
+      ],
+      [
+        19,
+        -9
+      ],
+      [
+        19,
+        -8
+      ],
+      [
+        20,
+        -19
+      ],
+      [
+        20,
+        -18
+      ],
+      [
+        20,
+        -17
+      ],
+      [
+        20,
+        -16
+      ],
+      [
+        20,
+        -9
+      ],
+      [
+        20,
+        -8
+      ],
+      [
+        21,
+        -19
+      ],
+      [
+        21,
+        -18
+      ],
+      [
+        21,
+        -17
+      ],
+      [
+        21,
+        -16
+      ],
+      [
+        21,
+        -9
+      ],
+      [
+        21,
+        -8
+      ],
+      [
+        22,
+        -9
+      ],
+      [
+        22,
+        -8
+      ],
+      [
+        23,
+        -9
+      ],
+      [
+        23,
+        -8
+      ],
+      [
+        24,
+        -9
+      ],
+      [
+        24,
+        -8
+      ]
+    ],
+    "Z3": [
+      [
+        13,
+        -26
+      ],
+      [
+        13,
+        -25
+      ],
+      [
+        13,
+        -24
+      ],
+      [
+        13,
+        -23
+      ],
+      [
+        13,
+        -22
+      ],
+      [
+        13,
+        -21
+      ],
+      [
+        13,
+        -20
+      ],
+      [
+        14,
+        -26
+      ],
+      [
+        14,
+        -25
+      ],
+      [
+        14,
+        -24
+      ],
+      [
+        14,
+        -23
+      ],
+      [
+        14,
+        -22
+      ],
+      [
+        14,
+        -21
+      ],
+      [
+        14,
+        -20
+      ],
+      [
+        15,
+        -26
+      ],
+      [
+        15,
+        -25
+      ],
+      [
+        15,
+        -24
+      ],
+      [
+        15,
+        -23
+      ],
+      [
+        15,
+        -22
+      ],
+      [
+        15,
+        -21
+      ],
+      [
+        15,
+        -20
+      ],
+      [
+        16,
+        -26
+      ],
+      [
+        16,
+        -25
+      ],
+      [
+        16,
+        -24
+      ],
+      [
+        16,
+        -23
+      ],
+      [
+        16,
+        -22
+      ],
+      [
+        16,
+        -21
+      ],
+      [
+        16,
+        -20
+      ],
+      [
+        17,
+        -26
+      ],
+      [
+        17,
+        -25
+      ],
+      [
+        17,
+        -24
+      ],
+      [
+        17,
+        -23
+      ],
+      [
+        17,
+        -22
+      ],
+      [
+        17,
+        -21
+      ],
+      [
+        17,
+        -20
+      ],
+      [
+        18,
+        -28
+      ],
+      [
+        18,
+        -27
+      ],
+      [
+        18,
+        -26
+      ],
+      [
+        18,
+        -25
+      ],
+      [
+        18,
+        -24
+      ],
+      [
+        18,
+        -23
+      ],
+      [
+        18,
+        -22
+      ],
+      [
+        18,
+        -21
+      ],
+      [
+        18,
+        -20
+      ],
+      [
+        19,
+        -28
+      ],
+      [
+        19,
+        -27
+      ],
+      [
+        19,
+        -26
+      ],
+      [
+        19,
+        -25
+      ],
+      [
+        19,
+        -24
+      ],
+      [
+        19,
+        -23
+      ],
+      [
+        19,
+        -22
+      ],
+      [
+        19,
+        -21
+      ],
+      [
+        19,
+        -20
+      ],
+      [
+        20,
+        -28
+      ],
+      [
+        20,
+        -27
+      ],
+      [
+        20,
+        -26
+      ],
+      [
+        20,
+        -25
+      ],
+      [
+        20,
+        -24
+      ],
+      [
+        20,
+        -23
+      ],
+      [
+        20,
+        -22
+      ],
+      [
+        20,
+        -21
+      ],
+      [
+        20,
+        -20
+      ],
+      [
+        21,
+        -28
+      ],
+      [
+        21,
+        -27
+      ],
+      [
+        21,
+        -26
+      ],
+      [
+        21,
+        -25
+      ],
+      [
+        21,
+        -24
+      ],
+      [
+        21,
+        -23
+      ],
+      [
+        21,
+        -22
+      ],
+      [
+        21,
+        -21
+      ],
+      [
+        21,
+        -20
+      ],
+      [
+        22,
+        -28
+      ],
+      [
+        22,
+        -27
+      ],
+      [
+        22,
+        -26
+      ],
+      [
+        22,
+        -25
+      ],
+      [
+        22,
+        -24
+      ],
+      [
+        22,
+        -23
+      ],
+      [
+        22,
+        -22
+      ],
+      [
+        22,
+        -21
+      ],
+      [
+        22,
+        -20
+      ],
+      [
+        22,
+        -19
+      ],
+      [
+        22,
+        -18
+      ],
+      [
+        22,
+        -17
+      ],
+      [
+        23,
+        -28
+      ],
+      [
+        23,
+        -27
+      ],
+      [
+        23,
+        -26
+      ],
+      [
+        23,
+        -25
+      ],
+      [
+        23,
+        -24
+      ],
+      [
+        23,
+        -23
+      ],
+      [
+        23,
+        -22
+      ],
+      [
+        23,
+        -21
+      ],
+      [
+        23,
+        -20
+      ],
+      [
+        23,
+        -19
+      ],
+      [
+        23,
+        -18
+      ],
+      [
+        23,
+        -17
+      ],
+      [
+        24,
+        -28
+      ],
+      [
+        24,
+        -27
+      ],
+      [
+        24,
+        -26
+      ],
+      [
+        24,
+        -25
+      ],
+      [
+        24,
+        -24
+      ],
+      [
+        24,
+        -23
+      ],
+      [
+        24,
+        -22
+      ],
+      [
+        24,
+        -21
+      ],
+      [
+        24,
+        -20
+      ],
+      [
+        24,
+        -19
+      ],
+      [
+        24,
+        -18
+      ],
+      [
+        24,
+        -17
+      ],
+      [
+        25,
+        -26
+      ],
+      [
+        25,
+        -25
+      ],
+      [
+        25,
+        -24
+      ],
+      [
+        25,
+        -23
+      ],
+      [
+        25,
+        -22
+      ],
+      [
+        25,
+        -21
+      ],
+      [
+        25,
+        -20
+      ],
+      [
+        25,
+        -19
+      ],
+      [
+        25,
+        -18
+      ],
+      [
+        25,
+        -17
+      ],
+      [
+        26,
+        -26
+      ],
+      [
+        26,
+        -25
+      ],
+      [
+        26,
+        -24
+      ],
+      [
+        26,
+        -23
+      ],
+      [
+        26,
+        -22
+      ],
+      [
+        26,
+        -21
+      ],
+      [
+        26,
+        -20
+      ],
+      [
+        26,
+        -19
+      ],
+      [
+        26,
+        -18
+      ],
+      [
+        26,
+        -17
+      ],
+      [
+        27,
+        -26
+      ],
+      [
+        27,
+        -25
+      ],
+      [
+        27,
+        -24
+      ],
+      [
+        27,
+        -23
+      ],
+      [
+        27,
+        -22
+      ],
+      [
+        27,
+        -21
+      ],
+      [
+        27,
+        -20
+      ],
+      [
+        27,
+        -19
+      ],
+      [
+        27,
+        -18
+      ],
+      [
+        27,
+        -17
+      ],
+      [
+        28,
+        -26
+      ],
+      [
+        28,
+        -25
+      ],
+      [
+        28,
+        -24
+      ],
+      [
+        28,
+        -23
+      ],
+      [
+        28,
+        -22
+      ],
+      [
+        28,
+        -21
+      ],
+      [
+        28,
+        -20
+      ],
+      [
+        28,
+        -19
+      ],
+      [
+        28,
+        -18
+      ],
+      [
+        28,
+        -17
+      ],
+      [
+        29,
+        -26
+      ],
+      [
+        29,
+        -25
+      ],
+      [
+        29,
+        -24
+      ],
+      [
+        29,
+        -23
+      ],
+      [
+        29,
+        -22
+      ],
+      [
+        29,
+        -21
+      ],
+      [
+        29,
+        -20
+      ],
+      [
+        29,
+        -19
+      ],
+      [
+        29,
+        -18
+      ],
+      [
+        29,
+        -17
+      ],
+      [
+        30,
+        -26
+      ],
+      [
+        30,
+        -25
+      ],
+      [
+        30,
+        -24
+      ],
+      [
+        30,
+        -23
+      ],
+      [
+        30,
+        -22
+      ],
+      [
+        30,
+        -21
+      ],
+      [
+        30,
+        -20
+      ],
+      [
+        30,
+        -19
+      ],
+      [
+        30,
+        -18
+      ],
+      [
+        30,
+        -17
+      ],
+      [
+        31,
+        -20
+      ],
+      [
+        31,
+        -19
+      ],
+      [
+        31,
+        -18
+      ],
+      [
+        31,
+        -17
+      ],
+      [
+        31,
+        -16
+      ],
+      [
+        32,
+        -20
+      ],
+      [
+        32,
+        -19
+      ],
+      [
+        32,
+        -18
+      ],
+      [
+        32,
+        -17
+      ],
+      [
+        32,
+        -16
+      ],
+      [
+        33,
+        -20
+      ],
+      [
+        33,
+        -19
+      ],
+      [
+        33,
+        -18
+      ],
+      [
+        33,
+        -17
+      ],
+      [
+        34,
+        -20
+      ],
+      [
+        34,
+        -19
+      ],
+      [
+        34,
+        -18
+      ],
+      [
+        35,
+        -20
+      ],
+      [
+        35,
+        -19
+      ],
+      [
+        35,
+        -18
+      ],
+      [
+        36,
+        -20
+      ],
+      [
+        36,
+        -19
+      ],
+      [
+        36,
+        -18
+      ],
+      [
+        37,
+        -20
+      ],
+      [
+        37,
+        -19
+      ],
+      [
+        37,
+        -18
+      ],
+      [
+        38,
+        -20
+      ],
+      [
+        38,
+        -19
+      ],
+      [
+        38,
+        -18
+      ]
+    ],
+    "Z4": [
+      [
+        26,
+        -12
+      ],
+      [
+        26,
+        -11
+      ],
+      [
+        26,
+        -10
+      ],
+      [
+        26,
+        -9
+      ],
+      [
+        26,
+        -8
+      ],
+      [
+        26,
+        -7
+      ],
+      [
+        26,
+        -6
+      ],
+      [
+        26,
+        -5
+      ],
+      [
+        27,
+        -12
+      ],
+      [
+        27,
+        -11
+      ],
+      [
+        27,
+        -10
+      ],
+      [
+        27,
+        -9
+      ],
+      [
+        27,
+        -8
+      ],
+      [
+        27,
+        -7
+      ],
+      [
+        27,
+        -6
+      ],
+      [
+        27,
+        -5
+      ],
+      [
+        28,
+        -12
+      ],
+      [
+        28,
+        -11
+      ],
+      [
+        28,
+        -10
+      ],
+      [
+        28,
+        -9
+      ],
+      [
+        28,
+        -8
+      ],
+      [
+        28,
+        -7
+      ],
+      [
+        28,
+        -6
+      ],
+      [
+        28,
+        -5
+      ],
+      [
+        29,
+        -12
+      ],
+      [
+        29,
+        -11
+      ],
+      [
+        29,
+        -10
+      ],
+      [
+        29,
+        -9
+      ],
+      [
+        29,
+        -8
+      ],
+      [
+        29,
+        -7
+      ],
+      [
+        29,
+        -6
+      ],
+      [
+        29,
+        -5
+      ],
+      [
+        30,
+        -13
+      ],
+      [
+        30,
+        -12
+      ],
+      [
+        30,
+        -11
+      ],
+      [
+        30,
+        -10
+      ],
+      [
+        30,
+        -9
+      ],
+      [
+        30,
+        -8
+      ],
+      [
+        30,
+        -7
+      ],
+      [
+        30,
+        -6
+      ],
+      [
+        30,
+        -5
+      ],
+      [
+        30,
+        -4
+      ],
+      [
+        30,
+        -3
+      ],
+      [
+        31,
+        -15
+      ],
+      [
+        31,
+        -14
+      ],
+      [
+        31,
+        -13
+      ],
+      [
+        31,
+        -12
+      ],
+      [
+        31,
+        -11
+      ],
+      [
+        31,
+        -10
+      ],
+      [
+        31,
+        -9
+      ],
+      [
+        31,
+        -8
+      ],
+      [
+        31,
+        -7
+      ],
+      [
+        31,
+        -6
+      ],
+      [
+        31,
+        -5
+      ],
+      [
+        31,
+        -4
+      ],
+      [
+        31,
+        -3
+      ],
+      [
+        32,
+        -15
+      ],
+      [
+        32,
+        -14
+      ],
+      [
+        32,
+        -13
+      ],
+      [
+        32,
+        -12
+      ],
+      [
+        32,
+        -11
+      ],
+      [
+        32,
+        -10
+      ],
+      [
+        32,
+        -9
+      ],
+      [
+        32,
+        -8
+      ],
+      [
+        32,
+        -7
+      ],
+      [
+        32,
+        -6
+      ],
+      [
+        32,
+        -5
+      ],
+      [
+        32,
+        -4
+      ],
+      [
+        32,
+        -3
+      ],
+      [
+        33,
+        -13
+      ],
+      [
+        33,
+        -12
+      ],
+      [
+        33,
+        -11
+      ],
+      [
+        33,
+        -10
+      ],
+      [
+        33,
+        -9
+      ],
+      [
+        33,
+        -8
+      ],
+      [
+        33,
+        -7
+      ],
+      [
+        33,
+        -6
+      ],
+      [
+        33,
+        -5
+      ],
+      [
+        33,
+        -4
+      ],
+      [
+        33,
+        -3
+      ],
+      [
+        34,
+        -12
+      ],
+      [
+        34,
+        -11
+      ],
+      [
+        34,
+        -10
+      ],
+      [
+        34,
+        -9
+      ],
+      [
+        34,
+        -8
+      ],
+      [
+        34,
+        -7
+      ],
+      [
+        34,
+        -6
+      ],
+      [
+        34,
+        -5
+      ],
+      [
+        34,
+        -4
+      ],
+      [
+        34,
+        -3
+      ],
+      [
+        35,
+        -12
+      ],
+      [
+        35,
+        -11
+      ],
+      [
+        35,
+        -10
+      ],
+      [
+        35,
+        -9
+      ],
+      [
+        35,
+        -8
+      ],
+      [
+        35,
+        -7
+      ],
+      [
+        35,
+        -6
+      ],
+      [
+        35,
+        -5
+      ],
+      [
+        36,
+        -12
+      ],
+      [
+        36,
+        -11
+      ],
+      [
+        36,
+        -10
+      ],
+      [
+        36,
+        -9
+      ],
+      [
+        36,
+        -8
+      ],
+      [
+        36,
+        -7
+      ],
+      [
+        36,
+        -6
+      ],
+      [
+        36,
+        -5
+      ],
+      [
+        37,
+        -12
+      ],
+      [
+        37,
+        -11
+      ],
+      [
+        37,
+        -10
+      ],
+      [
+        37,
+        -9
+      ],
+      [
+        37,
+        -8
+      ],
+      [
+        37,
+        -7
+      ],
+      [
+        37,
+        -6
+      ],
+      [
+        37,
+        -5
+      ],
+      [
+        38,
+        -12
+      ],
+      [
+        38,
+        -11
+      ],
+      [
+        38,
+        -10
+      ],
+      [
+        38,
+        -9
+      ],
+      [
+        38,
+        -8
+      ],
+      [
+        38,
+        -7
+      ],
+      [
+        38,
+        -6
+      ],
+      [
+        38,
+        -5
+      ],
+      [
+        39,
+        -12
+      ],
+      [
+        39,
+        -11
+      ],
+      [
+        39,
+        -10
+      ],
+      [
+        40,
+        -12
+      ],
+      [
+        40,
+        -11
+      ],
+      [
+        40,
+        -10
+      ],
+      [
+        41,
+        -12
+      ],
+      [
+        41,
+        -11
+      ],
+      [
+        41,
+        -10
+      ],
+      [
+        42,
+        -12
+      ],
+      [
+        42,
+        -11
+      ],
+      [
+        42,
+        -10
+      ]
+    ],
+    "Z5": [
+      [
+        43,
+        -17
+      ],
+      [
+        43,
+        -16
+      ],
+      [
+        43,
+        -15
+      ],
+      [
+        43,
+        -14
+      ],
+      [
+        43,
+        -13
+      ],
+      [
+        43,
+        -12
+      ],
+      [
+        43,
+        -11
+      ],
+      [
+        43,
+        -10
+      ],
+      [
+        43,
+        -9
+      ],
+      [
+        44,
+        -17
+      ],
+      [
+        44,
+        -16
+      ],
+      [
+        44,
+        -15
+      ],
+      [
+        44,
+        -14
+      ],
+      [
+        44,
+        -13
+      ],
+      [
+        44,
+        -12
+      ],
+      [
+        44,
+        -11
+      ],
+      [
+        44,
+        -10
+      ],
+      [
+        44,
+        -9
+      ],
+      [
+        44,
+        -8
+      ],
+      [
+        44,
+        -7
+      ],
+      [
+        44,
+        -6
+      ],
+      [
+        45,
+        -17
+      ],
+      [
+        45,
+        -16
+      ],
+      [
+        45,
+        -15
+      ],
+      [
+        45,
+        -14
+      ],
+      [
+        45,
+        -13
+      ],
+      [
+        45,
+        -12
+      ],
+      [
+        45,
+        -11
+      ],
+      [
+        45,
+        -10
+      ],
+      [
+        45,
+        -9
+      ],
+      [
+        45,
+        -8
+      ],
+      [
+        45,
+        -7
+      ],
+      [
+        45,
+        -6
+      ],
+      [
+        46,
+        -21
+      ],
+      [
+        46,
+        -20
+      ],
+      [
+        46,
+        -19
+      ],
+      [
+        46,
+        -18
+      ],
+      [
+        46,
+        -17
+      ],
+      [
+        46,
+        -16
+      ],
+      [
+        46,
+        -15
+      ],
+      [
+        46,
+        -14
+      ],
+      [
+        46,
+        -13
+      ],
+      [
+        46,
+        -12
+      ],
+      [
+        46,
+        -11
+      ],
+      [
+        46,
+        -10
+      ],
+      [
+        46,
+        -9
+      ],
+      [
+        46,
+        -8
+      ],
+      [
+        46,
+        -7
+      ],
+      [
+        46,
+        -6
+      ],
+      [
+        47,
+        -21
+      ],
+      [
+        47,
+        -20
+      ],
+      [
+        47,
+        -19
+      ],
+      [
+        47,
+        -18
+      ],
+      [
+        47,
+        -17
+      ],
+      [
+        47,
+        -16
+      ],
+      [
+        47,
+        -15
+      ],
+      [
+        47,
+        -14
+      ],
+      [
+        47,
+        -13
+      ],
+      [
+        47,
+        -12
+      ],
+      [
+        47,
+        -11
+      ],
+      [
+        47,
+        -10
+      ],
+      [
+        47,
+        -9
+      ],
+      [
+        47,
+        -8
+      ],
+      [
+        47,
+        -7
+      ],
+      [
+        47,
+        -6
+      ],
+      [
+        48,
+        -21
+      ],
+      [
+        48,
+        -20
+      ],
+      [
+        48,
+        -19
+      ],
+      [
+        48,
+        -18
+      ],
+      [
+        48,
+        -17
+      ],
+      [
+        48,
+        -16
+      ],
+      [
+        48,
+        -15
+      ],
+      [
+        48,
+        -14
+      ],
+      [
+        48,
+        -13
+      ],
+      [
+        48,
+        -12
+      ],
+      [
+        48,
+        -11
+      ],
+      [
+        48,
+        -10
+      ],
+      [
+        48,
+        -9
+      ],
+      [
+        48,
+        -8
+      ],
+      [
+        48,
+        -7
+      ],
+      [
+        48,
+        -6
+      ],
+      [
+        49,
+        -17
+      ],
+      [
+        49,
+        -16
+      ],
+      [
+        49,
+        -15
+      ],
+      [
+        49,
+        -14
+      ],
+      [
+        49,
+        -13
+      ],
+      [
+        49,
+        -12
+      ],
+      [
+        49,
+        -11
+      ],
+      [
+        49,
+        -10
+      ],
+      [
+        49,
+        -9
+      ],
+      [
+        49,
+        -8
+      ],
+      [
+        49,
+        -7
+      ],
+      [
+        49,
+        -6
+      ],
+      [
+        50,
+        -17
+      ],
+      [
+        50,
+        -16
+      ],
+      [
+        50,
+        -15
+      ],
+      [
+        50,
+        -14
+      ],
+      [
+        50,
+        -13
+      ],
+      [
+        50,
+        -12
+      ],
+      [
+        50,
+        -11
+      ],
+      [
+        50,
+        -10
+      ],
+      [
+        50,
+        -9
+      ],
+      [
+        50,
+        -8
+      ],
+      [
+        50,
+        -7
+      ],
+      [
+        50,
+        -6
+      ],
+      [
+        51,
+        -17
+      ],
+      [
+        51,
+        -16
+      ],
+      [
+        51,
+        -15
+      ],
+      [
+        51,
+        -14
+      ],
+      [
+        51,
+        -13
+      ],
+      [
+        51,
+        -12
+      ],
+      [
+        51,
+        -11
+      ],
+      [
+        51,
+        -10
+      ],
+      [
+        51,
+        -9
+      ],
+      [
+        51,
+        -8
+      ],
+      [
+        51,
+        -7
+      ],
+      [
+        51,
+        -6
+      ]
+    ]
+  },
+  "known_limits": [
+    "Serialized geometry only; prefab/runtime colliders and actual actor footprints unverified.",
+    "Trigger/gate full bounds and leash polygons require Unity authoring and playtest.",
+    "4-5 minute pacing is a target; DPS/loadout not fixed."
+  ]
+}

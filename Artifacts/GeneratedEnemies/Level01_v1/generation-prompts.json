@@ -1,0 +1,243 @@
+{
+  "tool": "built-in image_gen",
+  "status": "generation_pending",
+  "sourcePolicy": "Original assets preserved; generated sheets are candidates until grid, identity and animation review pass.",
+  "specs": [
+    {
+      "name": "bone_rat_four_direction_sheet_v1",
+      "enemy": "bone_rat",
+      "refs": [
+        "C:/Users/Admin/Downloads/quai-pixel-sprites/Chuot-Xuong.png"
+      ],
+      "kind": "ordinary_full",
+      "grid": [
+        8,
+        12
+      ],
+      "desired": [
+        1024,
+        1536
+      ],
+      "fps": {
+        "idle": 6,
+        "walk": 8,
+        "attack": 10,
+        "hurt": 10,
+        "death": 8
+      },
+      "prompt": "Use case: stylized-concept. Asset type: production pixel-art sprite sheet for an existing Unity 2D top-down RPG. The attached images are IDENTITY AND STYLE REFERENCES, not sheet layouts to copy. Preserve the exact creature design and limited palette, anatomy, silhouette and equipment. Render genuine hard-edged pixel art without smooth painting, blur or antialiasing. Transparent RGBA PNG, alpha zero everywhere outside sprites. No checkerboard painted into the image, background, ground plane, captions, borders, labels, grid lines or watermark. All sprites must fit wholly inside their assigned equal-sized cells with transparent gutters. Identical camera, pixel density, body proportions and ground anchor across frames. Real distinct front/down, rear/up, left and right views; never rotate the whole sprite to fake a view. Read frames left to right and rows top to bottom. Each successive frame must change the pose subtly and coherently; never randomize the character. Never add skills to ordinary creatures.\nOutput EXACTLY 1024 x 1536 pixels, an invisible strict grid of 8 columns x 12 rows, cell 128 x 128 px, no outer margin or spacing. Ground anchor in EACH cell is (64,112), all pixels within x=12..115 and y=12..115. EXACTLY 96 sprites, one per cell. Rows 0-1 IDLE: row0 columns0-3 down frames0..3, columns4-7 left frames0..3; row1 columns0-3 right frames0..3, columns4-7 up frames0..3. Rows2-3 WALK use exactly that same directional layout,4 frames each. Rows4-5 BASIC ATTACK same layout,4 frames each: wind-up, commitment, contact/release, recovery. Rows6-7 HURT same layout,4 frames each: flinch, recoil, settle, recovered. Rows8-11 DEATH: row8 down8 frames,row9 left8,row10 right8,row11 up8, progressive collapse ending motionless on floor. Only idle/walk/basic attack/hurt/death; no spell casting, aura, area damage, skills, large impact effects or additional creatures.\nSubject: EXACT reference bone rat: squat dark muted purple rat, ivory bone spikes along back, tiny red eyes, pink/purple thin tail, cream paws. Preserve simple chunky low resolution source style. Basic attack is a short bite, no projectiles, no skills. Down shows nose facing camera; up shows rump/back and tail."
+    },
+    {
+      "name": "poison_toad_four_direction_sheet_v1",
+      "enemy": "poison_toad",
+      "refs": [
+        "C:/Users/Admin/Downloads/quai-pixel-sprites/Coc-Doc.png"
+      ],
+      "kind": "ordinary_full",
+      "grid": [
+        8,
+        12
+      ],
+      "desired": [
+        1024,
+        1536
+      ],
+      "fps": {
+        "idle": 6,
+        "walk": 8,
+        "attack": 10,
+        "hurt": 10,
+        "death": 8
+      },
+      "prompt": "Use case: stylized-concept. Asset type: production pixel-art sprite sheet for an existing Unity 2D top-down RPG. The attached images are IDENTITY AND STYLE REFERENCES, not sheet layouts to copy. Preserve the exact creature design and limited palette, anatomy, silhouette and equipment. Render genuine hard-edged pixel art without smooth painting, blur or antialiasing. Transparent RGBA PNG, alpha zero everywhere outside sprites. No checkerboard painted into the image, background, ground plane, captions, borders, labels, grid lines or watermark. All sprites must fit wholly inside their assigned equal-sized cells with transparent gutters. Identical camera, pixel density, body proportions and ground anchor across frames. Real distinct front/down, rear/up, left and right views; never rotate the whole sprite to fake a view. Read frames left to right and rows top to bottom. Each successive frame must change the pose subtly and coherently; never randomize the character. Never add skills to ordinary creatures.\nOutput EXACTLY 1024 x 1536 pixels, an invisible strict grid of 8 columns x 12 rows, cell 128 x 128 px, no outer margin or spacing. Ground anchor in EACH cell is (64,112), all pixels within x=12..115 and y=12..115. EXACTLY 96 sprites, one per cell. Rows 0-1 IDLE: row0 columns0-3 down frames0..3, columns4-7 left frames0..3; row1 columns0-3 right frames0..3, columns4-7 up frames0..3. Rows2-3 WALK use exactly that same directional layout,4 frames each. Rows4-5 BASIC ATTACK same layout,4 frames each: wind-up, commitment, contact/release, recovery. Rows6-7 HURT same layout,4 frames each: flinch, recoil, settle, recovered. Rows8-11 DEATH: row8 down8 frames,row9 left8,row10 right8,row11 up8, progressive collapse ending motionless on floor. Only idle/walk/basic attack/hurt/death; no spell casting, aura, area damage, skills, large impact effects or additional creatures.\nSubject: EXACT reference dark green squat toad with large lime/yellow upright eyes, pale irregular teeth and purple mouth. Basic attack is ONE small green spit projectile released at frame2; only a tiny mouth spit, not a pool, cloud, spell or area skill. Walking uses four short coherent hop poses with fixed ground anchor; idle breathes. Preserve chunky source pixel design."
+    },
+    {
+      "name": "bat_mage_four_direction_sheet_v1",
+      "enemy": "bat_mage",
+      "refs": [
+        "C:/Users/Admin/Downloads/quai-pixel-sprites/Doi-Phap-Su.png"
+      ],
+      "kind": "ordinary_full",
+      "grid": [
+        8,
+        12
+      ],
+      "desired": [
+        1024,
+        1536
+      ],
+      "fps": {
+        "idle": 6,
+        "walk": 8,
+        "attack": 10,
+        "hurt": 10,
+        "death": 8
+      },
+      "prompt": "Use case: stylized-concept. Asset type: production pixel-art sprite sheet for an existing Unity 2D top-down RPG. The attached images are IDENTITY AND STYLE REFERENCES, not sheet layouts to copy. Preserve the exact creature design and limited palette, anatomy, silhouette and equipment. Render genuine hard-edged pixel art without smooth painting, blur or antialiasing. Transparent RGBA PNG, alpha zero everywhere outside sprites. No checkerboard painted into the image, background, ground plane, captions, borders, labels, grid lines or watermark. All sprites must fit wholly inside their assigned equal-sized cells with transparent gutters. Identical camera, pixel density, body proportions and ground anchor across frames. Real distinct front/down, rear/up, left and right views; never rotate the whole sprite to fake a view. Read frames left to right and rows top to bottom. Each successive frame must change the pose subtly and coherently; never randomize the character. Never add skills to ordinary creatures.\nOutput EXACTLY 1024 x 1536 pixels, an invisible strict grid of 8 columns x 12 rows, cell 128 x 128 px, no outer margin or spacing. Ground anchor in EACH cell is (64,112), all pixels within x=12..115 and y=12..115. EXACTLY 96 sprites, one per cell. Rows 0-1 IDLE: row0 columns0-3 down frames0..3, columns4-7 left frames0..3; row1 columns0-3 right frames0..3, columns4-7 up frames0..3. Rows2-3 WALK use exactly that same directional layout,4 frames each. Rows4-5 BASIC ATTACK same layout,4 frames each: wind-up, commitment, contact/release, recovery. Rows6-7 HURT same layout,4 frames each: flinch, recoil, settle, recovered. Rows8-11 DEATH: row8 down8 frames,row9 left8,row10 right8,row11 up8, progressive collapse ending motionless on floor. Only idle/walk/basic attack/hurt/death; no spell casting, aura, area damage, skills, large impact effects or additional creatures.\nSubject: EXACT reference small dark purple bat with angular wings, hot pink eyes and small magenta orb beneath body. It is an ordinary ranged enemy despite its name. Idle and travel flap wings with tiny hover bob. Basic attack releases ONE small magenta bolt on frame2, with orb identity maintained, no special skill or cast circle. Death folds wings and settles on floor."
+    },
+    {
+      "name": "corpse_maggot_four_direction_sheet_v1",
+      "enemy": "corpse_maggot",
+      "refs": [
+        "C:/Users/Admin/Downloads/quai-pixel-sprites/Gioi-Nuot-Xac.png"
+      ],
+      "kind": "ordinary_full",
+      "grid": [
+        8,
+        12
+      ],
+      "desired": [
+        1024,
+        1536
+      ],
+      "fps": {
+        "idle": 6,
+        "walk": 8,
+        "attack": 10,
+        "hurt": 10,
+        "death": 8
+      },
+      "prompt": "Use case: stylized-concept. Asset type: production pixel-art sprite sheet for an existing Unity 2D top-down RPG. The attached images are IDENTITY AND STYLE REFERENCES, not sheet layouts to copy. Preserve the exact creature design and limited palette, anatomy, silhouette and equipment. Render genuine hard-edged pixel art without smooth painting, blur or antialiasing. Transparent RGBA PNG, alpha zero everywhere outside sprites. No checkerboard painted into the image, background, ground plane, captions, borders, labels, grid lines or watermark. All sprites must fit wholly inside their assigned equal-sized cells with transparent gutters. Identical camera, pixel density, body proportions and ground anchor across frames. Real distinct front/down, rear/up, left and right views; never rotate the whole sprite to fake a view. Read frames left to right and rows top to bottom. Each successive frame must change the pose subtly and coherently; never randomize the character. Never add skills to ordinary creatures.\nOutput EXACTLY 1024 x 1536 pixels, an invisible strict grid of 8 columns x 12 rows, cell 128 x 128 px, no outer margin or spacing. Ground anchor in EACH cell is (64,112), all pixels within x=12..115 and y=12..115. EXACTLY 96 sprites, one per cell. Rows 0-1 IDLE: row0 columns0-3 down frames0..3, columns4-7 left frames0..3; row1 columns0-3 right frames0..3, columns4-7 up frames0..3. Rows2-3 WALK use exactly that same directional layout,4 frames each. Rows4-5 BASIC ATTACK same layout,4 frames each: wind-up, commitment, contact/release, recovery. Rows6-7 HURT same layout,4 frames each: flinch, recoil, settle, recovered. Rows8-11 DEATH: row8 down8 frames,row9 left8,row10 right8,row11 up8, progressive collapse ending motionless on floor. Only idle/walk/basic attack/hurt/death; no spell casting, aura, area damage, skills, large impact effects or additional creatures.\nSubject: EXACT reference pale gray/lavender curved fleshy maggot with a dark crimson round mouth and cream tooth rim, small body segments. Locomotion is slow contracting crawl; basic attack opens mouth and bites at contact frame2, no separate dash skill, venom, projectile or magic. Down faces mouth toward camera; up shows segmented rear and occludes mouth; left/right are true profile views."
+    },
+    {
+      "name": "crow_archer_hurt_four_direction_sheet_v1",
+      "enemy": "crow_archer",
+      "refs": [
+        "C:/Users/Admin/Downloads/quai-pixel-sprites/Qua-Xa-Thu.png",
+        "C:/Users/Admin/Downloads/quai-pixel-sprites/Quathu_spritesheet.png"
+      ],
+      "kind": "single_state",
+      "state": "hurt",
+      "framesPerDirection": 4,
+      "grid": [
+        4,
+        4
+      ],
+      "desired": [
+        1024,
+        1024
+      ],
+      "fps": {
+        "hurt": 10
+      },
+      "prompt": "Use case: stylized-concept. Asset type: production pixel-art sprite sheet for an existing Unity 2D top-down RPG. The attached images are IDENTITY AND STYLE REFERENCES, not sheet layouts to copy. Preserve the exact creature design and limited palette, anatomy, silhouette and equipment. Render genuine hard-edged pixel art without smooth painting, blur or antialiasing. Transparent RGBA PNG, alpha zero everywhere outside sprites. No checkerboard painted into the image, background, ground plane, captions, borders, labels, grid lines or watermark. All sprites must fit wholly inside their assigned equal-sized cells with transparent gutters. Identical camera, pixel density, body proportions and ground anchor across frames. Real distinct front/down, rear/up, left and right views; never rotate the whole sprite to fake a view. Read frames left to right and rows top to bottom. Each successive frame must change the pose subtly and coherently; never randomize the character. Never add skills to ordinary creatures.\nOutput EXACTLY 1024x1024 PNG, invisible 4 columns x4 rows grid, each cell256x256, no spacing or margins. Exactly16 full-body sprites. Each row is 4 consecutive HURT frames: row0 down,row1 left,row2 right,row3 up. Anchor in each cell (128,224), body including bow fits x40..215,y40..227. Subject EXACT reference black crow archer with golden yellow beak and bow, gray/purple dark outfit; keep bow shape/string and source sprite proportions. Hurt sequence small flinch, recoil, settle, recovered. No attack poses, flying arrows, skills, icons or blood clouds. Distinct rear view with face/beak mostly hidden."
+    },
+    {
+      "name": "hellhound_hurt_four_direction_sheet_v1",
+      "enemy": "hellhound",
+      "refs": [
+        "C:/Users/Admin/Downloads/quai-pixel-sprites/Soi-Dia-Nguc.png",
+        "C:/Users/Admin/Downloads/quai-pixel-sprites/SoiDiaNguc_spritesheet.png"
+      ],
+      "kind": "single_state",
+      "state": "hurt",
+      "framesPerDirection": 4,
+      "grid": [
+        4,
+        4
+      ],
+      "desired": [
+        1024,
+        1024
+      ],
+      "fps": {
+        "hurt": 10
+      },
+      "prompt": "Use case: stylized-concept. Asset type: production pixel-art sprite sheet for an existing Unity 2D top-down RPG. The attached images are IDENTITY AND STYLE REFERENCES, not sheet layouts to copy. Preserve the exact creature design and limited palette, anatomy, silhouette and equipment. Render genuine hard-edged pixel art without smooth painting, blur or antialiasing. Transparent RGBA PNG, alpha zero everywhere outside sprites. No checkerboard painted into the image, background, ground plane, captions, borders, labels, grid lines or watermark. All sprites must fit wholly inside their assigned equal-sized cells with transparent gutters. Identical camera, pixel density, body proportions and ground anchor across frames. Real distinct front/down, rear/up, left and right views; never rotate the whole sprite to fake a view. Read frames left to right and rows top to bottom. Each successive frame must change the pose subtly and coherently; never randomize the character. Never add skills to ordinary creatures.\nOutput EXACTLY 1024x1024 PNG, invisible 4 columns x4 rows grid, each cell256x256, no spacing or margins. Exactly16 full-body sprites. Each row is 4 consecutive HURT frames: row0 down,row1 left,row2 right,row3 up. Fixed foot anchor(128,224), all anatomy fits x24..231,y20..227. Subject EXACT reference skeletal quadruped hellhound, ivory long horned skull, dark purple legs/body, visible ivory ribcage and vertebral spikes, tiny violet flames attached to bones, preserve same number of limbs and bone shapes. Mild recoil then recovery; remain on four feet. No lunge, dash skill, huge fire effect, blood or attack animation."
+    },
+    {
+      "name": "blood_spider_idle_four_direction_sheet_v1",
+      "enemy": "blood_spider",
+      "refs": [
+        "C:/Users/Admin/Downloads/quai-pixel-sprites/Nhen-Chua-Mau.png",
+        "C:/Users/Admin/Downloads/quai-pixel-sprites/Nhen-Chua-Mau_spritesheet.png"
+      ],
+      "kind": "single_state",
+      "state": "idle",
+      "framesPerDirection": 4,
+      "grid": [
+        4,
+        4
+      ],
+      "desired": [
+        1024,
+        1024
+      ],
+      "fps": {
+        "idle": 6
+      },
+      "prompt": "Use case: stylized-concept. Asset type: production pixel-art sprite sheet for an existing Unity 2D top-down RPG. The attached images are IDENTITY AND STYLE REFERENCES, not sheet layouts to copy. Preserve the exact creature design and limited palette, anatomy, silhouette and equipment. Render genuine hard-edged pixel art without smooth painting, blur or antialiasing. Transparent RGBA PNG, alpha zero everywhere outside sprites. No checkerboard painted into the image, background, ground plane, captions, borders, labels, grid lines or watermark. All sprites must fit wholly inside their assigned equal-sized cells with transparent gutters. Identical camera, pixel density, body proportions and ground anchor across frames. Real distinct front/down, rear/up, left and right views; never rotate the whole sprite to fake a view. Read frames left to right and rows top to bottom. Each successive frame must change the pose subtly and coherently; never randomize the character. Never add skills to ordinary creatures.\nOutput EXACTLY1024x1024 RGBA PNG, invisible4 columns x4 rows grid, cell256x256 no margins/spacing. Exactly16 sprites. Each row4 consecutive subtle IDLE frames: row0 down,row1 left,row2 right,row3 up. Fixed footprint center(128,224); whole silhouette fits x20..235,y20..227. Subject EXACT reference large dark purple/black spider, red eye cluster, pale skull-like marking on swollen abdomen, purple orb markings, preserve eight legs and all markings. Only gentle abdomen breathing and tiny leg flex while feet remain planted, no travel/attack/web/skill/particles. Same orientation and view conventions as reference sheet."
+    },
+    {
+      "name": "evil_eye_idle_four_direction_sheet_v1",
+      "enemy": "evil_eye",
+      "refs": [
+        "C:/Users/Admin/Downloads/quai-pixel-sprites/Nhan-Ma.png",
+        "C:/Users/Admin/Downloads/quai-pixel-sprites/Nhan-Ma_spritesheet.png"
+      ],
+      "kind": "single_state",
+      "state": "idle",
+      "framesPerDirection": 4,
+      "grid": [
+        4,
+        4
+      ],
+      "desired": [
+        1024,
+        1024
+      ],
+      "fps": {
+        "idle": 6
+      },
+      "prompt": "Use case: stylized-concept. Asset type: production pixel-art sprite sheet for an existing Unity 2D top-down RPG. The attached images are IDENTITY AND STYLE REFERENCES, not sheet layouts to copy. Preserve the exact creature design and limited palette, anatomy, silhouette and equipment. Render genuine hard-edged pixel art without smooth painting, blur or antialiasing. Transparent RGBA PNG, alpha zero everywhere outside sprites. No checkerboard painted into the image, background, ground plane, captions, borders, labels, grid lines or watermark. All sprites must fit wholly inside their assigned equal-sized cells with transparent gutters. Identical camera, pixel density, body proportions and ground anchor across frames. Real distinct front/down, rear/up, left and right views; never rotate the whole sprite to fake a view. Read frames left to right and rows top to bottom. Each successive frame must change the pose subtly and coherently; never randomize the character. Never add skills to ordinary creatures.\nOutput EXACTLY1024x1024 RGBA PNG, invisible4 columns x4 rows grid, cell256x256 no margins/spacing. Exactly16 sprites. Each row4 consecutive subtle IDLE frames: row0 down,row1 left,row2 right,row3 up. Ground anchor(128,224), hover body centered near(128,145), entire creature fits x40..215,y40..215. Subject EXACT reference floating eyeball: pale sclera, bright emerald green iris, thin vertical black pupil, dark purple jagged rim and hanging purple tentacles. Small hover bob and tentacle motion, stable anatomy. Rear view is fleshy dark/pale back without an iris looking through the back. No projectiles, auras, spell or skill."
+    },
+    {
+      "name": "abyss_overlord_idle_hurt_four_direction_sheet_v1",
+      "enemy": "abyss_overlord",
+      "refs": [
+        "C:/Users/Admin/Downloads/quai-pixel-sprites/boss/walk-4dir-sheet.png",
+        "C:/Users/Admin/Downloads/quai-pixel-sprites/Lãnh chúa vực thẳm pixel.png"
+      ],
+      "kind": "boss_idle_hurt",
+      "grid": [
+        8,
+        8
+      ],
+      "desired": [
+        1024,
+        1024
+      ],
+      "fps": {
+        "idle": 6,
+        "hurt": 16
+      },
+      "prompt": "Use case: stylized-concept. Asset type: production pixel-art sprite sheet for an existing Unity 2D top-down RPG. The attached images are IDENTITY AND STYLE REFERENCES, not sheet layouts to copy. Preserve the exact creature design and limited palette, anatomy, silhouette and equipment. Render genuine hard-edged pixel art without smooth painting, blur or antialiasing. Transparent RGBA PNG, alpha zero everywhere outside sprites. No checkerboard painted into the image, background, ground plane, captions, borders, labels, grid lines or watermark. All sprites must fit wholly inside their assigned equal-sized cells with transparent gutters. Identical camera, pixel density, body proportions and ground anchor across frames. Real distinct front/down, rear/up, left and right views; never rotate the whole sprite to fake a view. Read frames left to right and rows top to bottom. Each successive frame must change the pose subtly and coherently; never randomize the character. Never add skills to ordinary creatures.\nOutput EXACTLY1024x1024 RGBA PNG, strict invisible grid8 columns x8 rows, each cell128x128, no margins/spacing. EXACTLY64 full-body sprites. Rows0..3 IDLE8 frames each in direction order down,left,right,up; rows4..7 HURT8 frames each down,left,right,up. Fixed ground anchor each cell(64,112), all horns/sword/cape fit x8..119,y4..115, same scale throughout. Primary identity/style reference is low-resolution walk sheet; portrait is detail/color reference only, do NOT render portrait detail. Boss is Abyss Overlord, red burgundy cape, dark crimson/purple horned armor with bone-colored trim, orange eyes, purple crystal gems, large sword in one hand, small purple orb in other. Preserve all equipment and consistent hand assignment through views. Idle: very subtle breath/cape/orb motion. Hurt: restrained recoil, armor/cape shifting then recover, not death or attack, no giant flash obscuring identity. Rear shows cape/helmet backs. No floor, aura, impact or skill VFX."
+    },
+    {
+      "name": "abyss_overlord_actions_four_direction_sheet_v1",
+      "enemy": "abyss_overlord",
+      "refs": [
+        "C:/Users/Admin/Downloads/quai-pixel-sprites/boss/walk-4dir-sheet.png",
+        "C:/Users/Admin/Downloads/quai-pixel-sprites/Lãnh chúa vực thẳm pixel.png"
+      ],
+      "kind": "boss_actions",
+      "grid": [
+        8,
+        12
+      ],
+      "desired": [
+        1024,
+        1536
+      ],
+      "fps": {
+        "attack_melee": 8,
+        "attack_ranged": 8,
+        "earthquake_slash": 8,
+        "aoe_cast": 8,
+        "summon": 8,
+        "death": 6
+      },
+      "prompt": "Use case: stylized-concept. Asset type: production pixel-art sprite sheet for an existing Unity 2D top-down RPG. The attached images are IDENTITY AND STYLE REFERENCES, not sheet layouts to copy. Preserve the exact creature design and limited palette, anatomy, silhouette and equipment. Render genuine hard-edged pixel art without smooth painting, blur or antialiasing. Transparent RGBA PNG, alpha zero everywhere outside sprites. No checkerboard painted into the image, background, ground plane, captions, borders, labels, grid lines or watermark. All sprites must fit wholly inside their assigned equal-sized cells with transparent gutters. Identical camera, pixel density, body proportions and ground anchor across frames. Real distinct front/down, rear/up, left and right views; never rotate the whole sprite to fake a view. Read frames left to right and rows top to bottom. Each successive frame must change the pose subtly and coherently; never randomize the character. Never add skills to ordinary creatures.\nOutput EXACTLY1024x1536 RGBA PNG, strict invisible grid8 columns x12 rows, cell128x128 no margins/spacing. EXACTLY96 sprites. Six actions each have TWO ROWS and4 frames per direction. For EVERY action, first row columns0..3 down frames0..3 and columns4..7 left; second row columns0..3 right and columns4..7 up. Rows0-1 MELEE ATTACK sword windup/swing/contact/recover. Rows2-3 RANGED ATTACK orb windup/gather/release/recover. Rows4-5 EARTHQUAKE SLASH lift sword/bring down/strike ground/recover. Rows6-7 AOE CAST brace/raise orb/release/recover. Rows8-9 SUMMON gather/raise hand/channel/recover. Rows10-11 DEATH hurt/collapse/fall/lie motionless. Fixed footprint ground anchor(64,112), all horns/cape/weapons fit x8..119,y4..115. Keep scale constant, even collapsed sprites stay within cell; head/body proportions never morph. Match low-resolution walk sheet identity first: burgundy cape, horned dark crimson/purple armor, bone trim, purple crystal gems, orange eyes, sword and purple orb, unchanged equipment/hand assignment. Portrait is secondary detail reference only. True rear/side views. BODY ANIMATION ONLY: keep tiny held orb but NO outgoing projectiles, slash arcs, shockwaves, floor circles, portals or smoke; those will be separate PixelFX assets. This is the boss and may have the three specified skill poses. No labels/grid/text."
+    }
+  ]
+}

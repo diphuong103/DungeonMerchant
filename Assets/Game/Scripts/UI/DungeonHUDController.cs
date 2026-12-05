@@ -60,6 +60,7 @@ namespace DungeonMerchant.UI
 
         private void Update()
         {
+            if (DungeonMerchant.Levels.CryptLevelController.Instance != null) return;
             if (boss == null)
             {
                 EnemyBrain[] enemies = FindObjectsByType<EnemyBrain>(FindObjectsSortMode.None);

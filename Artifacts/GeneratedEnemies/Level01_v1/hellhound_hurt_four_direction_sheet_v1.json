@@ -1,0 +1,731 @@
+{
+  "frames": [
+    {
+      "filename": "hellhound_hurt_down_00",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "down",
+      "index": 0,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 100,
+        "y": 65,
+        "w": 113,
+        "h": 193
+      },
+      "raw_copy_offset": [
+        71,
+        26
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 101,
+        "y": 66,
+        "w": 111,
+        "h": 191
+      }
+    },
+    {
+      "filename": "hellhound_hurt_down_01",
+      "frame": {
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "down",
+      "index": 1,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 412,
+        "y": 84,
+        "w": 118,
+        "h": 172
+      },
+      "raw_copy_offset": [
+        70,
+        45
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 413,
+        "y": 85,
+        "w": 116,
+        "h": 170
+      }
+    },
+    {
+      "filename": "hellhound_hurt_down_02",
+      "frame": {
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "down",
+      "index": 2,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 724,
+        "y": 90,
+        "w": 117,
+        "h": 166
+      },
+      "raw_copy_offset": [
+        68,
+        51
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 725,
+        "y": 91,
+        "w": 115,
+        "h": 164
+      }
+    },
+    {
+      "filename": "hellhound_hurt_down_03",
+      "frame": {
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "down",
+      "index": 3,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 1041,
+        "y": 71,
+        "w": 113,
+        "h": 187
+      },
+      "raw_copy_offset": [
+        72,
+        32
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 1042,
+        "y": 72,
+        "w": 111,
+        "h": 185
+      }
+    },
+    {
+      "filename": "hellhound_hurt_left_00",
+      "frame": {
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "left",
+      "index": 0,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 64,
+        "y": 399,
+        "w": 180,
+        "h": 144
+      },
+      "raw_copy_offset": [
+        35,
+        75
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 65,
+        "y": 400,
+        "w": 178,
+        "h": 142
+      }
+    },
+    {
+      "filename": "hellhound_hurt_left_01",
+      "frame": {
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "left",
+      "index": 1,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 370,
+        "y": 406,
+        "w": 189,
+        "h": 137
+      },
+      "raw_copy_offset": [
+        28,
+        82
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 371,
+        "y": 407,
+        "w": 187,
+        "h": 135
+      }
+    },
+    {
+      "filename": "hellhound_hurt_left_02",
+      "frame": {
+        "x": 512,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "left",
+      "index": 2,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 685,
+        "y": 406,
+        "w": 189,
+        "h": 137
+      },
+      "raw_copy_offset": [
+        29,
+        82
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 686,
+        "y": 407,
+        "w": 187,
+        "h": 135
+      }
+    },
+    {
+      "filename": "hellhound_hurt_left_03",
+      "frame": {
+        "x": 768,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "left",
+      "index": 3,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 1002,
+        "y": 399,
+        "w": 188,
+        "h": 144
+      },
+      "raw_copy_offset": [
+        33,
+        75
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 1003,
+        "y": 400,
+        "w": 186,
+        "h": 142
+      }
+    },
+    {
+      "filename": "hellhound_hurt_right_00",
+      "frame": {
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "right",
+      "index": 0,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 75,
+        "y": 700,
+        "w": 175,
+        "h": 147
+      },
+      "raw_copy_offset": [
+        46,
+        72
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 76,
+        "y": 701,
+        "w": 173,
+        "h": 145
+      }
+    },
+    {
+      "filename": "hellhound_hurt_right_01",
+      "frame": {
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "right",
+      "index": 1,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 378,
+        "y": 715,
+        "w": 192,
+        "h": 132
+      },
+      "raw_copy_offset": [
+        36,
+        87
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 379,
+        "y": 716,
+        "w": 190,
+        "h": 130
+      }
+    },
+    {
+      "filename": "hellhound_hurt_right_02",
+      "frame": {
+        "x": 512,
+        "y": 512,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "right",
+      "index": 2,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 694,
+        "y": 717,
+        "w": 190,
+        "h": 130
+      },
+      "raw_copy_offset": [
+        38,
+        89
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 695,
+        "y": 718,
+        "w": 188,
+        "h": 128
+      }
+    },
+    {
+      "filename": "hellhound_hurt_right_03",
+      "frame": {
+        "x": 768,
+        "y": 512,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "right",
+      "index": 3,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 1006,
+        "y": 700,
+        "w": 187,
+        "h": 147
+      },
+      "raw_copy_offset": [
+        37,
+        72
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 1007,
+        "y": 701,
+        "w": 185,
+        "h": 145
+      }
+    },
+    {
+      "filename": "hellhound_hurt_up_00",
+      "frame": {
+        "x": 0,
+        "y": 768,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "up",
+      "index": 0,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 103,
+        "y": 993,
+        "w": 106,
+        "h": 190
+      },
+      "raw_copy_offset": [
+        74,
+        29
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 104,
+        "y": 994,
+        "w": 104,
+        "h": 188
+      }
+    },
+    {
+      "filename": "hellhound_hurt_up_01",
+      "frame": {
+        "x": 256,
+        "y": 768,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "up",
+      "index": 1,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 414,
+        "y": 1010,
+        "w": 113,
+        "h": 171
+      },
+      "raw_copy_offset": [
+        72,
+        46
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 415,
+        "y": 1011,
+        "w": 111,
+        "h": 169
+      }
+    },
+    {
+      "filename": "hellhound_hurt_up_02",
+      "frame": {
+        "x": 512,
+        "y": 768,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "up",
+      "index": 2,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 727,
+        "y": 1022,
+        "w": 114,
+        "h": 159
+      },
+      "raw_copy_offset": [
+        71,
+        58
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 728,
+        "y": 1023,
+        "w": 112,
+        "h": 157
+      }
+    },
+    {
+      "filename": "hellhound_hurt_up_03",
+      "frame": {
+        "x": 768,
+        "y": 768,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "duration": 100,
+      "state": "hurt",
+      "direction": "up",
+      "index": 3,
+      "pivot": [
+        0.5,
+        0.148438
+      ],
+      "ground_anchor_top_left_px": [
+        128,
+        218
+      ],
+      "raw_source_rect": {
+        "x": 1041,
+        "y": 999,
+        "w": 113,
+        "h": 184
+      },
+      "raw_copy_offset": [
+        72,
+        35
+      ],
+      "measured_visible_bounds_raw": {
+        "x": 1042,
+        "y": 1000,
+        "w": 111,
+        "h": 182
+      }
+    }
+  ],
+  "clips": [
+    {
+      "name": "hellhound_hurt_down",
+      "state": "hurt",
+      "direction": "down",
+      "frame_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fps": 10,
+      "loop": false,
+      "release_frame": null,
+      "release_frame_status": "not_applicable"
+    },
+    {
+      "name": "hellhound_hurt_left",
+      "state": "hurt",
+      "direction": "left",
+      "frame_indices": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "fps": 10,
+      "loop": false,
+      "release_frame": null,
+      "release_frame_status": "not_applicable"
+    },
+    {
+      "name": "hellhound_hurt_right",
+      "state": "hurt",
+      "direction": "right",
+      "frame_indices": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "fps": 10,
+      "loop": false,
+      "release_frame": null,
+      "release_frame_status": "not_applicable"
+    },
+    {
+      "name": "hellhound_hurt_up",
+      "state": "hurt",
+      "direction": "up",
+      "frame_indices": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "fps": 10,
+      "loop": false,
+      "release_frame": null,
+      "release_frame_status": "not_applicable"
+    }
+  ],
+  "meta": {
+    "image": "hellhound_hurt_four_direction_sheet_v1.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1024,
+      "h": 1024
+    },
+    "character_id": "hellhound",
+    "frame_size": [
+      256,
+      256
+    ],
+    "coordinate_system": "frame rects top-left; pivots Unity normalized bottom-left",
+    "slice_mode": "grid_by_cell_size_with_json_clip_mapping",
+    "columns": 4,
+    "rows": 4,
+    "ppu_proposed": 96,
+    "raw_image": "Raw/hellhound_hurt_four_direction_sheet_v1.png",
+    "raw_size": [
+      1254,
+      1254
+    ],
+    "pixel_processing": "copied_frame_rectangles_no_resampling",
+    "sha256": "82d51d8d126775752b42b6be7b15046c6bbec24e9112571a00bbba42d8bfbaf1",
+    "raw_source_sha256": "7d560710c5781a59747b0fc5ffe216413c4693b1507fd0966d7610e48cccc445",
+    "art_review": "pending",
+    "geometry_validation": "passed",
+    "import_settings": {
+      "texture_type": "Sprite",
+      "sprite_mode": "Multiple",
+      "filter": "Point",
+      "compression": "None",
+      "mipmap": false,
+      "max_texture_size": 4096
+    },
+    "ordinary_has_skills": false,
+    "warnings": [
+      "Art poses, facing directions and silhouette continuity require human/Unity motion review; geometry checks do not validate these.",
+      "Ground anchors are estimated from image bounds per clip/direction, not artist-authored foot sockets."
+    ]
+  }
+}
