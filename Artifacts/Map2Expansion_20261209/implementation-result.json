@@ -1,0 +1,77 @@
+{
+  "scene": "Assets/Game/Scenes/Gameplay/Gameplay.unity",
+  "saved": true,
+  "isPlaying": false,
+  "worldSize": [
+    200,
+    200
+  ],
+  "worldMin": [
+    -101,
+    -97
+  ],
+  "worldMaxExclusive": [
+    99,
+    103
+  ],
+  "hubPreserved": true,
+  "existingScriptsChanged": 0,
+  "newRuntimeScript": "Assets/Game/Scripts/World/FourSeasons/FSAnimatedTile.cs",
+  "newEditorTools": [
+    "Assets/Game/Editor/FourSeasons/FourSeasonsMapBuilder.cs",
+    "Assets/Game/Editor/FourSeasons/FourSeasonsWorldGen.cs"
+  ],
+  "tiles": 274,
+  "objects": 8333,
+  "tilemaps": [
+    {
+      "name": "Ground",
+      "cells": 244
+    },
+    {
+      "name": "TM_Spring_Grass",
+      "cells": 7981
+    },
+    {
+      "name": "TM_Summer_Grass",
+      "cells": 9366
+    },
+    {
+      "name": "TM_Autumn_Grass",
+      "cells": 10586
+    },
+    {
+      "name": "TM_Winter_Grass",
+      "cells": 10602
+    },
+    {
+      "name": "Paths",
+      "cells": 1831
+    },
+    {
+      "name": "Cliffs",
+      "cells": 508
+    },
+    {
+      "name": "Bridges",
+      "cells": 176
+    },
+    {
+      "name": "Collision",
+      "cells": 2717
+    }
+  ],
+  "collider": {
+    "geometry": "Polygons",
+    "vertexDistance": 0.001,
+    "offsetDistance": 0.005,
+    "extrusion": 0.01
+  },
+  "playModeRegionPasses": 4,
+  "bridgeCrossingPasses": 8,
+  "clearingsReachable": 11,
+  "waterAnimationVerified": true,
+  "ySortVerified": true,
+  "temporaryScriptsRemoved": true,
+  "notes": "Supplied package includes Sand atlas only; Dirt and packed-snow paths reuse its rounded alpha edges with seasonal tile colors. Existing importer and MCP transport warnings remain; no new map errors."
+}

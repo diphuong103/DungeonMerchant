@@ -1,0 +1,38 @@
+{
+  "path": "Assets/Game/Scenes/Gameplay/Gameplay.unity",
+  "dirty": false,
+  "tilemaps": [
+    {
+      "name": "Layer 1 - Stone Ground",
+      "boundsMin": [
+        -17,
+        -15
+      ],
+      "size": [
+        34,
+        51
+      ],
+      "occupied": 280
+    },
+    {
+      "name": "Layer 1 - Grass",
+      "boundsMin": [
+        -17,
+        -11
+      ],
+      "size": [
+        34,
+        47
+      ],
+      "occupied": 1089
+    }
+  ],
+  "remainingExpansion": [],
+  "player": {
+    "position": [
+      0.0,
+      0.0
+    ],
+    "sorting": "Layer 3"
+  }
+}

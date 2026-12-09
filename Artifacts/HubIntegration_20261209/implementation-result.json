@@ -1,0 +1,38 @@
+{
+  "scene": "Assets/Game/Scenes/Gameplay/Gameplay.unity",
+  "sceneSaved": true,
+  "playMode": false,
+  "backup": "Assets/Game/Scenes/Gameplay/Gameplay_PreHubIntegration_20261209.unity",
+  "maps": [
+    {
+      "name": "TM_Hub_Paths",
+      "cells": 784
+    },
+    {
+      "name": "Layer 1 - Grass",
+      "cells": 2100
+    },
+    {
+      "name": "Layer 1 - Stone Ground",
+      "cells": 214
+    }
+  ],
+  "gardenObjects": 70,
+  "tests": {
+    "exitsBothDirections": 4,
+    "bridgesBothDirections": 4,
+    "servicesReachedAndFocused": 7,
+    "waterCellsBlocked": 2165,
+    "cliffCellsBlocked": 508,
+    "bridgeDeckCellsClear": 88,
+    "groundHoles": 0,
+    "sceneValidationIssues": 0
+  },
+  "notes": [
+    "Existing UI - Rough Frame is inactive in the authored scene. Enabled temporarily only in Play Mode to validate service focus, then restored.",
+    "Seven service transforms, serialized SteleInteractable fields and MapAmbienceController references preserved.",
+    "No existing runtime scripts modified. Temporary Editor helpers removed; archived as .cs.txt outside Assets.",
+    "Legacy decorative objects disabled, not deleted. Original scene backup retained.",
+    "Pre-test save files restored. Existing ImproveMapBuilder.cs obsolete API warning remains."
+  ]
+}

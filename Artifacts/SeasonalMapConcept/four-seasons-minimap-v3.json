@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "name": "Four Seasons Cartographic Minimap",
+  "status": "design_reference_not_calibrated_to_existing_scene",
+  "image": {
+    "file": "four-seasons-minimap-v3.png",
+    "widthPixels": 1254,
+    "heightPixels": 1254,
+    "productionTargetPixels": [
+      2048,
+      2048
+    ],
+    "north": "up",
+    "rasterOrigin": "top-left",
+    "uvOrigin": "bottom-left",
+    "bakedRegionNames": false,
+    "bakedDynamicMarkers": false,
+    "bakedLandmarks": "small stylized central shrine symbols"
+  },
+  "proposedWorld": {
+    "plane": "XY",
+    "unitsPerMetre": 1,
+    "widthMetres": 512,
+    "heightMetres": 512,
+    "bounds": {
+      "minX": -256,
+      "maxX": 256,
+      "minY": -256,
+      "maxY": 256
+    },
+    "hubTarget": {
+      "centre": [
+        0,
+        0
+      ],
+      "widthMetres": 48,
+      "heightMetres": 48
+    },
+    "alignment": "Proposed bounds only. Terrain geometry and landmark glyphs were generated artistically. Calibrate against the implemented scene before positioning live markers."
+  },
+  "mapping": {
+    "u": "(worldX + 256) / 512",
+    "v": "(worldY + 256) / 512",
+    "pixelCentreX": "u * 1254 - 0.5",
+    "pixelCentreYFromTop": "(1 - v) * 1254 - 0.5",
+    "worldX": "u * 512 - 256",
+    "worldY": "v * 512 - 256",
+    "pixelsPerMetre": 2.44921875,
+    "metresPerPixel": 0.4082934609250399,
+    "outsideBounds": "Hide markers outside bounds or render an intentional edge indicator; do not silently remap coordinates."
+  },
+  "suggestedRegions": [
+    {
+      "id": "spring",
+      "label": "Xuân — Rừng Chồi Biếc",
+      "quadrant": "northwest",
+      "suggestedLabelUv": [
+        0.23,
+        0.79
+      ]
+    },
+    {
+      "id": "summer",
+      "label": "Hạ — Rừng Nắng Hạ",
+      "quadrant": "northeast",
+      "suggestedLabelUv": [
+        0.78,
+        0.79
+      ]
+    },
+    {
+      "id": "autumn",
+      "label": "Thu — Rừng Lá Đồng",
+      "quadrant": "southeast",
+      "suggestedLabelUv": [
+        0.78,
+        0.24
+      ]
+    },
+    {
+      "id": "winter",
+      "label": "Đông — Rừng Sương Bạc",
+      "quadrant": "southwest",
+      "suggestedLabelUv": [
+        0.23,
+        0.24
+      ]
+    }
+  ],
+  "suggestedPresentation": {
+    "fullWorldMapPixels": 768,
+    "minimapWidgetPixels": 256,
+    "fullExtentMetresPerWidgetPixel": 2,
+    "localMinimapExtentMetres": 128,
+    "localViewUvSize": [
+      0.25,
+      0.25
+    ],
+    "overlays": [
+      "player position and heading",
+      "region labels",
+      "quest markers",
+      "discovered points of interest",
+      "fog of war"
+    ],
+    "runtimeFeatureImplementation": "not included"
+  },
+  "suggestedUnityImport": {
+    "textureType": "Default for RawImage",
+    "nonPowerOfTwoScale": "None",
+    "maxTextureSize": 2048,
+    "wrapMode": "Clamp",
+    "filterMode": "Bilinear",
+    "readWriteEnabled": false,
+    "generateMipMaps": true
+  },
+  "validation": {
+    "coordinates": [
+      {
+        "world": [
+          -256,
+          -256
+        ],
+        "uv": [
+          0,
+          0
+        ]
+      },
+      {
+        "world": [
+          0,
+          0
+        ],
+        "uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "world": [
+          256,
+          256
+        ],
+        "uv": [
+          1,
+          1
+        ]
+      },
+      {
+        "world": [
+          -256,
+          256
+        ],
+        "uv": [
+          0,
+          1
+        ]
+      }
+    ],
+    "nativeImageSquare": true,
+    "imageCopyHashVerification": "performed on save",
+    "sceneAlignmentValidated": false
+  },
+  "references": {
+    "nonPowerOfTwoScale": "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityeditor/textureimporternpotscale/none",
+    "rawImage": "https://docs.unity3d.com/Packages/com.unity.ugui@2.0/api/UnityEngine.UI.RawImage.html"
+  }
+}

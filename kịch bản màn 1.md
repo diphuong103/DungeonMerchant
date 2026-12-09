@@ -25,13 +25,13 @@ HP Boss về 0 là chiến thắng. Không tự chuyển scene; người chơi t
 
 ### Khu 1 — Học đánh và đọc đòn
 
-Xuống hết cầu thang rồi mới khóa cửa và báo spawn hai Chuột; không sinh quái ngay tại điểm xuất phát. Wave 2 nghỉ 1,5 giây; wave 3 nghỉ 2 giây. Đao Phủ xuất hiện trước, hai hộ vệ tới sau, lệch nhau 0,4 giây. Chỉ khi cả Mini-Boss và hộ vệ đã chết, không còn spawn chờ, mới xuất hiện Ấn Cổng và một bình HP.
+Hai Chuột của đợt 1 có sẵn trên sàn và đi tuần qua lại. Chúng chỉ truy đuổi khi thấy người chơi trong bán kính 7 unit, không bị tường che, hoặc khi bị đánh. Chỉ khóa arena khi người chơi đã xuống hết cầu thang và giao tranh bắt đầu. Sau khi cả hai Chuột chết, wave 2 tự động đến sau 2 giây; wave 3 cũng tự động đến sau 2 giây kể từ khi wave 2 sạch. Thời gian này đã gồm báo spawn của quái đầu tiên. Đao Phủ xuất hiện trước, hai hộ vệ tới sau, lệch nhau 0,4 giây. Chỉ khi cả Mini-Boss và hộ vệ đã chết, không còn spawn chờ, mới xuất hiện Ấn Cổng và một bình HP.
 
 Đao Phủ: bổ đao 14 damage, báo 0,6 giây, quạt 70°/2,2 unit, sơ hở 0,7 giây; quét xiềng 18 damage, báo 1 giây, quạt 180°/3 unit, sơ hở 1,2 giây, hồi 7 giây và không dùng trong 3 giây đầu. Hộ vệ hoãn bắt đầu đòn khi Mini-Boss dùng chiêu lớn. Gợi ý di chuyển, đánh, bình và kỹ năng xuất hiện từng thông báo; không giả định mọi vũ khí hồi mana khi đánh.
 
 ### Khu 2 — Né đường đạn và tìm ánh sáng
 
-Qua trigger bắc thì khóa toàn khu. Hạ nhóm đầu, đi xuống trigger giữa hành lang để bắt đầu nhóm thứ hai; giữ tối thiểu 1,5 giây nghỉ. Hạ nhóm thứ hai, nghỉ 2 giây rồi Dạ Nữ Vu xuất hiện. Có đài lửa cố định để mở rộng tầm nhìn.
+Quạ và Dơi của đợt 1 có sẵn và đi tuần; khi phát hiện người chơi trong khu mới bắt đầu giao tranh, khóa toàn khu. Hạ hết nhóm đầu thì nhóm thứ hai tự động đến sau 2 giây, không cần đi tới trigger. Hạ nhóm thứ hai, sau 2 giây Dạ Nữ Vu xuất hiện. Có đài lửa cố định để mở rộng tầm nhìn.
 
 Dạ Nữ Vu: đạn thẳng 12 damage, báo 0,55 giây, sơ hở 0,6 giây; vòng nguyền bán kính 1,8 unit, khóa vị trí người chơi ngay khi báo, nổ 18 damage sau 1,1 giây, hồi 6 giây, sơ hở 1,2 giây. Không có vòng đuổi theo người chơi.
 
@@ -43,9 +43,9 @@ Giòi áp sát, Cóc bắn từ phía sau. Nhện tinh anh chỉ đánh thườn
 
 Xà Nữ: chém hai nhát 14 damage/nhát, báo 0,65 giây, hai nhát cách 0,45 giây, sơ hở 0,9 giây sau nhát hai. Độc địa báo 1 giây tại một điểm cố định, bán kính 1,5 unit, tồn tại 3 giây, 6 damage/giây, hồi 5 giây, sơ hở 1 giây. Tối đa hai vũng; kiểm tra đường né và cột chắn, không cộng nhiều tick trong cùng một giây.
 
-### Khu 4 — Chủ động bắt đầu và né tia
+### Khu 4 — Các đợt tự động và né tia
 
-Tới bàn thờ chưa sinh quái. **E** bắt đầu wave 1; dọn xong phải **E lần nữa** để tiếp tục wave 2 sau 1,5 giây. Cửa vẫn khóa trong khoảng nghỉ giữa hai wave, có thể mở túi hoặc dùng bình. Wave 3 tự bắt đầu sau khi wave 2 sạch và nghỉ 2 giây. Chỉ khi Ma Vương và Nhãn Ma cùng chết mới xuất hiện Ấn Điện và một bình HP.
+Tín Đồ và Nhãn Ma của đợt 1 có sẵn, đi tuần và giao tranh khi thấy người chơi. Dọn hết đợt 1 thì wave 2 tự động đến sau 2 giây; không cần E tại bàn thờ. Cửa vẫn khóa trong khoảng nghỉ giữa hai wave, có thể mở túi hoặc dùng bình. Wave 3 cũng tự động đến sau 2 giây kể từ khi wave 2 sạch. Chỉ khi Ma Vương và Nhãn Ma cùng chết mới xuất hiện Ấn Điện và một bình HP.
 
 Ma Vương: nện tay 16 damage, báo 0,7 giây, quạt 100°/2,5 unit, sơ hở 0,9 giây; tia lõi 22 damage, báo 1,2 giây, khóa hướng trong 0,6 giây cuối, rộng 1 unit/dài tối đa 10 unit, hoạt động 0,5 giây, sơ hở 1,4 giây, hồi 7 giây. Tường/cột chặn tia. Nhãn Ma hoãn phát đạn trong chiêu lớn.
 
@@ -88,7 +88,7 @@ Damage là giá trị trước phòng thủ. Tốc độ tính theo world unit/g
 
 Chuột/Tín Đồ/Giòi/Nhện/Sói chỉ áp sát đánh thường. Quạ/Dơi/Cóc/Nhãn Ma chỉ bắn một đạn thẳng, tốc độ 4,5, không tự đuổi; Cóc không có độc kéo dài. Tầm xa giữ khoảng cách 4–6 unit, cần đường nhìn, đạn bị tường/cột chặn. Quái bay vẫn đi theo sàn và rào khu. Các mẫu dự phòng không tham gia lượt này.
 
-Tối đa ba địch sống, hai đòn cận chiến đồng thời, tám đạn và một chiêu lớn. Quái thường báo spawn 0,6 giây, tinh anh 0,8 giây, Mini-Boss/Boss 1 giây; sau hiện thêm 0,8 giây an toàn. Đánh thường báo tối thiểu 0,35 giây cận chiến/0,45 giây bắn, khóa hướng khi hết báo. Né bằng di chuyển được, không yêu cầu miễn sát thương khi lăn.
+Tổng cộng chín quái đợt 1 của bốn khu có sẵn từ đầu màn, đi tuần qua lại tại vị trí canh gác, kể cả ngoài camera. Chúng phát hiện mục tiêu trong 7 unit và có đường nhìn; mất dấu 3 giây thì trở lại tuần tra. Các đợt sau chỉ spawn khi đợt trước đã sạch. Tối đa ba địch trong encounter đang đánh, hai đòn cận chiến đồng thời, tám đạn và một chiêu lớn; quái tuần tra ở khu khác chưa tham gia encounter. Spawn tiếp viện vẫn báo 0,6 giây với quái thường, 0,8 giây tinh anh, 1 giây Mini-Boss/Boss và thêm 0,8 giây an toàn. Giữ thời gian chuẩn bị đòn thường 0,35/0,45 giây, nhưng ẩn các hình định hướng/phạm vi chiêu của mọi quái theo cập nhật giao diện. Né bằng di chuyển được, không yêu cầu miễn sát thương khi lăn.
 
 ## Ánh sáng, phần thưởng và lưu
 

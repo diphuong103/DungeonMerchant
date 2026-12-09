@@ -7,11 +7,13 @@ Cấu hình: `Assets/Game/Data/Levels/Level01Definition.asset`.
 
 Trong Unity, dừng Play Mode, mở scene trên rồi chọn:
 
-- **Dungeon Merchant → Levels → Validate Level 01 Flow**: đi hết bốn encounter, nghi thức, Boss hai phase, phần thưởng, chơi lại, chết và về Hub. Kiểm tra túi đầy, menu tạm dừng, HUD bình nhanh, tương tác lặp, Ấn, trần ba địch và 27 cá thể. Xuất `flow-smoke.json`.
+- **Dungeon Merchant → Levels → Validate Level 01 Flow**: đi hết bốn encounter, nghi thức, Boss hai phase, phần thưởng, chơi lại, chết và về Hub. Kiểm tra chín quái đợt đầu có sẵn, tuần tra ngoài camera, tường chặn phát hiện người chơi, phát hiện mới truy đuổi, không sinh trùng và không spawn đợt 2 trước khi giết hết đợt 1. Kiểm tra thêm túi đầy, menu tạm dừng, HUD bình nhanh, tương tác lặp, Ấn, trần ba địch trong encounter và 27 cá thể toàn lượt. Xuất `flow-smoke.json`.
 - **Dungeon Merchant → Levels → Validate Boss Summon Cancellation**: đi tới chuyển phase rồi hạ Boss khi hai quái gọi đang chờ. Xác minh spawn/hazard được hủy, không phát thưởng cho quái chưa xuất hiện. Xuất `boss-cancellation.json`.
 - **Dungeon Merchant → Levels → Preview Level 01 With Isolated Save**: chơi thử thủ công bằng bản sao profile, không chạy driver tự động.
 
 Các menu trên sao chép save nhân vật vào `Library/CryptValidation/player-save-v1.json`, chuyển đường save chỉ trong Editor và phục hồi các PlayerPrefs tiến độ/hướng dẫn sau khi dừng Play Mode. Không thay file save chính. Driver sử dụng kill mô phỏng và teleport, nên báo cáo xác nhận trạng thái/kinh tế, không chứng minh người chơi thực hiện được mọi đường né.
+
+Kiểm thử đo thời gian quái đợt 2 thực sự xuất hiện ở cả bốn khu: khoảng 2 giây sau khi đợt 1 sạch, đã gồm thời gian báo spawn. Driver không nhấn E và không đi tới trigger hành lang để chuyển đợt.
 
 ## Kiểm tra thủ công còn cần thực hiện
 

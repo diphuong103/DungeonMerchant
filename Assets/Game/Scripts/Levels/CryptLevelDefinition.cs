@@ -27,8 +27,7 @@ namespace DungeonMerchant.Levels
     [Serializable] public sealed class CryptWave
     {
         public CryptSpawn[] enemies;
-        public float delay = 1.5f;
-        public bool needsInteraction;
+        public float delay = 2f;
     }
 
     [Serializable] public sealed class CryptZone
@@ -55,7 +54,6 @@ namespace DungeonMerchant.Levels
         public CryptZone[] zones;
         public CryptGateDefinition[] gates;
         public Sprite brazierSprite, pillarSprite, chestSprite;
-        public Vector2Int secondCorridorTrigger = new Vector2Int(17, -15);
         public Vector2Int ritualCell = new Vector2Int(44, -12);
         public Vector2Int bossCell = new Vector2Int(48, -12);
         public Vector2Int chestCell = new Vector2Int(29, -23);

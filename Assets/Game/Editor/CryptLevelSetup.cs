@@ -233,18 +233,18 @@ public static class CryptLevelSetup
     private static CryptGateDefinition Gate(string id, Vector2 p, Vector2 size, int opens, int a, int b)
         => new CryptGateDefinition { id=id, center=p, size=size, opensAfterZone=opens, sideA=a, sideB=b };
     private static CryptSpawn S(string id, int x, int y) => new CryptSpawn { enemyId=id, cell=new Vector2Int(x,y) };
-    private static CryptWave W(float delay, bool interact, params CryptSpawn[] enemies) => new CryptWave { delay=delay, needsInteraction=interact, enemies=enemies };
+    private static CryptWave W(float delay, params CryptSpawn[] enemies) => new CryptWave { delay=delay, enemies=enemies };
     private static CryptZone[] Zones(Manifest manifest)
     {
         var zones = new[] {
             new CryptZone { displayName="Lối vào", sealName="Ấn Cổng", rewardItem="I127", triggerCell=new Vector2Int(6,-12), triggerSize=new Vector2(10.2f,1.2f), sealCell=new Vector2Int(7,-18),
-                waves=new[] { W(0f,false,S("bone_rat",6,-14),S("bone_rat",8,-14)), W(1.5f,false,S("bone_rat",8,-14),S("crypt_acolyte",5,-17)), W(2f,false,S("chain_executioner",9,-19),S("bone_rat",5,-17),S("crypt_acolyte",7,-18)) } },
+                waves=new[] { W(0f,S("bone_rat",6,-14),S("bone_rat",8,-14)), W(2f,S("bone_rat",8,-14),S("crypt_acolyte",5,-17)), W(2f,S("chain_executioner",9,-19),S("bone_rat",5,-17),S("crypt_acolyte",7,-18)) } },
             new CryptZone { displayName="Hành lang cổ", sealName="Ấn Bóng", rewardItem="I130", triggerCell=new Vector2Int(17,-12), triggerSize=new Vector2(10.2f,2.2f), sealCell=new Vector2Int(19,-17),
-                waves=new[] { W(0f,false,S("crow_archer",16,-10),S("bat_mage",17,-13)), W(1.5f,false,S("crow_archer",19,-17),S("bat_mage",20,-18)), W(2f,false,S("night_witch",19,-17)) } },
+                waves=new[] { W(0f,S("crow_archer",16,-10),S("bat_mage",17,-13)), W(2f,S("crow_archer",19,-17),S("bat_mage",20,-18)), W(2f,S("night_witch",19,-17)) } },
             new CryptZone { displayName="Phòng nguyền rủa", sealName="Ấn Nguyền", rewardItem="I127", triggerCell=new Vector2Int(20,-21), triggerSize=new Vector2(6f,1.2f), sealCell=new Vector2Int(22,-24),
-                waves=new[] { W(.8f,false,S("corpse_maggot",18,-23),S("corpse_maggot",22,-22),S("poison_toad",24,-23)), W(1.5f,false,S("blood_spider",27,-24),S("poison_toad",24,-23)), W(2f,false,S("venom_serpent_priestess",22,-24)) } },
+                waves=new[] { W(.8f,S("corpse_maggot",18,-23),S("corpse_maggot",22,-22),S("poison_toad",24,-23)), W(2f,S("blood_spider",27,-24),S("poison_toad",24,-23)), W(2f,S("venom_serpent_priestess",22,-24)) } },
             new CryptZone { displayName="Điện thờ cổ", sealName="Ấn Điện", rewardItem="I127", triggerCell=new Vector2Int(31,-10), triggerSize=new Vector2(2f,2f), sealCell=new Vector2Int(33,-9),
-                waves=new[] { W(0f,false,S("crypt_acolyte",31,-10),S("evil_eye",28,-9)), W(1.5f,true,S("hellhound",28,-9),S("evil_eye",33,-9)), W(2f,false,S("four_armed_demon",32,-6),S("evil_eye",34,-7)) } },
+                waves=new[] { W(0f,S("crypt_acolyte",31,-10),S("evil_eye",28,-9)), W(2f,S("hellhound",28,-9),S("evil_eye",33,-9)), W(2f,S("four_armed_demon",32,-6),S("evil_eye",34,-7)) } },
             new CryptZone { displayName="Phòng Boss", triggerCell=new Vector2Int(44,-12), triggerSize=new Vector2(2f,2f), waves=Array.Empty<CryptWave>() }
         };
         Vector2Int[][] markers = {

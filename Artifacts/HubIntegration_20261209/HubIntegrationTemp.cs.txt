@@ -1,0 +1,233 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Tilemaps;
+using FourSeasonsWorld;
+
+// One-shot scene authoring utility. Archived outside Assets after validation.
+public static class HubIntegrationTemp
+{
+    const string Audit = "Artifacts/HubIntegration_20261209/";
+    const string Art = "Assets/Game/Art/Environments/FourSeasons/";
+    const string Tiles = "Assets/FourSeasonsWorld/Tiles/";
+    static readonly Vector2 Center = new Vector2(1, 5);
+    static readonly Dictionary<string, TileBase> tileCache = new Dictionary<string, TileBase>();
+    static readonly HashSet<Vector2Int> pathCells = new HashSet<Vector2Int>();
+    static WorldData world;
+    static Tilemap grass, stone, paths, worldPaths;
+    static Transform gardens;
+    static Material objectMaterial;
+    static int actorLayer;
+
+    static TileBase Tile(string name)
+    {
+        if (!tileCache.TryGetValue(name, out var tile))
+        {
+            tile = AssetDatabase.LoadAssetAtPath<TileBase>(Tiles + name + ".asset");
+            if (tile == null && name.StartsWith("FSPath_"))
+            {
+                var parts=name.Split('_');int index=int.Parse(parts[2]);
+                var sprite=AssetDatabase.LoadAllAssetsAtPath("Assets/FourSeasonsWorld/Art/FS_PathAutotile_Sand.png").OfType<Sprite>().Single(s=>s.name.EndsWith("_"+index.ToString("D4")));
+                var made=ScriptableObject.CreateInstance<Tile>();made.sprite=sprite;made.colliderType=UnityEngine.Tilemaps.Tile.ColliderType.None;
+                made.color=parts[1]=="Dirt"?new Color(.78f,.65f,.48f,1):parts[1]=="Snow"?new Color(.72f,.8f,1,1):Color.white;
+                AssetDatabase.CreateAsset(made,Tiles+name+".asset");tile=made;
+            }
+            if (tile == null) throw new Exception("Missing tile: " + name);
+            tileCache[name] = tile;
+        }
+        return tile;
+    }
+    static float Noise(int x, int y) => Mathf.PerlinNoise((x + 123.4f) * .18f, (y + 67.2f) * .18f);
+    static Season Biome(int x, int y)
+    {
+        float r = Vector2.Distance(new Vector2(x, y), new Vector2(0, 5));
+        Season original = world.season[x - world.minX, y - world.minY];
+        if (r > 22 + 4 * Noise(x, y) && original != Season.Center) return original;
+        if (y < 2 && r > 16 + Noise(x, y) * 5)
+            return x < -1 + 3 * Noise(x, y) ? Season.Winter : Season.Autumn;
+        return x < -1 + (Noise(x, y) - .5f) * 8 ? Season.Spring : Season.Summer;
+    }
+    static TileBase GroundTile(int x, int y)
+    {
+        int v = Mathf.Abs(x * 173 + y * 107) % 8;
+        switch (Biome(x, y))
+        {
+            case Season.Winter: return Tile("winter_tileset_" + v.ToString("D4"));
+            case Season.Autumn: return Tile("autumn_tileset_" + (16 + v).ToString("D4"));
+            case Season.Spring: return Tile("RiverBank_Spring_f0_" + (v == 0 ? 48 : 47).ToString("D4"));
+            default: return Tile("RiverBank_Summer_f0_" + (v == 0 ? 48 : 47).ToString("D4"));
+        }
+    }
+    static bool Land(int x, int y) => world.InB(x, y) && world.water[x - world.minX, y - world.minY] == 0 && !world.cliff[x - world.minX, y - world.minY] && !world.bridge[x - world.minX, y - world.minY];
+    static void Ellipse(Vector2 c, float rx, float ry)
+    {
+        for (int x = Mathf.FloorToInt(c.x-rx); x <= Mathf.CeilToInt(c.x+rx); x++)
+        for (int y = Mathf.FloorToInt(c.y-ry); y <= Mathf.CeilToInt(c.y+ry); y++)
+            if (Mathf.Pow((x+.5f-c.x)/rx,2)+Mathf.Pow((y+.5f-c.y)/ry,2)<=1 && Land(x,y)) pathCells.Add(new Vector2Int(x,y));
+    }
+    static void Road(float width, params Vector2[] points)
+    {
+        for (int i=1;i<points.Length;i++)
+        {
+            int count=Mathf.CeilToInt(Vector2.Distance(points[i-1],points[i])*4);
+            for(int j=0;j<=count;j++) Ellipse(Vector2.Lerp(points[i-1],points[i],(float)j/count),width*.5f,width*.5f);
+        }
+    }
+    static void Court(Vector2 c, float rx,float ry, TileBase paving)
+    {
+        Ellipse(c,rx+.8f,ry+.8f);
+        for(int x=Mathf.FloorToInt(c.x-rx);x<=Mathf.CeilToInt(c.x+rx);x++)
+        for(int y=Mathf.FloorToInt(c.y-ry);y<=Mathf.CeilToInt(c.y+ry);y++)
+            if(Mathf.Pow((x+.5f-c.x)/rx,2)+Mathf.Pow((y+.5f-c.y)/ry,2)<=1)
+                stone.SetTile(new Vector3Int(x,y,0),paving);
+    }
+    static void Plant(string name, string relative, float x,float y, bool tree=false)
+    {
+        var sprite=AssetDatabase.LoadAssetAtPath<Sprite>(Art+relative+".png");
+        if(sprite==null) throw new Exception("Missing sprite "+relative);
+        var go=new GameObject(name);go.transform.SetParent(gardens,false);go.transform.position=new Vector3(x,y,0);
+        var sr=go.AddComponent<SpriteRenderer>();sr.sprite=sprite;sr.spriteSortPoint=SpriteSortPoint.Pivot;sr.sortingLayerID=actorLayer;sr.sortingOrder=0;sr.sharedMaterial=objectMaterial;
+        if(tree)
+        {
+            var col=go.AddComponent<CircleCollider2D>();col.radius=.3f;col.offset=new Vector2(0,.24f);
+            var shadow=AssetDatabase.LoadAssetAtPath<Sprite>(Art+relative+"_shadow.png");
+            if(shadow!=null){var sh=new GameObject("Shadow");sh.transform.SetParent(go.transform,false);var ss=sh.AddComponent<SpriteRenderer>();ss.sprite=shadow;ss.sortingLayerID=actorLayer;ss.sortingOrder=-1;ss.sharedMaterial=objectMaterial;}
+        }
+    }
+    public static object Apply()
+    {
+        var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+        if(EditorApplication.isPlayingOrWillChangePlaymode||scene.path!="Assets/Game/Scenes/Gameplay/Gameplay.unity") throw new Exception("Gameplay Edit Mode required");
+        if(GameObject.Find("Hub Seasonal Gardens")!=null) throw new Exception("Layout already applied");
+        world=new WorldGenerator().Generate(new GenSettings());
+        var worldRoot=GameObject.Find("FourSeasons World").transform;
+        var all=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Transform>(true)).ToArray();
+        var maps=all.SelectMany(t=>t.GetComponents<Tilemap>()).ToArray();
+        grass=maps.Single(t=>t.name=="Layer 1 - Grass");stone=maps.Single(t=>t.name=="Layer 1 - Stone Ground");worldPaths=maps.Single(t=>t.name=="Paths");
+        var grassRenderer=grass.GetComponent<TilemapRenderer>();
+        var newPath=new GameObject("TM_Hub_Paths");newPath.transform.SetParent(grass.transform.parent,false);paths=newPath.AddComponent<Tilemap>();
+        var pr=newPath.AddComponent<TilemapRenderer>();pr.sharedMaterial=grassRenderer.sharedMaterial;pr.sortingLayerID=grassRenderer.sortingLayerID;pr.sortingOrder=1;
+        var oldGrounds=maps.Where(t=>t.transform.IsChildOf(worldRoot)&&(t.name=="Ground"||t.name.EndsWith("_Grass"))).ToArray();
+        var oldCells=new HashSet<Vector3Int>();foreach(var p in grass.cellBounds.allPositionsWithin)if(grass.HasTile(p))oldCells.Add(p);foreach(var p in stone.cellBounds.allPositionsWithin)if(stone.HasTile(p))oldCells.Add(p);
+        // Replace the rectangular floor and its old-colour spill with the same biome ground used outside.
+        grass.ClearAllTiles();stone.ClearAllTiles();
+        int terrain=0;
+        for(int x=-30;x<=29;x++)for(int y=-26;y<=34;y++)
+        {
+            var p=new Vector3Int(x,y,0);
+            if(!Land(x,y))continue;
+            bool paint=oldCells.Contains(p)||Vector2.Distance(new Vector2(x,y),new Vector2(-1,3))<26;
+            if(!paint)continue;
+            foreach(var m in oldGrounds)m.SetTile(p,null);
+            grass.SetTile(p,GroundTile(x,y));terrain++;
+        }
+        foreach(var map in oldGrounds)
+            foreach(var p in map.cellBounds.allPositionsWithin)
+                if(map.HasTile(p)&&AssetDatabase.GetAssetPath(map.GetTile(p)).Contains("/TP Grass/")&&Land(p.x,p.y))map.SetTile(p,GroundTile(p.x,p.y));
+        // Retire scenery that belongs to the old enclosed ruin; keep service objects/lights and useful furniture.
+        var keep=new HashSet<string>{"PF Props - Stone Lantern 01","PF Props - Well 01","PF Props - Stone Bench 01 S","PF Props - Stone Bench 01 W"};
+        int retired=0;
+        foreach(var t in all)
+        {
+            if(t.IsChildOf(worldRoot)||!t.gameObject.activeSelf)continue;
+            bool legacy=(t.name.StartsWith("PF Plant -")||t.name.StartsWith("PF Props -")||t.name.StartsWith("PF Struct -"))&&!keep.Contains(t.name);
+            bool oldGrass=t.name=="Grass"&&t.GetComponentsInChildren<SpriteRenderer>().Length>20;
+            if(legacy||oldGrass){t.gameObject.SetActive(false);retired++;}
+        }
+        // Four main approaches: match existing forest paths at their actual entrances.
+        Road(4.6f,new Vector2(-4,7),new Vector2(-9,9),new Vector2(-14,13),new Vector2(-21,18));
+        Road(4.6f,new Vector2(5,9),new Vector2(10,10),new Vector2(15,13),new Vector2(18,21));
+        Road(4.6f,new Vector2(-4,3),new Vector2(-8,1),new Vector2(-11,-6),new Vector2(-19,-14));
+        Road(4.6f,new Vector2(6,3),new Vector2(12,1),new Vector2(14,-7),new Vector2(18,-15));
+        // Quiet service circuit around the monument. All seven interactables retain their transforms.
+        Road(3.4f,new Vector2(1,1),new Vector2(1,-4),new Vector2(3,-8),new Vector2(8,-8),new Vector2(14,-7));
+        Road(3.2f,new Vector2(4,9),new Vector2(4,13),new Vector2(8,12),new Vector2(12,11));
+        Road(3.2f,new Vector2(6,6),new Vector2(10,4),new Vector2(14,4),new Vector2(14,0));
+        Road(2.8f,new Vector2(-4,3),new Vector2(-5,-2),new Vector2(1,-3));
+        Road(2.8f,new Vector2(11,1),new Vector2(9,-2));
+        Road(2.4f,new Vector2(4,14),new Vector2(1,17),new Vector2(-4,17));
+        var paving=AssetDatabase.LoadAssetAtPath<TileBase>("Assets/Game/Art/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_27.asset");
+        if(paving==null)throw new Exception("Missing paving");
+        Court(Center,6.2f,5.4f,paving);
+        Court(new Vector2(-4,-1.1f),2.4f,2.3f,paving);
+        Court(new Vector2(4.6f,15.3f),2.5f,2.6f,paving);
+        Court(new Vector2(10.8f,12.5f),2.3f,2.3f,paving);
+        Court(new Vector2(13.1f,5.4f),2.3f,2.3f,paving);
+        Court(new Vector2(9.2f,-1.2f),2.2f,2.3f,paving);
+        Court(new Vector2(6,-5.5f),3.1f,3.3f,paving);
+        stone.GetComponent<TilemapRenderer>().sortingOrder=2;
+        // Match autotile edges across the join, including one ring of the existing paths.
+        var affected=new HashSet<Vector2Int>(pathCells);
+        foreach(var p in pathCells.ToArray())for(int dx=-1;dx<=1;dx++)for(int dy=-1;dy<=1;dy++)
+        {var q=new Vector2Int(p.x+dx,p.y+dy);if(worldPaths.HasTile(new Vector3Int(q.x,q.y,0)))affected.Add(q);}
+        var united=new HashSet<Vector2Int>(pathCells);
+        foreach(var p in worldPaths.cellBounds.allPositionsWithin)if(worldPaths.HasTile(p))united.Add(new Vector2Int(p.x,p.y));
+        foreach(var p in affected)
+        {
+            if(!Land(p.x,p.y))continue;
+            int mask=WorldGenerator.WaterMask((x,y)=>united.Contains(new Vector2Int(x,y)),p.x,p.y);
+            int index=Array.IndexOf(WorldGenerator.RiverMasks,mask);if(index<0)index=46;
+            string theme=Biome(p.x,p.y)==Season.Winter?"Snow":Biome(p.x,p.y)==Season.Autumn?"Dirt":"Sand";
+            var cell=new Vector3Int(p.x,p.y,0);
+            paths.SetTile(cell,Tile("FSPath_"+theme+"_"+index.ToString("D2")));worldPaths.SetTile(cell,null);
+            if(!grass.HasTile(cell)){foreach(var m in oldGrounds)m.SetTile(cell,null);grass.SetTile(cell,GroundTile(p.x,p.y));}
+        }
+        // Gardener-authored clusters frame entrances and leave a broad, empty service floor.
+        var gardenGo=new GameObject("Hub Seasonal Gardens");gardenGo.transform.SetParent(grass.transform.parent.parent,false);gardens=gardenGo.transform;
+        var player=GameObject.Find("Player").GetComponent<SpriteRenderer>();objectMaterial=player.sharedMaterial;actorLayer=player.sortingLayerID;
+        Plant("Spring - cherry 1","01_Spring_Xuan/Trees/sakura_spreading_1_spring",-15,18,true);
+        Plant("Spring - cherry 2","01_Spring_Xuan/Trees/sakura_spreading_1_spring",-9,17,true);
+        Plant("Spring - birch","01_Spring_Xuan/Trees/birch_silver_1_spring",-17,6,true);
+        Plant("Spring - orchard","01_Spring_Xuan/Trees/apple_orchard_1_spring",-12,3,true);
+        Plant("Summer - oak","02_Summer_Ha/Trees/oak_spreading_1_summer",12,21,true);
+        Plant("Summer - birch","02_Summer_Ha/Trees/birch_silver_1_summer",17,8,true);
+        Plant("Summer - oak north","02_Summer_Ha/Trees/oak_spreading_1_summer",1,23,true);
+        Plant("Autumn - maple","03_Autumn_Thu/Trees/oak_spreading_1_autumn",19,-3,true);
+        Plant("Autumn - birch","03_Autumn_Thu/Trees/birch_silver_1_autumn",12,-13,true);
+        Plant("Autumn - cherry","03_Autumn_Thu/Trees/sakura_spreading_1_autumn",7,-16,true);
+        Plant("Winter - pine","04_Winter_Dong/Trees/pine_scots_1_winter",-17,-4,true);
+        Plant("Winter - spruce","04_Winter_Dong/Trees/spruce_norway_1_winter",-14,-16,true);
+        Plant("Winter - spruce 2","04_Winter_Dong/Trees/spruce_norway_1_winter",-6,-13,true);
+        Plant("Winter - birch","04_Winter_Dong/Trees/birch_silver_1_winter",-20,-8,true);
+        Plant("Spring garden - lilac","01_Spring_Xuan/Bushes_And_Stumps/sf_lilac_spring",-12,16);
+        Plant("Spring garden - lilac 2","01_Spring_Xuan/Bushes_And_Stumps/sf_lilac_spring",-9,5);
+        Plant("Summer garden - flowers","02_Summer_Ha/Bushes_And_Stumps/sf_hydrangea_blue_summer",7,19);
+        Plant("Autumn garden - bush","03_Autumn_Thu/Bushes_And_Stumps/sf_burning_bush_autumn",11,-11);
+        var rng=new System.Random(7129);
+        for(int i=0;i<160;i++)
+        {
+            float x=(float)rng.NextDouble()*37-19,y=(float)rng.NextDouble()*38-16;
+            var p=new Vector2Int(Mathf.FloorToInt(x),Mathf.FloorToInt(y));
+            if(!Land(p.x,p.y)||united.Any(q=>Vector2.Distance(q,new Vector2(x,y))<2.3f)||Vector2.Distance(Center,new Vector2(x,y))<9)continue;
+            Season s=Biome(p.x,p.y);string folder=s==Season.Spring?"01_Spring_Xuan":s==Season.Summer?"02_Summer_Ha":s==Season.Autumn?"03_Autumn_Thu":"04_Winter_Dong";
+            string suffix=s==Season.Spring?"spring":s==Season.Summer?"summer":s==Season.Autumn?"autumn":"winter";
+            string rel=folder+"/GroundCover/"+(s==Season.Spring||s==Season.Summer?"flowers_daisies_1_":"grass_short_1_")+suffix;
+            Plant("Garden cover "+i,rel,x,y);
+        }
+        // Clear generated props intersecting new approaches (water/bridge/cliff geometry is untouched).
+        int cleared=0;
+        foreach(var sr in worldRoot.GetComponentsInChildren<SpriteRenderer>())
+        {
+            if(sr.name=="Shadow")continue;
+            var p=(Vector2)sr.transform.position;
+            if(affected.Any(q=>Vector2.Distance(new Vector2(q.x+.5f,q.y+.5f),p)<1.6f)){sr.gameObject.SetActive(false);cleared++;}
+        }
+        grass.CompressBounds();stone.CompressBounds();paths.CompressBounds();worldPaths.CompressBounds();
+        Physics2D.SyncTransforms();EditorSceneManager.MarkSceneDirty(scene);
+        var report=new{terrainCells=terrain,pathCells=affected.Count,stoneCells=stone.GetTilesBlock(stone.cellBounds).Count(t=>t!=null),retiredLegacyObjects=retired,clearedGeneratedProps=cleared,gardenObjects=gardens.childCount};
+        File.WriteAllText(Audit+"applied.json",Newtonsoft.Json.JsonConvert.SerializeObject(report,Newtonsoft.Json.Formatting.Indented));
+        return report;
+    }
+    public static object Capture(string filename, float size, int resolution)
+    {
+        var go=new GameObject("Hub review camera"){hideFlags=HideFlags.HideAndDontSave};var cam=go.AddComponent<Camera>();cam.CopyFrom(Camera.main);cam.enabled=false;cam.orthographic=true;cam.orthographicSize=size;cam.aspect=1;cam.transform.position=new Vector3(-1,3,-20);cam.transform.rotation=Quaternion.identity;
+        var rt=new RenderTexture(resolution,resolution,24);var tex=new Texture2D(resolution,resolution,TextureFormat.RGBA32,false);var old=RenderTexture.active;
+        try{rt.Create();UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(cam,new UnityEngine.Rendering.Universal.UniversalRenderPipeline.SingleCameraRequest{destination=rt});RenderTexture.active=rt;tex.ReadPixels(new Rect(0,0,resolution,resolution),0,0);tex.Apply();File.WriteAllBytes(Audit+filename,tex.EncodeToPNG());}
+        finally{RenderTexture.active=old;UnityEngine.Object.DestroyImmediate(tex);rt.Release();UnityEngine.Object.DestroyImmediate(rt);UnityEngine.Object.DestroyImmediate(go);}
+        return Audit+filename;
+    }
+}

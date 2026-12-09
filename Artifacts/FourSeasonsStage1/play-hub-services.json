@@ -1,0 +1,62 @@
+{
+  "originalUiRootInactive": true,
+  "enabledOnlyDuringRuntimeForTest": true,
+  "results": [
+    {
+      "name": "portal_preview_256x256",
+      "title": "CỔNG DỊCH CHUYỂN",
+      "expectsMap": true,
+      "worldMapOpen": true,
+      "serviceOpen": false,
+      "passed": true
+    },
+    {
+      "name": "magic_stele_76x100",
+      "title": "BIA PHÉP THUẬT",
+      "expectsMap": false,
+      "worldMapOpen": false,
+      "serviceOpen": true,
+      "passed": true
+    },
+    {
+      "name": "statue_plaza_asset",
+      "title": "QUẢNG TRƯỜNG TƯỞNG NIỆM",
+      "expectsMap": false,
+      "worldMapOpen": false,
+      "serviceOpen": true,
+      "passed": true
+    },
+    {
+      "name": "stone_trade_stele_64x96",
+      "title": "BIA GIAO THƯƠNG",
+      "expectsMap": false,
+      "worldMapOpen": false,
+      "serviceOpen": true,
+      "passed": true
+    },
+    {
+      "name": "forge_stele_76x96",
+      "title": "BIA LÒ RÈN",
+      "expectsMap": false,
+      "worldMapOpen": false,
+      "serviceOpen": true,
+      "passed": true
+    },
+    {
+      "name": "stone_swords_256",
+      "title": "BIA CHIẾN LƯỢC",
+      "expectsMap": false,
+      "worldMapOpen": false,
+      "serviceOpen": true,
+      "passed": true
+    },
+    {
+      "name": "quest_stele_preview_304x332",
+      "title": "BIA NHIỆM VỤ",
+      "expectsMap": false,
+      "worldMapOpen": false,
+      "serviceOpen": true,
+      "passed": true
+    }
+  ]
+}

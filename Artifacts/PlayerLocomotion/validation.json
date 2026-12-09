@@ -1,0 +1,1472 @@
+{
+    "passed": true,
+    "error": "",
+    "playbackCases": 216,
+    "movementCases": 432,
+    "maxDistanceError": 8.761554148861705e-7,
+    "movement": [
+        {
+            "profile": "Unarmed",
+            "direction": "Down",
+            "sprint": false,
+            "velocityX": 0.0,
+            "velocityY": -3.450000047683716,
+            "speed": 3.450000047683716,
+            "distanceInTwoSeconds": 6.9000000953674409,
+            "timeToAdjacentCell": 0.28985506845757488
+        },
+        {
+            "profile": "Unarmed",
+            "direction": "Left",
+            "sprint": false,
+            "velocityX": -3.450000047683716,
+            "velocityY": 0.0,
+            "speed": 3.450000047683716,
+            "distanceInTwoSeconds": 6.9000000953674409,
+            "timeToAdjacentCell": 0.28985506845757488
+        },
+        {
+            "profile": "Unarmed",
+            "direction": "Right",
+            "sprint": false,
+            "velocityX": 3.450000047683716,
+            "velocityY": 0.0,
+            "speed": 3.450000047683716,
+            "distanceInTwoSeconds": 6.9000000953674409,
+            "timeToAdjacentCell": 0.28985506845757488
+        },
+        {
+            "profile": "Unarmed",
+            "direction": "Up",
+            "sprint": false,
+            "velocityX": 0.0,
+            "velocityY": 3.450000047683716,
+            "speed": 3.450000047683716,
+            "distanceInTwoSeconds": 6.9000000953674409,
+            "timeToAdjacentCell": 0.28985506845757488
+        },
+        {
+            "profile": "Unarmed",
+            "direction": "DownLeft",
+            "sprint": false,
+            "velocityX": -2.439518451690674,
+            "velocityY": -2.439518451690674,
+            "speed": 3.450000047683716,
+            "distanceInTwoSeconds": 6.90000016008074,
+            "timeToAdjacentCell": 0.4099169650907802
+        },
+        {
+            "profile": "Unarmed",
+            "direction": "DownRight",
+            "sprint": false,
+            "velocityX": 2.439518451690674,
+            "velocityY": -2.439518451690674,
+            "speed": 3.450000047683716,
+            "distanceInTwoSeconds": 6.90000016008074,
+            "timeToAdjacentCell": 0.4099169650907802
+        },
+        {
+            "profile": "Unarmed",
+            "direction": "UpLeft",
+            "sprint": false,
+            "velocityX": -2.439518451690674,
+            "velocityY": 2.439518451690674,
+            "speed": 3.450000047683716,
+            "distanceInTwoSeconds": 6.90000016008074,
+            "timeToAdjacentCell": 0.4099169650907802
+        },
+        {
+            "profile": "Unarmed",
+            "direction": "UpRight",
+            "sprint": false,
+            "velocityX": 2.439518451690674,
+            "velocityY": 2.439518451690674,
+            "speed": 3.450000047683716,
+            "distanceInTwoSeconds": 6.90000016008074,
+            "timeToAdjacentCell": 0.4099169650907802
+        },
+        {
+            "profile": "Unarmed",
+            "direction": "Down",
+            "sprint": true,
+            "velocityX": 0.0,
+            "velocityY": -5.347499847412109,
+            "speed": 5.347499847412109,
+            "distanceInTwoSeconds": 10.69499969482421,
+            "timeToAdjacentCell": 0.18700327789330263
+        },
+        {
+            "profile": "Unarmed",
+            "direction": "Left",
+            "sprint": true,
+            "velocityX": -5.347499847412109,
+            "velocityY": 0.0,
+            "speed": 5.347499847412109,
+            "distanceInTwoSeconds": 10.69499969482421,
+            "timeToAdjacentCell": 0.18700327789330263
+        },
+        {
+            "profile": "Unarmed",
+            "direction": "Right",
+            "sprint": true,
+            "velocityX": 5.347499847412109,
+            "velocityY": 0.0,
+            "speed": 5.347499847412109,
+            "distanceInTwoSeconds": 10.69499969482421,
+            "timeToAdjacentCell": 0.18700327789330263
+        },
+        {
+            "profile": "Unarmed",
+            "direction": "Up",
+            "sprint": true,
+            "velocityX": 0.0,
+            "velocityY": 5.347499847412109,
+            "speed": 5.347499847412109,
+            "distanceInTwoSeconds": 10.69499969482421,
+            "timeToAdjacentCell": 0.18700327789330263
+        },
+        {
+            "profile": "Unarmed",
+            "direction": "DownLeft",
+            "sprint": true,
+            "velocityX": -3.7812533378601076,
+            "velocityY": -3.7812533378601076,
+            "speed": 5.347499847412109,
+            "distanceInTwoSeconds": 10.694999506340585,
+            "timeToAdjacentCell": 0.2644625764656968
+        },
+        {
+            "profile": "Unarmed",
+            "direction": "DownRight",
+            "sprint": true,
+            "velocityX": 3.7812533378601076,
+            "velocityY": -3.7812533378601076,
+            "speed": 5.347499847412109,
+            "distanceInTwoSeconds": 10.694999506340585,
+            "timeToAdjacentCell": 0.2644625764656968
+        },
+        {
+            "profile": "Unarmed",
+            "direction": "UpLeft",
+            "sprint": true,
+            "velocityX": -3.7812533378601076,
+            "velocityY": 3.7812533378601076,
+            "speed": 5.347499847412109,
+            "distanceInTwoSeconds": 10.694999506340585,
+            "timeToAdjacentCell": 0.2644625764656968
+        },
+        {
+            "profile": "Unarmed",
+            "direction": "UpRight",
+            "sprint": true,
+            "velocityX": 3.7812533378601076,
+            "velocityY": 3.7812533378601076,
+            "speed": 5.347499847412109,
+            "distanceInTwoSeconds": 10.694999506340585,
+            "timeToAdjacentCell": 0.2644625764656968
+        },
+        {
+            "profile": "I111",
+            "direction": "Down",
+            "sprint": false,
+            "velocityX": 0.0,
+            "velocityY": -3.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I111",
+            "direction": "Left",
+            "sprint": false,
+            "velocityX": -3.0,
+            "velocityY": 0.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I111",
+            "direction": "Right",
+            "sprint": false,
+            "velocityX": 3.0,
+            "velocityY": 0.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I111",
+            "direction": "Up",
+            "sprint": false,
+            "velocityX": 0.0,
+            "velocityY": 3.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I111",
+            "direction": "DownLeft",
+            "sprint": false,
+            "velocityX": -2.1213202476501467,
+            "velocityY": -2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I111",
+            "direction": "DownRight",
+            "sprint": false,
+            "velocityX": 2.1213202476501467,
+            "velocityY": -2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I111",
+            "direction": "UpLeft",
+            "sprint": false,
+            "velocityX": -2.1213202476501467,
+            "velocityY": 2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I111",
+            "direction": "UpRight",
+            "sprint": false,
+            "velocityX": 2.1213202476501467,
+            "velocityY": 2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I111",
+            "direction": "Down",
+            "sprint": true,
+            "velocityX": 0.0,
+            "velocityY": -4.649999618530273,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I111",
+            "direction": "Left",
+            "sprint": true,
+            "velocityX": -4.649999618530273,
+            "velocityY": 0.0,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I111",
+            "direction": "Right",
+            "sprint": true,
+            "velocityX": 4.649999618530273,
+            "velocityY": 0.0,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I111",
+            "direction": "Up",
+            "sprint": true,
+            "velocityX": 0.0,
+            "velocityY": 4.649999618530273,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I111",
+            "direction": "DownLeft",
+            "sprint": true,
+            "velocityX": -3.28804612159729,
+            "velocityY": -3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        },
+        {
+            "profile": "I111",
+            "direction": "DownRight",
+            "sprint": true,
+            "velocityX": 3.28804612159729,
+            "velocityY": -3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        },
+        {
+            "profile": "I111",
+            "direction": "UpLeft",
+            "sprint": true,
+            "velocityX": -3.28804612159729,
+            "velocityY": 3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        },
+        {
+            "profile": "I111",
+            "direction": "UpRight",
+            "sprint": true,
+            "velocityX": 3.28804612159729,
+            "velocityY": 3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        },
+        {
+            "profile": "I112",
+            "direction": "Down",
+            "sprint": false,
+            "velocityX": 0.0,
+            "velocityY": -3.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I112",
+            "direction": "Left",
+            "sprint": false,
+            "velocityX": -3.0,
+            "velocityY": 0.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I112",
+            "direction": "Right",
+            "sprint": false,
+            "velocityX": 3.0,
+            "velocityY": 0.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I112",
+            "direction": "Up",
+            "sprint": false,
+            "velocityX": 0.0,
+            "velocityY": 3.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I112",
+            "direction": "DownLeft",
+            "sprint": false,
+            "velocityX": -2.1213202476501467,
+            "velocityY": -2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I112",
+            "direction": "DownRight",
+            "sprint": false,
+            "velocityX": 2.1213202476501467,
+            "velocityY": -2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I112",
+            "direction": "UpLeft",
+            "sprint": false,
+            "velocityX": -2.1213202476501467,
+            "velocityY": 2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I112",
+            "direction": "UpRight",
+            "sprint": false,
+            "velocityX": 2.1213202476501467,
+            "velocityY": 2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I112",
+            "direction": "Down",
+            "sprint": true,
+            "velocityX": 0.0,
+            "velocityY": -4.649999618530273,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I112",
+            "direction": "Left",
+            "sprint": true,
+            "velocityX": -4.649999618530273,
+            "velocityY": 0.0,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I112",
+            "direction": "Right",
+            "sprint": true,
+            "velocityX": 4.649999618530273,
+            "velocityY": 0.0,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I112",
+            "direction": "Up",
+            "sprint": true,
+            "velocityX": 0.0,
+            "velocityY": 4.649999618530273,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I112",
+            "direction": "DownLeft",
+            "sprint": true,
+            "velocityX": -3.28804612159729,
+            "velocityY": -3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        },
+        {
+            "profile": "I112",
+            "direction": "DownRight",
+            "sprint": true,
+            "velocityX": 3.28804612159729,
+            "velocityY": -3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        },
+        {
+            "profile": "I112",
+            "direction": "UpLeft",
+            "sprint": true,
+            "velocityX": -3.28804612159729,
+            "velocityY": 3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        },
+        {
+            "profile": "I112",
+            "direction": "UpRight",
+            "sprint": true,
+            "velocityX": 3.28804612159729,
+            "velocityY": 3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        },
+        {
+            "profile": "I113",
+            "direction": "Down",
+            "sprint": false,
+            "velocityX": 0.0,
+            "velocityY": -3.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I113",
+            "direction": "Left",
+            "sprint": false,
+            "velocityX": -3.0,
+            "velocityY": 0.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I113",
+            "direction": "Right",
+            "sprint": false,
+            "velocityX": 3.0,
+            "velocityY": 0.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I113",
+            "direction": "Up",
+            "sprint": false,
+            "velocityX": 0.0,
+            "velocityY": 3.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I113",
+            "direction": "DownLeft",
+            "sprint": false,
+            "velocityX": -2.1213202476501467,
+            "velocityY": -2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I113",
+            "direction": "DownRight",
+            "sprint": false,
+            "velocityX": 2.1213202476501467,
+            "velocityY": -2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I113",
+            "direction": "UpLeft",
+            "sprint": false,
+            "velocityX": -2.1213202476501467,
+            "velocityY": 2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I113",
+            "direction": "UpRight",
+            "sprint": false,
+            "velocityX": 2.1213202476501467,
+            "velocityY": 2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I113",
+            "direction": "Down",
+            "sprint": true,
+            "velocityX": 0.0,
+            "velocityY": -4.649999618530273,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I113",
+            "direction": "Left",
+            "sprint": true,
+            "velocityX": -4.649999618530273,
+            "velocityY": 0.0,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I113",
+            "direction": "Right",
+            "sprint": true,
+            "velocityX": 4.649999618530273,
+            "velocityY": 0.0,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I113",
+            "direction": "Up",
+            "sprint": true,
+            "velocityX": 0.0,
+            "velocityY": 4.649999618530273,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I113",
+            "direction": "DownLeft",
+            "sprint": true,
+            "velocityX": -3.28804612159729,
+            "velocityY": -3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        },
+        {
+            "profile": "I113",
+            "direction": "DownRight",
+            "sprint": true,
+            "velocityX": 3.28804612159729,
+            "velocityY": -3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        },
+        {
+            "profile": "I113",
+            "direction": "UpLeft",
+            "sprint": true,
+            "velocityX": -3.28804612159729,
+            "velocityY": 3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        },
+        {
+            "profile": "I113",
+            "direction": "UpRight",
+            "sprint": true,
+            "velocityX": 3.28804612159729,
+            "velocityY": 3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        },
+        {
+            "profile": "I114",
+            "direction": "Down",
+            "sprint": false,
+            "velocityX": 0.0,
+            "velocityY": -3.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I114",
+            "direction": "Left",
+            "sprint": false,
+            "velocityX": -3.0,
+            "velocityY": 0.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I114",
+            "direction": "Right",
+            "sprint": false,
+            "velocityX": 3.0,
+            "velocityY": 0.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I114",
+            "direction": "Up",
+            "sprint": false,
+            "velocityX": 0.0,
+            "velocityY": 3.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I114",
+            "direction": "DownLeft",
+            "sprint": false,
+            "velocityX": -2.1213202476501467,
+            "velocityY": -2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I114",
+            "direction": "DownRight",
+            "sprint": false,
+            "velocityX": 2.1213202476501467,
+            "velocityY": -2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I114",
+            "direction": "UpLeft",
+            "sprint": false,
+            "velocityX": -2.1213202476501467,
+            "velocityY": 2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I114",
+            "direction": "UpRight",
+            "sprint": false,
+            "velocityX": 2.1213202476501467,
+            "velocityY": 2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I114",
+            "direction": "Down",
+            "sprint": true,
+            "velocityX": 0.0,
+            "velocityY": -4.649999618530273,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I114",
+            "direction": "Left",
+            "sprint": true,
+            "velocityX": -4.649999618530273,
+            "velocityY": 0.0,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I114",
+            "direction": "Right",
+            "sprint": true,
+            "velocityX": 4.649999618530273,
+            "velocityY": 0.0,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I114",
+            "direction": "Up",
+            "sprint": true,
+            "velocityX": 0.0,
+            "velocityY": 4.649999618530273,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I114",
+            "direction": "DownLeft",
+            "sprint": true,
+            "velocityX": -3.28804612159729,
+            "velocityY": -3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        },
+        {
+            "profile": "I114",
+            "direction": "DownRight",
+            "sprint": true,
+            "velocityX": 3.28804612159729,
+            "velocityY": -3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        },
+        {
+            "profile": "I114",
+            "direction": "UpLeft",
+            "sprint": true,
+            "velocityX": -3.28804612159729,
+            "velocityY": 3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        },
+        {
+            "profile": "I114",
+            "direction": "UpRight",
+            "sprint": true,
+            "velocityX": 3.28804612159729,
+            "velocityY": 3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        },
+        {
+            "profile": "I115",
+            "direction": "Down",
+            "sprint": false,
+            "velocityX": 0.0,
+            "velocityY": -3.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I115",
+            "direction": "Left",
+            "sprint": false,
+            "velocityX": -3.0,
+            "velocityY": 0.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I115",
+            "direction": "Right",
+            "sprint": false,
+            "velocityX": 3.0,
+            "velocityY": 0.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I115",
+            "direction": "Up",
+            "sprint": false,
+            "velocityX": 0.0,
+            "velocityY": 3.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I115",
+            "direction": "DownLeft",
+            "sprint": false,
+            "velocityX": -2.1213202476501467,
+            "velocityY": -2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I115",
+            "direction": "DownRight",
+            "sprint": false,
+            "velocityX": 2.1213202476501467,
+            "velocityY": -2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I115",
+            "direction": "UpLeft",
+            "sprint": false,
+            "velocityX": -2.1213202476501467,
+            "velocityY": 2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I115",
+            "direction": "UpRight",
+            "sprint": false,
+            "velocityX": 2.1213202476501467,
+            "velocityY": 2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I115",
+            "direction": "Down",
+            "sprint": true,
+            "velocityX": 0.0,
+            "velocityY": -4.649999618530273,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I115",
+            "direction": "Left",
+            "sprint": true,
+            "velocityX": -4.649999618530273,
+            "velocityY": 0.0,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I115",
+            "direction": "Right",
+            "sprint": true,
+            "velocityX": 4.649999618530273,
+            "velocityY": 0.0,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I115",
+            "direction": "Up",
+            "sprint": true,
+            "velocityX": 0.0,
+            "velocityY": 4.649999618530273,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I115",
+            "direction": "DownLeft",
+            "sprint": true,
+            "velocityX": -3.28804612159729,
+            "velocityY": -3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        },
+        {
+            "profile": "I115",
+            "direction": "DownRight",
+            "sprint": true,
+            "velocityX": 3.28804612159729,
+            "velocityY": -3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        },
+        {
+            "profile": "I115",
+            "direction": "UpLeft",
+            "sprint": true,
+            "velocityX": -3.28804612159729,
+            "velocityY": 3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        },
+        {
+            "profile": "I115",
+            "direction": "UpRight",
+            "sprint": true,
+            "velocityX": 3.28804612159729,
+            "velocityY": 3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        },
+        {
+            "profile": "I116",
+            "direction": "Down",
+            "sprint": false,
+            "velocityX": 0.0,
+            "velocityY": -3.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I116",
+            "direction": "Left",
+            "sprint": false,
+            "velocityX": -3.0,
+            "velocityY": 0.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I116",
+            "direction": "Right",
+            "sprint": false,
+            "velocityX": 3.0,
+            "velocityY": 0.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I116",
+            "direction": "Up",
+            "sprint": false,
+            "velocityX": 0.0,
+            "velocityY": 3.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I116",
+            "direction": "DownLeft",
+            "sprint": false,
+            "velocityX": -2.1213202476501467,
+            "velocityY": -2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I116",
+            "direction": "DownRight",
+            "sprint": false,
+            "velocityX": 2.1213202476501467,
+            "velocityY": -2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I116",
+            "direction": "UpLeft",
+            "sprint": false,
+            "velocityX": -2.1213202476501467,
+            "velocityY": 2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I116",
+            "direction": "UpRight",
+            "sprint": false,
+            "velocityX": 2.1213202476501467,
+            "velocityY": 2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I116",
+            "direction": "Down",
+            "sprint": true,
+            "velocityX": 0.0,
+            "velocityY": -4.649999618530273,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I116",
+            "direction": "Left",
+            "sprint": true,
+            "velocityX": -4.649999618530273,
+            "velocityY": 0.0,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I116",
+            "direction": "Right",
+            "sprint": true,
+            "velocityX": 4.649999618530273,
+            "velocityY": 0.0,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I116",
+            "direction": "Up",
+            "sprint": true,
+            "velocityX": 0.0,
+            "velocityY": 4.649999618530273,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I116",
+            "direction": "DownLeft",
+            "sprint": true,
+            "velocityX": -3.28804612159729,
+            "velocityY": -3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        },
+        {
+            "profile": "I116",
+            "direction": "DownRight",
+            "sprint": true,
+            "velocityX": 3.28804612159729,
+            "velocityY": -3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        },
+        {
+            "profile": "I116",
+            "direction": "UpLeft",
+            "sprint": true,
+            "velocityX": -3.28804612159729,
+            "velocityY": 3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        },
+        {
+            "profile": "I116",
+            "direction": "UpRight",
+            "sprint": true,
+            "velocityX": 3.28804612159729,
+            "velocityY": 3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        },
+        {
+            "profile": "I117",
+            "direction": "Down",
+            "sprint": false,
+            "velocityX": 0.0,
+            "velocityY": -3.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I117",
+            "direction": "Left",
+            "sprint": false,
+            "velocityX": -3.0,
+            "velocityY": 0.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I117",
+            "direction": "Right",
+            "sprint": false,
+            "velocityX": 3.0,
+            "velocityY": 0.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I117",
+            "direction": "Up",
+            "sprint": false,
+            "velocityX": 0.0,
+            "velocityY": 3.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I117",
+            "direction": "DownLeft",
+            "sprint": false,
+            "velocityX": -2.1213202476501467,
+            "velocityY": -2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I117",
+            "direction": "DownRight",
+            "sprint": false,
+            "velocityX": 2.1213202476501467,
+            "velocityY": -2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I117",
+            "direction": "UpLeft",
+            "sprint": false,
+            "velocityX": -2.1213202476501467,
+            "velocityY": 2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I117",
+            "direction": "UpRight",
+            "sprint": false,
+            "velocityX": 2.1213202476501467,
+            "velocityY": 2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I117",
+            "direction": "Down",
+            "sprint": true,
+            "velocityX": 0.0,
+            "velocityY": -4.649999618530273,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I117",
+            "direction": "Left",
+            "sprint": true,
+            "velocityX": -4.649999618530273,
+            "velocityY": 0.0,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I117",
+            "direction": "Right",
+            "sprint": true,
+            "velocityX": 4.649999618530273,
+            "velocityY": 0.0,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I117",
+            "direction": "Up",
+            "sprint": true,
+            "velocityX": 0.0,
+            "velocityY": 4.649999618530273,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I117",
+            "direction": "DownLeft",
+            "sprint": true,
+            "velocityX": -3.28804612159729,
+            "velocityY": -3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        },
+        {
+            "profile": "I117",
+            "direction": "DownRight",
+            "sprint": true,
+            "velocityX": 3.28804612159729,
+            "velocityY": -3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        },
+        {
+            "profile": "I117",
+            "direction": "UpLeft",
+            "sprint": true,
+            "velocityX": -3.28804612159729,
+            "velocityY": 3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        },
+        {
+            "profile": "I117",
+            "direction": "UpRight",
+            "sprint": true,
+            "velocityX": 3.28804612159729,
+            "velocityY": 3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        },
+        {
+            "profile": "I118",
+            "direction": "Down",
+            "sprint": false,
+            "velocityX": 0.0,
+            "velocityY": -3.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I118",
+            "direction": "Left",
+            "sprint": false,
+            "velocityX": -3.0,
+            "velocityY": 0.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I118",
+            "direction": "Right",
+            "sprint": false,
+            "velocityX": 3.0,
+            "velocityY": 0.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I118",
+            "direction": "Up",
+            "sprint": false,
+            "velocityX": 0.0,
+            "velocityY": 3.0,
+            "speed": 3.0,
+            "distanceInTwoSeconds": 5.99999999999999,
+            "timeToAdjacentCell": 0.3333333333333333
+        },
+        {
+            "profile": "I118",
+            "direction": "DownLeft",
+            "sprint": false,
+            "velocityX": -2.1213202476501467,
+            "velocityY": -2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I118",
+            "direction": "DownRight",
+            "sprint": false,
+            "velocityX": 2.1213202476501467,
+            "velocityY": -2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I118",
+            "direction": "UpLeft",
+            "sprint": false,
+            "velocityX": -2.1213202476501467,
+            "velocityY": 2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I118",
+            "direction": "UpRight",
+            "sprint": false,
+            "velocityX": 2.1213202476501467,
+            "velocityY": 2.1213202476501467,
+            "speed": 2.999999761581421,
+            "distanceInTwoSeconds": 5.999999728726982,
+            "timeToAdjacentCell": 0.471404542104254
+        },
+        {
+            "profile": "I118",
+            "direction": "Down",
+            "sprint": true,
+            "velocityX": 0.0,
+            "velocityY": -4.649999618530273,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I118",
+            "direction": "Left",
+            "sprint": true,
+            "velocityX": -4.649999618530273,
+            "velocityY": 0.0,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I118",
+            "direction": "Right",
+            "sprint": true,
+            "velocityX": 4.649999618530273,
+            "velocityY": 0.0,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I118",
+            "direction": "Up",
+            "sprint": true,
+            "velocityX": 0.0,
+            "velocityY": 4.649999618530273,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.299999237060538,
+            "timeToAdjacentCell": 0.2150537810831198
+        },
+        {
+            "profile": "I118",
+            "direction": "DownLeft",
+            "sprint": true,
+            "velocityX": -3.28804612159729,
+            "velocityY": -3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        },
+        {
+            "profile": "I118",
+            "direction": "DownRight",
+            "sprint": true,
+            "velocityX": 3.28804612159729,
+            "velocityY": -3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        },
+        {
+            "profile": "I118",
+            "direction": "UpLeft",
+            "sprint": true,
+            "velocityX": -3.28804612159729,
+            "velocityY": 3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        },
+        {
+            "profile": "I118",
+            "direction": "UpRight",
+            "sprint": true,
+            "velocityX": 3.28804612159729,
+            "velocityY": 3.28804612159729,
+            "speed": 4.649999618530273,
+            "distanceInTwoSeconds": 9.2999988377423,
+            "timeToAdjacentCell": 0.3041319869060149
+        }
+    ],
+    "checks": [
+        "432 flat-ground movement cases: nine profiles, eight directions, walk/sprint at 30/50/120 physics steps per second. Integrated FixedUpdate velocity gives equal distance in equal time.",
+        "A diagonal adjacent cell takes sqrt(2) times as long as a cardinal adjacent cell; diagonal input is not penalized twice.",
+        "Quarter-strength analog input retains its magnitude in all eight directions, including the terrain multiplier.",
+        "Animation cadence uses the same normalized velocity as physics, including raw keyboard diagonals.",
+        "216 imported-art playback cases passed: nine profiles, four directions, walk/sprint at 30/60/120 FPS; every stride uses at least four poses.",
+        "Turns, sprint toggles, idle and zero delta time preserve stride phase.",
+        "Half analog input and half stair speed correctly reduce cadence to one quarter.",
+        "All 16 cardinal turns respond immediately; diagonal ties/noise keep the previous axis.",
+        "Diagonal sprint selects the resolved facing, independent of equal input-axis magnitudes.",
+        "Player prefab has Rigidbody2D interpolation enabled."
+    ],
+    "artLimitations": [
+        "Unarmed: vertical sprint uses the four-pose walk at sprint cadence; complete directional run art is unavailable.",
+        "I111: vertical sprint uses the four-pose walk at sprint cadence; complete directional run art is unavailable.",
+        "I112: vertical sprint uses the four-pose walk at sprint cadence; complete directional run art is unavailable.",
+        "I113: vertical sprint uses the four-pose walk at sprint cadence; complete directional run art is unavailable.",
+        "I114: vertical sprint uses the four-pose walk at sprint cadence; complete directional run art is unavailable.",
+        "I115: vertical sprint uses the four-pose walk at sprint cadence; complete directional run art is unavailable.",
+        "I116: vertical sprint uses the four-pose walk at sprint cadence; complete directional run art is unavailable.",
+        "I117: vertical sprint uses the four-pose walk at sprint cadence; complete directional run art is unavailable.",
+        "I118: vertical sprint uses the four-pose walk at sprint cadence; complete directional run art is unavailable."
+    ]
+}

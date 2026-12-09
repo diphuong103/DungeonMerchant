@@ -1,0 +1,50 @@
+FOUR SEASONS MINIMAP V3 — DESIGN AND INTEGRATION NOTES
+
+Deliverable: four-seasons-minimap-v3.png
+Native image: 1254 x 1254 pixels. Generation requested 2048 x 2048 but returned 1254 x 1254; the native output was preserved without upscaling.
+Tool: built-in image_gen via the imagegen skill.
+Reference: user's supplied flat regional map screenshot and prior four-season layout.
+
+DESIGN SIZE
+Proposed world extent: 512 x 512 metres.
+Assumption: 1 Unity unit = 1 metre. This is a new design convention, not a measured physical scale already configured in the existing scene.
+World XY bounds: -256 to +256 on both axes.
+North: positive world Y; east: positive world X.
+Target compact hub: 48 x 48 metres.
+Spring northwest, summer northeast, autumn southeast, winter southwest.
+Default movement speed in TopDownCharacterController.cs is 3 units/sec; centre to edge along a straight 256-unit route is about 85.3 seconds at that base speed. Actual movement bonuses, scene overrides, winding routes and combat change travel time.
+
+SCALE
+A representative fraction of 1:10000 means 1 cm on a physical display or print represents 100 metres; it does not specify pixels unless physical display size is fixed.
+For this game use world bounds and normalized UV coordinates. The full 512 m map would have a physical width of 5.12 cm at 1:10000.
+Native texture density: 2.44921875 px/metre; 0.40829346 metre/pixel.
+Suggested final production texture: 2048 square after the actual level geometry is locked, ideally baked/exported from that geometry.
+A 256px widget displaying the entire world represents 2 metres per UI pixel.
+For a useful local minimap, show a 128m-square crop on a 256px widget; the UV window is 0.25 x 0.25. Clamp the crop at world edges and position marker overlays relative to the actual crop.
+
+COORDINATE MAPPING FOR THE PROPOSED BOUNDS
+u = (worldX + 256) / 512
+v = (worldY + 256) / 512
+UV origin is bottom-left. PNG raster origin is top-left.
+Pixel centre coordinates: imageX = u * width - 0.5; imageY = (1 - v) * height - 0.5.
+For a UI rect anchored at its centre, local marker position is ((u - 0.5) * rectWidth, (v - 0.5) * rectHeight) for the full map.
+Sanity checks: southwest (-256,-256) => UV (0,0); centre => (0.5,0.5); northeast (+256,+256) => (1,1); northwest => (0,1).
+These formulas are resolution independent.
+
+UNITY IMPORT AND LAYERS
+Use as a Default texture on a RawImage. Suggested import: NPOT Scale None, Max Size 2048, Clamp, Bilinear, Read/Write disabled; enable mipmaps for zoom-out.
+Keep names, player heading, quests, POIs and fog of war in separate runtime overlays. Central shrine glyphs are static drawn landmark illustrations and cannot be independently toggled in this PNG.
+Suggested region-label positions in JSON are approximate art-directed overlay anchors, not measured zone boundaries.
+No runtime minimap code, scene terrain or player saves were changed.
+
+IMPORTANT ALIGNMENT LIMIT
+This generated image is a layout proposal, not a geographically measured bake of the existing Gameplay scene.
+The 512m bounds and 48m hub are design targets. Every generated curve, bridge, shrine and region is illustrative rather than surveyed exact geometry.
+Before using live position markers, implement/calibrate the expanded scene to this design or regenerate the base map from authoritative scene geometry. Check several distributed landmark anchors, bridges and all region entrances.
+Do not present this as already aligned to the current scene or as an engineering-accurate 1:10000 survey.
+
+SOURCES
+Unity NPOT Scale None (preserve original texture dimensions):
+https://docs.unity.com/en-us/engine/6000.0/script-reference/unityeditor/textureimporternpotscale/none
+Unity RawImage API:
+https://docs.unity3d.com/Packages/com.unity.ugui@2.0/api/UnityEngine.UI.RawImage.html

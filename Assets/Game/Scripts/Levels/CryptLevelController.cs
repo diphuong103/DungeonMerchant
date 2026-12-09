@@ -38,13 +38,14 @@ namespace DungeonMerchant.Levels
         public bool CombatActive => InEncounter && !Victory && !Failed && !ritual;
         public bool AttacksBlocked => Time.time < attacksBlockedUntil || ritual || specialOwner != null;
         public bool BeamReady => Time.time >= beamReadyAt;
-        public bool WaitingInteraction { get; private set; }
         public string Objective { get; private set; }
         public string Prompt { get; private set; }
         public string Message { get; private set; }
         public float MessageUntil { get; private set; }
         public IReadOnlyList<bool> Seals => seals;
         public IReadOnlyList<CryptEnemyCombat> Actors => actors;
+        public IReadOnlyList<CryptEnemyCombat> ResidentGuards => residentGuards;
+        public int PendingGuardPlacements => pendingGuards.Count;
         public Vector2? PendingSealPosition
         {
             get { for (int i = 0; i < 4; i++) if (cleared[i] && !seals[i]) return World(definition.zones[i].sealCell); return null; }
@@ -54,6 +55,10 @@ namespace DungeonMerchant.Levels
         private readonly bool[] cleared = new bool[4];
         private readonly bool[] rests = new bool[2];
         private readonly List<CryptEnemyCombat> actors = new List<CryptEnemyCombat>();
+        private readonly List<CryptEnemyCombat> residentGuards = new List<CryptEnemyCombat>();
+        private sealed class PendingGuard { public int zone; public CryptSpawn spawn; }
+        private readonly List<PendingGuard> pendingGuards = new List<PendingGuard>();
+        private float nextGuardPlacementAt;
         private readonly HashSet<CryptEnemyCombat> melee = new HashSet<CryptEnemyCombat>();
         private readonly List<CryptBolt> bolts = new List<CryptBolt>();
         private readonly List<CryptPoisonPool> pools = new List<CryptPoisonPool>();
@@ -69,7 +74,7 @@ namespace DungeonMerchant.Levels
         private Collider2D playerCollider;
         private TopDownCharacterController controller;
         private float attacksBlockedUntil, largeReadyAt, beamReadyAt, lastPoisonHit, brazierTime;
-        private bool corridorReached, waveRunning, ritual, addsTriggered, chestOpened, clearSaved, victoryQuestSent;
+        private bool waveRunning, ritual, addsTriggered, chestOpened, clearSaved, victoryQuestSent;
         private int beamIndex;
         private CryptRunUI ui;
         private CryptSound sound;
@@ -95,6 +100,7 @@ namespace DungeonMerchant.Levels
             foreach (var zone in definition.zones.Select((z, i) => new { z, i }))
                 foreach (Vector2Int cell in zone.z.floorCells) zoneCells[new Vector3Int(cell.x, cell.y)] = zone.i + 1;
             BuildGates(); BuildProps();
+            PrepareFirstWaveGuards();
             ui = gameObject.AddComponent<CryptRunUI>(); ui.Initialize(this);
             sound = gameObject.AddComponent<CryptSound>();
             gameObject.AddComponent<CryptMenuPause>();
@@ -112,25 +118,18 @@ namespace DungeonMerchant.Levels
                 if (!clearSaved && Time.unscaledTime >= nextSaveAt) { nextSaveAt = Time.unscaledTime + 5f; SaveVictory(); }
                 return;
             }
-            Vector2 pos = Player.position;
+            if (pendingGuards.Count > 0 && Time.time >= nextGuardPlacementAt)
+            { nextGuardPlacementAt = Time.time + 0.25f; PlacePendingGuards(); }
             if (!InEncounter)
             {
                 int next = Array.FindIndex(seals, s => !s);
-                if (next >= 0 && !cleared[next] && next < 3 && InTrigger(pos, definition.zones[next])) TryStartZone(next + 1);
-            }
-            if (CurrentZone == 2 && InEncounter)
-            {
-                if (Vector2.Distance(pos, World(definition.secondCorridorTrigger)) < 3f) corridorReached = true;
-                if (CurrentWave == 0 && !waveRunning && actors.Count == 0 && corridorReached) BeginWave(1);
+                // If the last guard was killed from range, entering its cleared patrol still advances the encounter.
+                if (next >= 0 && !cleared[next] && IsPlayerInsideZone(next + 1)
+                    && !residentGuards.Any(g => g.Zone == next + 1) && !pendingGuards.Any(g => g.zone == next + 1))
+                    TryStartZone(next + 1);
             }
             Prompt = null;
-            if (seals[2] && !seals[3] && !cleared[3] && (!InEncounter || WaitingInteraction)
-                && Vector2.Distance(pos, World(definition.zones[3].triggerCell)) <= 2.5f)
-            {
-                Prompt = WaitingInteraction ? "[E] Tiếp tục thử thách — đợt 2" : "[E] Bắt đầu thử thách điện thờ";
-                if (CanInteract()) InteractSanctum();
-            }
-            else if (!InEncounter && seals.All(s => s) && Vector2.Distance(pos, World(definition.ritualCell)) <= 2.5f)
+            if (!InEncounter && seals.All(s => s) && Vector2.Distance(Player.position, World(definition.ritualCell)) <= 2.5f)
             {
                 Prompt = "[E] Dâng bốn Ấn — đánh thức Lãnh Chúa";
                 if (CanInteract()) TryBeginRitual();
@@ -139,43 +138,82 @@ namespace DungeonMerchant.Levels
         }
 
         private bool CanInteract() => !HubMenuHotkeys.WorldInputBlocked && Input.GetKeyDown(KeyCode.E);
-        public bool InteractSanctum()
-        {
-            if (Vector2.Distance(Player.position, World(definition.zones[3].triggerCell)) > 2.5f || !seals[2] || seals[3] || Failed || Victory) return false;
-            if (InEncounter && CurrentZone == 4 && WaitingInteraction)
-            { WaitingInteraction = false; BeginWave(1); return true; }
-            return TryStartZone(4);
-        }
         public bool TryBeginRitual()
         {
             if (ritual || InEncounter || Failed || Victory || !seals.All(s => s) || GatesWouldOverlap(5)
                 || Vector2.Distance(Player.position, World(definition.ritualCell)) > 2.5f) return false;
             StartCoroutine(Ritual()); return true;
         }
-        private bool InTrigger(Vector2 point, CryptZone zone)
-        {
-            Vector2 half = zone.triggerSize * 0.5f, delta = point - World(zone.triggerCell);
-            return Mathf.Abs(delta.x) <= half.x && Mathf.Abs(delta.y) <= half.y;
-        }
         public bool TryStartZone(int zone)
         {
             if (zone < 1 || zone > 4 || Failed || Victory || InEncounter || cleared[zone - 1]
-                || (zone > 1 && !seals[zone - 2]) || GatesWouldOverlap(zone)) return false;
-            CurrentZone = zone; CurrentWave = -1; InEncounter = true; UpdateGates();
+                || (zone > 1 && !seals[zone - 2]) || !IsPlayerInsideZone(zone) || GatesWouldOverlap(zone)) return false;
+            CurrentZone = zone; CurrentWave = 0; InEncounter = true; UpdateGates();
+            actors.AddRange(residentGuards.Where(g => g.Zone == zone && !g.Health.IsDead));
+            PendingSpawns = pendingGuards.Count(g => g.zone == zone);
             Objective = definition.zones[zone - 1].displayName + " — Tiêu diệt toàn bộ kẻ địch.";
             if (zone == 2) { Notify("Ánh sáng suy yếu trong vùng nguyền. Đài lửa giúp mở rộng tầm nhìn."); if (darkness != null) darkness.SetPlayerRadius(4.5f); }
-            BeginWave(0); Cue("battle", false); return true;
+            Cue("battle", false); EvaluateWave(); return true;
+        }
+        public bool TryEngageGuard(CryptEnemyCombat guard)
+        {
+            if (guard == null || !guard.IsResidentGuard || Victory || Failed || ritual || !IsPlayerInsideZone(guard.Zone)) return false;
+            if (!InEncounter && !TryStartZone(guard.Zone)) return false;
+            return InEncounter && CurrentZone == guard.Zone;
+        }
+        private bool IsPlayerInsideZone(int zone)
+        {
+            var cell = ground.WorldToCell(Player.position);
+            if (!zoneCells.TryGetValue(cell, out int assigned) || assigned != zone) return false;
+            // Zone 1 also contains the entry staircase. Never close the arena with the player still above it.
+            if (zone == 1 && definition.gates.Length > 0)
+            {
+                var entry = definition.gates[0];
+                if (playerCollider.bounds.max.y >= entry.center.y - entry.size.y * 0.5f) return false;
+            }
+            return true;
+        }
+        private void PrepareFirstWaveGuards()
+        {
+            for (int zone = 1; zone <= 4; zone++)
+                foreach (var spawn in definition.zones[zone - 1].waves[0].enemies)
+                    pendingGuards.Add(new PendingGuard { zone = zone, spawn = spawn });
+            PlacePendingGuards();
+        }
+        private void PlacePendingGuards()
+        {
+            foreach (var entry in pendingGuards.ToArray())
+            {
+                var data = definition.Enemy(entry.spawn.enemyId);
+                if (data == null || data.prefab == null) continue;
+                var candidates = new[] { entry.spawn.cell }.Concat(definition.zones[entry.zone - 1].markers)
+                    .Concat(definition.zones[entry.zone - 1].floorCells.OrderBy(c => (World(c) - World(entry.spawn.cell)).sqrMagnitude));
+                foreach (var cell in candidates)
+                {
+                    Vector2 point = World(cell);
+                    if (!Walkable(point, data.radius, entry.zone) || !SpawnClear(point, data.radius)) continue;
+                    var brain = Instantiate(data.prefab, point, Quaternion.identity, stageRoot.transform);
+                    var guard = brain.GetComponent<CryptEnemyCombat>(); guard.Initialize(this, data, entry.zone, false, true);
+                    residentGuards.Add(guard); TotalSpawned++; pendingGuards.Remove(entry);
+                    if (InEncounter && CurrentZone == entry.zone) { actors.Add(guard); PendingSpawns--; }
+                    break;
+                }
+            }
+            EvaluateWave();
         }
         private void BeginWave(int wave)
         {
-            if (waveRunning || Failed || Victory || wave <= CurrentWave) return;
+            if (waveRunning || Failed || Victory || wave <= CurrentWave || actors.Count != 0 || PendingSpawns != 0) return;
             CurrentWave = wave; waveRunning = true;
             StartCoroutine(SpawnWave(definition.zones[CurrentZone - 1].waves[wave]));
         }
         private IEnumerator SpawnWave(CryptWave wave)
         {
             PendingSpawns = wave.enemies.Length;
-            if (wave.delay > 0f) yield return new WaitForSeconds(wave.delay);
+            // The configured gap includes the first enemy's spawn warning, so a 2s gap means arrival at 2s.
+            float warning = wave.enemies.Length > 0 ? SpawnWarning(definition.Enemy(wave.enemies[0].enemyId), false) : 0f;
+            float rest = Mathf.Max(0f, wave.delay - warning);
+            if (rest > 0f) yield return new WaitForSeconds(rest);
             for (int i = 0; i < wave.enemies.Length; i++)
             {
                 var entry = wave.enemies[i];
@@ -199,7 +237,7 @@ namespace DungeonMerchant.Levels
                 if (actors.Count + spawnReservations.Count < 3 && TrySpawnPoint(zone, preferred, data.radius, out Vector2 point))
                 {
                     var reservation = new SpawnReservation { point=point, radius=data.radius }; spawnReservations.Add(reservation);
-                    float warning = add || data.tier >= CryptEnemyTier.MiniBoss ? 1f : data.tier == CryptEnemyTier.Elite ? 0.8f : 0.6f;
+                    float warning = SpawnWarning(data, add);
                     var mark = Tell(point, Vector2.up, CryptThreatShape.Circle, data.radius + 0.45f, 360f, 0f, data.tint);
                     yield return new WaitForSeconds(warning);
                     spawnReservations.Remove(reservation);
@@ -217,9 +255,16 @@ namespace DungeonMerchant.Levels
             }
             PendingSpawns = Mathf.Max(0, PendingSpawns - 1);
         }
+        private static float SpawnWarning(CryptEnemyDefinition data, bool add)
+            => data == null ? 0f : add || data.tier >= CryptEnemyTier.MiniBoss ? 1f : data.tier == CryptEnemyTier.Elite ? 0.8f : 0.6f;
         public void EnemyDied(CryptEnemyCombat enemy)
         {
-            if (!actors.Remove(enemy)) return;
+            bool resident = residentGuards.Remove(enemy);
+            if (!actors.Remove(enemy))
+            {
+                if (resident && !InEncounter && !Victory && !Failed) TryStartZone(enemy.Zone);
+                return;
+            }
             if (enemy.BossAdd)
             {
                 Stats.RestoreMana(5); CreatePickup("Hạt Sáng", enemy.transform.position, CryptPickupKind.Light, null, -1);
@@ -242,10 +287,7 @@ namespace DungeonMerchant.Levels
                 Objective = "Nhận " + zone.sealName + " tại bệ sáng.";
                 Cue("seal", false); return;
             }
-            if (CurrentZone == 2 && next == 1)
-            { Objective = "Tiến xuống phía nam Hành lang cổ."; if (corridorReached) BeginWave(next); return; }
-            if (zone.waves[next].needsInteraction)
-            { WaitingInteraction = true; Objective = "Đợt 1 hoàn tất. Tương tác bàn thờ để tiếp tục."; return; }
+            Notify("Đợt " + (CurrentWave + 1) + " hoàn tất. Chuẩn bị đợt tiếp theo.", zone.waves[next].delay);
             BeginWave(next);
         }
 
@@ -417,8 +459,9 @@ namespace DungeonMerchant.Levels
             if (Victory || Failed) return;
             Victory = true; InEncounter = false; StopAllCoroutines(); PendingSpawns = 0; ClearEffects();
             spawnReservations.Clear();
-            foreach (var actor in actors.ToArray()) if (actor != null) actor.gameObject.SetActive(false);
-            actors.Clear(); melee.Clear(); specialOwner = null;
+            pendingGuards.Clear();
+            foreach (var actor in actors.Concat(residentGuards).Distinct().ToArray()) if (actor != null) actor.gameObject.SetActive(false);
+            actors.Clear(); residentGuards.Clear(); melee.Clear(); specialOwner = null;
             Objective = "Đã đánh bại Lãnh Chúa Vực Thẳm. Nhặt đồ rồi tương tác cổng về Hub.";
             Notify("Đã đánh bại Lãnh Chúa Vực Thẳm!", 7f); Cue("victory", true);
             if (darkness != null) StartCoroutine(FadeDarkness(0.15f));
@@ -445,7 +488,8 @@ namespace DungeonMerchant.Levels
             if (Victory || Failed) return;
             Failed = true; InEncounter = false; StopAllCoroutines(); PendingSpawns = 0; ClearEffects();
             spawnReservations.Clear();
-            foreach (var actor in actors) if (actor != null) actor.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+            pendingGuards.Clear();
+            foreach (var actor in actors.Concat(residentGuards).Distinct()) if (actor != null) actor.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
             Objective = "Bạn đã gục ngã. Tiến độ hầm mộ sẽ bắt đầu lại.";
         }
         public bool PrepareDeparture()
@@ -525,7 +569,7 @@ namespace DungeonMerchant.Levels
         {
             foreach (var c in Physics2D.OverlapCircleAll(point, radius))
                 if (Solid(c) || c.GetComponentInParent<PlayerHealth>() != null) return false;
-            return actors.All(a => a == null || a == ignore || Vector2.Distance(a.transform.position, point) >= radius + a.Definition.radius + 0.6f)
+            return actors.Concat(residentGuards).All(a => a == null || a == ignore || Vector2.Distance(a.transform.position, point) >= radius + a.Definition.radius + 0.6f)
                 && spawnReservations.All(s => Vector2.Distance(s.point, point) >= radius+s.radius+0.6f)
                 && !pools.Any(p => p != null && Vector2.Distance(point, p.transform.position) < radius + 1.5f);
         }
@@ -651,8 +695,8 @@ namespace DungeonMerchant.Levels
         {
             for(int i=0;i<sanctumFlames.Count;i++)
             {
-                bool done=cleared[3] || CurrentZone>4 || (CurrentZone==4 && (i<CurrentWave || (WaitingInteraction && i==0)));
-                bool active=CurrentZone==4 && InEncounter && i==CurrentWave && !WaitingInteraction;
+                bool done=cleared[3] || CurrentZone>4 || (CurrentZone==4 && i<CurrentWave);
+                bool active=CurrentZone==4 && InEncounter && i==CurrentWave;
                 sanctumFlames[i].color=done ? new Color(.3f,1f,.6f) : active ? new Color(.85f,.35f,1f) : new Color(.25f,.25f,.35f);
             }
         }

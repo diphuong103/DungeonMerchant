@@ -13,6 +13,7 @@ namespace DungeonMerchant.Levels
         private CryptThreatShape shape;
         private Vector2 origin, direction;
         private float radius, angle, width;
+        private bool visualsHidden;
         public static CryptTelegraph Create(Transform parent, Vector2 center, Vector2 heading,
             CryptThreatShape shape, float radius, float angle, float width, Color color)
         {
@@ -56,6 +57,7 @@ namespace DungeonMerchant.Levels
                 if (shape == CryptThreatShape.Arc) points.Add(origin);
             }
             line.positionCount = points.Count; line.SetPositions(points.ToArray());
+            if (visualsHidden) return;
             int count = shape == CryptThreatShape.Line ? Mathf.CeilToInt(radius / 1.7f) + 1 : 8;
             while (lights.Count < count)
             {
@@ -73,6 +75,13 @@ namespace DungeonMerchant.Levels
                     lights[i].position = origin + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * radius;
                 }
             }
+        }
+
+        public void HideVisuals()
+        {
+            visualsHidden = true;
+            line.enabled = false;
+            foreach (var light in lights) light.gameObject.SetActive(false);
         }
 
         public bool Contains(Vector2 point)

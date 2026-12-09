@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1124543b7108a5648b242f563d08d3c1, type: 3}
+  m_Name: FSWater_Summer_45
+  m_EditorClassIdentifier: Assembly-CSharp::FourSeasonsWorld.FSAnimatedTile
+  sprites:
+  - {fileID: -1704055518, guid: 1ad905b70dd8d4b4cbee5a2046e31615, type: 3}
+  - {fileID: 2006461726, guid: 9a44a1e285469bc4785e2d65df509bb1, type: 3}
+  - {fileID: -892171697, guid: 0098f53bbb5bd054ea12a917e6b15d4c, type: 3}
+  - {fileID: -1946724778, guid: 792db80d8a362124e915afa991a4656c, type: 3}
+  speed: 3
+  waveOffset: 1

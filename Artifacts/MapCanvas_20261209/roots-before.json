@@ -1,0 +1,1475 @@
+[
+  {
+    "name": "SCENE",
+    "id": 121632,
+    "active": true,
+    "children": 1,
+    "components": [
+      "Transform"
+    ],
+    "sprites": 8406,
+    "maps": 12
+  },
+  {
+    "name": "PF Plant - Tree 03",
+    "id": -1778,
+    "active": false,
+    "children": 4,
+    "components": [
+      "Transform",
+      "BoxCollider2D"
+    ],
+    "sprites": 3,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Brick 03",
+    "id": -2442,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Brick 03 (1)",
+    "id": -1798,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Rune Pillar X2",
+    "id": -2684,
+    "active": false,
+    "children": 2,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D"
+    ],
+    "sprites": 3,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Stone Lantern 01",
+    "id": -2016,
+    "active": true,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Struct - Gate 02",
+    "id": -2140,
+    "active": false,
+    "children": 6,
+    "components": [
+      "Transform"
+    ],
+    "sprites": 3,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Well 01",
+    "id": -2316,
+    "active": true,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "PolygonCollider2D"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Pillar 02",
+    "id": -2334,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Flower 01",
+    "id": -2260,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Flower 01 (1)",
+    "id": -1744,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Flower 01 (2)",
+    "id": -2486,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Flower 01 (3)",
+    "id": -1438,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Flower 01 (4)",
+    "id": -1586,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Bush 06",
+    "id": -2524,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Bush 06 (1)",
+    "id": -2368,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Bush 04",
+    "id": -1536,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Bush 01",
+    "id": -1734,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Grass 04",
+    "id": -1822,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Grass 05",
+    "id": -2542,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Grass 06",
+    "id": -2678,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Bush 03",
+    "id": -2094,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Bush 02 (1)",
+    "id": -1364,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Tree 01",
+    "id": -2744,
+    "active": false,
+    "children": 4,
+    "components": [
+      "Transform",
+      "BoxCollider2D"
+    ],
+    "sprites": 3,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Pillar 02 (1)",
+    "id": -1832,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Pillar 01",
+    "id": -2028,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Statue 01",
+    "id": -1620,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "PolygonCollider2D"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Stone Coffin 01 V",
+    "id": -2120,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Stone Coffin 01 V (1)",
+    "id": -2666,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Stone Coffin 01 V (2)",
+    "id": -1766,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Stone Coffin 01 V (3)",
+    "id": -1710,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Stone 07",
+    "id": -2356,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "PolygonCollider2D"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Tree 01 (1)",
+    "id": -2278,
+    "active": false,
+    "children": 4,
+    "components": [
+      "Transform",
+      "BoxCollider2D"
+    ],
+    "sprites": 3,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Tree 02",
+    "id": -2074,
+    "active": false,
+    "children": 4,
+    "components": [
+      "Transform",
+      "BoxCollider2D"
+    ],
+    "sprites": 3,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Stone Bench 01 S",
+    "id": -1632,
+    "active": true,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "forge",
+    "id": 62666,
+    "active": true,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "statue_plaza_asset",
+    "id": 119096,
+    "active": true,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D",
+      "SteleProximityOutline",
+      "CircleCollider2D",
+      "SteleInteractable"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "stone_swords_256",
+    "id": 97434,
+    "active": true,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D",
+      "SteleProximityOutline",
+      "CircleCollider2D",
+      "SteleInteractable"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "stone_trade_stele_64x96",
+    "id": 119432,
+    "active": true,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D",
+      "SteleProximityOutline",
+      "CircleCollider2D",
+      "SteleInteractable"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "portal_preview_256x256",
+    "id": 124476,
+    "active": true,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D",
+      "SteleInteractable",
+      "SteleProximityOutline"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "quest_stele_preview_304x332",
+    "id": 120202,
+    "active": true,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D",
+      "SteleProximityOutline",
+      "CircleCollider2D",
+      "SteleInteractable"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "magic_stele_76x100",
+    "id": 94788,
+    "active": true,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D",
+      "SteleProximityOutline",
+      "CircleCollider2D",
+      "SteleInteractable"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "forge_stele_76x96",
+    "id": 120474,
+    "active": true,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D",
+      "SteleProximityOutline",
+      "CircleCollider2D",
+      "SteleInteractable"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Pillar 02 (2)",
+    "id": -2380,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Stone Cube 01",
+    "id": -2548,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D",
+      "Rigidbody2D"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Stone Cube 01 (1)",
+    "id": -1668,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D",
+      "Rigidbody2D"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Pillar 02 (3)",
+    "id": -2570,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "lamp_post_sheet_32x80_0",
+    "id": -2466,
+    "active": true,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "Animator"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "lamp_post_sheet_32x80_5",
+    "id": -1602,
+    "active": true,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "Animator"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "lamp_post_sheet_32x80_10",
+    "id": -1596,
+    "active": true,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "Animator"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "lamp_post_sheet_32x80_15",
+    "id": -1506,
+    "active": true,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "Animator"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Brick 03 (2)",
+    "id": -1648,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Brick 02",
+    "id": -1900,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Brick 01",
+    "id": -1432,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Barrel 01",
+    "id": -1928,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "PolygonCollider2D",
+      "Rigidbody2D"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Crate 01",
+    "id": -1998,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D",
+      "Rigidbody2D"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Crate 01 (1)",
+    "id": -2302,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D",
+      "Rigidbody2D"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Crate 02",
+    "id": -2452,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D",
+      "Rigidbody2D"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Stone Cube 01 (2)",
+    "id": -2230,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D",
+      "Rigidbody2D"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Well 01 (1)",
+    "id": -2426,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "PolygonCollider2D"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Stone 05",
+    "id": -1906,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Stone 07 (1)",
+    "id": -2508,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "PolygonCollider2D"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Stone 03",
+    "id": -2708,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Stone 04",
+    "id": -2346,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Road Sign 01 E",
+    "id": -2266,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Stone Coffin 01 V (4)",
+    "id": -2108,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Props - Stone Bench 01 W",
+    "id": -2214,
+    "active": true,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Grass 04 (1)",
+    "id": -2638,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Grass 06 (1)",
+    "id": -1942,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Grass 04 (2)",
+    "id": -2202,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Grass 07",
+    "id": -2660,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Grass 10",
+    "id": -1406,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Grass 09",
+    "id": -1682,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Bush 06 (2)",
+    "id": -2248,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Bush 06 (3)",
+    "id": -1470,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "BoxCollider2D"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Grass 06 (2)",
+    "id": -2606,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Grass 05 (1)",
+    "id": -2536,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Bush 05",
+    "id": -2616,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Grass 02",
+    "id": -2328,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Grass 11",
+    "id": -2178,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Tree 02 (1)",
+    "id": -1486,
+    "active": false,
+    "children": 4,
+    "components": [
+      "Transform",
+      "BoxCollider2D"
+    ],
+    "sprites": 3,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Grass 03",
+    "id": -1894,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Grass 02 (1)",
+    "id": -2392,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Grass 03 (1)",
+    "id": -1808,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Grass 06 (3)",
+    "id": -1658,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Grass 07 (1)",
+    "id": -1704,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Grass 14",
+    "id": -1918,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Flower 01 (5)",
+    "id": -1986,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Flower 01 (6)",
+    "id": -1868,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Flower 01 (7)",
+    "id": -1852,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Flower 01 (8)",
+    "id": -1530,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Flower 01 (9)",
+    "id": -1858,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Flower 01 (10)",
+    "id": -2402,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Flower 01 (11)",
+    "id": -2734,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Flower 01 (12)",
+    "id": -1576,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Grass 05 (2)",
+    "id": -1464,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Grass 04 (3)",
+    "id": -1992,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Grass 06 (4)",
+    "id": -1976,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Grass 07 (2)",
+    "id": -1888,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Grass 08",
+    "id": -1966,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Grass 11 (1)",
+    "id": -2208,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "PF Plant - Bush 05 (1)",
+    "id": -1512,
+    "active": false,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "hooded_walk_dilen",
+    "id": 125174,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "Animator"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "hooded_walk_sangtrai",
+    "id": 105882,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "Animator"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "hooded_walk_sangphai",
+    "id": 84876,
+    "active": false,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "Animator"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "Main Camera",
+    "id": 74940,
+    "active": true,
+    "children": 0,
+    "components": [
+      "Transform",
+      "Camera",
+      "CameraFollow",
+      "DungeonCameraController",
+      "UniversalAdditionalCameraData"
+    ],
+    "sprites": 0,
+    "maps": 0
+  },
+  {
+    "name": "UI - Rough Frame",
+    "id": 63624,
+    "active": false,
+    "children": 19,
+    "components": [
+      "RectTransform",
+      "Canvas",
+      "CanvasScaler",
+      "GraphicRaycaster",
+      "HubMenuHotkeys",
+      "SteleInteractionController",
+      "SteleServicePopupUI",
+      "ConsumableQuickBarUI"
+    ],
+    "sprites": 0,
+    "maps": 0
+  },
+  {
+    "name": "WorldMapSystem",
+    "id": 103506,
+    "active": true,
+    "children": 1,
+    "components": [
+      "Transform",
+      "WorldMapScreen"
+    ],
+    "sprites": 0,
+    "maps": 0
+  },
+  {
+    "name": "World Map EventSystem",
+    "id": 116658,
+    "active": true,
+    "children": 0,
+    "components": [
+      "Transform",
+      "EventSystem",
+      "StandaloneInputModule"
+    ],
+    "sprites": 0,
+    "maps": 0
+  },
+  {
+    "name": "player_attack_slash_8dir_256x512_0",
+    "id": 96354,
+    "active": true,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "Animator"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "player_attack_slash_8dir_256x512_8",
+    "id": 119546,
+    "active": true,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "Animator"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "player_attack_slash_8dir_256x512_9",
+    "id": 99284,
+    "active": true,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "Animator"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "player_attack_slash_8dir_256x512_24",
+    "id": 83764,
+    "active": true,
+    "children": 0,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "Animator"
+    ],
+    "sprites": 1,
+    "maps": 0
+  },
+  {
+    "name": "Player",
+    "id": 96132,
+    "active": true,
+    "children": 1,
+    "components": [
+      "Transform",
+      "SpriteRenderer",
+      "Animator",
+      "Rigidbody2D",
+      "CapsuleCollider2D",
+      "TopDownCharacterController",
+      "PlayerHealth",
+      "PlayerInventory",
+      "PlayerEquipment",
+      "PlayerConsumableUse"
+    ],
+    "sprites": 2,
+    "maps": 0
+  },
+  {
+    "name": "Map Ambience",
+    "id": 62574,
+    "active": true,
+    "children": 26,
+    "components": [
+      "Transform",
+      "MapAmbienceController"
+    ],
+    "sprites": 7,
+    "maps": 0
+  }
+]

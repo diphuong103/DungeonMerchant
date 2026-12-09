@@ -1,0 +1,588 @@
+{
+ "tile_size": 32,
+ "columns": 8,
+ "rows": 7,
+ "bit_values": {
+  "N": 1,
+  "NE": 2,
+  "E": 4,
+  "SE": 8,
+  "S": 16,
+  "SW": 32,
+  "W": 64,
+  "NW": 128
+ },
+ "note": "Center of each tile is WATER. Bit=1 means that neighbour cell is water. A corner bit is only set when both adjacent edge neighbours are water.",
+ "grass_plain_index": 47,
+ "grass_flower_indices": [
+  48,
+  49,
+  50,
+  51
+ ],
+ "tiles": [
+  {
+   "index": 0,
+   "col": 0,
+   "row": 0,
+   "mask": 0,
+   "water_neighbors": []
+  },
+  {
+   "index": 1,
+   "col": 1,
+   "row": 0,
+   "mask": 1,
+   "water_neighbors": [
+    "N"
+   ]
+  },
+  {
+   "index": 2,
+   "col": 2,
+   "row": 0,
+   "mask": 4,
+   "water_neighbors": [
+    "E"
+   ]
+  },
+  {
+   "index": 3,
+   "col": 3,
+   "row": 0,
+   "mask": 5,
+   "water_neighbors": [
+    "N",
+    "E"
+   ]
+  },
+  {
+   "index": 4,
+   "col": 4,
+   "row": 0,
+   "mask": 7,
+   "water_neighbors": [
+    "N",
+    "NE",
+    "E"
+   ]
+  },
+  {
+   "index": 5,
+   "col": 5,
+   "row": 0,
+   "mask": 16,
+   "water_neighbors": [
+    "S"
+   ]
+  },
+  {
+   "index": 6,
+   "col": 6,
+   "row": 0,
+   "mask": 17,
+   "water_neighbors": [
+    "N",
+    "S"
+   ]
+  },
+  {
+   "index": 7,
+   "col": 7,
+   "row": 0,
+   "mask": 20,
+   "water_neighbors": [
+    "E",
+    "S"
+   ]
+  },
+  {
+   "index": 8,
+   "col": 0,
+   "row": 1,
+   "mask": 21,
+   "water_neighbors": [
+    "N",
+    "E",
+    "S"
+   ]
+  },
+  {
+   "index": 9,
+   "col": 1,
+   "row": 1,
+   "mask": 23,
+   "water_neighbors": [
+    "N",
+    "NE",
+    "E",
+    "S"
+   ]
+  },
+  {
+   "index": 10,
+   "col": 2,
+   "row": 1,
+   "mask": 28,
+   "water_neighbors": [
+    "E",
+    "SE",
+    "S"
+   ]
+  },
+  {
+   "index": 11,
+   "col": 3,
+   "row": 1,
+   "mask": 29,
+   "water_neighbors": [
+    "N",
+    "E",
+    "SE",
+    "S"
+   ]
+  },
+  {
+   "index": 12,
+   "col": 4,
+   "row": 1,
+   "mask": 31,
+   "water_neighbors": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S"
+   ]
+  },
+  {
+   "index": 13,
+   "col": 5,
+   "row": 1,
+   "mask": 64,
+   "water_neighbors": [
+    "W"
+   ]
+  },
+  {
+   "index": 14,
+   "col": 6,
+   "row": 1,
+   "mask": 65,
+   "water_neighbors": [
+    "N",
+    "W"
+   ]
+  },
+  {
+   "index": 15,
+   "col": 7,
+   "row": 1,
+   "mask": 68,
+   "water_neighbors": [
+    "E",
+    "W"
+   ]
+  },
+  {
+   "index": 16,
+   "col": 0,
+   "row": 2,
+   "mask": 69,
+   "water_neighbors": [
+    "N",
+    "E",
+    "W"
+   ]
+  },
+  {
+   "index": 17,
+   "col": 1,
+   "row": 2,
+   "mask": 71,
+   "water_neighbors": [
+    "N",
+    "NE",
+    "E",
+    "W"
+   ]
+  },
+  {
+   "index": 18,
+   "col": 2,
+   "row": 2,
+   "mask": 80,
+   "water_neighbors": [
+    "S",
+    "W"
+   ]
+  },
+  {
+   "index": 19,
+   "col": 3,
+   "row": 2,
+   "mask": 81,
+   "water_neighbors": [
+    "N",
+    "S",
+    "W"
+   ]
+  },
+  {
+   "index": 20,
+   "col": 4,
+   "row": 2,
+   "mask": 84,
+   "water_neighbors": [
+    "E",
+    "S",
+    "W"
+   ]
+  },
+  {
+   "index": 21,
+   "col": 5,
+   "row": 2,
+   "mask": 85,
+   "water_neighbors": [
+    "N",
+    "E",
+    "S",
+    "W"
+   ]
+  },
+  {
+   "index": 22,
+   "col": 6,
+   "row": 2,
+   "mask": 87,
+   "water_neighbors": [
+    "N",
+    "NE",
+    "E",
+    "S",
+    "W"
+   ]
+  },
+  {
+   "index": 23,
+   "col": 7,
+   "row": 2,
+   "mask": 92,
+   "water_neighbors": [
+    "E",
+    "SE",
+    "S",
+    "W"
+   ]
+  },
+  {
+   "index": 24,
+   "col": 0,
+   "row": 3,
+   "mask": 93,
+   "water_neighbors": [
+    "N",
+    "E",
+    "SE",
+    "S",
+    "W"
+   ]
+  },
+  {
+   "index": 25,
+   "col": 1,
+   "row": 3,
+   "mask": 95,
+   "water_neighbors": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "W"
+   ]
+  },
+  {
+   "index": 26,
+   "col": 2,
+   "row": 3,
+   "mask": 112,
+   "water_neighbors": [
+    "S",
+    "SW",
+    "W"
+   ]
+  },
+  {
+   "index": 27,
+   "col": 3,
+   "row": 3,
+   "mask": 113,
+   "water_neighbors": [
+    "N",
+    "S",
+    "SW",
+    "W"
+   ]
+  },
+  {
+   "index": 28,
+   "col": 4,
+   "row": 3,
+   "mask": 116,
+   "water_neighbors": [
+    "E",
+    "S",
+    "SW",
+    "W"
+   ]
+  },
+  {
+   "index": 29,
+   "col": 5,
+   "row": 3,
+   "mask": 117,
+   "water_neighbors": [
+    "N",
+    "E",
+    "S",
+    "SW",
+    "W"
+   ]
+  },
+  {
+   "index": 30,
+   "col": 6,
+   "row": 3,
+   "mask": 119,
+   "water_neighbors": [
+    "N",
+    "NE",
+    "E",
+    "S",
+    "SW",
+    "W"
+   ]
+  },
+  {
+   "index": 31,
+   "col": 7,
+   "row": 3,
+   "mask": 124,
+   "water_neighbors": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W"
+   ]
+  },
+  {
+   "index": 32,
+   "col": 0,
+   "row": 4,
+   "mask": 125,
+   "water_neighbors": [
+    "N",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W"
+   ]
+  },
+  {
+   "index": 33,
+   "col": 1,
+   "row": 4,
+   "mask": 127,
+   "water_neighbors": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W"
+   ]
+  },
+  {
+   "index": 34,
+   "col": 2,
+   "row": 4,
+   "mask": 193,
+   "water_neighbors": [
+    "N",
+    "W",
+    "NW"
+   ]
+  },
+  {
+   "index": 35,
+   "col": 3,
+   "row": 4,
+   "mask": 197,
+   "water_neighbors": [
+    "N",
+    "E",
+    "W",
+    "NW"
+   ]
+  },
+  {
+   "index": 36,
+   "col": 4,
+   "row": 4,
+   "mask": 199,
+   "water_neighbors": [
+    "N",
+    "NE",
+    "E",
+    "W",
+    "NW"
+   ]
+  },
+  {
+   "index": 37,
+   "col": 5,
+   "row": 4,
+   "mask": 209,
+   "water_neighbors": [
+    "N",
+    "S",
+    "W",
+    "NW"
+   ]
+  },
+  {
+   "index": 38,
+   "col": 6,
+   "row": 4,
+   "mask": 213,
+   "water_neighbors": [
+    "N",
+    "E",
+    "S",
+    "W",
+    "NW"
+   ]
+  },
+  {
+   "index": 39,
+   "col": 7,
+   "row": 4,
+   "mask": 215,
+   "water_neighbors": [
+    "N",
+    "NE",
+    "E",
+    "S",
+    "W",
+    "NW"
+   ]
+  },
+  {
+   "index": 40,
+   "col": 0,
+   "row": 5,
+   "mask": 221,
+   "water_neighbors": [
+    "N",
+    "E",
+    "SE",
+    "S",
+    "W",
+    "NW"
+   ]
+  },
+  {
+   "index": 41,
+   "col": 1,
+   "row": 5,
+   "mask": 223,
+   "water_neighbors": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "W",
+    "NW"
+   ]
+  },
+  {
+   "index": 42,
+   "col": 2,
+   "row": 5,
+   "mask": 241,
+   "water_neighbors": [
+    "N",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ]
+  },
+  {
+   "index": 43,
+   "col": 3,
+   "row": 5,
+   "mask": 245,
+   "water_neighbors": [
+    "N",
+    "E",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ]
+  },
+  {
+   "index": 44,
+   "col": 4,
+   "row": 5,
+   "mask": 247,
+   "water_neighbors": [
+    "N",
+    "NE",
+    "E",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ]
+  },
+  {
+   "index": 45,
+   "col": 5,
+   "row": 5,
+   "mask": 253,
+   "water_neighbors": [
+    "N",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ]
+  },
+  {
+   "index": 46,
+   "col": 6,
+   "row": 5,
+   "mask": 255,
+   "water_neighbors": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ]
+  }
+ ]
+}

@@ -12,6 +12,11 @@ namespace DungeonMerchant.Levels
         public bool BossAdd { get; private set; }
         public bool Busy { get; private set; }
         public int Zone { get; private set; }
+        public bool IsResidentGuard { get; private set; }
+        public bool IsAlerted { get; private set; }
+        [SerializeField, Min(1f)] private float guardDetectionRadius = 7f;
+        [SerializeField, Min(0.5f)] private float guardPatrolDistance = 2f;
+        [SerializeField, Range(0.1f, 1f)] private float guardPatrolSpeed = 0.45f;
         private CryptLevelController run;
         private EnemySpriteAnimator animationView;
         private Rigidbody2D body;
@@ -22,10 +27,14 @@ namespace DungeonMerchant.Levels
         private bool phaseTriggered;
         private int lastHP;
         private CryptTelegraph activeTell;
+        private Vector2 patrolHome, patrolA, patrolB, patrolGoal, lastSeenPlayer;
+        private float alertUntil, patrolPauseUntil, patrolProgressAt;
+        private bool patrolToB;
 
-        public void Initialize(CryptLevelController controller, CryptEnemyDefinition definition, int zone, bool add)
+        public void Initialize(CryptLevelController controller, CryptEnemyDefinition definition, int zone, bool add, bool residentGuard = false)
         {
             run = controller; Definition = definition; Zone = zone; BossAdd = add;
+            IsResidentGuard = residentGuard; IsAlerted = !residentGuard;
             Health = GetComponent<EnemyBrain>(); body = GetComponent<Rigidbody2D>();
             animationView = GetComponent<EnemySpriteAnimator>(); visual = GetComponent<SpriteRenderer>();
             Health.ConfigureEncounter(definition.id, definition.health, definition.damage, definition.experience, definition.gold,
@@ -34,6 +43,8 @@ namespace DungeonMerchant.Levels
             readyAt = Time.time + 0.8f + (add ? 0.4f : run.AliveCount * 0.2f);
             specialAt = Time.time + (definition.id == "chain_executioner" ? 3f : 4f);
             lastProgress = body.position; lastHP = Health.CurrentHealth;
+            patrolHome = body.position; lastSeenPlayer = run.Player.position;
+            if (residentGuard) PreparePatrol();
             GetComponent<CryptReadability>().Radius = definition.tier >= CryptEnemyTier.MiniBoss ? 2f : 1.3f;
             animationView.Play(EnemyMotionState.Idle, facing, true);
         }
@@ -41,9 +52,23 @@ namespace DungeonMerchant.Levels
         private void Update()
         {
             if (run == null || Health == null || Health.IsDead) return;
-            if (!run.CombatActive || run.PlayerHealth.IsDead || Time.timeScale <= 0f) { body.linearVelocity = Vector2.zero; return; }
-            if (Health.CurrentHealth != lastHP) { lastHP = Health.CurrentHealth; nextFlash = Time.time + 0.12f; }
+            if (run.Failed || run.Victory || run.PlayerHealth.IsDead || Time.timeScale <= 0f) { body.linearVelocity = Vector2.zero; return; }
+            bool injured = Health.CurrentHealth != lastHP;
+            if (injured) { lastHP = Health.CurrentHealth; nextFlash = Time.time + 0.12f; }
             visual.color = Health.Invulnerable ? new Color(0.5f, 0.85f, 1f) : Time.time < nextFlash ? Color.white * 1.5f : Color.white;
+            if (IsResidentGuard)
+            {
+                bool detected = Vector2.Distance(body.position, run.Player.position) <= guardDetectionRadius
+                    && run.HasSight(body.position, run.Player.position);
+                if ((detected || injured) && run.TryEngageGuard(this))
+                {
+                    if (!IsAlerted) { pathAt = 0f; stuckFor = 0f; }
+                    IsAlerted = true; alertUntil = Time.time + 3f; lastSeenPlayer = run.Player.position;
+                }
+                if (IsAlerted && Time.time >= alertUntil && !Busy) { IsAlerted = false; pathAt = 0f; }
+                if (!IsAlerted) { Patrol(); return; }
+            }
+            if (!run.CombatActive || run.CurrentZone != Zone) { body.linearVelocity = Vector2.zero; return; }
             if (Busy) return;
             if (Definition.tier == CryptEnemyTier.FinalBoss && !phaseTriggered && Health.CurrentHealth <= Health.MaxHealth / 2)
             {
@@ -53,6 +78,7 @@ namespace DungeonMerchant.Levels
             Vector2 target = run.Player.position;
             Vector2 delta = target - body.position;
             bool sight = run.HasSight(body.position, target);
+            if (IsResidentGuard && !sight) target = lastSeenPlayer;
             bool onCamera = run.InCamera(body.position, 0.1f);
             if (delta.sqrMagnitude > 0.01f) facing = delta.normalized;
             if (Time.time >= readyAt && onCamera && sight && !run.AttacksBlocked)
@@ -83,6 +109,44 @@ namespace DungeonMerchant.Levels
             else if (delta.magnitude > (Definition.ranged ? 6f : MeleeRadius())) stuckFor += Time.deltaTime;
             if (stuckFor >= 5f) pathAt = 0f;
             if (stuckFor >= 10f) { stuckFor = 0f; StartCoroutine(Recover()); }
+        }
+
+        private void PreparePatrol()
+        {
+            patrolA = patrolB = patrolHome;
+            foreach (Vector2 axis in new[] { Vector2.right, Vector2.up })
+            {
+                for (float distance = guardPatrolDistance; distance >= 0.5f; distance *= 0.5f)
+                {
+                    Vector2 a = patrolHome - axis * distance, b = patrolHome + axis * distance;
+                    if (!run.CanStep(patrolHome, a - patrolHome, Definition.radius, Zone)
+                        || !run.CanStep(patrolHome, b - patrolHome, Definition.radius, Zone)) continue;
+                    patrolA = a; patrolB = b; break;
+                }
+                if (patrolA != patrolB) break;
+            }
+            patrolToB = (GetInstanceID() & 1) == 0; patrolGoal = patrolToB ? patrolB : patrolA;
+            patrolProgressAt = Time.time; lastProgress = body.position;
+        }
+
+        private void Patrol()
+        {
+            if (Time.time < patrolPauseUntil || patrolA == patrolB)
+            { body.linearVelocity = Vector2.zero; Play(EnemyMotionState.Idle); return; }
+            if (Vector2.Distance(body.position, patrolGoal) < 0.2f || Time.time - patrolProgressAt > 4f)
+            {
+                patrolToB = !patrolToB; patrolGoal = patrolToB ? patrolB : patrolA;
+                patrolPauseUntil = Time.time + 0.6f; patrolProgressAt = Time.time; pathAt = 0f;
+                body.linearVelocity = Vector2.zero; Play(EnemyMotionState.Idle); return;
+            }
+            if (Time.time >= pathAt)
+            { waypoint = run.NextWaypoint(body.position, patrolGoal, Definition.radius, Zone); pathAt = Time.time + 0.5f; }
+            Vector2 move = waypoint - body.position;
+            if (move.magnitude > 0.1f && run.CanStep(body.position, move.normalized * 0.25f, Definition.radius, Zone))
+            { body.linearVelocity = move.normalized * Definition.speed * guardPatrolSpeed; facing = move.normalized; Play(EnemyMotionState.Chase); }
+            else { body.linearVelocity = Vector2.zero; Play(EnemyMotionState.Idle); }
+            if (Vector2.Distance(lastProgress, body.position) > 0.2f)
+            { patrolProgressAt = Time.time; lastProgress = body.position; }
         }
 
         private float MeleeRadius()
@@ -253,7 +317,7 @@ namespace DungeonMerchant.Levels
             Busy = true; body.linearVelocity = Vector2.zero;
             if (run.TrySpawnPoint(Zone, run.Cell(body.position), Definition.radius, out Vector2 point, this))
             {
-                var mark = OwnTell(point, Vector2.up, CryptThreatShape.Circle, Definition.radius + 0.4f, 360f, 0f, Color.cyan);
+                var mark = OwnTell(point, Vector2.up, CryptThreatShape.Circle, Definition.radius + 0.4f, 360f, 0f, Color.cyan, true);
                 yield return new WaitForSeconds(0.8f);
                 if (CanAct() && run.SpawnClear(point, Definition.radius, this)) body.position = point;
                 if (mark != null) Destroy(mark.gameObject);
@@ -268,8 +332,13 @@ namespace DungeonMerchant.Levels
                 run.PlayerHealth.TakeDamage(damage, facing);
         }
         private bool CanAct() => run != null && run.CombatActive && Health != null && !Health.IsDead && !run.PlayerHealth.IsDead;
-        private CryptTelegraph OwnTell(Vector2 point, Vector2 direction, CryptThreatShape shape, float radius, float angle, float width, Color color)
-        { activeTell = run.Tell(point, direction, shape, radius, angle, width, color); return activeTell; }
+        private CryptTelegraph OwnTell(Vector2 point, Vector2 direction, CryptThreatShape shape, float radius, float angle, float width, Color color, bool showIndicator = false)
+        {
+            activeTell = run.Tell(point, direction, shape, radius, angle, width, color);
+            // Keep damage geometry and poison updates active while hiding attack guides.
+            if (!showIndicator) activeTell.HideVisuals();
+            return activeTell;
+        }
         private void Died(EnemyBrain brain)
         {
             StopAllCoroutines(); Busy = false; run.ReleaseMelee(this); run.ReleaseSpecial(this);

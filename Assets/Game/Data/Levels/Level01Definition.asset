@@ -369,14 +369,12 @@ MonoBehaviour:
       - enemyId: bone_rat
         cell: {x: 8, y: -14}
       delay: 0
-      needsInteraction: 0
     - enemies:
       - enemyId: bone_rat
         cell: {x: 8, y: -14}
       - enemyId: crypt_acolyte
         cell: {x: 5, y: -17}
-      delay: 1.5
-      needsInteraction: 0
+      delay: 2
     - enemies:
       - enemyId: chain_executioner
         cell: {x: 9, y: -19}
@@ -385,7 +383,6 @@ MonoBehaviour:
       - enemyId: crypt_acolyte
         cell: {x: 7, y: -18}
       delay: 2
-      needsInteraction: 0
   - displayName: "H\xE0nh lang c\u1ED5"
     sealName: "\u1EA4n B\xF3ng"
     rewardItem: I130
@@ -479,19 +476,16 @@ MonoBehaviour:
       - enemyId: bat_mage
         cell: {x: 17, y: -13}
       delay: 0
-      needsInteraction: 0
     - enemies:
       - enemyId: crow_archer
         cell: {x: 19, y: -17}
       - enemyId: bat_mage
         cell: {x: 20, y: -18}
-      delay: 1.5
-      needsInteraction: 0
+      delay: 2
     - enemies:
       - enemyId: night_witch
         cell: {x: 19, y: -17}
       delay: 2
-      needsInteraction: 0
   - displayName: "Ph\xF2ng nguy\u1EC1n r\u1EE7a"
     sealName: "\u1EA4n Nguy\u1EC1n"
     rewardItem: I127
@@ -711,19 +705,16 @@ MonoBehaviour:
       - enemyId: poison_toad
         cell: {x: 24, y: -23}
       delay: 0.8
-      needsInteraction: 0
     - enemies:
       - enemyId: blood_spider
         cell: {x: 27, y: -24}
       - enemyId: poison_toad
         cell: {x: 24, y: -23}
-      delay: 1.5
-      needsInteraction: 0
+      delay: 2
     - enemies:
       - enemyId: venom_serpent_priestess
         cell: {x: 22, y: -24}
       delay: 2
-      needsInteraction: 0
   - displayName: "\u0110i\u1EC7n th\u1EDD c\u1ED5"
     sealName: "\u1EA4n \u0110i\u1EC7n"
     rewardItem: I127
@@ -879,21 +870,18 @@ MonoBehaviour:
       - enemyId: evil_eye
         cell: {x: 28, y: -9}
       delay: 0
-      needsInteraction: 0
     - enemies:
       - enemyId: hellhound
         cell: {x: 28, y: -9}
       - enemyId: evil_eye
         cell: {x: 33, y: -9}
-      delay: 1.5
-      needsInteraction: 1
+      delay: 2
     - enemies:
       - enemyId: four_armed_demon
         cell: {x: 32, y: -6}
       - enemyId: evil_eye
         cell: {x: 34, y: -7}
       delay: 2
-      needsInteraction: 0
   - displayName: "Ph\xF2ng Boss"
     sealName: 
     rewardItem: 
@@ -1075,7 +1063,6 @@ MonoBehaviour:
     type: 3}
   chestSprite: {fileID: 3585194248103084266, guid: e1f2187407b59ab43ac4c452b2c42727,
     type: 3}
-  secondCorridorTrigger: {x: 17, y: -15}
   ritualCell: {x: 44, y: -12}
   bossCell: {x: 48, y: -12}
   chestCell: {x: 29, y: -23}

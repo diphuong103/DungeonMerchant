@@ -101,8 +101,8 @@ namespace Cainos.PixelArtTopDown_Basic
         private Vector2 jumpDirection;
         private float nextDodgeTime;
         private float nextJumpTime;
-        private float walkAnimTimer;
-        private float runAnimTimer;
+        // A shared stride phase keeps the planted foot consistent across turns and gait changes.
+        private double locomotionPhase = 0.25d;
         private float idleAnimTimer;
         private int normalAttackComboCount;
         private float lastNormalAttackTime;
@@ -218,6 +218,7 @@ namespace Cainos.PixelArtTopDown_Basic
 
             body.gravityScale = 0f;
             body.freezeRotation = true;
+            body.interpolation = RigidbodyInterpolation2D.Interpolate;
             if (animator != null)
                 animator.applyRootMotion = false;
 
@@ -821,17 +822,15 @@ namespace Cainos.PixelArtTopDown_Basic
 
                 if (isMoving)
                 {
-                    Vector2 facing = Mathf.Abs(movement.x) > Mathf.Abs(movement.y)
-                        ? new Vector2(Mathf.Sign(movement.x), 0f)
-                        : new Vector2(0f, Mathf.Sign(movement.y));
+                    Vector2 facing = ResolveLocomotionFacing(movement, lastFacing);
 
                     if (facing != lastFacing)
                     {
                         lastFacing = facing;
-                        walkAnimTimer = 0f;
                         if (!UseVisualDatabase && animator != null)
                         {
-                            animator.Play(GetFacingState(facing), 0, 0f);
+                            float phase = Mathf.Repeat(animator.GetCurrentAnimatorStateInfo(0).normalizedTime, 1f);
+                            animator.Play(GetFacingState(facing), 0, phase);
                             UpdateWeaponFacing(facing);
                         }
                     }
@@ -920,9 +919,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 return;
             }
 
-            float bonusSpeed = stats != null ? Mathf.Max(0f, stats.MoveSpeed - stats.BaseMoveSpeed) : 0f;
-            float unarmedBonus = activeProfile == null ? unarmedSpeedBonus : 0f;
-            float moveSpeed = Mathf.Max(0.1f, speed + bonusSpeed + unarmedBonus);
+            float moveSpeed = GetMovementSpeed();
             if (isSkillMotion) { body.linearVelocity = Vector2.zero; return; }
             if (isDodging)
             {
@@ -945,9 +942,25 @@ namespace Cainos.PixelArtTopDown_Basic
             }
 
             float stairSpeed = DungeonMerchant.World.CryptStairSurface.SpeedMultiplier(body.position, movement, gameObject.scene);
-            float sprintMul = isSprinting ? sprintSpeedMultiplier : 1f;
-            body.linearVelocity = movement * (moveSpeed * sprintMul * stairSpeed);
+            body.linearVelocity = GetLocomotionVelocity(stairSpeed);
             ClampInsideMapBounds();
+        }
+
+        private float GetMovementSpeed()
+        {
+            float bonusSpeed = stats != null ? Mathf.Max(0f, stats.MoveSpeed - stats.BaseMoveSpeed) : 0f;
+            float unarmedBonus = activeProfile == null ? unarmedSpeedBonus : 0f;
+            return Mathf.Max(0.1f, speed + bonusSpeed + unarmedBonus);
+        }
+
+        private Vector2 GetLocomotionVelocity(float surfaceMultiplier)
+        {
+            // Enforce Euclidean speed at the physics boundary, regardless of input source:
+            // (1, 1) becomes (1/sqrt(2), 1/sqrt(2)), not a sqrt(2) speed bonus.
+            // Preserve sub-unit analog input; another diagonal penalty would slow it twice.
+            Vector2 input = Vector2.ClampMagnitude(movement, 1f);
+            float gaitSpeed = GetMovementSpeed() * (isSprinting ? sprintSpeedMultiplier : 1f);
+            return input * (gaitSpeed * Mathf.Max(0f, surfaceMultiplier));
         }
 
         private void ClampInsideMapBounds()
@@ -977,6 +990,11 @@ namespace Cainos.PixelArtTopDown_Basic
 
         private void ApplyLocomotionSprite(bool isMoving, float speedMultiplier)
         {
+            UpdateLocomotionSprite(isMoving, speedMultiplier, Time.deltaTime);
+        }
+
+        private void UpdateLocomotionSprite(bool isMoving, float speedMultiplier, float deltaTime)
+        {
             if (spriteRenderer == null || visualDatabase == null)
                 return;
 
@@ -986,72 +1004,53 @@ namespace Cainos.PixelArtTopDown_Basic
             if (isMoving)
             {
                 idleAnimTimer = 0f;
-
+                // FPS is authored for a four-frame stride. Longer sheets get more samples,
+                // rather than a slower stride. Buffs, analog input and stairs follow movement speed.
+                float unarmedBonus = activeProfile == null ? unarmedSpeedBonus : 0f;
+                float referenceSpeed = Mathf.Max(0.1f, speed + unarmedBonus);
+                float referenceGaitSpeed = referenceSpeed * (isSprinting ? sprintSpeedMultiplier : 1f);
+                float pace = GetLocomotionVelocity(speedMultiplier).magnitude / referenceGaitSpeed;
+                float cyclesPerSecond = (isSprinting ? runFramesPerSecond : walkFramesPerSecond) / 4f;
+                locomotionPhase = (locomotionPhase + Mathf.Max(0f, deltaTime) * cyclesPerSecond * pace) % 1d;
+                Vector2 facing = GetCardinalFacing(lastFacing);
+                Sprite[] sheet = walkSheet;
+                bool directional = true;
                 if (isSprinting)
                 {
                     Sprite[] run4DirSheet = GetActiveRun4Dir();
-                    if (run4DirSheet != null && run4DirSheet.Length >= 8)
+                    if (HasDirectionalStride(run4DirSheet))
                     {
-                        walkAnimTimer = 0f;
-                        int framesPerDir = run4DirSheet.Length >= 16 ? 4 : 2;
-                        float fps = framesPerDir == 2 ? runFramesPerSecond * 0.65f : runFramesPerSecond;
-                        runAnimTimer += Time.deltaTime * fps * Mathf.Max(0.25f, speedMultiplier);
-                        int frameInDir = Mathf.FloorToInt(runAnimTimer) % framesPerDir;
-                        int dirIndex = GetDirectionIndex(lastFacing);
-                        int idx = dirIndex * framesPerDir + frameInDir;
-                        spriteRenderer.flipX = false;
-                        if (idx >= 0 && idx < run4DirSheet.Length && run4DirSheet[idx] != null)
-                            spriteRenderer.sprite = run4DirSheet[idx];
-                        return;
+                        sheet = run4DirSheet;
                     }
-
-                    bool movingHorizontally = Mathf.Abs(movement.x) >= Mathf.Abs(movement.y);
-                    Sprite[] runSheet = GetActiveRunSprites();
-                    if (movingHorizontally && runSheet != null && runSheet.Length > 0)
+                    else if (facing.x != 0f)
                     {
-                        walkAnimTimer = 0f;
-                        runAnimTimer += Time.deltaTime * runFramesPerSecond * Mathf.Max(0.25f, speedMultiplier);
-                        int runFrame = Mathf.FloorToInt(runAnimTimer) % runSheet.Length;
-                        spriteRenderer.flipX = movement.x < -0.01f;
-                        if (runSheet[runFrame] != null)
-                            spriteRenderer.sprite = runSheet[runFrame];
-                        return;
-                    }
-
-                    // For weapons without a 4-dir run sheet yet, speed up walk4Dir Up/Down when sprinting vertically.
-                    if (!movingHorizontally && walkSheet != null && walkSheet.Length >= 16)
-                    {
-                        runAnimTimer = 0f;
-                        walkAnimTimer += Time.deltaTime * (runFramesPerSecond * 1.1f) * Mathf.Max(0.25f, speedMultiplier);
-                        int frameInRow = Mathf.FloorToInt(walkAnimTimer) % 4;
-                        int dirIndex = GetDirectionIndex(lastFacing);
-                        Sprite frame = walkSheet[dirIndex * 4 + frameInRow];
-                        if (frame != null)
-                            spriteRenderer.sprite = frame;
-                        return;
+                        Sprite[] runSheet = GetActiveRunSprites();
+                        if (runSheet != null && runSheet.Length > 0)
+                        {
+                            sheet = runSheet;
+                            directional = false;
+                            spriteRenderer.flipX = facing.x < 0f;
+                        }
                     }
                 }
-
-                runAnimTimer = 0f;
-                if (walkSheet != null && walkSheet.Length >= 16)
+                // Two-pose directional run sheets pop between extremes. Prefer the complete
+                // four-pose walk stride at sprint cadence until full run artwork is available.
+                if (sheet != null && (!directional || HasDirectionalStride(sheet)))
                 {
-                    walkAnimTimer += Time.deltaTime * walkFramesPerSecond * Mathf.Max(0.25f, speedMultiplier);
-                    int frameInRow = Mathf.FloorToInt(walkAnimTimer) % 4;
-                    int dirIndex = GetDirectionIndex(lastFacing);
-                    Sprite frame = walkSheet[dirIndex * 4 + frameInRow];
+                    int framesPerDirection = directional ? sheet.Length / 4 : sheet.Length;
+                    int offset = directional ? GetDirectionIndex(facing) * framesPerDirection : 0;
+                    int frameIndex = (int)(locomotionPhase * framesPerDirection + 0.00001d) % framesPerDirection;
+                    Sprite frame = sheet[offset + frameIndex];
                     if (frame != null)
                         spriteRenderer.sprite = frame;
                 }
                 return;
             }
 
-            walkAnimTimer = 0f;
-            runAnimTimer = 0f;
-
-            if (activeProfile == null && lastFacing.y < 0f &&
+            if (activeProfile == null && GetCardinalFacing(lastFacing) == Vector2.down &&
                 visualDatabase.baseIdle != null && visualDatabase.baseIdle.Length > 0)
             {
-                idleAnimTimer += Time.deltaTime * idleFramesPerSecond;
+                idleAnimTimer += Mathf.Max(0f, deltaTime) * idleFramesPerSecond;
                 int idleIndex = Mathf.FloorToInt(idleAnimTimer) % visualDatabase.baseIdle.Length;
                 Sprite frame = visualDatabase.baseIdle[idleIndex];
                 if (frame != null)
@@ -1059,12 +1058,13 @@ namespace Cainos.PixelArtTopDown_Basic
                 return;
             }
 
-            if (walkSheet != null && walkSheet.Length >= 16)
+            if (HasDirectionalStride(walkSheet))
             {
-                int dirIndex = GetDirectionIndex(lastFacing);
-                Sprite standFrame = walkSheet[dirIndex * 4 + 1];
+                int framesPerDirection = walkSheet.Length / 4;
+                int dirIndex = GetDirectionIndex(GetCardinalFacing(lastFacing));
+                Sprite standFrame = walkSheet[dirIndex * framesPerDirection + framesPerDirection / 4];
                 if (standFrame == null)
-                    standFrame = walkSheet[dirIndex * 4];
+                    standFrame = walkSheet[dirIndex * framesPerDirection];
                 if (standFrame != null)
                     spriteRenderer.sprite = standFrame;
             }
@@ -1072,9 +1072,26 @@ namespace Cainos.PixelArtTopDown_Basic
 
         private Sprite[] GetActiveWalk4Dir()
         {
-            if (activeProfile != null && activeProfile.walk4Dir != null && activeProfile.walk4Dir.Length >= 16)
+            if (activeProfile != null && HasDirectionalStride(activeProfile.walk4Dir))
                 return activeProfile.walk4Dir;
             return visualDatabase != null ? visualDatabase.baseWalk4Dir : null;
+        }
+
+        private static bool HasDirectionalStride(Sprite[] sheet)
+        {
+            return sheet != null && sheet.Length >= 16 && sheet.Length % 4 == 0;
+        }
+
+        private static Vector2 ResolveLocomotionFacing(Vector2 input, Vector2 previous)
+        {
+            if (input.sqrMagnitude < 0.0001f) return GetCardinalFacing(previous);
+            float x = Mathf.Abs(input.x), y = Mathf.Abs(input.y);
+            // Keep the previous axis near the diagonal, including exact keyboard diagonals.
+            // A clear turn still responds immediately; analog noise cannot alternate the rows.
+            const float axisHysteresis = 0.15f;
+            bool wasHorizontal = Mathf.Abs(previous.x) > Mathf.Abs(previous.y);
+            bool horizontal = y <= 0.0001f || (x > 0.0001f && (wasHorizontal ? x >= y - axisHysteresis : x > y + axisHysteresis));
+            return horizontal ? new Vector2(Mathf.Sign(input.x), 0f) : new Vector2(0f, Mathf.Sign(input.y));
         }
 
         private Sprite[] GetActiveRun4Dir()

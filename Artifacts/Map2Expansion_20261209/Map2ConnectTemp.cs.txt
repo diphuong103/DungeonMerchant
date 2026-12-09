@@ -1,0 +1,20 @@
+using UnityEditor;
+using MCPForUnity.Editor.Services;
+using MCPForUnity.Editor.Services.Transport;
+
+internal static class Map2ConnectTemp
+{
+    [InitializeOnLoadMethod]
+    private static void Connect()
+    {
+        EditorApplication.delayCall += async () =>
+        {
+            if (SessionState.GetBool("Map2ConnectTemp.Done2", false)) return;
+            SessionState.SetBool("Map2ConnectTemp.Done2", true);
+            System.IO.File.WriteAllText("Artifacts/Map2Expansion_20261209/connect.txt", "Starting");
+            EditorPrefs.SetString("MCPForUnity.HttpUrl", "http://127.0.0.1:8080");
+            bool ok = await MCPServiceLocator.TransportManager.StartAsync(TransportMode.Http);
+            System.IO.File.WriteAllText("Artifacts/Map2Expansion_20261209/connect.txt", "Connected=" + ok);
+        };
+    }
+}

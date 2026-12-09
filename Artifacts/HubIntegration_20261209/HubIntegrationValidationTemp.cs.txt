@@ -1,0 +1,200 @@
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using Newtonsoft.Json;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.Tilemaps;
+using FourSeasonsWorld;
+
+public static class HubIntegrationValidationTemp
+{
+    const string Audit = "Artifacts/HubIntegration_20261209/";
+    const BindingFlags Hidden = BindingFlags.Instance | BindingFlags.NonPublic;
+    static Component controller;
+    static Rigidbody2D body;
+    static Collider2D feet;
+    static Vector2 offset, size;
+    static WorldData data;
+    static readonly Dictionary<Vector2Int, bool> free = new Dictionary<Vector2Int, bool>();
+
+    static void Write(string name, object report) => File.WriteAllText(Audit + name + ".json", JsonConvert.SerializeObject(report, Formatting.Indented));
+    static bool Blocking(Collider2D c) => c != null && c.enabled && !c.isTrigger && c.attachedRigidbody != body;
+    static bool IsFree(Vector2 anchor) => !Physics2D.OverlapBoxAll(anchor + offset, size, 0).Any(Blocking);
+    static bool IsFree(Vector2Int p)
+    {
+        if (!free.TryGetValue(p, out bool value)) { value = IsFree((Vector2)p); free[p] = value; }
+        return value;
+    }
+    static bool SegmentFree(Vector2 a, Vector2 b)
+    {
+        Vector2 delta = b - a;
+        return !Physics2D.BoxCastAll(a + offset, size, 0, delta.normalized, delta.magnitude).Any(h => Blocking(h.collider));
+    }
+    static void Init()
+    {
+        if (!EditorApplication.isPlaying) throw new Exception("Play Mode required");
+        controller = GameObject.Find("Player").GetComponent("TopDownCharacterController");
+        body = controller.GetComponent<Rigidbody2D>();
+        feet = controller.GetComponents<Collider2D>().First(c => !c.isTrigger);
+        Physics2D.SyncTransforms();
+        offset = (Vector2)feet.bounds.center - body.position;
+        size = (Vector2)feet.bounds.size + Vector2.one * .04f;
+        data = new WorldGenerator().Generate(new GenSettings());
+        free.Clear();
+        foreach (var map in GameObject.Find("FourSeasons World").GetComponentsInChildren<TilemapCollider2D>()) map.ProcessTilemapChanges();
+        Physics2D.SyncTransforms();
+    }
+    static List<Vector2> Route(Vector2Int start, Vector2Int destination)
+    {
+        var queue = new Queue<Vector2Int>();
+        var previous = new Dictionary<Vector2Int, Vector2Int>();
+        var visited = new HashSet<Vector2Int> { start };
+        queue.Enqueue(start);
+        Vector2Int[] directions = { Vector2Int.right, Vector2Int.left, Vector2Int.up, Vector2Int.down };
+        Vector2Int found = start; bool reached = false;
+        while (queue.Count > 0)
+        {
+            var p = queue.Dequeue();
+            if ((p - destination).sqrMagnitude == 0) { found = p; reached = true; break; }
+            foreach (var direction in directions)
+            {
+                var n = p + direction;
+                if (n.x <= data.minX || n.x >= data.minX + data.w - 1 || n.y <= data.minY || n.y >= data.minY + data.h - 1 || visited.Contains(n) || !IsFree(n)) continue;
+                if (!SegmentFree(p, n)) continue;
+                visited.Add(n); previous[n] = p; queue.Enqueue(n);
+            }
+        }
+        if (!reached) throw new Exception("No physical route to " + destination);
+        var result = new List<Vector2>();
+        while (found != start) { result.Add(found); found = previous[found]; }
+        result.Reverse();
+        return result;
+    }
+    static object Walk(IList<Vector2> route, string name)
+    {
+        var ty = controller.GetType();
+        var movement = ty.GetField("movement", Hidden);
+        var fixedUpdate = ty.GetMethod("FixedUpdate", Hidden);
+        var flags = Physics2D.simulationMode;
+        var behaviour = (Behaviour)controller;
+        bool enabled = behaviour.enabled;
+        Vector2 start = body.position;
+        int steps = 0;
+        try
+        {
+            behaviour.enabled = false;
+            Physics2D.simulationMode = SimulationMode2D.Script;
+            foreach (var point in route)
+            {
+                int guard = 0;
+                int maxSteps = 300 + Mathf.CeilToInt(Vector2.Distance(body.position, point) * 150f);
+                while (Vector2.Distance(body.position, point) > .055f)
+                {
+                    if (++guard > maxSteps) throw new Exception("Movement stuck at " + body.position + " toward " + point);
+                    Vector2 delta = point - body.position;
+                    movement.SetValue(controller, delta.normalized * Mathf.Min(1f, delta.magnitude / .12f));
+                    fixedUpdate.Invoke(controller, null);
+                    Physics2D.Simulate(Time.fixedDeltaTime);
+                    steps++;
+                }
+            }
+            return new { name, passed = true, start = new[] { start.x, start.y }, end = new[] { body.position.x, body.position.y }, waypoints = route.Count, physicsSteps = steps, mode = "Real controller FixedUpdate + Physics2D.Simulate, injected input" };
+        }
+        finally
+        {
+            movement.SetValue(controller, Vector2.zero);
+            body.linearVelocity = Vector2.zero;
+            Physics2D.simulationMode = flags;
+            behaviour.enabled = enabled;
+        }
+    }
+    public static object Region(int index)
+    {
+        Init();
+        Vector2Int[] goals = { new Vector2Int(-72, 73), new Vector2Int(66, 70), new Vector2Int(56, -47), new Vector2Int(-58, -58) };
+        body.position = Vector2.zero; body.linearVelocity = Vector2.zero; Physics2D.SyncTransforms();
+        var boundsField = controller.GetType().GetField("mapBounds", Hidden);
+        var bounds = (Bounds)boundsField.GetValue(controller);
+        if (bounds.size.x < 199 || bounds.size.y < 199) throw new Exception("Old map bounds still active: " + bounds);
+        object result = Walk(Route(Vector2Int.zero, goals[index]), ((Season)(index + 1)).ToString());
+        Write("play-region-" + index, result);
+        return result;
+    }
+    public static object Exits()
+    {
+        Init();
+        var goals=new[]{new Vector2Int(-21,18),new Vector2Int(18,21),new Vector2Int(18,-15),new Vector2Int(-19,-14)};
+        var names=new[]{"Spring NW","Summer NE","Autumn SE","Winter SW"};
+        var reports=new List<object>();
+        for(int i=0;i<goals.Length;i++)
+        {
+            body.position=Vector2.zero;Physics2D.SyncTransforms();
+            var route=Route(Vector2Int.zero,goals[i]);
+            reports.Add(Walk(route,names[i]+" outbound"));
+            var reverse=route.AsEnumerable().Reverse().ToList();reverse.Add(Vector2.zero);
+            reports.Add(Walk(reverse,names[i]+" return"));
+        }
+        Write("play-hub-exits",reports);return reports;
+    }
+    public static object Services()
+    {
+        Init();
+        var steles=UnityEngine.Object.FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None).Where(b=>b.GetType().Name=="SteleInteractable").ToArray();
+        var ui=UnityEngine.Object.FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None).Single(b=>b.GetType().Name=="SteleInteractionController");
+        var reports=new List<object>();
+        foreach(var stele in steles)
+        {
+            body.position=Vector2.zero;Physics2D.SyncTransforms();
+            Vector2Int near=Vector2Int.RoundToInt(stele.transform.position);
+            var options=new List<Vector2Int>();
+            for(int dx=-6;dx<=6;dx++)for(int dy=-6;dy<=6;dy++)
+            {var p=near+new Vector2Int(dx,dy);if(IsFree(p))options.Add(p);}
+            var goal=options.OrderBy(p=>Vector2.Distance(p,stele.transform.position)).First();
+            var walked=Walk(Route(Vector2Int.zero,goal),stele.name);
+            ui.GetType().GetMethod("RefreshNearbySteles",Hidden).Invoke(ui,null);
+            var focused=ui.GetType().GetMethod("FindClosestStele",Hidden).Invoke(ui,null) as Component;
+            if(focused!=stele)throw new Exception("Cannot focus service "+stele.name+" at "+body.position);
+            reports.Add(new{name=stele.name,passed=true,focused=focused.name,walked});
+        }
+        body.position=Vector2.zero;body.linearVelocity=Vector2.zero;Physics2D.SyncTransforms();
+        Write("play-hub-services",reports);return reports;
+    }
+    public static object Bridges()
+    {
+        Init();
+        var results = new List<object>();
+        for (int i = 0; i < data.bridges.Count; i++)
+        {
+            var b = data.bridges[i];
+            Vector2 a = new Vector2(b.xl - 1f, b.y + 1f), z = new Vector2(b.xr + 1f, b.y + 1f);
+            body.position = a; body.linearVelocity = Vector2.zero; Physics2D.SyncTransforms();
+            if (!IsFree(a) || !IsFree(z)) throw new Exception("Bridge approach obstructed " + i);
+            results.Add(Walk(new[] { z, a }, "Bridge " + i + " both directions"));
+        }
+        Write("play-bridges", results);
+        return results;
+    }
+    public static object Collision()
+    {
+        Init();
+        var collision = GameObject.Find("FourSeasons World").GetComponentsInChildren<Tilemap>().Single(t => t.name == "Collision");
+        var composite = collision.GetComponent<CompositeCollider2D>();
+        int water = 0, cliffs = 0, bridge = 0;
+        for (int x = 0; x < data.w; x++) for (int y = 0; y < data.h; y++)
+        {
+            int wx = x + data.minX, wy = y + data.minY;
+            if (!data.bridge[x, y] && data.water[x, y] != 0) { if (!composite.OverlapPoint(new Vector2(wx + .5f, wy + .5f))) throw new Exception("Unblocked river"); water++; }
+            if (data.cliff[x, y]) { if (!composite.OverlapPoint(new Vector2(wx + .5f, wy + .5f))) throw new Exception("Unblocked cliff"); cliffs++; }
+        }
+        foreach (var b in data.bridges) for (int x = b.xl; x <= b.xr; x++) for (int y = b.y; y <= b.y + 1; y++)
+        {
+            if (composite.OverlapPoint(new Vector2(x + .5f, y + .5f))) throw new Exception("Blocked bridge deck"); bridge++;
+        }
+        var result = new { passed = true, blockedWaterCells = water, blockedCliffCells = cliffs, clearBridgeDeckCells = bridge, compositePaths = composite.pathCount };
+        Write("play-collision", result); return result;
+    }
+}
+

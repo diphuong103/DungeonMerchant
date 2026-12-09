@@ -1,0 +1,94 @@
+{
+  "bounds": [
+    -53,
+    -47,
+    51,
+    57
+  ],
+  "crossings": [
+    [
+      -22,
+      16
+    ],
+    [
+      26,
+      21
+    ],
+    [
+      22,
+      -12
+    ],
+    [
+      -26,
+      -14
+    ]
+  ],
+  "clustersPerSeason": 6,
+  "tiles": [
+    {
+      "name": "Layer 1 - Stone Ground",
+      "count": 27,
+      "bounds": "Position: (-17, -15, 0), Size: (33, 37, 1)"
+    },
+    {
+      "name": "Layer 1 - Grass",
+      "count": 62,
+      "bounds": "Position: (-17, -11, 0), Size: (33, 33, 1)"
+    },
+    {
+      "name": "TM_Spring_Grass",
+      "count": 5,
+      "bounds": "Position: (-53, 3, 0), Size: (52, 54, 1)"
+    },
+    {
+      "name": "TM_Summer_Grass",
+      "count": 5,
+      "bounds": "Position: (-1, 3, 0), Size: (52, 54, 1)"
+    },
+    {
+      "name": "TM_Autumn_Grass",
+      "count": 8,
+      "bounds": "Position: (-1, -47, 0), Size: (52, 54, 1)"
+    },
+    {
+      "name": "TM_Winter_Grass",
+      "count": 4,
+      "bounds": "Position: (-53, -47, 0), Size: (52, 54, 1)"
+    },
+    {
+      "name": "TM_Water_Blocked",
+      "count": 2,
+      "bounds": "Position: (-27, -46, 0), Size: (68, 102, 1)"
+    },
+    {
+      "name": "TM_Water_UnderBridge",
+      "count": 2,
+      "bounds": "Position: (-26, -15, 0), Size: (54, 38, 1)"
+    },
+    {
+      "name": "TM_Winter_IceOverlay",
+      "count": 1,
+      "bounds": "Position: (-44, -25, 0), Size: (9, 7, 1)"
+    },
+    {
+      "name": "TM_Paths_Main",
+      "count": 1,
+      "bounds": "Position: (-47, -37, 0), Size: (94, 85, 1)"
+    },
+    {
+      "name": "TM_Seasonal_Overlays",
+      "count": 5,
+      "bounds": "Position: (-42, -33, 0), Size: (83, 80, 1)"
+    },
+    {
+      "name": "TM_Bridges_Deck",
+      "count": 12,
+      "bounds": "Position: (-31, -15, 0), Size: (63, 38, 1)"
+    },
+    {
+      "name": "TM_Cliffs_Walls_Blocked",
+      "count": 1,
+      "bounds": "Position: (-53, -47, 0), Size: (104, 104, 1)"
+    }
+  ]
+}

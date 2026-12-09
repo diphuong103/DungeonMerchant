@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Bridge 0 both directions",
+    "passed": true,
+    "start": [
+      -49.0,
+      30.0
+    ],
+    "end": [
+      -48.9461823,
+      30.0
+    ],
+    "waypoints": 2,
+    "physicsSteps": 1295,
+    "mode": "Real controller FixedUpdate + Physics2D.Simulate, injected input"
+  },
+  {
+    "name": "Bridge 1 both directions",
+    "passed": true,
+    "start": [
+      -31.0,
+      -18.0
+    ],
+    "end": [
+      -30.94618,
+      -18.0
+    ],
+    "waypoints": 2,
+    "physicsSteps": 1295,
+    "mode": "Real controller FixedUpdate + Physics2D.Simulate, injected input"
+  },
+  {
+    "name": "Bridge 2 both directions",
+    "passed": true,
+    "start": [
+      28.0,
+      30.0
+    ],
+    "end": [
+      28.0538521,
+      30.0
+    ],
+    "waypoints": 2,
+    "physicsSteps": 795,
+    "mode": "Real controller FixedUpdate + Physics2D.Simulate, injected input"
+  },
+  {
+    "name": "Bridge 3 both directions",
+    "passed": true,
+    "start": [
+      15.0,
+      -22.0
+    ],
+    "end": [
+      15.053812,
+      -22.0
+    ],
+    "waypoints": 2,
+    "physicsSteps": 1395,
+    "mode": "Real controller FixedUpdate + Physics2D.Simulate, injected input"
+  }
+]

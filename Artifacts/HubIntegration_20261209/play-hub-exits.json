@@ -1,0 +1,122 @@
+[
+  {
+    "name": "Spring NW outbound",
+    "passed": true,
+    "start": [
+      0.0,
+      0.0
+    ],
+    "end": [
+      -20.9999943,
+      17.9464
+    ],
+    "waypoints": 39,
+    "physicsSteps": 1984,
+    "mode": "Real controller FixedUpdate + Physics2D.Simulate, injected input"
+  },
+  {
+    "name": "Spring NW return",
+    "passed": true,
+    "start": [
+      -20.9999943,
+      17.9464
+    ],
+    "end": [
+      -0.0530511,
+      0.0001231134
+    ],
+    "waypoints": 40,
+    "physicsSteps": 1981,
+    "mode": "Real controller FixedUpdate + Physics2D.Simulate, injected input"
+  },
+  {
+    "name": "Summer NE outbound",
+    "passed": true,
+    "start": [
+      0.0,
+      0.0
+    ],
+    "end": [
+      17.9999943,
+      20.9452248
+    ],
+    "waypoints": 39,
+    "physicsSteps": 1988,
+    "mode": "Real controller FixedUpdate + Physics2D.Simulate, injected input"
+  },
+  {
+    "name": "Summer NE return",
+    "passed": true,
+    "start": [
+      17.9999943,
+      20.9452248
+    ],
+    "end": [
+      0.0547696054,
+      4.47034836E-08
+    ],
+    "waypoints": 40,
+    "physicsSteps": 1985,
+    "mode": "Real controller FixedUpdate + Physics2D.Simulate, injected input"
+  },
+  {
+    "name": "Autumn SE outbound",
+    "passed": true,
+    "start": [
+      0.0,
+      0.0
+    ],
+    "end": [
+      17.9999943,
+      -14.9539938
+    ],
+    "waypoints": 33,
+    "physicsSteps": 1677,
+    "mode": "Real controller FixedUpdate + Physics2D.Simulate, injected input"
+  },
+  {
+    "name": "Autumn SE return",
+    "passed": true,
+    "start": [
+      17.9999943,
+      -14.9539938
+    ],
+    "end": [
+      0.0547696054,
+      -4.47034836E-08
+    ],
+    "waypoints": 34,
+    "physicsSteps": 1674,
+    "mode": "Real controller FixedUpdate + Physics2D.Simulate, injected input"
+  },
+  {
+    "name": "Winter SW outbound",
+    "passed": true,
+    "start": [
+      0.0,
+      0.0
+    ],
+    "end": [
+      -18.9999943,
+      -13.94884
+    ],
+    "waypoints": 33,
+    "physicsSteps": 1676,
+    "mode": "Real controller FixedUpdate + Physics2D.Simulate, injected input"
+  },
+  {
+    "name": "Winter SW return",
+    "passed": true,
+    "start": [
+      -18.9999943,
+      -13.94884
+    ],
+    "end": [
+      -0.0525023751,
+      -0.000132709742
+    ],
+    "waypoints": 34,
+    "physicsSteps": 1673,
+    "mode": "Real controller FixedUpdate + Physics2D.Simulate, injected input"
+  }
+]

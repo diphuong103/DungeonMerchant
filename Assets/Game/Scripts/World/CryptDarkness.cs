@@ -65,9 +65,21 @@ namespace DungeonMerchant.World
             var layers = SortingLayer.layers;
             maskRenderer.sortingLayerID = layers[layers.Length - 1].id;
             maskRenderer.sortingOrder = short.MaxValue;
+            RenderPipelineManager.beginCameraRendering -= OnBeginCameraRendering;
+            RenderPipelineManager.beginCameraRendering += OnBeginCameraRendering;
         }
 
         private void OnPreCull()
+        {
+            if (GraphicsSettings.currentRenderPipeline == null) UpdateMask();
+        }
+
+        private void OnBeginCameraRendering(ScriptableRenderContext context, Camera camera)
+        {
+            if (camera == view && GraphicsSettings.currentRenderPipeline != null) UpdateMask();
+        }
+
+        private void UpdateMask()
         {
             if (instanceMaterial == null || maskRenderer == null) return;
             maskRenderer.enabled = !fullBrightForTesting && darkness > 0f;
@@ -161,6 +173,7 @@ namespace DungeonMerchant.World
 
         private void OnDisable()
         {
+            RenderPipelineManager.beginCameraRendering -= OnBeginCameraRendering;
             if (maskRenderer != null) maskRenderer.enabled = false;
             Release(mask); Release(mesh); Release(instanceMaterial); Release(sightTexture);
             sightTexture = null;

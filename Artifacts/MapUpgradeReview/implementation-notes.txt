@@ -1,0 +1,39 @@
+NANG CAP HINH ANH MAP GAMEPLAY - 2026-12-06
+
+Phạm vi đã thực hiện
+- Scene chính: Assets/Game/Scenes/Gameplay/Gameplay.unity. Tên Gameplay được giữ nguyên; không suy diễn đây là thị trấn.
+- URP 2D riêng: Assets/Settings/MapAmbience/MapURP.asset và MapRenderer2D.asset, dùng trong Graphics và cả 6 mức Quality. Linear, HDR, render scale 1, MSAA 1; light render texture scale 0.25.
+- Vật liệu lit cho sprite trong Gameplay, bản shader stencil riêng để giữ cách chồng bóng. Các shader cũ còn render đúng bằng pass unlit được kiểm chứng nên không sửa hàng loạt.
+- 8 Point Light 2D, chỉ bật trong vùng camera mở rộng; mặc định tối đa 1 đèn có bóng, giới hạn Inspector cho phép tối đa 2. Fade 0.25 giây. 8 hình ShadowCaster2D đơn giản quanh thân cây/chân vật thể. Dùng lại 49 bóng tiếp xúc và bổ sung 7 bóng tại công trình lớn.
+- Preset Day/Dusk và Volume Profile mới. Bloom .08/.18, threshold 1.1, quarter resolution, tối đa 4 iterations; vignette .08/.12, smoothness .65. Dusk lamp intensity .65 để tránh cháy màu cờ và tượng.
+- Lá rơi: 5 vùng, chỉ phát tối đa 4 vùng x 12 hạt. Đom đóm: chỉ Dusk, tối đa 2 vùng x 16 hạt. Chim: ParticleSystem với 4 frame, mỗi đợt 1–3 con cách nhau 25–45 giây; không cần hệ thống object pool bổ sung. Native ParticleSystem tái sử dụng bộ đệm hạt.
+- HUD chính chuyển sang Screen Space Overlay. Project hiện không có Minimap Camera hay Pixel Perfect Camera; không bổ sung chúng trong đợt này.
+- CryptDarkness cập nhật qua beginCameraRendering với đúng camera URP, giữ đường Built-in, hủy đăng ký OnDisable. Shader và scene hầm mộ giữ nguyên. Không đổi tuỳ chọn fullBrightForTesting đã có của người dùng.
+
+Thao tác trong Unity
+1. Mở Gameplay, chọn Map Ambience.
+2. Trong menu của component Map Ambience Controller chọn Preview Day / Preview Dusk. Khi vào Play luôn bắt đầu Day; không ghi preset vào save.
+3. Chỉnh màu, cường độ tại Assets/Settings/MapAmbience/Day.asset và Dusk.asset; hậu kỳ tại DayVolume.asset và DuskVolume.asset.
+4. Đèn, ShadowCaster2D và ParticleSystem là đối tượng Unity chỉnh trực tiếp trong Inspector/Scene View. Prefab dùng lại nằm trong Assets/Game/Prefabs/Ambience.
+5. Scene mẫu nước: Assets/Game/Scenes/Samples/MapWaterSample.unity. Animated Tile 4 frame, 4 FPS, bờ dùng gạch đá hiện có, hạt lấp lánh native. Không đặt mặt nước mới vào Gameplay.
+
+Asset bổ sung
+- Một atlas dùng cho lá, chim, đom đóm, nước và glint. Ảnh nguồn tạo bằng imagegen; prompt và thiết lập importer ở asset-generation.txt. Atlas nhập thực tế 128x128, Point, không mipmap, không nén. Sprite nước 32x32, 32 PPU.
+- Tận dụng sprite bóng, đèn, cây, công trình và gạch có sẵn. Không cần mua gói asset mới để chạy phần này.
+- Đã tạo prefab Leaves, Fireflies, Birds, WaterSparkles; vật liệu và profile riêng, không ghi đè atlas cũ.
+
+Kiểm chứng
+- layout-validation.json so sánh các document có sẵn: transform, collider, tilemap và override vị trí prefab; scene Crypt so sánh SHA-256; save được sao lưu trước chạy và phục hồi sau kiểm thử.
+- Đã kiểm tra full Gameplay trong Play: nhân vật dùng MapSpritesLit, HUD và World Map Canvas là ScreenSpaceOverlay; ảnh Gameplay-Dusk-HUD.png.
+- Crypt-darkness-arrow-URP.png: bật lại darkness chỉ trong runtime để kiểm tra mask, mũi tên và đạn lửa trên cầu thang. FullBrightForTesting trong scene gốc được giữ nguyên.
+- Bật/tắt CryptDarkness ba lần: số đăng ký callback lần lượt 0/1, 0/1, 0/1; không tích lũy đăng ký.
+- Kiểm tra vùng quảng trường Dusk: 8 đèn / 1 đèn có bóng; 16 lá / 12 đom đóm; Pause giữ nguyên 16/12; Day xóa đom đóm và tắt emission. Giới hạn cấu hình 48/32, chim 3.
+- Tilemap nước đã quan sát frame 0 và 3 ở 4 FPS; Sparkles đang phát. Gameplay, Crypt, WaterSample và benchmark đều qua scene validate, không missing script hoặc broken prefab.
+- Bản Windows kiểm chứng cuối bao gồm benchmark, Gameplay, Crypt, WaterSample: Builds/MapUpgradedFinal/MapUpgraded.exe. Scene đầu là benchmark, không phải bản phát hành cho người chơi. Không đổi danh sách scene trong Build Settings của dự án.
+
+Hiệu năng
+- Xem performance-summary.json. DX12: Baseline/RenderedPerformance và FinalDayPerformance, mỗi cấu hình 3 lượt tuyến camera. DX11: ProbeDX11Baseline, ProbeDX11Day và ProbeDX11Dusk, mỗi cấu hình 1 lượt tuyến camera đầy đủ. Mỗi tuyến có 3 điểm x 20 giây lấy mẫu sau warmup. Không trộn baseline của hai API.
+- Cấu hình thử nhẹ riêng: ReducedDuskPerformance, 4 đèn / 0 đèn có bóng / tối đa 32 lá và 24 đom đóm. Vẫn vượt ngân sách P95 +15%, nên không áp dụng lên Gameplay. Map chính giữ 8/1/48/32.
+- CHƯA ĐẠT NGHIỆM THU HIỆU NĂNG: P95 tăng trên 15% ở cả hai API. Cần profile và tối ưu thêm trước khi coi phần hiệu năng hoàn tất; không đánh đổi độ phân giải nội bộ hoặc bỏ hậu kỳ chỉ để đạt con số.
+- Các lần Performance, UpgradedDayPerformance và ảnh có tên test/final chưa có chữ verified là dữ liệu chẩn đoán, không dùng nghiệm thu. Một bản benchmark ban đầu đã loại nhầm các component render native và được sửa trước phép đo cuối.
+- Đây là phép đo offscreen 1920x1080 có Camera.Render và ReadPixels 1px để chờ GPU hoàn tất, không phải đo FPS trình bày tương tác của toàn game. Không suy ra cam kết 60 FPS gameplay từ kết quả này.

@@ -1,0 +1,43 @@
+{
+  "scene": "Assets/Game/Scenes/Gameplay/Gameplay.unity",
+  "visualImplementation": "completed",
+  "performanceAcceptance": "not_met_see_performance-summary.json",
+  "finalSceneState": {
+    "preset": "Day",
+    "dirty": false,
+    "maxLocalLights": 8,
+    "maxShadowLights": 1,
+    "contactShadowSprites": 56,
+    "mainCameraOriginalInactiveStatePreserved": true,
+    "graphicsAndSixQualityLevels": "MapURP"
+  },
+  "sceneValidation": {
+    "Gameplay": {"missingScripts": 0, "brokenPrefabs": 0},
+    "Level01_Crypt": {"missingScripts": 0, "brokenPrefabs": 0},
+    "MapWaterSample": {"missingScripts": 0, "brokenPrefabs": 0},
+    "MapVisualBenchmark": {"missingScripts": 0, "brokenPrefabs": 0}
+  },
+  "runtimeChecks": {
+    "gameplayPlayerMaterial": "MapSpritesLit",
+    "hudAndWorldMapCanvas": "ScreenSpaceOverlay",
+    "duskObserved": {"localLights": 8, "shadowLights": 1, "leaves": 16, "fireflies": 12},
+    "pausedObserved": {"leaves": 16, "fireflies": 12},
+    "dayObserved": {"fireflies": 0, "fireflyEmissionZones": 0, "globalIntensity": 1},
+    "configuredParticleLimits": {"leaves": 48, "fireflies": 32, "birds": 3},
+    "water": {"fps": 4, "observedFrames": [0, 3], "sparklesPlaying": true},
+    "cryptDarknessOffOnCallbackCounts": [0, 1, 0, 1, 0, 1],
+    "cryptArrowAndFireballAboveStaircase": "visually_checked_Crypt-darkness-arrow-URP.png"
+  },
+  "windowsValidationBuild": {
+    "path": "Builds/MapUpgradedFinal/MapUpgraded.exe",
+    "firstScene": "MapVisualBenchmark",
+    "result": "succeeded",
+    "errors": 0,
+    "warnings": 9,
+    "durationSeconds": 31.934172,
+    "note": "Validation player, not a release build. Build Settings scene list unchanged."
+  },
+  "layoutAndSaveEvidence": "layout-validation.json",
+  "assetProvenance": "asset-generation.txt",
+  "instructions": "implementation-notes.txt"
+}

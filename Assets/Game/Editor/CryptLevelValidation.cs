@@ -31,6 +31,12 @@ public static class CryptLevelValidation
     private static bool finishing;
     private static Report completedRun;
     private static float cancelWaitUntil;
+    private static readonly Dictionary<int, Vector2> patrolSamples = new Dictionary<int, Vector2>();
+    private static float patrolSampleAt, waveOneHoldUntil;
+    private static bool firstGuardKilled, firstWaveChecked;
+    private static GameObject guardCover;
+    private static readonly Dictionary<int, float> firstWaveClearedAt = new Dictionary<int, float>();
+    private static readonly HashSet<int> automaticSecondWaves = new HashSet<int>();
 
     static CryptLevelValidation()
     {
@@ -63,6 +69,8 @@ public static class CryptLevelValidation
         if (File.Exists(path + ".bak")) File.Delete(path + ".bak");
         SessionState.SetString(SaveKey, path); SessionState.SetBool(ActiveKey, true);
         stage = 0; finishing = false; completedRun = null; checks.Clear(); deadline = EditorApplication.timeSinceStartup + 90f;
+        patrolSamples.Clear(); firstGuardKilled = false; firstWaveChecked = false;
+        firstWaveClearedAt.Clear(); automaticSecondWaves.Clear();
         SessionState.SetBool(PreviewKey,false);
         SessionState.SetBool(CancelKey,false);
         EditorApplication.isPlaying = true;
@@ -83,7 +91,11 @@ public static class CryptLevelValidation
         Physics2D.SyncTransforms();
     }
     private static void Kill(CryptLevelController run)
-    { foreach (var actor in run.Actors.ToArray()) actor.Health.TakeDamage(10000, Vector2.zero); }
+    {
+        bool firstWave = run.CurrentZone <= 4 && run.CurrentWave == 0 && run.AliveCount > 0;
+        foreach (var actor in run.Actors.ToArray()) actor.Health.TakeDamage(10000, Vector2.zero);
+        if (firstWave && run.AliveCount == 0) firstWaveClearedAt[run.CurrentZone] = Time.time;
+    }
     private static void Tick()
     {
         if (!SessionState.GetBool(ActiveKey, false) || SessionState.GetBool(PreviewKey,false) || !EditorApplication.isPlaying || finishing) return;
@@ -102,12 +114,24 @@ public static class CryptLevelValidation
             if (stage < 8) run.Stats.RestoreHealth(run.Stats.MaxHealth);
             if (run.Failed && stage < 8) throw new InvalidOperationException("Unexpected death during flow smoke test.");
             CheckCaps(run);
+            if (run.CurrentWave == 1 && run.AliveCount > 0 && !automaticSecondWaves.Contains(run.CurrentZone)
+                && firstWaveClearedAt.TryGetValue(run.CurrentZone, out float clearedAt))
+            {
+                float elapsed = Time.time - clearedAt;
+                Check(elapsed >= 1.95f && elapsed <= 2f + Mathf.Max(.35f, Time.deltaTime * 2f),
+                    "Zone " + run.CurrentZone + " wave two appears automatically after 2s without interaction");
+                automaticSecondWaves.Add(run.CurrentZone);
+            }
             switch (stage)
             {
                 case 0:
                     Check(run.Definition.enemies.Length == 14, "14 combat definitions");
                     Check(run.Definition.zones.Sum(z=>z.waves.Sum(w=>w.enemies.Length)) == 24, "24 pre-Boss spawns");
                     Check(!run.TryStartZone(2) && !run.TryBeginRitual(), "Cannot skip zones or ritual conditions");
+                    Check(run.ResidentGuards.Count==9 && run.TotalSpawned==9 && run.PendingGuardPlacements==0,
+                        "All nine first-wave guards already exist before entering an arena");
+                    Check(!run.InEncounter && run.AliveCount==0 && run.ResidentGuards.All(g=>!g.IsAlerted),
+                        "Dormant guards do not activate combat or later waves");
                     var menu=Cainos.PixelArtTopDown_Basic.HubMenuHotkeys.Instance;
                     Check(menu!=null && UnityEngine.Object.FindFirstObjectByType<ConsumableQuickBarUI>()!=null, "Inventory menus and quick potion HUD are available");
                     Check(menu.transform.Find("HUD - Quick Items/Quick Slot 1/Item Icon")!=null, "Quick potion HUD builds its actual slot icons");
@@ -116,9 +140,41 @@ public static class CryptLevelValidation
                     menu.CloseInventory(); run.GetComponent<CryptMenuPause>().SendMessage("Update");
                     Check(Time.timeScale>0f, "Closing inventory resumes simulation");
                     startXP = run.Stats.TotalExperience; startGold = run.Inventory.Gold;
-                    Move(run, new Vector2(13f,-23.45f)); stage = 1; break;
+                    foreach(var guard in run.ResidentGuards) patrolSamples[guard.GetInstanceID()]=guard.transform.position;
+                    patrolSampleAt=Time.time+4f; stage=14; break;
+                case 14:
+                    if(Time.time<patrolSampleAt) break;
+                    Check(!run.InEncounter && run.TotalSpawned==9 && run.ResidentGuards.All(g=>!g.IsAlerted),
+                        "Patrolling guards cannot see or pursue the distant player through walls");
+                    Check(run.ResidentGuards.Count(g=>Vector2.Distance(patrolSamples[g.GetInstanceID()],g.transform.position)>.25f)>=2,
+                        "Resident guards move on patrol before combat, including outside the camera");
+                    guardCover=new GameObject("Guard validation cover");
+                    guardCover.transform.position=new Vector3(13f,-25f,0f);
+                    guardCover.AddComponent<BoxCollider2D>().size=new Vector2(16f,.2f);
+                    Move(run,new Vector2(13f,-23.45f));
+                    patrolSampleAt=Time.time+1f; stage=15; break;
+                case 15:
+                    if(Time.time<patrolSampleAt) break;
+                    Check(!run.InEncounter && run.ResidentGuards.Where(g=>g.Zone==1).All(g=>!g.IsAlerted
+                        && !run.HasSight(g.transform.position,run.Player.position)),
+                        "Nearby guards do not detect the player through solid cover");
+                    UnityEngine.Object.DestroyImmediate(guardCover); Physics2D.SyncTransforms(); stage=1; break;
                 case 1:
                     if (run.CurrentZone != 1) break;
+                    if(!firstWaveChecked && run.CurrentWave==0)
+                    {
+                        if(!firstGuardKilled)
+                        {
+                            Check(run.ResidentGuards.Any(g=>g.Zone==1 && g.IsAlerted), "Seeing the player starts pursuit and engages the existing first wave");
+                            Check(run.AliveCount==2 && run.TotalSpawned==9 && !run.TryStartZone(1), "Engaging guards never duplicates the first wave");
+                            run.Actors[0].Health.TakeDamage(10000,Vector2.zero);
+                            firstGuardKilled=true; waveOneHoldUntil=Time.time+2f; break;
+                        }
+                        if(Time.time<waveOneHoldUntil) break;
+                        Check(run.CurrentWave==0 && run.AliveCount==1 && run.PendingSpawns==0 && run.TotalSpawned==9,
+                            "Second wave waits until every first-wave guard is dead");
+                        firstWaveChecked=true;
+                    }
                     var mini = run.Actors.FirstOrDefault(a=>a.Definition.tier==CryptEnemyTier.MiniBoss);
                     if (mini != null)
                     {
@@ -146,8 +202,6 @@ public static class CryptLevelValidation
                 case 2:
                     if (run.CurrentZone != 2) break;
                     Kill(run);
-                    if (run.CurrentWave == 0 && run.AliveCount == 0 && run.PendingSpawns == 0)
-                        Move(run, run.World(run.Definition.secondCorridorTrigger));
                     if (run.CurrentWave == 2 && run.AliveCount == 0 && run.PendingSpawns == 0 && !run.InEncounter)
                     {
                         Check(run.TakeSeal(1) && run.HasCore, "Z2 grants seal and permanent run light core");
@@ -163,12 +217,12 @@ public static class CryptLevelValidation
                         Check(run.TakeSeal(2), "Z3 seal granted");
                         Check(run.OpenChest() && !run.OpenChest(), "Chest opens once");
                         Move(run, run.World(run.Definition.zones[3].triggerCell));
-                        Check(run.InteractSanctum(), "Sanctum starts only by interaction"); stage = 4;
+                        stage = 4;
                     }
                     break;
                 case 4:
+                    if(run.CurrentZone!=4) break;
                     Kill(run);
-                    if (run.WaitingInteraction) Check(run.InteractSanctum(), "Sanctum second wave requires new interaction");
                     if (run.CurrentWave == 2 && run.AliveCount == 0 && run.PendingSpawns == 0 && !run.InEncounter)
                     {
                         Check(run.TakeSeal(3), "Four unique seals obtained");
@@ -198,6 +252,7 @@ public static class CryptLevelValidation
                     }
                     break;
                 case 7:
+                    Check(automaticSecondWaves.Count==4, "All four zones transition to wave two without E or corridor triggers");
                     Check(run.Victory && run.TotalSpawned == 27, "Full run wins after exactly 27 spawns");
                     Check(run.AliveCount == 0 && run.PendingSpawns == 0, "Victory cancels remaining enemies and pending spawns");
                     Check(Time.timeScale > 0f && run.Player.GetComponent<Cainos.PixelArtTopDown_Basic.TopDownCharacterController>().enabled, "Victory permits movement and looting");
@@ -207,7 +262,8 @@ public static class CryptLevelValidation
                     run.Retry(); stage = 8; break;
                 case 8:
                     if (run.Victory) break;
-                    Check(run.CurrentZone==0 && run.Seals.All(s=>!s) && !run.HasCore && run.TotalSpawned==0, "Retry resets all encounter progress and light core");
+                    Check(run.CurrentZone==0 && run.Seals.All(s=>!s) && !run.HasCore && run.TotalSpawned==9
+                        && run.ResidentGuards.All(g=>!g.IsAlerted), "Retry resets progress and recreates first-wave patrols");
                     Check(run.Stats.TotalExperience-startXP==176 && run.Inventory.Gold-startGold==196, "Retry preserves earned assets");
                     Check(run.Stats.CurrentHealth==run.Stats.MaxHealth, "Retry restores full health");
                     Move(run,new Vector2(13f,-23.45f)); stage=9; break;
