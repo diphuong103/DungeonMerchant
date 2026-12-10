@@ -1,0 +1,149 @@
+{
+    "method": "Automated input driving real movement, attacks, skills and damage; no teleport, simulated kills or healing cheats. Not human playtesting.",
+    "attempts": [
+        {
+            "weapon": "I111",
+            "result": "death",
+            "diagnostic": "I111 #1 zone 2 wave 2 HP 0 time 47 player=(31.97, -16.25, 0.00) pending=0 seal= actors=night_witch hp=143 at=(30.93, -15.68, 0.00)",
+            "level": 1,
+            "spawned": 17,
+            "health": 0,
+            "experience": 45,
+            "gold": 185,
+            "durability": 180,
+            "seconds": 47.032066345214847
+        },
+        {
+            "weapon": "I111",
+            "result": "death",
+            "diagnostic": "I111 #2 zone 2 wave 2 HP 0 time 41 player=(33.12, -18.28, 0.00) pending=0 seal= actors=night_witch hp=123 at=(32.43, -17.73, 0.00)",
+            "level": 1,
+            "spawned": 17,
+            "health": 0,
+            "experience": 45,
+            "gold": 185,
+            "durability": 182,
+            "seconds": 40.533935546875
+        },
+        {
+            "weapon": "I111",
+            "result": "stalled",
+            "diagnostic": "I111 #3 zone 1 wave 2 HP 45 time 83 player=(18.46, -32.13, 0.00) pending=0 seal=(15.00, -35.00) actors=",
+            "level": 1,
+            "spawned": 14,
+            "health": 45,
+            "experience": 33,
+            "gold": 177,
+            "durability": 193,
+            "seconds": 82.75320434570313
+        },
+        {
+            "weapon": "I115",
+            "result": "stalled",
+            "diagnostic": "I115 #4 zone 1 wave 2 HP 51 time 86 player=(8.64, -28.25, 0.00) pending=0 seal=(15.00, -35.00) actors=",
+            "level": 1,
+            "spawned": 14,
+            "health": 51,
+            "experience": 33,
+            "gold": 131,
+            "durability": 185,
+            "seconds": 85.94822692871094
+        },
+        {
+            "weapon": "I115",
+            "result": "death",
+            "diagnostic": "I115 #5 zone 2 wave 1 HP 0 time 47 player=(33.51, -23.63, 0.00) pending=0 seal= actors=bat_mage hp=34 at=(36.82, -19.23, 0.00)",
+            "level": 1,
+            "spawned": 16,
+            "health": 0,
+            "experience": 42,
+            "gold": 137,
+            "durability": 173,
+            "seconds": 46.608062744140628
+        },
+        {
+            "weapon": "I115",
+            "result": "death",
+            "diagnostic": "I115 #6 zone 2 wave 1 HP 0 time 43 player=(34.98, -22.70, 0.00) pending=0 seal= actors=crow_archer hp=2 at=(33.00, -19.00, 0.00)",
+            "level": 1,
+            "spawned": 16,
+            "health": 0,
+            "experience": 42,
+            "gold": 137,
+            "durability": 172,
+            "seconds": 43.3341064453125
+        },
+        {
+            "weapon": "I112",
+            "result": "death",
+            "diagnostic": "I112 #7 zone 4 wave 2 HP 0 time 106 player=(56.96, -15.61, 0.00) pending=0 seal= actors=four_armed_demon hp=144 at=(56.10, -15.33, 0.00);evil_eye hp=45 at=(68.09, -13.37, 0.00)",
+            "level": 6,
+            "spawned": 24,
+            "health": 0,
+            "experience": 2226,
+            "gold": 265,
+            "durability": 200,
+            "seconds": 106.21624755859375
+        },
+        {
+            "weapon": "I116",
+            "result": "victory",
+            "diagnostic": "I116 #8 zone 5 wave 0 HP 70 time 166 player=(95.23, -25.02, 0.00) pending=0 seal= actors=",
+            "level": 6,
+            "spawned": 27,
+            "health": 70,
+            "experience": 2290,
+            "gold": 346,
+            "durability": 113,
+            "seconds": 165.73153686523438
+        },
+        {
+            "weapon": "I113",
+            "result": "victory",
+            "diagnostic": "I113 #9 zone 5 wave 0 HP 348 time 105 player=(103.21, -23.79, 0.00) pending=0 seal= actors=",
+            "level": 12,
+            "spawned": 25,
+            "health": 348,
+            "experience": 13113,
+            "gold": 342,
+            "durability": 272,
+            "seconds": 105.35418701171875
+        },
+        {
+            "weapon": "I117",
+            "result": "victory",
+            "diagnostic": "I117 #10 zone 5 wave 0 HP 423 time 119 player=(88.24, -22.53, 0.00) pending=0 seal= actors=",
+            "level": 12,
+            "spawned": 27,
+            "health": 423,
+            "experience": 13119,
+            "gold": 346,
+            "durability": 224,
+            "seconds": 118.7628173828125
+        },
+        {
+            "weapon": "I114",
+            "result": "victory",
+            "diagnostic": "I114 #11 zone 5 wave 0 HP 854 time 95 player=(88.15, -18.06, 0.00) pending=0 seal= actors=",
+            "level": 18,
+            "spawned": 26,
+            "health": 854,
+            "experience": 36404,
+            "gold": 342,
+            "durability": 364,
+            "seconds": 95.245849609375
+        },
+        {
+            "weapon": "I118",
+            "result": "victory",
+            "diagnostic": "I118 #12 zone 5 wave 0 HP 845 time 80 player=(98.63, -22.11, 0.00) pending=0 seal= actors=",
+            "level": 18,
+            "spawned": 27,
+            "health": 845,
+            "experience": 36404,
+            "gold": 342,
+            "durability": 355,
+            "seconds": 80.33837890625
+        }
+    ]
+}

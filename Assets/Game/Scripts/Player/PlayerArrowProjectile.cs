@@ -19,6 +19,8 @@ namespace DungeonMerchant.Player
         private float lifetime = 3f;
         private float age;
         private Transform owner;
+        private PlayerHealth ownerHealth;
+        private bool hadOwner;
         private readonly HashSet<int> hitTargetIds = new HashSet<int>();
         private SpriteRenderer sr;
         private Sprite[] animFrames;
@@ -63,6 +65,17 @@ namespace DungeonMerchant.Player
         {
             foreach (var projectile in FindObjectsByType<PlayerArrowProjectile>(FindObjectsSortMode.None))
                 if (projectile.decorative && projectile.owner == target) Destroy(projectile.gameObject);
+        }
+
+        public static void ClearOwned(Transform target)
+        {
+            foreach (var projectile in FindObjectsByType<PlayerArrowProjectile>(FindObjectsSortMode.None))
+                if (projectile.owner == target)
+                {
+                    projectile.finished = true;
+                    projectile.gameObject.SetActive(false);
+                    Destroy(projectile.gameObject);
+                }
         }
 
         public void ConfigureAnimation(Sprite[] frames, float fps, string impactPath = null, float impactFps = 14f, bool keepUpright = false, bool impactOnExpire = false)
@@ -141,14 +154,32 @@ namespace DungeonMerchant.Player
             proj.remainingHits = Mathf.Max(1, maxHits);
             proj.lifetime = Mathf.Max(0.05f, maxLifetime);
             proj.owner = shooter;
+            proj.hadOwner = shooter != null;
+            proj.ownerHealth = shooter != null ? shooter.GetComponent<PlayerHealth>() : null;
             return proj;
         }
 
         private void Update()
         {
             if (finished) return;
+            if (hadOwner && (owner == null || (ownerHealth != null && ownerHealth.IsDead)))
+            { finished = true; Destroy(gameObject); return; }
             age += Time.deltaTime;
-            transform.position += (Vector3)(direction * (speed * Time.deltaTime));
+            Vector2 origin = transform.position;
+            float distance = speed * Time.deltaTime;
+            if (!decorative && distance > 0f)
+            {
+                var hits = Physics2D.CircleCastAll(origin, GetComponent<CircleCollider2D>().radius, direction, distance);
+                System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
+                foreach (var hit in hits)
+                {
+                    if (hit.collider == null || hit.collider.gameObject == gameObject) continue;
+                    transform.position = origin + direction * hit.distance;
+                    OnTriggerEnter2D(hit.collider);
+                    if (finished) return;
+                }
+            }
+            transform.position = origin + direction * distance;
             if (animFrames != null && animFrames.Length > 0 && sr != null)
             {
                 int idx = Mathf.FloorToInt(age * animFps) % animFrames.Length;

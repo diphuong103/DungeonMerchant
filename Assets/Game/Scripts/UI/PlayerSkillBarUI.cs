@@ -230,12 +230,17 @@ namespace DungeonMerchant.UI
                 if (keyTexts[i] != null)
                     keyTexts[i].text = remaining > 0.05f ? Mathf.CeilToInt(remaining).ToString() : KeyLabels[i];
                 bool weaponBlocked = def != null && controller != null && !controller.CanUseSkillWithCurrentWeapon(def, out _);
+                var stats = controller != null ? controller.GetComponent<PlayerStats>() : null;
+                bool resourceBlocked = def != null && stats != null &&
+                    (stats.CurrentMana < SpellCatalog.GetManaCost(def) || !stats.HasStamina(SpellCatalog.GetStaminaCost(def)));
                 if (slotBackgrounds[i] != null)
                 {
                     if (def == null)
                         slotBackgrounds[i].color = new Color(0.45f, 0.45f, 0.5f, 0.65f);
                     else if (weaponBlocked)
                         slotBackgrounds[i].color = new Color(0.75f, 0.36f, 0.36f, 0.80f);
+                    else if (resourceBlocked)
+                        slotBackgrounds[i].color = new Color(0.4f, 0.55f, 0.8f, 0.8f);
                     else if (remaining > 0.05f)
                         slotBackgrounds[i].color = new Color(0.55f, 0.55f, 0.65f, 0.85f);
                     else if (caster != null && caster.TargetingSlot == i)
@@ -245,7 +250,7 @@ namespace DungeonMerchant.UI
                 }
                 if (slotIcons[i] != null && slotIcons[i].gameObject.activeSelf)
                 {
-                    if (weaponBlocked)
+                    if (weaponBlocked || resourceBlocked)
                         slotIcons[i].color = new Color(0.65f, 0.38f, 0.38f, 0.75f);
                     else
                         slotIcons[i].color = remaining > 0.05f ? new Color(0.45f, 0.45f, 0.55f, 0.85f) : Color.white;
@@ -280,7 +285,12 @@ namespace DungeonMerchant.UI
         public void TryCastSkill(int index)
         {
             ResolveReferences();
-            if (caster != null) caster.TryCastSkill(index);
+            if (caster != null && !caster.TryCastSkill(index))
+            {
+                string reason = caster.GetSkillBlockReason(index);
+                var run = DungeonMerchant.Levels.CryptLevelController.Instance;
+                if (run != null && !string.IsNullOrEmpty(reason)) run.Notify(reason, 1.5f);
+            }
         }
 
         private static bool SkillKeyPressed(int index)

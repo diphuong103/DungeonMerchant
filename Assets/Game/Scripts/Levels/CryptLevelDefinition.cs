@@ -54,7 +54,7 @@ namespace DungeonMerchant.Levels
         public CryptZone[] zones;
         public CryptGateDefinition[] gates;
         public Sprite brazierSprite, pillarSprite, chestSprite;
-        public Vector2Int ritualCell = new Vector2Int(44, -12);
+        public Vector2Int ritualCell = new Vector2Int(48, -12);
         public Vector2Int bossCell = new Vector2Int(48, -12);
         public Vector2Int chestCell = new Vector2Int(29, -23);
         public Vector2Int[] restCells = { new Vector2Int(19, -18), new Vector2Int(37, -9) };

@@ -9,7 +9,7 @@ namespace DungeonMerchant.Player
     [RequireComponent(typeof(TopDownCharacterController))]
     public sealed class PlayerSkillCaster : MonoBehaviour
     {
-        private readonly float[] readyAt = new float[SpellCatalog.SkillBarSlotCount];
+        private readonly Dictionary<string, float> readyAt = new Dictionary<string, float>();
         private readonly Dictionary<string, float> weaponReadyAt = new Dictionary<string, float>();
         private readonly Dictionary<string, Aura> auras = new Dictionary<string, Aura>();
         private TopDownCharacterController controller;
@@ -46,9 +46,13 @@ namespace DungeonMerchant.Player
             if (health != null) { health.Died -= Cleanup; health.Died += Cleanup; }
         }
         private void OnDisable() { if (health != null) health.Died -= Cleanup; Cleanup(); }
-        private void Cleanup() { if (targeting != null) targeting.Cancel(); SkillVfxLibrary.ReleaseOwned(transform); PlayerArrowProjectile.ClearDecorativeOwned(transform); auras.Clear(); }
-        public float GetCooldownRemaining(int slot) => !SkillTestingSettings.NoCooldowns && slot >= 0 && slot < readyAt.Length
-            ? Mathf.Max(0f, readyAt[slot] - Time.time) : 0f;
+        private void Cleanup() { if (targeting != null) targeting.Cancel(); SkillVfxLibrary.ReleaseOwned(transform); PlayerArrowProjectile.ClearOwned(transform); auras.Clear(); }
+        public float GetCooldownRemaining(int slot)
+        {
+            if (SkillTestingSettings.NoCooldowns || slot < 0 || slot >= SpellCatalog.SkillBarSlotCount) return 0f;
+            var def = book != null ? book.GetEquippedSpell(slot) : null;
+            return def != null && readyAt.TryGetValue(def.id, out float time) ? Mathf.Max(0f, time - Time.time) : 0f;
+        }
 
         public SpellDefinition WeaponAction => controller == null || controller.EquippedWeaponItem == null ? null
             : controller.CurrentWeaponKind == PlayerWeaponKind.Sword ? SpellCatalog.Get("sword_dash")
@@ -80,7 +84,7 @@ namespace DungeonMerchant.Player
             def = null; level = 0;
             // A HUD may create this component before the player's Awake adds its dependencies.
             ResolveReferences();
-            if (slot < 0 || slot >= readyAt.Length || Time.timeScale <= 0f || HubMenuHotkeys.WorldInputBlocked
+            if (slot < 0 || slot >= SpellCatalog.SkillBarSlotCount || Time.timeScale <= 0f || HubMenuHotkeys.WorldInputBlocked
                 || !isActiveAndEnabled || !controller.isActiveAndEnabled || controller.IsBusy || controller.IsDead) return false;
             if (book == null) book = GetComponent<PlayerSpellbook>();
             def = book != null ? book.GetEquippedSpell(slot) : null;
@@ -90,6 +94,21 @@ namespace DungeonMerchant.Player
             float staminaCost = SpellCatalog.GetStaminaCost(def);
             if (stats == null || stats.CurrentMana < manaCost || !stats.HasStamina(staminaCost)) return false;
             return true;
+        }
+
+        public string GetSkillBlockReason(int slot)
+        {
+            ResolveReferences();
+            if (Time.timeScale <= 0f || HubMenuHotkeys.WorldInputBlocked) return "Đóng menu để dùng kỹ năng.";
+            if (controller.IsDead) return "Không thể dùng kỹ năng khi đã gục ngã.";
+            if (controller.IsBusy) return "Chờ hành động hiện tại kết thúc.";
+            var def = book != null ? book.GetEquippedSpell(slot) : null;
+            if (def == null) return "Chưa gán kỹ năng cho ô này.";
+            if (!controller.CanUseSkillWithCurrentWeapon(def, out string reason)) return reason;
+            if (GetCooldownRemaining(slot) > 0f) return "Kỹ năng đang hồi chiêu.";
+            if (stats != null && stats.CurrentMana < SpellCatalog.GetManaCost(def)) return "Không đủ mana.";
+            if (stats != null && !stats.HasStamina(SpellCatalog.GetStaminaCost(def))) return "Không đủ thể lực.";
+            return "";
         }
 
         public bool TryCastSkill(int slot)
@@ -122,7 +141,7 @@ namespace DungeonMerchant.Player
             if (manaCost > 0 && !stats.TrySpendMana(manaCost)) return false;
             if (staminaCost > 0f) stats.TrySpendStamina(staminaCost, 0.65f);
             float ready = Time.time + SpellCatalog.GetCooldown(def, level) * (1f - Mathf.Clamp(stats.CooldownRate, 0f, 0.5f));
-            if (slot >= 0) readyAt[slot] = ready;
+            if (slot >= 0) readyAt[def.id] = ready;
             else weaponReadyAt[def.id] = ready;
             GetComponent<PlayerQuestLog>()?.NotifyEvent("combat:cast_skill");
             int damage = SpellCatalog.GetEstimatedDamage(def, level, stats.Attack, stats.MagicPower);
@@ -133,7 +152,7 @@ namespace DungeonMerchant.Player
             bool immediate = def.castType == "SwordDashStrike" || def.castType == "SwordWhirlwind" || def.castType == "BowBackstepShot";
             Action release = () =>
             {
-                if (!isActiveAndEnabled || controller.IsDead) return;
+                if (!isActiveAndEnabled || controller.IsDead || !controller.CanUseSkillWithCurrentWeapon(def, out _)) return;
                 Released?.Invoke(def.id);
                 // Preserve original VFX independently of the corrected character/release timeline.
                 Execute(def, level, damage, heal, aim, target, profile != null && profile.useOriginalVfx ? null : profile);

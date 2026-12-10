@@ -53,20 +53,36 @@ public static class CryptLevelValidation
 
     [MenuItem("Dungeon Merchant/Levels/Validate Level 01 Flow")]
     public static void Run()
+    { StartValidation(false); }
+
+    private static void StartValidation(bool fresh)
     {
         if (EditorApplication.isPlaying) throw new InvalidOperationException("Stop Play Mode first.");
         if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().path != CryptEnemyTestSetup.ScenePath)
             throw new InvalidOperationException("Open Level01_Crypt before starting this validation or preview.");
         var prefs = new Prefs();
-        foreach (string key in IntKeys) prefs.values.Add(new Pref { key=key, exists=PlayerPrefs.HasKey(key), value=PlayerPrefs.GetInt(key).ToString() });
+        var intKeys = new List<string>(IntKeys);
+        var database = Resources.Load<PlayerSaveSettings>("PlayerSaveSettings").ItemDatabase;
+        foreach (var item in database.Items)
+            if (item != null)
+            {
+                intKeys.Add("DungeonMerchant.Durability." + item.ItemId);
+                intKeys.Add("DungeonMerchant.MaxDurability." + item.ItemId);
+            }
+        foreach (string key in intKeys) prefs.values.Add(new Pref { key=key, exists=PlayerPrefs.HasKey(key), value=PlayerPrefs.GetInt(key).ToString() });
         foreach (string key in StringKeys) prefs.values.Add(new Pref { key=key, exists=PlayerPrefs.HasKey(key), isString=true, value=PlayerPrefs.GetString(key) });
         SessionState.SetString(PrefKey, JsonUtility.ToJson(prefs));
         string directory = Path.GetFullPath("Library/CryptValidation"); Directory.CreateDirectory(directory);
         string path = Path.Combine(directory, "player-save-v1.json");
         string actual = Path.Combine(Application.persistentDataPath, "player-save-v1.json");
-        if (File.Exists(actual)) File.Copy(actual, path, true);
+        if (!fresh && File.Exists(actual)) File.Copy(actual, path, true);
         else if (File.Exists(path)) File.Delete(path);
         if (File.Exists(path + ".bak")) File.Delete(path + ".bak");
+        if (fresh)
+        {
+            foreach (var pref in prefs.values) PlayerPrefs.DeleteKey(pref.key);
+            PlayerPrefs.Save();
+        }
         SessionState.SetString(SaveKey, path); SessionState.SetBool(ActiveKey, true);
         stage = 0; finishing = false; completedRun = null; checks.Clear(); deadline = EditorApplication.timeSinceStartup + 90f;
         patrolSamples.Clear(); firstGuardKilled = false; firstWaveChecked = false;
@@ -78,6 +94,9 @@ public static class CryptLevelValidation
 
     [MenuItem("Dungeon Merchant/Levels/Preview Level 01 With Isolated Save")]
     public static void Preview() { Run(); SessionState.SetBool(PreviewKey,true); }
+
+    [MenuItem("Dungeon Merchant/Levels/Preview Level 01 With Fresh Level 1 Save")]
+    public static void PreviewFresh() { StartValidation(true); SessionState.SetBool(PreviewKey,true); }
 
     [MenuItem("Dungeon Merchant/Levels/Validate Boss Summon Cancellation")]
     public static void CancelSummon() { Run(); SessionState.SetBool(CancelKey,true); }
@@ -227,9 +246,21 @@ public static class CryptLevelValidation
                     {
                         Check(run.TakeSeal(3), "Four unique seals obtained");
                         Check(run.UseRest(1) && !run.UseRest(1), "Pre-Boss rest is one-shot");
-                        Move(run, run.World(run.Definition.ritualCell));
-                        Check(run.TryBeginRitual() && !run.TryBeginRitual(), "Ritual cannot start twice"); stage = 5;
+                        var circle = UnityEngine.Object.FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None)
+                            .FirstOrDefault(s => s.sprite != null && s.sprite.name == "Ritual_Octagon_Blue");
+                        Check(circle != null && Vector2.Distance(circle.transform.position, run.RitualPosition) < .5f,
+                            "Ritual interaction matches the visible blue circle");
+                        Move(run, run.RitualPosition + Vector2.down * (CryptLevelController.RitualInteractionRadius + 1f));
+                        Check(!run.TryBeginRitual(), "Ritual rejects interaction outside circle reach");
+                        Move(run, run.RitualPosition + Vector2.down * 3f);
+                        stage = 20;
                     }
+                    break;
+                case 20:
+                    Check(run.RitualReady && run.Prompt != null && run.Prompt.Contains("[F]"), "Approaching visible ritual circle shows F interaction");
+                    Check(run.TrySpawnPoint(5, run.Definition.bossCell, run.Definition.Enemy("abyss_overlord").radius, out _),
+                        "Boss spawn remains reachable when player stands beside the southern pillar");
+                    Check(run.TryBeginRitual() && !run.TryBeginRitual(), "Ritual cannot start twice"); stage = 5;
                     break;
                 case 5:
                     var boss = run.Actors.FirstOrDefault(a=>a.Definition.tier==CryptEnemyTier.FinalBoss);

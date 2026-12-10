@@ -38,6 +38,13 @@ public sealed class ConsumableQuickBarUI : MonoBehaviour
 
     private void Start()
     {
+        // The player may add its inventory in Awake after this HUD's Awake/OnEnable.
+        ResolveReferences();
+        if (inventory != null)
+        {
+            inventory.Changed -= Refresh;
+            inventory.Changed += Refresh;
+        }
         PlayerSaveAgent save = inventory != null ? inventory.GetComponent<PlayerSaveAgent>() : null;
         if (save != null && save.HasSavedQuickSlots)
         {

@@ -31,6 +31,7 @@ public sealed class PlayerSaveData
     public List<SavedSpellProgress> spells;
     public string[] equippedSpells;
     public int[] statAllocations;
+    public bool cryptCleared;
 }
 
 /// <summary>Owns the character save across scene changes and application restarts.</summary>
@@ -52,9 +53,27 @@ public sealed class PlayerSaveAgent : MonoBehaviour
     private bool dirty;
     private bool loadFailed;
     private float retryAfter;
+    private bool newProfile;
+    private bool cryptCleared;
 
     public bool HasSavedQuickSlots { get; private set; }
     public string[] QuickSlots => (string[])quickSlots.Clone();
+
+    private void Start()
+    {
+        // All dependencies have completed Awake. Never replace equipment on an existing save.
+        if (newProfile && !loadFailed && equipment.GetEquipped(EquipmentSlot.MainHand) == null)
+            equipment.TryEquipToSlot("I111", EquipmentSlot.MainHand);
+    }
+
+    public bool SaveCryptVictory()
+    {
+        cryptCleared = true;
+        dirty = true;
+        if (!Save()) return false;
+        Cainos.PixelArtTopDown_Basic.WorldMapProgress.MarkDungeonCleared("crypt");
+        return true;
+    }
     #if UNITY_EDITOR
     // Editor smoke tests use an isolated profile; never redirect a shipped player's save.
     public static string EditorSavePathOverride;
@@ -148,6 +167,10 @@ public sealed class PlayerSaveAgent : MonoBehaviour
             if (!File.Exists(SavePath))
             {
                 if (File.Exists(SavePath + ".bak")) throw new InvalidDataException("Primary save is missing; a backup exists and must be recovered.");
+                newProfile = true;
+                quickSlots[0] = "I127";
+                quickSlots[1] = "I130";
+                HasSavedQuickSlots = true;
                 return; // PlayerStats already migrated legacy EXP and spent skill points.
             }
             PlayerSaveData data = JsonUtility.FromJson<PlayerSaveData>(File.ReadAllText(SavePath));
@@ -165,6 +188,8 @@ public sealed class PlayerSaveAgent : MonoBehaviour
                 spellbook.Restore(data.spells, data.equippedSpells);
             quickSlots = (string[])data.quickSlots.Clone();
             HasSavedQuickSlots = true;
+            cryptCleared = data.cryptCleared || Cainos.PixelArtTopDown_Basic.WorldMapProgress.IsCleared("crypt");
+            if (cryptCleared) Cainos.PixelArtTopDown_Basic.WorldMapProgress.MarkDungeonCleared("crypt");
         }
         catch (Exception ex)
         {
@@ -182,7 +207,7 @@ public sealed class PlayerSaveAgent : MonoBehaviour
             data.equipment == null || data.equipment.Length != EquipmentSlots.Length ||
             data.quickSlots == null || data.quickSlots.Length != QuickSlotBindings.Capacity ||
             data.inventoryCapacity < 0 ||
-            data.inventory.Count > Mathf.Max(inventory.Capacity, data.inventoryCapacity) || data.health < 0 || data.mana < 0 ||
+            data.health < 0 || data.mana < 0 ||
             !stats.CanRestoreProgress(data.totalExperience, data.spentSkillPoints)) return false;
         if (!quests.CanRestore(data.quests))
         { error = "Quest save is invalid or its definitions are unavailable."; return false; }
@@ -193,6 +218,10 @@ public sealed class PlayerSaveAgent : MonoBehaviour
             { error = "Unknown item or invalid inventory quantity: " + (stack != null ? stack.itemId : "null"); return false; }
             restored.Add(new InventoryStack(item, stack.quantity));
         }
+        int itemSlots = 0;
+        foreach (var stack in restored) if (stack.Item.Category != ItemCategory.Currency) itemSlots++;
+        if (itemSlots > Mathf.Max(inventory.Capacity, data.inventoryCapacity))
+        { error = "Inventory exceeds its item-slot capacity."; return false; }
         for (int i = 0; i < equipped.Length; i++)
         {
             if (string.IsNullOrEmpty(data.equipment[i])) continue;
@@ -232,7 +261,8 @@ public sealed class PlayerSaveAgent : MonoBehaviour
                 durabilities = equipment.CaptureDurabilities(),
                 spells = spellbook != null ? spellbook.CaptureSpells() : null,
                 equippedSpells = spellbook != null ? spellbook.CaptureEquippedSlots() : null,
-                statAllocations = stats.CaptureStatAllocations()
+                statAllocations = stats.CaptureStatAllocations(),
+                cryptCleared = cryptCleared
             };
             foreach (InventoryStack stack in inventory.Stacks)
                 data.inventory.Add(new SavedItemStack { itemId = stack.Item != null ? stack.Item.ItemId : null, quantity = stack.Quantity });

@@ -16,7 +16,6 @@ using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
-using UnityEditor.U2D.Sprites;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
@@ -29,14 +28,14 @@ namespace FourSeasonsWorld
         const string RootName = "FourSeasons World";
 
         // ---- cài đặt hiển thị trong cửa sổ
-        string assetRoot = "Assets/Game/Art/Environments/FourSeasons";
+        string assetRoot = "Assets/FourSeasons";
         string tileFolder = "Assets/FourSeasonsWorld/Tiles";
         string artFolder = "Assets/FourSeasonsWorld/Art";          // chứa FS_PathAutotile_Sand/Dirt/Snow.png
-        bool softPaths = true, animatedWater = true;
+        bool softPaths = true, animatedWater = true, addAmbient = true;
         float waterFps = 3f;
         GenSettings gen = new GenSettings();
         bool addTrees = true, addBushes = true, addRocks = true, addCover = true;
-        bool addShadows = true, addColliders = true, centerUsesPlazaGrass = true, setYSort = true;
+        bool addShadows = true, addColliders = true, centerUsesPlazaGrass = true, setYSort = true, addWind = true;
         Vector2 scroll;
 
         [MenuItem("Tools/Four Seasons/Build World Map")]
@@ -98,6 +97,10 @@ namespace FourSeasonsWorld
             addRocks = EditorGUILayout.Toggle("Đá", addRocks);
             gen.rockDensity = EditorGUILayout.Slider("   Mật độ đá", gen.rockDensity, 0.2f, 2f);
             addCover = EditorGUILayout.Toggle("Hoa cỏ / trang trí nền", addCover);
+            gen.grassClumps = EditorGUILayout.Toggle("   Rải cỏ thành cụm", gen.grassClumps);
+            gen.generateBiomes = EditorGUILayout.Toggle("Biome phụ: rừng sâu, đầm lầy, đồng cỏ, phế tích, cổ thụ, điểm thu thập", gen.generateBiomes);
+            gen.biomeDensity = EditorGUILayout.Slider("   Mật độ biome phụ", gen.biomeDensity, 0.3f, 2f);
+            addAmbient = EditorGUILayout.Toggle("   Đom đóm + vùng zone (FSZone, FSFireflies)", addAmbient);
             gen.coverDensity = EditorGUILayout.Slider("   Mật độ hoa cỏ", gen.coverDensity, 0.2f, 2f);
             addShadows = EditorGUILayout.Toggle("Bóng đổ (_shadow.png)", addShadows);
 
@@ -105,6 +108,7 @@ namespace FourSeasonsWorld
             EditorGUILayout.LabelField("Va chạm & sắp xếp", EditorStyles.boldLabel);
             addColliders = EditorGUILayout.Toggle("Collider (nước, vách đá, thân cây, biên map)", addColliders);
             setYSort = EditorGUILayout.Toggle("Bật Y-sort (Transparency Sort Axis = 0,1,0)", setYSort);
+            addWind = EditorGUILayout.Toggle("Gió + cỏ nghiêng khi đi qua + tán mờ (FSWindSystem)", addWind);
 
             EditorGUILayout.Space();
             using (new EditorGUI.DisabledScope(!AssetDatabase.IsValidFolder(assetRoot)))
@@ -129,7 +133,6 @@ namespace FourSeasonsWorld
         readonly Dictionary<string, Dictionary<string, Sprite>> sheetCache = new Dictionary<string, Dictionary<string, Sprite>>();
         readonly Dictionary<string, Sprite> singleCache = new Dictionary<string, Sprite>();
         readonly Dictionary<Sprite, TileBase> tileCache = new Dictionary<Sprite, TileBase>();
-        readonly Dictionary<string, TileBase> pathTileCache = new Dictionary<string, TileBase>();
         readonly HashSet<string> missing = new HashSet<string>();
 
         Sprite Sheet(string sheetRel, int index) { return SheetAt(assetRoot + "/" + sheetRel, index); }
@@ -184,26 +187,121 @@ namespace FourSeasonsWorld
             return tile;
         }
 
-        TileBase PathTile(Season season, int index)
+        // ------------------------------------------------------------ asset mới
+        const string PlantsSheet = "00_Common/MultiSeason_Plants/ResurrectedRPG_Plants_5Seasons";
+        Dictionary<string, Sprite> plantSprites;
+
+        // Chuẩn hoá import cho sprite lẻ trong Art/Props: Sprite, Single, 32 PPU, Point, pivot dưới-giữa (bóng thì giữa)
+        void PrepareArt()
         {
-            string theme = season == Season.Autumn ? "Dirt" : season == Season.Winter ? "Snow" : "Sand";
-            string key = theme + index;
-            if (pathTileCache.TryGetValue(key, out var cached)) return cached;
-            string atlas = artFolder + "/FS_PathAutotile_" + theme;
-            bool supplied = File.Exists(atlas + ".png");
-            var sprite = SheetAt(supplied ? atlas : artFolder + "/FS_PathAutotile_Sand", index);
-            if (sprite == null) return null;
-            string path = tileFolder + "/FSPath_" + theme + "_" + index.ToString("D2") + ".asset";
-            var tile = AssetDatabase.LoadAssetAtPath<Tile>(path);
-            if (tile == null) { tile = CreateInstance<Tile>(); AssetDatabase.CreateAsset(tile, path); }
-            tile.sprite = sprite;
-            tile.colliderType = Tile.ColliderType.None;
-            // The supplied package contains Sand only. Reuse its alpha edges with a seasonal vertex tint.
-            tile.color = supplied || theme == "Sand" ? Color.white : theme == "Dirt"
-                ? new Color(.78f, .65f, .48f, 1f) : new Color(.72f, .8f, 1f, 1f);
-            EditorUtility.SetDirty(tile);
-            pathTileCache[key] = tile;
-            return tile;
+            string dir = artFolder + "/Props";
+            if (!AssetDatabase.IsValidFolder(dir)) return;
+            var guids = AssetDatabase.FindAssets("t:Texture2D", new[] { dir });
+            AssetDatabase.StartAssetEditing();
+            try
+            {
+                foreach (var g in guids)
+                {
+                    string path = AssetDatabase.GUIDToAssetPath(g);
+                    var ti = AssetImporter.GetAtPath(path) as TextureImporter;
+                    if (ti == null) continue;
+                    bool isShadow = Path.GetFileNameWithoutExtension(path) == "FS_Shadow";
+                    int align = (int)(isShadow ? SpriteAlignment.Center : SpriteAlignment.BottomCenter);
+                    var st = new TextureImporterSettings(); ti.ReadTextureSettings(st);
+                    bool ok = ti.textureType == TextureImporterType.Sprite && ti.spriteImportMode == SpriteImportMode.Single && Mathf.Approximately(ti.spritePixelsPerUnit, 32f)
+                              && ti.filterMode == FilterMode.Point && st.spriteAlignment == align && ti.textureCompression == TextureImporterCompression.Uncompressed;
+                    if (ok) continue;
+                    ti.textureType = TextureImporterType.Sprite;
+                    ti.spriteImportMode = SpriteImportMode.Single;
+                    ti.spritePixelsPerUnit = 32f;
+                    ti.filterMode = FilterMode.Point;
+                    ti.mipmapEnabled = false;
+                    ti.alphaIsTransparency = true;
+                    ti.textureCompression = TextureImporterCompression.Uncompressed;
+                    ti.ReadTextureSettings(st);
+                    st.spriteAlignment = align;
+                    ti.SetTextureSettings(st);
+                    ti.SaveAndReimport();
+                }
+            }
+            finally { AssetDatabase.StopAssetEditing(); }
+            AssetDatabase.Refresh();
+        }
+
+        // Sheet cây ResurrectedRPG_Plants_5Seasons: đặt pivot dưới-giữa để Y-sort và lay gió đúng gốc cây
+        void PreparePlants()
+        {
+            string path = assetRoot + "/" + PlantsSheet + ".png";
+            var ti = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (ti == null) return;
+#pragma warning disable 618
+            var sheet = ti.spritesheet;
+            bool need = false;
+            for (int i = 0; i < sheet.Length; i++) if (sheet[i].alignment != (int)SpriteAlignment.BottomCenter) { need = true; break; }
+            if (!need) return;
+            for (int i = 0; i < sheet.Length; i++) { sheet[i].alignment = (int)SpriteAlignment.BottomCenter; sheet[i].pivot = new Vector2(0.5f, 0f); }
+            ti.spritesheet = sheet;
+#pragma warning restore 618
+            ti.SaveAndReimport();
+            Debug.Log("[FourSeasons] Đã đặt pivot dưới-giữa cho " + path);
+        }
+
+        Sprite PlantSprite(int n)
+        {
+            if (plantSprites == null)
+            {
+                plantSprites = new Dictionary<string, Sprite>();
+                foreach (var s in AssetDatabase.LoadAllAssetsAtPath(assetRoot + "/" + PlantsSheet + ".png").OfType<Sprite>()) plantSprites[s.name] = s;
+            }
+            Sprite sp;
+            if (plantSprites.TryGetValue("ResurrectedRPG_Plants_5Seasons_object_" + n.ToString("D3"), out sp)) return sp;
+            missing.Add("@plants/" + n);
+            return null;
+        }
+
+        // Giải key của generator: "@art/Tên", "@plants/N" hoặc đường dẫn tương đối trong bộ asset
+        Sprite ResolveSprite(string key, bool report = true)
+        {
+            if (string.IsNullOrEmpty(key)) return null;
+            Sprite sp;
+            if (singleCache.TryGetValue(key, out sp)) return sp;
+            if (key.StartsWith("@art/"))
+            {
+                sp = AssetDatabase.LoadAssetAtPath<Sprite>(artFolder + "/Props/" + key.Substring(5) + ".png");
+                if (sp == null && report) missing.Add(key);
+            }
+            else if (key.StartsWith("@plants/"))
+            {
+                int n; sp = int.TryParse(key.Substring(8), out n) ? PlantSprite(n) : null;
+            }
+            else return Single(key, report);
+            singleCache[key] = sp;
+            return sp;
+        }
+
+        // Tile có tô màu tối (nền rừng sâu / đầm lầy)
+        static readonly Color[] ShadeColors = { Color.white, new Color(0.74f, 0.84f, 0.80f), new Color(0.62f, 0.76f, 0.62f) };
+        readonly Dictionary<string, TileBase> tintCache = new Dictionary<string, TileBase>();
+        TileBase TintedTile(TileBase tb, int shade, int kind)
+        {
+            var tl = tb as Tile;
+            if (tl == null || tl.sprite == null || shade < 42 || kind < 1 || kind > 2) return tb;
+            int lvl = shade < 110 ? 1 : (shade < 190 ? 2 : 3);
+            string name = tl.sprite.name + "_k" + kind + lvl;
+            TileBase res;
+            if (tintCache.TryGetValue(name, out res)) return res;
+            string path = tileFolder + "/" + name + ".asset";
+            var asset = AssetDatabase.LoadAssetAtPath<Tile>(path);
+            Color c = Color.Lerp(Color.white, ShadeColors[kind], lvl / 3f);
+            if (asset == null)
+            {
+                asset = ScriptableObject.CreateInstance<Tile>();
+                asset.sprite = tl.sprite; asset.colliderType = Tile.ColliderType.None;
+                asset.flags = TileFlags.None; asset.color = c;
+                AssetDatabase.CreateAsset(asset, path);
+            }
+            tintCache[name] = asset;
+            return asset;
         }
 
         // Slice sheet dạng lưới đều nếu chưa được cắt (ví dụ RiverBank f1..f3 hoặc atlas đường mòn mới copy vào)
@@ -221,24 +319,18 @@ namespace FourSeasonsWorld
             ti.mipmapEnabled = false;
             ti.alphaIsTransparency = true;
             ti.textureCompression = TextureImporterCompression.Uncompressed;
-            var factories = new SpriteDataProviderFactories();
-            factories.Init();
-            var provider = factories.GetSpriteEditorDataProviderFromObject(ti);
-            provider.InitSpriteEditorDataProvider();
-            var list = new List<SpriteRect>();
+#pragma warning disable 618
+            var list = new List<SpriteMetaData>();
             for (int i = 0; i < cols * rows; i++)
-                list.Add(new SpriteRect
+                list.Add(new SpriteMetaData
                 {
                     name = baseName + "_" + i.ToString("D4"),
                     rect = new Rect((i % cols) * cell, (rows - 1 - i / cols) * cell, cell, cell),
-                    alignment = SpriteAlignment.Center,
-                    pivot = new Vector2(0.5f, 0.5f),
-                    spriteID = GUID.Generate()
+                    alignment = (int)SpriteAlignment.Center,
+                    pivot = new Vector2(0.5f, 0.5f)
                 });
-            provider.SetSpriteRects(list.ToArray());
-            var ids = provider.GetDataProvider<ISpriteNameFileIdDataProvider>();
-            if (ids != null) ids.SetNameFileIdPairs(list.Select(r => new SpriteNameFileIdPair(r.name, r.spriteID)));
-            provider.Apply();
+            ti.spritesheet = list.ToArray();
+#pragma warning restore 618
             ti.SaveAndReimport();
             sheetCache.Remove(assetPath);
             Debug.Log("[FourSeasons] Đã slice " + assetPath + " (" + cols + "x" + rows + " ô " + cell + "px).");
@@ -346,26 +438,17 @@ namespace FourSeasonsWorld
             return tm;
         }
 
-        public static void BuildFromMcp()
-        {
-            var builder = CreateInstance<FourSeasonsMapBuilder>();
-            try { builder.AutoDetectAssetRoot(); builder.Build(); }
-            finally { DestroyImmediate(builder); }
-        }
-
         void Build()
         {
             var scene = SceneManager.GetActiveScene();
             if (!scene.IsValid() || !scene.isLoaded) { EditorUtility.DisplayDialog("Four Seasons", "Hãy mở scene Gameplay trước.", "OK"); return; }
-            if (scene.path != "Assets/Game/Scenes/Gameplay/Gameplay.unity" || EditorApplication.isPlayingOrWillChangePlaymode)
-                throw new InvalidOperationException("Build only the Gameplay scene outside Play Mode.");
             if (!AssetDatabase.IsValidFolder(assetRoot + "/01_Spring_Xuan"))
             {
                 EditorUtility.DisplayDialog("Four Seasons", "Thư mục \"" + assetRoot + "\" không chứa bộ asset FourSeasons (thiếu 01_Spring_Xuan).", "OK");
                 return;
             }
 
-            sheetCache.Clear(); singleCache.Clear(); tileCache.Clear(); pathTileCache.Clear(); waterCache.Clear(); missing.Clear(); animTileType = null; animWarned = false;
+            sheetCache.Clear(); singleCache.Clear(); tileCache.Clear(); waterCache.Clear(); tintCache.Clear(); plantSprites = null; missing.Clear(); animTileType = null; animWarned = false;
             RemoveWorld(false);
             EnsureFolder(tileFolder);
 
@@ -421,6 +504,8 @@ namespace FourSeasonsWorld
                 // --- sinh dữ liệu
                 EditorUtility.DisplayProgressBar("Four Seasons", "Sinh bố cục thế giới…", 0.08f);
                 var data = new WorldGenerator().Generate(gen);
+                EditorUtility.DisplayProgressBar("Four Seasons", "Chuẩn hoá sprite mới (Art/Props, Plants)…", 0.1f);
+                if (gen.generateBiomes) { PrepareArt(); PreparePlants(); }
 
                 // --- hierarchy
                 var root = new GameObject(RootName);
@@ -437,22 +522,14 @@ namespace FourSeasonsWorld
                 string[] atlasNames = { "Sand", "Dirt", "Snow" };
                 if (softPaths)
                 {
-                    softReady = EnsureSliced(artFolder + "/FS_PathAutotile_Sand.png", 8, 7, 32, 32);
+                    softReady = true;
                     foreach (var an in atlasNames)
-                        if (File.Exists(artFolder + "/FS_PathAutotile_" + an + ".png"))
-                            EnsureSliced(artFolder + "/FS_PathAutotile_" + an + ".png", 8, 7, 32, 32);
+                        if (!EnsureSliced(artFolder + "/FS_PathAutotile_" + an + ".png", 8, 7, 32, 32)) softReady = false;
                     if (!softReady) Debug.LogWarning("[FourSeasons] Không thấy FS_PathAutotile_*.png trong \"" + artFolder + "\" nên dùng đường mòn phẳng. Hãy copy thư mục Art vào đó.");
                 }
 
                 var ground = MakeTilemap(gridGo.transform, "Ground", 0, groundLayerId, groundMat);
                 ground.animationFrameRate = 1f;
-                var seasonalGrounds = new Dictionary<Season, Tilemap> { { Season.Center, ground } };
-                foreach (Season season in new[] { Season.Spring, Season.Summer, Season.Autumn, Season.Winter })
-                {
-                    var tm = MakeTilemap(gridGo.transform, "TM_" + season + "_Grass", 0, groundLayerId, groundMat);
-                    tm.animationFrameRate = 1f;
-                    seasonalGrounds[season] = tm;
-                }
                 var pathMap = MakeTilemap(gridGo.transform, "Paths", 1, groundLayerId, groundMat);
                 var cliffMap = MakeTilemap(gridGo.transform, "Cliffs", 2, groundLayerId, groundMat);
                 var bridgeMap = MakeTilemap(gridGo.transform, "Bridges", 3, groundLayerId, groundMat);
@@ -461,7 +538,6 @@ namespace FourSeasonsWorld
                 EditorUtility.DisplayProgressBar("Four Seasons", "Đặt tile nền / sông / đường…", 0.15f);
                 var pos = new List<Vector3Int>(data.w * data.h);
                 var tiles = new List<TileBase>(data.w * data.h);
-                var tileSeasons = new List<Season>(data.w * data.h);
 
                 // Bảng mask -> index
                 var maskToIdx = new Dictionary<int, int>();
@@ -520,21 +596,18 @@ namespace FourSeasonsWorld
                                     tile = TileFor(Sheet(summerSheet, r < (clear ? 0.20f : 0.05f) ? 48 + (data.rnd[ix, iy] % 4) : 47)); break;
                                 case Season.Autumn:
                                     {
-                                        int idx = clear ? (data.rnd[ix, iy] % 8) : (r < 0.02f ? 8 + (data.rnd[ix, iy] % 8) : 16 + (data.rnd[ix, iy] % 8));
+                                        bool inMeadow = data.meadow[ix, iy] > 90;
+                                        int idx = (clear && !inMeadow) ? (data.rnd[ix, iy] % 8) : (16 + (data.rnd[ix, iy] % 8));
                                         tile = TileFor(Sheet(autumnSheet, idx)); break;
                                     }
                                 default:
                                     tile = TileFor(Sheet(winterSheet, data.rnd[ix, iy] % 8)); break;
                             }
                         }
-                        if (tile != null) { pos.Add(new Vector3Int(x, y, 0)); tiles.Add(tile); tileSeasons.Add(s); }
+                        if (tile != null && wid == 0 && data.shade[ix, iy] > 0) tile = TintedTile(tile, data.shade[ix, iy], data.shadeKind[ix, iy]);
+                        if (tile != null) { pos.Add(new Vector3Int(x, y, 0)); tiles.Add(tile); }
                     }
-                foreach (var entry in seasonalGrounds)
-                {
-                    var indices = Enumerable.Range(0, pos.Count).Where(i => tileSeasons[i] == entry.Key).ToArray();
-                    entry.Value.SetTiles(indices.Select(i => pos[i]).ToArray(), indices.Select(i => tiles[i]).ToArray());
-                    entry.Value.CompressBounds();
-                }
+                ground.SetTiles(pos.ToArray(), tiles.ToArray());
 
                 // ---------------- Paths (autotile mềm phủ lên nền)
                 if (softReady)
@@ -550,7 +623,8 @@ namespace FourSeasonsWorld
                             int mask = WorldGenerator.WaterMask(isP, x, y);
                             int idx; if (!maskToIdx.TryGetValue(mask, out idx)) idx = 46;
                             Season ps = data.season[ix, iy];
-                            var tl = PathTile(ps, idx);
+                            string atlas = ps == Season.Autumn ? "Dirt" : (ps == Season.Winter ? "Snow" : "Sand");
+                            var tl = TileFor(SheetAt(artFolder + "/FS_PathAutotile_" + atlas, idx));
                             if (tl != null) { pp.Add(new Vector3Int(x, y, 0)); pt.Add(tl); }
                         }
                     pathMap.SetTiles(pp.ToArray(), pt.ToArray());
@@ -610,7 +684,6 @@ namespace FourSeasonsWorld
                         for (int iy = 0; iy < data.h; iy++)
                         {
                             int x = ix + data.minX, y = iy + data.minY;
-                            if (used.Contains(new Vector2Int(x, y))) continue;
                             bool block = data.water[ix, iy] != 0 || data.cliff[ix, iy];
                             if (!block) continue;
                             if (data.bridge[ix, iy])
@@ -626,16 +699,12 @@ namespace FourSeasonsWorld
                     colMap.SetTiles(colPos.ToArray(), arr);
                     var rb = colGo.AddComponent<Rigidbody2D>(); rb.bodyType = RigidbodyType2D.Static;
                     var tc = colGo.AddComponent<TilemapCollider2D>();
-                    tc.extrusionFactor = .01f;
 #if UNITY_2022_2_OR_NEWER
                     tc.compositeOperation = Collider2D.CompositeOperation.Merge;
 #else
                     tc.usedByComposite = true;
 #endif
-                    var composite = colGo.AddComponent<CompositeCollider2D>();
-                    composite.geometryType = CompositeCollider2D.GeometryType.Polygons;
-                    composite.vertexDistance = .001f;
-                    composite.offsetDistance = .005f;
+                    colGo.AddComponent<CompositeCollider2D>();
 
                     // biên map
                     var bGo = new GameObject("World Bounds"); bGo.transform.SetParent(root.transform, false);
@@ -647,6 +716,10 @@ namespace FourSeasonsWorld
                 // ---------------- Props
                 var propsRoot = new GameObject("Props"); propsRoot.transform.SetParent(root.transform, false);
                 var seasonRoots = new Dictionary<Season, Transform>();
+                var classRoots = new Dictionary<int, Transform>();
+                string[] clsNames = { "Trees", "Bushes", "Rocks", "Cover", "Decor", "Forage" };
+                var forageType = FindType("FourSeasonsWorld.FSForageable");
+                int forageMade = 0; bool forageWarned = false;
                 foreach (Season s in Enum.GetValues(typeof(Season)))
                 {
                     var g = new GameObject(s == Season.Center ? "Center" : s.ToString()); g.transform.SetParent(propsRoot.transform, false);
@@ -660,28 +733,52 @@ namespace FourSeasonsWorld
                     if (p.cls == PropClass.Tree && !addTrees) continue;
                     if (p.cls == PropClass.Bush && !addBushes) continue;
                     if (p.cls == PropClass.Rock && !addRocks) continue;
-                    if (p.cls == PropClass.Cover && !addCover) continue;
+                    if ((p.cls == PropClass.Cover || p.cls == PropClass.Decor) && !addCover) continue;
                     if (used.Contains(new Vector2Int(Mathf.FloorToInt(p.x), Mathf.FloorToInt(p.y)))) continue;
-                    var sp = Single(p.key);
+                    var sp = ResolveSprite(p.key);
                     if (sp == null) continue;
 
                     int ccx = Mathf.FloorToInt(p.x / 32f), ccy = Mathf.FloorToInt(p.y / 32f);
-                    long ck = ((long)(int)p.season << 40) ^ ((long)(ccx + 1000) << 20) ^ (long)(ccy + 1000);
+                    int crKey = (int)p.season * 8 + (int)p.cls;
+                    Transform classRoot;
+                    if (!classRoots.TryGetValue(crKey, out classRoot))
+                    {
+                        var crg = new GameObject(clsNames[(int)p.cls]);
+                        crg.transform.SetParent(seasonRoots[p.season], false);
+                        classRoot = crg.transform; classRoots[crKey] = classRoot;
+                    }
+                    long ck = ((long)crKey << 40) ^ ((long)(ccx + 1000) << 20) ^ (long)(ccy + 1000);
                     Transform chunk;
                     if (!chunks.TryGetValue(ck, out chunk))
                     {
                         var cg = new GameObject("Chunk " + ccx + "," + ccy);
-                        cg.transform.SetParent(seasonRoots[p.season], false);
+                        cg.transform.SetParent(classRoot, false);
                         chunk = cg.transform; chunks[ck] = chunk;
                     }
                     var go = new GameObject(sp.name);
                     go.transform.SetParent(chunk, false);
                     go.transform.position = new Vector3(p.x, p.y, 0f);
                     var sr = go.AddComponent<SpriteRenderer>();
-                    sr.sprite = sp; sr.sortingLayerID = objLayerId; sr.sortingOrder = 0;
-                    sr.spriteSortPoint = SpriteSortPoint.Pivot;
+                    sr.sprite = sp; sr.sortingLayerID = objLayerId; sr.sortingOrder = p.order;
                     if (objMat != null) sr.sharedMaterial = objMat;
-                    if (addShadows && (p.cls == PropClass.Tree || p.cls == PropClass.Bush))
+                    if (!Mathf.Approximately(p.scale, 1f)) go.transform.localScale = new Vector3(p.scale, p.scale, 1f);
+                    if (p.shade > 0 && p.shadeKind >= 1 && p.shadeKind <= 2) sr.color = Color.Lerp(Color.white, ShadeColors[p.shadeKind], p.shade / 255f);
+                    if (addShadows && p.softShadow > 0f)
+                    {
+                        var soft = ResolveSprite("@art/FS_Shadow", false);
+                        if (soft != null)
+                        {
+                            var sgo = new GameObject("Shadow"); sgo.transform.SetParent(go.transform, false);
+                            float w = sp.bounds.size.x * p.softShadow;                 // bề rộng bóng (đơn vị thế giới)
+                            float k = w / Mathf.Max(0.1f, soft.bounds.size.x) / Mathf.Max(0.1f, p.scale);
+                            sgo.transform.localScale = new Vector3(k, k, 1f);
+                            sgo.transform.localPosition = new Vector3(0f, 0.05f / Mathf.Max(0.1f, p.scale), 0f);
+                            var ssr = sgo.AddComponent<SpriteRenderer>();
+                            ssr.sprite = soft; ssr.sortingLayerID = objLayerId; ssr.sortingOrder = p.order - 1;
+                            if (objMat != null) ssr.sharedMaterial = objMat;
+                        }
+                    }
+                    else if (addShadows && (p.cls == PropClass.Tree || p.cls == PropClass.Bush))
                     {
                         var sh = Single(p.key + "_shadow", false);
                         if (sh != null)
@@ -695,39 +792,63 @@ namespace FourSeasonsWorld
                     if (addColliders && p.colliderR > 0f)
                     {
                         var cc = go.AddComponent<CircleCollider2D>();
-                        cc.radius = p.colliderR; cc.offset = new Vector2(0f, p.colliderR * 0.9f);
+                        float inv = 1f / Mathf.Max(0.1f, p.scale);
+                        cc.radius = p.colliderR * inv; cc.offset = new Vector2(0f, p.colliderR * 0.9f * inv);
+                    }
+                    if (p.cls == PropClass.Forage)
+                    {
+                        if (forageType == null) { if (!forageWarned) { forageWarned = true; Debug.LogWarning("[FourSeasons] Chưa có FSForageable.cs (ngoài thư mục Editor) nên điểm thu thập chỉ là hình trang trí."); } }
+                        else
+                        {
+                            var fc = go.AddComponent(forageType);
+                            forageType.GetField("itemId").SetValue(fc, p.item);
+                            forageType.GetField("amount").SetValue(fc, p.amount);
+                            forageType.GetField("respawnSeconds").SetValue(fc, p.respawn);
+                            if (!string.IsNullOrEmpty(p.depleted)) forageType.GetField("depletedSprite").SetValue(fc, ResolveSprite(p.depleted, false));
+                            forageMade++;
+                        }
                     }
                     made++;
                     if ((made & 511) == 0) EditorUtility.DisplayProgressBar("Four Seasons", "Đặt cây & vật thể… " + made + "/" + total, 0.55f + 0.4f * i / Mathf.Max(1, total));
                 }
 
+                // ---------------- Zones + đom đóm
+                if (addAmbient && data.zones.Count > 0)
+                {
+                    var zoneType = FindType("FourSeasonsWorld.FSZone");
+                    var fireType = FindType("FourSeasonsWorld.FSFireflies");
+                    if (zoneType == null) Debug.LogWarning("[FourSeasons] Chưa có FSZone.cs / FSFireflies.cs (ngoài thư mục Editor) nên bỏ qua zone và đom đóm.");
+                    else
+                    {
+                        var zroot = new GameObject("Zones"); zroot.transform.SetParent(root.transform, false);
+                        int zi = 0;
+                        foreach (var z in data.zones)
+                        {
+                            var zg = new GameObject(z.type + "_" + (++zi)); zg.transform.SetParent(zroot.transform, false);
+                            zg.transform.position = new Vector3(z.x, z.y, 0f);
+                            var zc = zg.AddComponent(zoneType);
+                            zoneType.GetField("zoneType").SetValue(zc, z.type);
+                            zoneType.GetField("radiusX").SetValue(zc, z.rx);
+                            zoneType.GetField("radiusY").SetValue(zc, z.ry);
+                        }
+                        if (fireType != null) root.AddComponent(fireType);
+                    }
+                }
+
+                // ---------------- Hệ thống gió / phản ứng khi đi qua (runtime)
+                if (addWind)
+                {
+                    var windType = FindType("FourSeasonsWorld.FSWindSystem");
+                    if (windType == null)
+                        Debug.LogWarning("[FourSeasons] Chưa có FSWindSystem.cs (ngoài thư mục Editor) nên cây cỏ sẽ không chuyển động. Copy Runtime/FSWindSystem.cs vào Assets/Scripts/FourSeasons/ rồi chạy lại Build.");
+                    else root.AddComponent(windType);
+                }
+
                 // ---------------- Y-sort
                 if (setYSort)
                 {
-                    var pipeline = GraphicsSettings.currentRenderPipeline;
-                    if (pipeline != null)
-                    {
-                        var pipelineData = new SerializedObject(pipeline);
-                        var renderers = pipelineData.FindProperty("m_RendererDataList");
-                        if (renderers != null)
-                            for (int i = 0; i < renderers.arraySize; i++)
-                            {
-                                var renderer = renderers.GetArrayElementAtIndex(i).objectReferenceValue;
-                                if (renderer == null) continue;
-                                var rendererData = new SerializedObject(renderer);
-                                var mode = rendererData.FindProperty("m_TransparencySortMode");
-                                var axis = rendererData.FindProperty("m_TransparencySortAxis");
-                                if (mode == null || axis == null) continue;
-                                mode.intValue = (int)TransparencySortMode.CustomAxis;
-                                axis.vector3Value = new Vector3(0f, 1f, 0f);
-                                rendererData.ApplyModifiedPropertiesWithoutUndo();
-                            }
-                    }
-                    else
-                    {
-                        GraphicsSettings.transparencySortMode = TransparencySortMode.CustomAxis;
-                        GraphicsSettings.transparencySortAxis = new Vector3(0f, 1f, 0f);
-                    }
+                    GraphicsSettings.transparencySortMode = TransparencySortMode.CustomAxis;
+                    GraphicsSettings.transparencySortAxis = new Vector3(0f, 1f, 0f);
                     var cam = Camera.main;
                     if (cam != null) { cam.transparencySortMode = TransparencySortMode.CustomAxis; cam.transparencySortAxis = new Vector3(0f, 1f, 0f); }
                 }
@@ -738,7 +859,7 @@ namespace FourSeasonsWorld
                 EditorGUIUtility.PingObject(root);
 
                 string msg = "[FourSeasons] Xong. Nền: " + pos.Count + " ô, vách đá: " + data.cliffs.Count + ", cầu: " + data.bridges.Count +
-                             ", vật thể: " + made + ". Phạm vi: x " + data.minX + ".." + (data.minX + data.w - 1) + ", y " + data.minY + ".." + (data.minY + data.h - 1) + ".";
+                             ", vật thể: " + made + " (điểm thu thập: " + forageMade + "). Phạm vi: x " + data.minX + ".." + (data.minX + data.w - 1) + ", y " + data.minY + ".." + (data.minY + data.h - 1) + ".";
                 Debug.Log(msg);
                 if (missing.Count > 0)
                     Debug.LogWarning("[FourSeasons] Không tìm thấy " + missing.Count + " sprite (đã bỏ qua):\n" + string.Join("\n", missing.Take(40).ToArray()));
@@ -748,7 +869,6 @@ namespace FourSeasonsWorld
             catch (Exception e)
             {
                 Debug.LogError("[FourSeasons] Lỗi khi dựng map: " + e);
-                throw;
             }
             finally { EditorUtility.ClearProgressBar(); }
         }

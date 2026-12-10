@@ -77,18 +77,17 @@ public sealed class PlayerInventory : MonoBehaviour
         if (amount <= 0 || database == null || !database.TryGet(GoldItemId, out ItemData goldItem))
             return false;
 
+        // Currency is outside the bag limit. Preflight prevents silent truncation/overflow.
+        if (goldItem.MaxStack < 1 || (long)Gold + amount > int.MaxValue) return false;
+        int remaining = amount;
         foreach (InventoryStack stack in stacks)
+            if (stack.Item == goldItem) remaining = stack.Add(remaining);
+        while (remaining > 0)
         {
-            if (stack.Item == goldItem)
-            {
-                stack.Add(amount);
-                Changed?.Invoke();
-                return true;
-            }
+            int added = Mathf.Min(goldItem.MaxStack, remaining);
+            stacks.Add(new InventoryStack(goldItem, added));
+            remaining -= added;
         }
-
-        // Currency never gets blocked by bag slot limit
-        stacks.Add(new InventoryStack(goldItem, Mathf.Min(goldItem.MaxStack, amount)));
         Changed?.Invoke();
         return true;
     }
@@ -152,7 +151,7 @@ public sealed class PlayerInventory : MonoBehaviour
             return false;
         }
 
-        long available = (long)Mathf.Max(0, capacity - stacks.Count) * item.MaxStack;
+        long available = (long)Mathf.Max(0, capacity - UsedItemSlots) * item.MaxStack;
         foreach (InventoryStack stack in stacks)
             if (stack.Item == item)
                 available += Mathf.Max(0, item.MaxStack - stack.Quantity);
@@ -172,7 +171,7 @@ public sealed class PlayerInventory : MonoBehaviour
             }
         }
 
-        while (remaining > 0 && stacks.Count < capacity)
+        while (remaining > 0 && UsedItemSlots < capacity)
         {
             int stackAmount = Mathf.Min(item.MaxStack, remaining);
             stacks.Add(new InventoryStack(item, stackAmount));
@@ -260,10 +259,7 @@ public sealed class PlayerInventory : MonoBehaviour
 
     private void OnValidate()
     {
-        capacity = Mathf.Max(1, capacity);
-        if (stacks.Count > capacity)
-        {
-            stacks.RemoveRange(capacity, stacks.Count - capacity);
-        }
+        // Inspector validation must never discard authored items (currency uses no item slot).
+        capacity = Mathf.Max(1, Mathf.Max(capacity, UsedItemSlots));
     }
 }

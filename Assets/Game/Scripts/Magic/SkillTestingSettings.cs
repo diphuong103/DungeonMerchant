@@ -5,9 +5,9 @@ namespace DungeonMerchant.Player
     [CreateAssetMenu(menuName = "Dungeon Merchant/Skills/Testing Settings")]
     public sealed class SkillTestingSettings : ScriptableObject
     {
-        [Tooltip("Use zero cooldown for every skill/spell while testing. Applies in the Editor and player builds.")]
+        [Tooltip("Editor only: use zero cooldown while testing. Ignored in player builds.")]
         public bool disableSkillCooldowns;
-        [Tooltip("Use zero mana and stamina costs for every skill/spell while testing. Applies in the Editor and player builds.")]
+        [Tooltip("Editor only: use zero mana and stamina costs. Ignored in player builds.")]
         public bool disableSkillResourceCosts;
 
         private static SkillTestingSettings current;
@@ -15,8 +15,12 @@ namespace DungeonMerchant.Player
         {
             get
             {
+#if UNITY_EDITOR
                 if (current == null) current = Resources.Load<SkillTestingSettings>("SkillTestingSettings");
                 return current != null && current.disableSkillCooldowns;
+#else
+                return false;
+#endif
             }
         }
 
@@ -24,8 +28,12 @@ namespace DungeonMerchant.Player
         {
             get
             {
+#if UNITY_EDITOR
                 if (current == null) current = Resources.Load<SkillTestingSettings>("SkillTestingSettings");
                 return current != null && current.disableSkillResourceCosts;
+#else
+                return false;
+#endif
             }
         }
 

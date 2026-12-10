@@ -176,6 +176,7 @@ namespace DungeonMerchant.Levels
                 case "abyss_overlord": tell = ranged ? 0.6f : 0.7f; recovery = ranged ? 0.7f : 0.9f; angle = 100f; break;
             }
             Play(EnemyMotionState.Attack);
+            run.Cue("warning-" + Definition.id, false);
             var shape = ranged ? CryptThreatShape.Line : CryptThreatShape.Arc;
             var mark = OwnTell(body.position, facing, shape, ranged ? 6f : MeleeRadius(), angle, 0.16f, new Color(1f, 0.65f, 0.15f));
             float elapsed = 0f;
@@ -219,7 +220,7 @@ namespace DungeonMerchant.Levels
             switch (Definition.id)
             {
                 case "chain_executioner":
-                    run.Tutorial("chain", "Rời khỏi vùng đánh dấu trước khi xiềng quét tới.");
+                    run.Tutorial("chain", "Lùi khỏi tầm đao khi Đao Phủ vung xiềng.");
                     yield return Threat(CryptThreatShape.Arc, body.position, facing, 3f, 180f, 0f, 1f, 18, true, 0.1f);
                     yield return new WaitForSeconds(1.2f); specialAt = Time.time + 7f; break;
                 case "night_witch":
@@ -229,6 +230,7 @@ namespace DungeonMerchant.Levels
                     Vector2 poison = run.SafePoisonPoint(run.Player.position, Zone);
                     if (!float.IsNaN(poison.x))
                     {
+                        run.Cue("poison-warning", false);
                         var warning = OwnTell(poison, Vector2.up, CryptThreatShape.Circle, 1.5f, 360f, 0f, Color.green);
                         yield return new WaitForSeconds(1f);
                         if (CanAct() && warning != null) { run.CreatePoison(warning, this); activeTell = null; }
@@ -273,6 +275,7 @@ namespace DungeonMerchant.Levels
 
         private IEnumerator Beam(Vector2 origin, float warning, float duration, int damage, float recovery)
         {
+            run.Cue("beam-warning", false);
             Vector2 heading = ((Vector2)run.Player.position - origin).normalized;
             var mark = OwnTell(origin, heading, CryptThreatShape.Line, run.SightLength(origin, heading, 10f), 0f, 1f, Color.cyan);
             float elapsed = 0f;

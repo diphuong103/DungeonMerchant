@@ -33,7 +33,8 @@ namespace DungeonMerchant.Player
             var stats = go.AddComponent<PlayerStats>();
             var book = go.AddComponent<PlayerSpellbook>();
             go.AddComponent<PlayerEquipment>();
-            go.AddComponent<TopDownCharacterController>();
+            var controller = go.AddComponent<TopDownCharacterController>();
+            Set(controller, "bypassSkillWeaponRequirementsForTest", true);
             go.SetActive(true);
             book.Restore(new List<SavedSpellProgress> { new SavedSpellProgress { spellId = id, level = level } }, new[] { id, null, null, null });
             Set(stats, "currentMana", 10000); Set(stats, "currentStamina", 10000f);

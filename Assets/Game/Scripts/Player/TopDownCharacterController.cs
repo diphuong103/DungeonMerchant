@@ -46,7 +46,7 @@ namespace Cainos.PixelArtTopDown_Basic
         [SerializeField, Min(0)] private int attackDamage = 20;
         [SerializeField, Range(0, 7)] private int attackHitFrame = 4;
         [SerializeField, Range(0, 7)] private int bowReleaseFrame = 4;
-        [SerializeField, Min(0)] private int bowManaCost = 3;
+        [SerializeField, Min(0)] private int bowManaCost;
         [SerializeField, Min(1f)] private float punchFramesPerSecond = 18f;
         [SerializeField, Min(0f)] private float punchKnockback = 2.6f;
         [SerializeField, Min(0)] private int punchManaRestoreOnHit = 4;
@@ -86,6 +86,7 @@ namespace Cainos.PixelArtTopDown_Basic
         private Vector2 lastFacing = Vector2.down;
         private WeaponVisualProfile activeProfile;
         private Coroutine actionCoroutine;
+        private IEnumerator actionRoutine;
         private bool isSkillMotion;
         private readonly RaycastHit2D[] skillMotionHits = new RaycastHit2D[16];
         public Sprite[] CastFrames => visualDatabase != null ? visualDatabase.baseCast : null;
@@ -112,7 +113,14 @@ namespace Cainos.PixelArtTopDown_Basic
         [SerializeField, Min(0f)] private float mapEdgePadding = 0.45f;
         [SerializeField, Min(0f)] private float mapBottomPadding = 0.45f;
         [Header("Testing")]
-        [SerializeField] private bool bypassSkillWeaponRequirementsForTest = true;
+        [SerializeField] private bool bypassSkillWeaponRequirementsForTest;
+#if UNITY_EDITOR
+        // Playtests use the actual movement, collision and attack paths.
+        public bool EditorInputEnabled;
+        public Vector2 EditorMovement;
+        public Vector2 EditorAimPoint;
+        public bool EditorAttackHeld;
+#endif
 
         public Vector2 Facing => lastFacing;
         public bool IsDead => isDead;
@@ -168,8 +176,15 @@ namespace Cainos.PixelArtTopDown_Basic
         public bool CanUseSkillWithCurrentWeapon(SpellDefinition def, out string reason)
         {
             reason = string.Empty;
+#if UNITY_EDITOR
             if (bypassSkillWeaponRequirementsForTest && (def == null || !def.IsWeaponDefault))
                 return true;
+#endif
+            if (def != null && !def.IsWeaponDefault && stats != null && stats.Level < def.requiredLevel)
+            {
+                reason = "Cần nhân vật cấp " + def.requiredLevel + ".";
+                return false;
+            }
             if (def == null || (!def.RequiresSword && !def.RequiresBow))
                 return true;
 
@@ -345,7 +360,10 @@ namespace Cainos.PixelArtTopDown_Basic
                     mainHand = offHand;
             }
 
-            activeProfile = mainHand != null ? visualDatabase.FindProfile(mainHand.ItemId) : null;
+            var nextProfile = mainHand != null ? visualDatabase.FindProfile(mainHand.ItemId) : null;
+            if (activeProfile == nextProfile) return;
+            if (IsBusy && !isDead) CancelCurrentAction();
+            activeProfile = nextProfile;
             normalAttackComboCount = 0;
             HideDetachedWeaponVisual();
 
@@ -363,6 +381,9 @@ namespace Cainos.PixelArtTopDown_Basic
 
         public Vector2 GetAimDirection()
         {
+#if UNITY_EDITOR
+            if (EditorInputEnabled) return (EditorAimPoint - (Vector2)transform.position).normalized;
+#endif
             Camera cam = Camera.main;
             if (cam != null)
             {
@@ -455,13 +476,29 @@ namespace Cainos.PixelArtTopDown_Basic
             return DealAreaSkillDamageAt(transform.position, radius, damage, knockback);
         }
 
+        private bool CanHitThroughWorld(Vector2 from, Vector2 to, Collider2D target)
+        {
+            foreach (var hit in Physics2D.LinecastAll(from, to))
+            {
+                var obstacle = hit.collider;
+                if (obstacle == null || obstacle.isTrigger || obstacle == target
+                    || obstacle.transform == transform || obstacle.transform.IsChildOf(transform)
+                    || obstacle.GetComponentInParent<DungeonMerchant.Enemies.EnemyBrain>() != null
+                    || obstacle.GetComponent<DungeonMerchant.World.CryptStairSurface>() != null) continue;
+                if (obstacle.GetComponentInParent<PlayerHealth>() == null) return false;
+            }
+            return true;
+        }
+
         public int DealAreaSkillDamageAt(Vector2 center, float radius, int damage, float knockback, SkillPresentationProfile presentation = null)
         {
+            if (isDead || !isActiveAndEnabled) return 0;
             Collider2D[] hits = Physics2D.OverlapCircleAll(center, radius);
             HashSet<int> damagedTargets = new HashSet<int>();
             foreach (Collider2D hit in hits)
             {
-                if (hit == null || hit.transform == transform || hit.transform.IsChildOf(transform))
+                if (hit == null || hit.transform == transform || hit.transform.IsChildOf(transform)
+                    || !CanHitThroughWorld(center, hit.ClosestPoint(center), hit))
                     continue;
 
                 MonoBehaviour[] behaviours = hit.GetComponentsInParent<MonoBehaviour>();
@@ -485,6 +522,9 @@ namespace Cainos.PixelArtTopDown_Basic
 
         public Vector2 GetAimWorldPoint(float maxRange = 6.5f)
         {
+#if UNITY_EDITOR
+            if (EditorInputEnabled) return (Vector2)transform.position + Vector2.ClampMagnitude(EditorAimPoint - (Vector2)transform.position, maxRange);
+#endif
             Camera cam = Camera.main;
             if (cam != null)
             {
@@ -592,7 +632,8 @@ namespace Cainos.PixelArtTopDown_Basic
                 Collider2D[] hits = Physics2D.OverlapCircleAll(nextPos, hitRadius);
                 foreach (Collider2D hit in hits)
                 {
-                    if (hit == null || hit.transform == transform || hit.transform.IsChildOf(transform))
+                    if (hit == null || hit.transform == transform || hit.transform.IsChildOf(transform)
+                        || !CanHitThroughWorld(nextPos, hit.ClosestPoint(nextPos), hit))
                         continue;
                     MonoBehaviour[] behaviours = hit.GetComponentsInParent<MonoBehaviour>();
                     foreach (MonoBehaviour behaviour in behaviours)
@@ -794,7 +835,11 @@ namespace Cainos.PixelArtTopDown_Basic
 
         private void Update()
         {
-            if (isDead || !Application.isFocused)
+            bool acceptsInput = Application.isFocused;
+#if UNITY_EDITOR
+            acceptsInput |= EditorInputEnabled;
+#endif
+            if (isDead || !acceptsInput)
             {
                 movement = Vector2.zero;
                 isSprinting = false;
@@ -813,6 +858,9 @@ namespace Cainos.PixelArtTopDown_Basic
             }
 
             movement = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+#if UNITY_EDITOR
+            if (EditorInputEnabled) movement = EditorMovement;
+#endif
             movement = Vector2.ClampMagnitude(movement, 1f);
 
             if (!IsBusy)
@@ -872,7 +920,11 @@ namespace Cainos.PixelArtTopDown_Basic
                     return;
 
                 // Left Click = Attack (Sword slash / Bow shoot / Unarmed punch)
-                if (LeftMousePressedThisFrame() && !PlayerGroundTargeting.BlocksPrimaryAttack &&
+                bool attackPressed = LeftMousePressedThisFrame();
+#if UNITY_EDITOR
+                if (EditorInputEnabled) attackPressed = EditorAttackHeld;
+#endif
+                if (attackPressed && !PlayerGroundTargeting.BlocksPrimaryAttack &&
                     (UnityEngine.EventSystems.EventSystem.current == null ||
                      !UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject()))
                 {
@@ -1194,34 +1246,32 @@ namespace Cainos.PixelArtTopDown_Basic
 
         private void BeginAttack()
         {
+            if (IsBusy || isDead || Time.timeScale <= 0f || HubMenuHotkeys.WorldInputBlocked) return;
             if (UseVisualDatabase)
             {
-                ItemData equippedWeapon = equipment != null ? equipment.GetEquipped(EquipmentSlot.MainHand) : null;
+                lastFacing = GetAimDirection();
+                ItemData equippedWeapon = EquippedWeaponItem;
                 bool weaponBroken = equippedWeapon != null && equipment.IsWeaponBroken(equippedWeapon);
 
                 if (!weaponBroken && activeProfile != null && activeProfile.weaponKind == PlayerWeaponKind.Bow)
                 {
                     if (bowManaCost > 0 && stats != null && !stats.TrySpendMana(bowManaCost))
                         return;
-                    if (equippedWeapon != null)
-                        equipment.ConsumeWeaponDurability(equippedWeapon, 1);
-                    StartActionCoroutine(PlayBowAttack());
+                    StartActionCoroutine(PlayWeaponAttack(PlayBowAttack(), equippedWeapon));
                     return;
                 }
 
                 if (!weaponBroken && activeProfile != null && activeProfile.weaponKind == PlayerWeaponKind.Sword)
                 {
-                    if (equippedWeapon != null)
-                        equipment.ConsumeWeaponDurability(equippedWeapon, 1);
                     if (activeProfile.specialAttackSprites != null && activeProfile.specialAttackSprites.Length > 0 && TryAdvanceCombo())
                     {
-                        StartActionCoroutine(PlaySwordSpecialAttack(activeProfile.specialAttackSprites));
+                        StartActionCoroutine(PlayWeaponAttack(PlaySwordSpecialAttack(activeProfile.specialAttackSprites), equippedWeapon));
                         return;
                     }
                     Sprite[] swordFrames = (activeProfile.attackSprites != null && activeProfile.attackSprites.Length >= 32)
                         ? activeProfile.attackSprites
                         : attackSprites;
-                    StartActionCoroutine(PlayMelee4DirAttack(swordFrames));
+                    StartActionCoroutine(PlayWeaponAttack(PlayMelee4DirAttack(swordFrames), equippedWeapon));
                     return;
                 }
 
@@ -1248,6 +1298,17 @@ namespace Cainos.PixelArtTopDown_Basic
             }
 
             StartActionCoroutine(PlayLegacyAttack());
+        }
+
+        private IEnumerator PlayWeaponAttack(IEnumerator action, ItemData weapon)
+        {
+            // A last-durability hit still resolves with its weapon before it breaks.
+            try { while (action.MoveNext()) yield return action.Current; }
+            finally
+            {
+                (action as System.IDisposable)?.Dispose();
+                if (weapon != null && equipment != null) equipment.ConsumeWeaponDurability(weapon, 1);
+            }
         }
 
         private IEnumerator PlayMelee4DirAttack(Sprite[] frames32)
@@ -1717,7 +1778,7 @@ namespace Cainos.PixelArtTopDown_Basic
             CancelCurrentAction();
             StopAllCoroutines();
             SkillVfxLibrary.ReleaseOwned(transform);
-            PlayerArrowProjectile.ClearDecorativeOwned(transform);
+            PlayerArrowProjectile.ClearOwned(transform);
 
             isDead = true;
             isAttacking = false;
@@ -1740,6 +1801,7 @@ namespace Cainos.PixelArtTopDown_Basic
         private void StartActionCoroutine(IEnumerator routine)
         {
             CancelCurrentAction();
+            actionRoutine = routine;
             actionCoroutine = StartCoroutine(routine);
         }
 
@@ -1790,8 +1852,14 @@ namespace Cainos.PixelArtTopDown_Basic
 
         public void CancelCurrentAction()
         {
-            if (actionCoroutine != null) StopCoroutine(actionCoroutine);
+            var stoppedRoutine = actionRoutine;
+            var stoppedCoroutine = actionCoroutine;
+            actionRoutine = null;
             actionCoroutine = null;
+            if (stoppedCoroutine != null) StopCoroutine(stoppedCoroutine);
+            // StopCoroutine does not guarantee iterator disposal. Clear references first:
+            // disposing an attack can break its weapon and re-enter through equipment.Changed.
+            (stoppedRoutine as System.IDisposable)?.Dispose();
             StopWhirlwindVfx(false);
             RestoreSkillMaterial();
             isAttacking = isCasting = isDodging = isJumping = isHurting = isSkillMotion = false;
@@ -1883,7 +1951,8 @@ namespace Cainos.PixelArtTopDown_Basic
 
             foreach (Collider2D hit in hits)
             {
-                if (hit == null || hit.transform == transform || hit.transform.IsChildOf(transform))
+                if (hit == null || hit.transform == transform || hit.transform.IsChildOf(transform)
+                    || !CanHitThroughWorld(transform.position, hit.ClosestPoint(transform.position), hit))
                     continue;
 
                 MonoBehaviour[] behaviours = hit.GetComponentsInParent<MonoBehaviour>();

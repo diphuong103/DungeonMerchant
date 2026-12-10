@@ -1,0 +1,21 @@
+{
+    "method": "Standalone persistence smoke; victory is seeded, no combat balance claim.",
+    "phase": "reopen",
+    "persistentDataPath": "C:/Users/Admin/AppData/LocalLow/DungeonMerchantQA20261209/Level01Persistence",
+    "passed": true,
+    "checks": [
+        "PASS Boot into Hub",
+        "PASS Player build enforces cooldown and resource costs",
+        "PASS Returned/reopened at Hub",
+        "PASS Gold purchase persisted exactly once",
+        "PASS Consumed potion remains consumed",
+        "PASS Both weapons persisted",
+        "PASS Weapon wear persisted",
+        "PASS Experience persisted",
+        "PASS Quick slots persisted",
+        "PASS Changed skill slot persisted",
+        "PASS World map clear persisted",
+        "PASS Save v1 contains durable clear flag"
+    ],
+    "failures": []
+}

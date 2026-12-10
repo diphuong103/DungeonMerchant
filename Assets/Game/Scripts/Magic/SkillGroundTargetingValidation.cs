@@ -32,7 +32,7 @@ namespace DungeonMerchant.Player
             var go=New("Ground targeting fixture");go.SetActive(false);go.transform.localScale=new Vector3(2,2,1);
             go.AddComponent<UnityEngine.Rendering.SortingGroup>().sortingOrder=1000;
             go.AddComponent<SpriteRenderer>();go.AddComponent<Rigidbody2D>();go.AddComponent<Animator>();
-            var stats=go.AddComponent<PlayerStats>();var book=go.AddComponent<PlayerSpellbook>();go.AddComponent<TopDownCharacterController>();go.SetActive(true);
+            var stats=go.AddComponent<PlayerStats>();var book=go.AddComponent<PlayerSpellbook>();var controller=go.AddComponent<TopDownCharacterController>();Set(controller,"bypassSkillWeaponRequirementsForTest",true);go.SetActive(true);
             book.Restore(new List<SavedSpellProgress>{new SavedSpellProgress{spellId=id,level=level}},new[]{id,null,null,null});
             Set(stats,"currentMana",10000);Set(stats,"currentStamina",10000f);
             return go.GetComponent<PlayerSkillCaster>();

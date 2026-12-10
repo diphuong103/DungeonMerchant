@@ -34,7 +34,7 @@ namespace Cainos.PixelArtTopDown_Basic
             }
             allSteles = FindObjectsByType<SteleInteractable>(FindObjectsSortMode.None);
             if (promptText != null)
-                promptText.text = "[ SPACE ]  /  CLICK ĐỂ TƯƠNG TÁC";
+                promptText.text = DungeonMerchant.Core.GameplayInput.InteractionLabel + " / CLICK ĐỂ TƯƠNG TÁC";
             if (promptRoot != null)
                 promptRoot.SetActive(false);
 
@@ -92,10 +92,10 @@ namespace Cainos.PixelArtTopDown_Basic
                 if (promptTitle != null)
                     promptTitle.text = focusedStele.InteractionTitle;
                 if (promptText != null)
-                    promptText.text = "[ F ] / CLICK ĐỂ TƯƠNG TÁC\n" + focusedStele.InteractionHint;
+                    promptText.text = DungeonMerchant.Core.GameplayInput.InteractionLabel + " / CLICK ĐỂ TƯƠNG TÁC\n" + focusedStele.InteractionHint;
             }
 
-            if (Input.GetKeyDown(KeyCode.F))
+            if (DungeonMerchant.Core.GameplayInput.InteractionPressed)
             {
                 if (interactionPanel != null && interactionPanel.activeSelf)
                     ClosePanel();

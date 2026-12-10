@@ -82,7 +82,11 @@ namespace DungeonMerchant.World
         private void UpdateMask()
         {
             if (instanceMaterial == null || maskRenderer == null) return;
-            maskRenderer.enabled = !fullBrightForTesting && darkness > 0f;
+            bool showFullBright = false;
+#if UNITY_EDITOR
+            showFullBright = fullBrightForTesting;
+#endif
+            maskRenderer.enabled = !showFullBright && darkness > 0f;
             if (!maskRenderer.enabled) return;
             float halfHeight = view.orthographicSize, halfWidth = halfHeight * view.aspect;
             mask.transform.localPosition = new Vector3(0f, 0f, view.nearClipPlane + 0.1f);

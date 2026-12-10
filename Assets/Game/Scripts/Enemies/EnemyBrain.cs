@@ -282,6 +282,8 @@ namespace DungeonMerchant.Enemies
         }
         private void Die()
         {
+            if (state == EnemyMotionState.Dead) return;
+            SetState(EnemyMotionState.Dead);
             if (player != null)
             {
                 PlayerStats stats = player.GetComponent<PlayerStats>();
@@ -290,7 +292,12 @@ namespace DungeonMerchant.Enemies
                 PlayerInventory inv = player.GetComponent<PlayerInventory>();
                 if (inv != null)
                 {
-                    if (goldReward > 0) inv.AddGold(goldReward);
+                    if (goldReward > 0 && !inv.AddGold(goldReward))
+                    {
+                        var run = DungeonMerchant.Levels.CryptLevelController.Instance;
+                        if (run != null) run.DropGold(transform.position, goldReward);
+                        else Debug.LogWarning("Gold reward could not be delivered: " + goldReward, this);
+                    }
                 }
 
                 PlayerQuestLog quests = player.GetComponent<PlayerQuestLog>();

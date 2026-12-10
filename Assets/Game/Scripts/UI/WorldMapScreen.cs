@@ -265,7 +265,7 @@ namespace Cainos.PixelArtTopDown_Basic
             {
                 if (!PlayerSaveAgent.SaveBeforeTransition())
                 {
-                    if (statusText != null) statusText.text = "Không thể lưu nhân vật. Kiểm tra Console trước khi vào hầm ngục.";
+                    if (statusText != null) statusText.text = "Chưa lưu được nhân vật. Hãy kiểm tra dung lượng ổ đĩa và thử lại.";
                     return;
                 }
                 WorldMapProgress.SetReturnScene(SceneManager.GetActiveScene().name);

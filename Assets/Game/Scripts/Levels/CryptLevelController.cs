@@ -46,6 +46,9 @@ namespace DungeonMerchant.Levels
         public IReadOnlyList<CryptEnemyCombat> Actors => actors;
         public IReadOnlyList<CryptEnemyCombat> ResidentGuards => residentGuards;
         public int PendingGuardPlacements => pendingGuards.Count;
+        public Vector2 RitualPosition => World(definition.ritualCell);
+        public bool RitualReady => !InEncounter && !Failed && !Victory && !ritual && !SealsOffered && seals.All(s => s);
+        public const float RitualInteractionRadius = 3.5f;
         public Vector2? PendingSealPosition
         {
             get { for (int i = 0; i < 4; i++) if (cleared[i] && !seals[i]) return World(definition.zones[i].sealCell); return null; }
@@ -129,19 +132,20 @@ namespace DungeonMerchant.Levels
                     TryStartZone(next + 1);
             }
             Prompt = null;
-            if (!InEncounter && seals.All(s => s) && Vector2.Distance(Player.position, World(definition.ritualCell)) <= 2.5f)
+            if (RitualReady && Vector2.Distance(Player.position, RitualPosition) <= RitualInteractionRadius)
             {
-                Prompt = "[E] Dâng bốn Ấn — đánh thức Lãnh Chúa";
+                Prompt = DungeonMerchant.Core.GameplayInput.InteractionLabel + " Dâng bốn Ấn — đánh thức Lãnh Chúa";
                 if (CanInteract()) TryBeginRitual();
             }
             UpdateLight(); UpdateTutorials(); UpdateSanctumFlames();
         }
 
-        private bool CanInteract() => !HubMenuHotkeys.WorldInputBlocked && Input.GetKeyDown(KeyCode.E);
+        private bool CanInteract() => !HubMenuHotkeys.WorldInputBlocked && DungeonMerchant.Core.GameplayInput.InteractionPressed;
         public bool TryBeginRitual()
         {
             if (ritual || InEncounter || Failed || Victory || !seals.All(s => s) || GatesWouldOverlap(5)
-                || Vector2.Distance(Player.position, World(definition.ritualCell)) > 2.5f) return false;
+                || Player == null || HubMenuHotkeys.WorldInputBlocked || Time.timeScale <= 0f
+                || Vector2.Distance(Player.position, RitualPosition) > RitualInteractionRadius) return false;
             StartCoroutine(Ritual()); return true;
         }
         public bool TryStartZone(int zone)
@@ -300,7 +304,7 @@ namespace DungeonMerchant.Levels
             UpdateGates();
             int count = seals.Count(s => s);
             Notify("Đã nhận " + definition.zones[index].sealName + " — " + count + "/4.");
-            Objective = index < 3 ? "Tiến tới " + definition.zones[index + 1].displayName + "." : "Đã đủ bốn Ấn. Đến bệ nghi thức phía đông.";
+            Objective = index < 3 ? "Tiến tới " + definition.zones[index + 1].displayName + "." : "Đủ 4 Ấn. Đến vòng phép xanh ở phòng phía đông, nhấn " + DungeonMerchant.Core.GameplayInput.InteractionLabel + " triệu hồi boss.";
             return true;
         }
 
@@ -427,7 +431,7 @@ namespace DungeonMerchant.Levels
         public bool OpenChest()
         {
             if (chestOpened || !seals[2] || InEncounter || Failed) return false;
-            if (!Inventory.AddGold(20)) { Notify("Túi đầy: cần chỗ chứa vàng."); return false; }
+            if (!Inventory.AddGold(20)) DropGold(World(definition.chestCell), 20);
             chestOpened = true;
             CreatePickup("Bình mana", World(definition.chestCell) + Vector2.down, CryptPickupKind.Item, "I130", -1);
             Notify("Rương cổ: 20 vàng và một bình mana."); return true;
@@ -471,12 +475,12 @@ namespace DungeonMerchant.Levels
         private void SaveVictory()
         {
             if (clearSaved) return;
-            if (!PlayerSaveAgent.SaveBeforeTransition()) { Notify("Chưa lưu được chiến thắng. Hệ thống sẽ thử lại; hãy giữ màn đang mở."); return; }
-            WorldMapProgress.MarkDungeonCleared("crypt");
             var quests = Player.GetComponent<PlayerQuestLog>();
             if (quests != null && !victoryQuestSent)
             { victoryQuestSent = true; quests.NotifyEvent("dungeon:clear:any"); quests.NotifyEvent("dungeon:clear:crypt"); }
-            clearSaved = PlayerSaveAgent.SaveBeforeTransition();
+            var save = Player.GetComponent<PlayerSaveAgent>();
+            clearSaved = save != null && save.SaveCryptVictory();
+            if (!clearSaved) Notify("Chưa lưu được chiến thắng. Hệ thống sẽ thử lại; hãy giữ màn đang mở.");
         }
         private IEnumerator FadeDarkness(float target, float seconds = 1.5f)
         {
@@ -600,7 +604,13 @@ namespace DungeonMerchant.Levels
                     var next = current + step;
                     Vector2 from = current == start ? startPoint : (Vector2)ground.GetCellCenterWorld(current);
                     Vector2 to = ground.GetCellCenterWorld(next);
-                    if (reached.Contains(next) || !CanStep(from, to - from, radius, zone)) continue;
+                    // A large enemy need not fit exactly where the player stands beside a pillar.
+                    // Escape the player's cell using the player's footprint, then require the
+                    // enemy's full clearance at every destination and subsequent step.
+                    float stepRadius = current == start && playerCollider != null
+                        ? Mathf.Min(radius, Mathf.Min(playerCollider.bounds.extents.x, playerCollider.bounds.extents.y)) : radius;
+                    if (reached.Contains(next) || !Walkable(to, radius, zone)
+                        || !CanStep(from, to - from, stepRadius, zone)) continue;
                     reached.Add(next); queue.Enqueue(next);
                 }
             }
@@ -716,6 +726,13 @@ namespace DungeonMerchant.Levels
             }
             go.AddComponent<CryptReadability>().Radius = kind == CryptPickupKind.Exit ? 3f : 1.5f;
             var pickup = go.AddComponent<CryptPickup>(); pickup.Initialize(this, kind, item, index); return pickup;
+        }
+        public void DropGold(Vector2 position, int amount)
+        {
+            if (amount <= 0) return;
+            var pickup = CreatePickup(amount + " vàng", position, CryptPickupKind.Gold, PlayerInventory.GoldItemId, -1);
+            pickup.SetAmount(amount);
+            Notify("Vàng đang chờ trên sàn.", 2f);
         }
         private static Sprite markerSprite;
         private static void ApplySprite(GameObject go, Sprite sprite, float size)

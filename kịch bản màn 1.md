@@ -1,6 +1,6 @@
-﻿# Kịch bản màn 1 — Ngai Vàng Ám Tím
+# Kịch bản màn 1 — Ngai Vàng Ám Tím
 
-Bản triển khai đầu tiên trong `Assets/Game/Scenes/Gameplay/Level01_Crypt.unity`. Cấu hình chơi nằm ở `Assets/Game/Data/Levels/Level01Definition.asset`; thông số dưới đây là điểm xuất phát để playtest, chưa xác nhận cân bằng cấp 2–3 hoặc thời lượng 4–5 phút.
+Bản triển khai đầu tiên trong `Assets/Game/Scenes/Gameplay/Level01_Crypt.unity`. Cấu hình chơi nằm ở `Assets/Game/Data/Levels/Level01Definition.asset`; thông số dưới đây là điểm xuất phát để playtest, chưa xác nhận cân bằng nhân vật mới cấp 1 hoặc thời lượng 4–5 phút.
 
 ## Câu chuyện và mục tiêu
 
@@ -53,7 +53,7 @@ Ma Vương: nện tay 16 damage, báo 0,7 giây, quạt 100°/2,5 unit, sơ hở
 
 ### Khu 5 — Nghi thức và hai phase
 
-Cầu chỉ mở khi đã nhận đủ bốn Ấn sau bốn encounter hoàn chỉnh. Tới bệ, **E** dâng Ấn; kiểm tra không đóng cửa đè lên người chơi. Khóa điều khiển 1,5 giây, báo spawn Boss 1 giây và cho thời gian an toàn 0,8 giây sau khi hiện. Các Ấn là trạng thái lượt, không phải vật phẩm bán/vứt được.
+Cầu chỉ mở khi đã nhận đủ bốn Ấn sau bốn encounter hoàn chỉnh. Tới vòng phép xanh trong phòng phía đông (ô 48, -12), đứng trong bán kính 3,5 unit và nhấn **F** dâng Ấn; HUD chỉ hướng/khoảng cách, nhãn tương tác nằm trên vòng phép; kiểm tra không đóng cửa đè lên người chơi. Khóa điều khiển 1,5 giây, báo spawn Boss 1 giây và cho thời gian an toàn 0,8 giây sau khi hiện. Các Ấn là trạng thái lượt, không phải vật phẩm bán/vứt được.
 
 > “Ngươi mang bốn Ấn đến đây… để tự chọn nơi chôn mình?”
 
@@ -108,13 +108,30 @@ Lượt đủ 27 quái: 176 EXP/176 vàng; mở rương thêm 20 vàng. Quái đ
 ## Chạy và kiểm tra
 
 1. Mở `Assets/Game/Scenes/Gameplay/Level01_Crypt.unity` và Play. Scene đã bật `Level01_Run`, tắt nhóm overview/nhóm combat thử cũ.
-2. **B** mở túi, **Tab** mở nhân vật, **P** tạm dừng, **E** tương tác, **1–4** dùng ô bình đã gán. Skill dùng phím hiển thị trên thanh kỹ năng.
+2. **B** mở túi, **Tab** mở nhân vật, **P** tạm dừng, **F** tương tác, **1–4** dùng ô bình đã gán. Skill dùng phím hiển thị trên thanh kỹ năng.
 3. Chỉnh quái/wave/marker/cửa trong `Level01Definition.asset`. Menu **Dungeon Merchant → Levels → Build Playable Level 01** dựng lại từ cấu hình mặc định trong `CryptLevelSetup.cs`; thao tác này ghi đè các chỉnh tay trên asset/prefab sinh ra.
 4. **Preview Level 01 With Isolated Save** chơi thử bằng bản sao save trong `Library/CryptValidation`, không dùng profile chính. Hai menu **Validate Level 01 Flow** và **Validate Boss Summon Cancellation** tự kiểm tra tiến độ và ghi báo cáo ở `Artifacts/Level01Validation`.
-5. Camera đang giữ tùy chọn debug `CryptDarkness → Full Bright For Testing` của scene cũ. Bỏ chọn khi đo ánh sáng; preview ảnh nghiệm thu đã tắt tùy chọn này trong Play Mode.
+5. Bóng tối được bật mặc định. `Full Bright For Testing` và các tùy chọn miễn chi phí/cooldown chỉ có tác dụng trong Editor; bản build luôn áp dụng luật chơi thật.
 
-Báo cáo: [luồng hoàn chỉnh](Artifacts/Level01Validation/flow-smoke.json), [hủy triệu hồi khi Boss chết](Artifacts/Level01Validation/boss-cancellation.json). Kiểm thử dùng di chuyển tự động/kill mô phỏng để xác minh state, không đại diện chiến đấu của người chơi. Tham chiếu cân bằng khi playtest: cấp 2, Kiếm Linh Mộc `I111`, đầy chỉ số, 2 HP và 1 mana; chỉ áp dụng profile test.
+Báo cáo: [luồng hoàn chỉnh](Artifacts/Level01Validation/flow-smoke.json), [hủy triệu hồi khi Boss chết](Artifacts/Level01Validation/boss-cancellation.json). Kiểm thử dùng di chuyển tự động/kill mô phỏng để xác minh state, không đại diện chiến đấu của người chơi. Tham chiếu cân bằng: nhân vật mới cấp 1, Kiếm Linh Mộc `I111` hoặc mua Cung Linh Mộc `I115` ở Hub, một bình HP và một bình mana. Kiếm được trang bị và bình được gán ô nhanh trên save mới. Bắn thường của cung không tốn mana; kỹ năng vẫn dùng tài nguyên/cooldown thật.
 
 Ngân sách mục tiêu: 50/45/45/45/70 giây cho năm khu, thêm 20 giây nhặt đồ/chuyển khu = 275 giây. Cần playtest thủ công để chốt damage, HP, đường né, motion sprite và nhịp 4–5 phút. VFX hình học và âm báo tổng hợp là bản đầu; chưa có bản nhạc/VFX mỹ thuật cuối. Cột không vỡ; minimap đầy đủ, NPC hội thoại, dịch chuyển nội màn và trang bị rơi ngẫu nhiên để sau.
 
 Bản khung trước triển khai được giữ tại `Artifacts/Level01IntegrationPlan/kich-ban-truoc-trien-khai.md`. Dữ liệu marker/grid cũ vẫn ở `Artifacts/Level01SpawnPlan`; bảng wave đang dùng xem [LEVEL01_SPAWN_PLAN.md](LEVEL01_SPAWN_PLAN.md).
+
+## Cập nhật gameplay 09/12/2026
+
+- F dùng chung cho tương tác ở Hub và Hầm Mộ; E chỉ dùng ô kỹ năng thứ hai.
+- Save mới trang bị I111, gán I127/I130 vào ô 1/2, giữ 150 vàng. Save cũ và retry giữ trang bị/ô nhanh đã lưu.
+- Cooldown theo ID kỹ năng để không reset khi đổi ô. Bypass trang bị/chi phí/cooldown và full bright chỉ có hiệu lực trong Editor, mặc định tắt.
+- Đạn nhanh kiểm tra toàn đoạn di chuyển, dừng ở tường/cột; nhân vật chết hủy cả đạn gây damage lẫn đạn trang trí. Damage cận chiến/AoE bị vật chắn chặn.
+- Vàng giữ luật miễn ô túi, chia thêm stack khi đầy; không cắt mất phần vượt stack. Save tính giới hạn theo ô vật phẩm. Pickup vàng dự phòng khi cộng trực tiếp thất bại.
+- Save v1 có trường cryptCleared tùy chọn; chỉ báo clear map sau khi ghi nhân vật thành công. Khi load, cờ clear trong save khôi phục world map; tiến độ map cũ được chuyển tiếp.
+- Menu Validate Level 01 Combat And Persistence kiểm tra profile cấp 1, 8 vũ khí, 16 skill và trường hợp ghi save thất bại. Lỗi ghi được tạo có chủ đích trong profile test.
+- Preview Level 01 With Fresh Level 1 Save tạo lượt thử cấp 1 tách khỏi save chính. Các test bảo toàn PlayerPrefs độ bền và tiến độ khi dừng.
+- Combat pilot là thăm dò bằng bot điều khiển movement/attack/skill thật, không thay cho playtest thủ công và không chứng minh mục tiêu thời lượng đã đạt.
+
+- Cân độ bền bản triển khai 09/12/2026: kiếm/cung theo bậc dùng 200/240/300/380; dữ liệu đồng bộ trong workbook nguồn. Mức cũ 80 ở bậc đầu thấp hơn ngân sách đánh thường của toàn màn. Đây là điều chỉnh ngân sách, chưa chứng nhận mục tiêu thời gian 4–5 phút.
+- Kiểm thử combat/save cuối: 403 kiểm tra đạt, 8 vũ khí và 16 kỹ năng. Lượt bot chưa thay thế ba lượt chơi thủ công mỗi hướng.
+
+- Nghiệm thu kỹ thuật 10/12/2026: Windows 64-bit release/QA build 0 lỗi, 0 cảnh báo; kiểm tra lưu qua hai process đạt 23 + 12. Đã sửa tham chiếu tooltip gây cảnh báo thiếu script và thứ tự khởi tạo thanh bình. Cờ clear trong smoke standalone được gán để kiểm tra lưu, không thay thế lượt thắng thực tế.

@@ -11,7 +11,7 @@ namespace FourSeasonsWorld
 {
     public enum Season : byte { Center = 0, Spring = 1, Summer = 2, Autumn = 3, Winter = 4 }
 
-    public enum PropClass : byte { Tree = 0, Bush = 1, Rock = 2, Cover = 3 }
+    public enum PropClass : byte { Tree = 0, Bush = 1, Rock = 2, Cover = 3, Decor = 4, Forage = 5 }   // Decor: đồ trang trí tĩnh (không lay)
 
     [Serializable]
     public class GenSettings
@@ -28,6 +28,9 @@ namespace FourSeasonsWorld
         public bool generateWater = true;
         public bool generateCliffs = true;
         public bool generatePaths = true;
+        public bool grassClumps = true;
+        public bool generateBiomes = true;    // rừng sâu, đầm lầy, đồng cỏ, phế tích, cây cổ thụ, cây chết, đá tảng, điểm thu thập
+        public float biomeDensity = 1f;       // rải cỏ thành cụm 3-6 búi (giống mảng cỏ cao trong ảnh tham chiếu)
         public bool generateBridges = true;
     }
 
@@ -38,7 +41,18 @@ namespace FourSeasonsWorld
         public PropClass cls;
         public string key;         // đường dẫn asset tương đối (không đuôi .png)
         public float colliderR;    // 0 = không collider
+        public float scale = 1f;   // phóng to sprite (đá tảng, cây cổ thụ...)
+        public int order;          // sortingOrder (đồ phẳng trên mặt đất dùng -2)
+        public float softShadow;   // >0: thêm bóng elip mềm, rộng = softShadow * bề rộng sprite
+        public byte shade;         // 0..255 độ tối do vùng rừng sâu / đầm lầy
+        public byte shadeKind;     // 1 rừng sâu, 2 đầm lầy
+        public string item;        // Forage: mã vật phẩm
+        public int amount;         // Forage: số lượng
+        public string depleted;    // Forage: sprite sau khi hái (null = ẩn)
+        public float respawn;      // Forage: giây hồi lại
     }
+
+    public class ZoneSpawn { public string type; public float x, y, rx, ry; }
 
     public struct BridgeSpawn { public int xl, xr, y; }       // cầu ngang: phủ [xl..xr], tấm ván ở hàng y và y+1
     public struct CliffSpawn { public int x, y; public byte part; } // part: 0 trái, 1 giữa, 2 phải
@@ -56,6 +70,8 @@ namespace FourSeasonsWorld
         public List<BridgeSpawn> bridges = new List<BridgeSpawn>();
         public List<CliffSpawn> cliffs = new List<CliffSpawn>();
         public List<PropSpawn> props = new List<PropSpawn>();
+        public List<ZoneSpawn> zones = new List<ZoneSpawn>();
+        public byte[,] shade, shadeKind, meadow;   // độ tối + loại vùng cho từng ô (nền và vật thể)
         public bool InB(int x, int y) { return x >= minX && y >= minY && x < minX + w && y < minY + h; }
     }
 
@@ -125,6 +141,7 @@ namespace FourSeasonsWorld
             int n = S.worldSize;
             D.season = new Season[n, n]; D.water = new byte[n, n]; D.path = new bool[n, n];
             D.bridge = new bool[n, n]; D.cliff = new bool[n, n]; D.clearing = new byte[n, n]; D.rnd = new byte[n, n];
+            D.shade = new byte[n, n]; D.shadeKind = new byte[n, n]; D.meadow = new byte[n, n];
 
             for (int ix = 0; ix < n; ix++)
                 for (int iy = 0; iy < n; iy++)
@@ -136,7 +153,10 @@ namespace FourSeasonsWorld
             if (S.generatePaths) BuildPaths();
             if (S.generateBridges && S.generateWater) BuildBridges();
             if (S.generateCliffs) BuildCliffs();
+            if (S.generateBiomes) BuildZonesAndSites();
             BuildProps();
+            if (S.generateBiomes) BuildFeatures();
+            ApplyShadeToProps();
             return D;
         }
 
@@ -524,8 +544,8 @@ namespace FourSeasonsWorld
             {
                 case Season.Spring: return new[] { new Sp("flowers_daisies_1", 2f, 0), new Sp("flowers_daisies_2", 2f, 0), new Sp("flowers_lavender_1", 1f, 0), new Sp("flowers_poppies_1", 1f, 0), new Sp("grass_short_1", 2f, 0), new Sp("grass_short_2", 2f, 0), new Sp("clover_clover_1", 1f, 0), new Sp("!sf_crocus_purple", 1f, 0), new Sp("!sf_crocus_white", 1f, 0), new Sp("!sf_daffodils", 1.2f, 0) };
                 case Season.Summer: return new[] { new Sp("flowers_daisies_1", 1.2f, 0), new Sp("flowers_lavender_2", 1f, 0), new Sp("flowers_poppies_2", 1f, 0), new Sp("grass_short_1", 2.5f, 0), new Sp("grass_tall_1", 2f, 0), new Sp("grass_tall_2", 2f, 0), new Sp("clover_clover_2", 1f, 0) };
-                case Season.Autumn: return new[] { new Sp("grass_short_1", 2f, 0), new Sp("grass_tall_1", 2f, 0), new Sp("grass_tall_2", 1.5f, 0), new Sp("clover_clover_1", 1f, 0), new Sp("flowers_poppies_1", .6f, 0) };
-                default: return new[] { new Sp("grass_short_1", 2f, 0), new Sp("grass_short_2", 2f, 0), new Sp("grass_tall_2", 1f, 0), new Sp("clover_clover_1", .8f, 0) };
+                case Season.Autumn: return new[] { new Sp("@art/FS_DryGrass_short1", 1.6f, 0), new Sp("@art/FS_DryGrass_short2", 1.2f, 0), new Sp("@art/FS_DryGrass_tall1", 2f, 0), new Sp("@art/FS_DryGrass_tall2", 1.6f, 0), new Sp("@art/FS_RustGrass_tall1", 1f, 0), new Sp("@art/FS_RustGrass_short1", .8f, 0), new Sp("flowers_poppies_1", .6f, 0) };
+                default: return new[] { new Sp("@art/FS_FrostGrass_short1", 2f, 0), new Sp("@art/FS_FrostGrass_short2", 2f, 0), new Sp("@art/FS_FrostGrass_tall1", 1.4f, 0), new Sp("@art/FS_FrostGrass_tall2", 1f, 0) };
             }
         }
         static readonly string[] AutumnDecor = { "03_Autumn_Thu/Props_And_Decor/sf_acorn_pile", "03_Autumn_Thu/Props_And_Decor/sf_autumn_mushrooms", "03_Autumn_Thu/Props_And_Decor/sf_pinecone_pile" };
@@ -546,6 +566,7 @@ namespace FourSeasonsWorld
         }
         string CoverKey(Season s, string name)
         {
+            if (name[0] == '@') return name;
             return Folder(s) + "/GroundCover/" + (name[0] == '!' ? name.Substring(1) : name + "_" + Suf(s));
         }
 
@@ -563,6 +584,8 @@ namespace FourSeasonsWorld
             if (s != Season.Center) return s;
             return R01(x >> 3, y >> 3, 123) < 0.55f ? Season.Spring : Season.Summer;
         }
+
+        bool[,] fWaterBig, fWaterSmall, fPathBig, fPathSmall, fBridge, fCliff;
 
         bool[,] Dilate(bool[,] src, float r)
         {
@@ -596,6 +619,7 @@ namespace FourSeasonsWorld
             var nearPathSmall = Dilate(pth, 1.1f);
             var nearBridge = Dilate(brg, 2.5f);
             var nearCliff = Dilate(cl, 1.6f);
+            fWaterBig = nearWaterBig; fWaterSmall = nearWaterSmall; fPathBig = nearPathBig; fPathSmall = nearPathSmall; fBridge = nearBridge; fCliff = nearCliff;
 
             Func<int, int, bool> plazaBig = (x, y) => InPlaza(x, y, 4);
             Func<int, int, bool> plazaSmall = (x, y) => InPlaza(x, y, 0);
@@ -714,12 +738,417 @@ namespace FourSeasonsWorld
                     if (Rf(px, py, 243) > pc) continue;
                     Season ps = PropSeason(x, y, s);
                     float r = Rf(px, py, 244);
-                    string key;
-                    if (ps == Season.Autumn && r < 0.22f) key = AutumnDecor[(int)(Rf(px, py, 245) * AutumnDecor.Length) % AutumnDecor.Length];
-                    else if (ps == Season.Winter && r < 0.30f) key = WinterDecor[(int)(Rf(px, py, 245) * WinterDecor.Length) % WinterDecor.Length];
+                    string key; bool decor = false;
+                    if (ps == Season.Autumn && r < 0.22f) { key = AutumnDecor[(int)(Rf(px, py, 245) * AutumnDecor.Length) % AutumnDecor.Length]; decor = true; }
+                    else if (ps == Season.Winter && r < 0.30f) { key = WinterDecor[(int)(Rf(px, py, 245) * WinterDecor.Length) % WinterDecor.Length]; decor = true; }
                     else key = CoverKey(ps, Pick(CoverList(ps), Rf(px, py, 246)).name);
-                    D.props.Add(new PropSpawn { x = px, y = py, season = s, cls = PropClass.Cover, key = key, colliderR = 0f });
+                    D.props.Add(new PropSpawn { x = px, y = py, season = s, cls = decor ? PropClass.Decor : PropClass.Cover, key = key, colliderR = 0f });
+                    // cụm cỏ: thêm vài búi cùng loại quanh điểm này (chỉ với cỏ, không với hoa lẻ / đồ trang trí)
+                    if (S.grassClumps && !decor && (key.Contains("grass_") || key.Contains("Grass_")))
+                    {
+                        int extra = 2 + (int)(Rf(px, py, 251) * 4f);          // 2..5 búi thêm
+                        for (int q = 0; q < extra; q++)
+                        {
+                            float ang = Rf(px, py, 252 + q) * 6.2832f, rad = 0.25f + Rf(px, py, 260 + q) * 0.9f;
+                            float qx = px + (float)Math.Cos(ang) * rad, qy = py + (float)Math.Sin(ang) * rad * 0.7f;
+                            int qxi = (int)Math.Floor(qx), qyi = (int)Math.Floor(qy);
+                            if (!In(qxi, qyi)) continue;
+                            int qix = IX(qxi), qiy = IY(qyi);
+                            if (wat[qix, qiy] || brg[qix, qiy] || pth[qix, qiy] || cl[qix, qiy] || plazaSmall(qxi, qyi)) continue;
+                            string key2 = CoverKey(ps, Pick(CoverList(ps), Rf(qx, qy, 270 + q)).name);
+                            if (!(key2.Contains("grass_") || key2.Contains("Grass_"))) key2 = key;
+                            D.props.Add(new PropSpawn { x = qx, y = qy, season = s, cls = PropClass.Cover, key = key2, colliderR = 0f });
+                        }
+                    }
                 }
+        }
+
+        // =====================================================================
+        //  BIOME PHỤ: rừng sâu / đầm lầy / đồng cỏ + phế tích + cây cổ thụ + cây chết + đá tảng + điểm thu thập
+        // =====================================================================
+        struct ZoneDef { public string type; public float px, py, rx, ry; public ZoneDef(string t, float a, float b, float c, float d) { type = t; px = a; py = b; rx = c; ry = d; } }
+        static readonly ZoneDef[] ZoneDefs = {
+            new ZoneDef("DarkForest", 760, 140, 135, 95),
+            new ZoneDef("DarkForest", 1130, 300, 95, 75),
+            new ZoneDef("Swamp", 930, 445, 85, 45),
+            new ZoneDef("Swamp", 680, 1000, 85, 60),
+            new ZoneDef("Meadow", 985, 735, 125, 65),
+            new ZoneDef("Meadow", 1105, 1105, 105, 58),
+            new ZoneDef("Meadow", 790, 935, 85, 62),
+        };
+        // Điểm phế tích: loại 0 đền tượng, 1 vọng đài, 2 cổng đá
+        static readonly float[][] RuinSites = {
+            new float[]{740,235,0}, new float[]{1150,205,2}, new float[]{1170,905,1}, new float[]{85,205,0}, new float[]{110,1050,2}, new float[]{700,1130,1} };
+        static readonly float[][] GiantSites = { new float[]{700,62}, new float[]{1100,228}, new float[]{420,58} };
+
+        float ZoneStrength(ZoneDef z, int x, int y)
+        {
+            float ex = MX(z.px), ey = MY(z.py), rx = z.rx / MM * W, ry = z.ry / MM * W;
+            float dx = (x - ex) / rx, dy = (y - ey) / ry;
+            float wob = 1f + (Fbm(x * 0.07f + 7f, y * 0.07f + 3f, 330) - 0.5f) * 0.5f;
+            float d = (float)Math.Sqrt(dx * dx + dy * dy) / wob;
+            return Math.Min(1f, Math.Max(0f, (1f - d) / 0.45f));
+        }
+
+        bool FreeSpot(int x, int y, bool big)
+        {
+            if (!In(x, y)) return false;
+            int ix = IX(x), iy = IY(y);
+            if (D.clearing[ix, iy] != 0) return false;
+            if (InPlaza(x, y, big ? 4 : 0)) return false;
+            if (big) return !(fWaterBig[ix, iy] || fPathBig[ix, iy] || fBridge[ix, iy] || fCliff[ix, iy]);
+            return !(fWaterSmall[ix, iy] || fPathSmall[ix, iy] || fBridge[ix, iy] || D.cliff[ix, iy]);
+        }
+
+        bool SiteClear(int x, int y, int r)
+        {
+            for (int dx = -r; dx <= r; dx++)
+                for (int dy = -r; dy <= r; dy++)
+                {
+                    if (dx * dx + dy * dy > r * r) continue;
+                    int xx = x + dx, yy = y + dy;
+                    if (!In(xx, yy)) return false;
+                    int ix = IX(xx), iy = IY(yy);
+                    if (D.water[ix, iy] != 0 || D.path[ix, iy] || D.cliff[ix, iy] || D.bridge[ix, iy] || InPlaza(xx, yy, 2)) return false;
+                }
+            return true;
+        }
+
+        bool FindSite(float px, float py, int r, out int sx, out int sy)
+        {
+            int bx = (int)Math.Round(MX(px)), by = (int)Math.Round(MY(py));
+            for (int rad = 0; rad <= 14; rad++)
+                for (int dx = -rad; dx <= rad; dx++)
+                    for (int dy = -rad; dy <= rad; dy++)
+                    {
+                        if (Math.Max(Math.Abs(dx), Math.Abs(dy)) != rad) continue;
+                        if (SiteClear(bx + dx, by + dy, r)) { sx = bx + dx; sy = by + dy; return true; }
+                    }
+            sx = sy = 0; return false;
+        }
+
+        void MarkReserve(int x, int y, int r, byte id)
+        {
+            for (int dx = -r; dx <= r; dx++)
+                for (int dy = -r; dy <= r; dy++)
+                    if (dx * dx + dy * dy <= r * r && In(x + dx, y + dy) && D.clearing[IX(x + dx), IY(y + dy)] == 0) D.clearing[IX(x + dx), IY(y + dy)] = id;
+        }
+
+        void AddProp(float x, float y, PropClass c, string key, float col = 0f, float scale = 1f, int order = 0, float soft = 0f)
+        {
+            int xi = (int)Math.Floor(x), yi = (int)Math.Floor(y);
+            Season s = In(xi, yi) ? D.season[IX(xi), IY(yi)] : Season.Center;
+            D.props.Add(new PropSpawn { x = x, y = y, season = s, cls = c, key = key, colliderR = col, scale = scale, order = order, softShadow = soft });
+        }
+
+        struct RuinSite { public int x, y, kind; }
+        readonly List<RuinSite> ruinSites = new List<RuinSite>();
+        readonly List<int[]> giantSites = new List<int[]>();
+        readonly List<ZoneDef> zoneList = new List<ZoneDef>();
+
+        void BuildZonesAndSites()
+        {
+            // --- vùng (zone) + độ tối nền
+            foreach (var z in ZoneDefs)
+            {
+                zoneList.Add(z);
+                D.zones.Add(new ZoneSpawn { type = z.type, x = MX(z.px), y = MY(z.py), rx = z.rx / MM * W, ry = z.ry / MM * W });
+                if (z.type == "Meadow")
+                {
+                    float mx = MX(z.px), my = MY(z.py), mrx = z.rx / MM * W, mry = z.ry / MM * W;
+                    for (int x = (int)(mx - mrx * 1.4f); x <= (int)(mx + mrx * 1.4f); x++)
+                        for (int y = (int)(my - mry * 1.4f); y <= (int)(my + mry * 1.4f); y++)
+                        {
+                            if (!In(x, y)) continue;
+                            byte mv = (byte)(ZoneStrength(z, x, y) * 255f);
+                            if (mv > D.meadow[IX(x), IY(y)]) D.meadow[IX(x), IY(y)] = mv;
+                        }
+                    continue;
+                }
+                byte kind = (byte)(z.type == "DarkForest" ? 1 : 2);
+                float ex = MX(z.px), ey = MY(z.py), rx = z.rx / MM * W, ry = z.ry / MM * W;
+                for (int x = (int)(ex - rx * 1.6f); x <= (int)(ex + rx * 1.6f); x++)
+                    for (int y = (int)(ey - ry * 1.6f); y <= (int)(ey + ry * 1.6f); y++)
+                    {
+                        if (!In(x, y)) continue;
+                        float s = ZoneStrength(z, x, y);
+                        byte v = (byte)(s * 255f);
+                        if (v > D.shade[IX(x), IY(y)]) { D.shade[IX(x), IY(y)] = v; D.shadeKind[IX(x), IY(y)] = kind; }
+                    }
+            }
+            // --- phế tích
+            byte rid = 100;
+            foreach (var r in RuinSites)
+            {
+                int sx, sy;
+                if (!FindSite(r[0], r[1], 8, out sx, out sy)) continue;
+                ruinSites.Add(new RuinSite { x = sx, y = sy, kind = (int)r[2] });
+                MarkReserve(sx, sy, 9, rid++);
+            }
+            // --- cây cổ thụ
+            foreach (var g in GiantSites)
+            {
+                int sx, sy;
+                if (!FindSite(g[0], g[1], 9, out sx, out sy)) continue;
+                giantSites.Add(new[] { sx, sy });
+                MarkReserve(sx, sy, 9, rid++);
+            }
+        }
+
+        // ---- danh mục
+        const string PL = "@plants/";
+        static string Art(string n) { return "@art/" + n; }
+        static readonly Sp[] DarkTrees = {
+            new Sp(PL+"0",2.5f,.3f), new Sp(PL+"1",2.5f,.35f), new Sp(PL+"4",1.5f,.4f), new Sp(PL+"6",1.5f,.3f), new Sp(PL+"9",1.2f,.28f), new Sp(PL+"10",1.2f,.28f),
+            new Sp(PL+"31",.8f,.3f), new Sp(PL+"30",.8f,.35f),
+            new Sp("02_Summer_Ha/Trees/spruce_norway_1_summer",2.5f,.35f), new Sp("02_Summer_Ha/Trees/pine_scots_1_summer",2f,.35f), new Sp("02_Summer_Ha/Trees/oak_spreading_1_summer",2.5f,.45f) };
+        static readonly Sp[] DarkBushes = { new Sp(PL+"32",1f,0), new Sp(PL+"33",1f,0), new Sp(PL+"35",1f,0), new Sp(PL+"37",1f,0), new Sp(PL+"38",1f,0), new Sp("@art/FS_TD_00",1f,0), new Sp("@art/FS_TD_01",1f,0) };
+        static readonly Sp[] Ferns = { new Sp("@art/FS_TD_12",1f,0), new Sp("@art/FS_TD_13",1f,0), new Sp("@art/FS_TD_14",1f,0), new Sp("@art/FS_TD_15",1f,0), new Sp("@art/FS_TD_04",.6f,0), new Sp("@art/FS_TD_05",.6f,0) };
+        static readonly Sp[] SwampDead = { new Sp("00_Common/Props_And_Ruins/BrokenLogs/Broken_tree2_1-1",2f,.25f), new Sp("00_Common/Props_And_Ruins/BrokenLogs/Broken_tree2_2-1",2f,.25f), new Sp("@art/FS_DeadTreeA",1.5f,.28f), new Sp("@art/FS_DeadTreeB",1.5f,.28f), new Sp("@art/FS_DeadTreeC",1.5f,.28f) };
+        static readonly Sp[] Cattails = { new Sp("@art/FS_TD_16",1f,0), new Sp("@art/FS_TD_17",1f,0), new Sp("@art/FS_TD_18",1f,0), new Sp("@art/FS_TD_19",1f,0) };
+        static readonly string[] Mushrooms = { "@art/FS_TD_06", "@art/FS_TD_07", "@art/FS_TD_08", "@art/FS_TD_09", "@art/FS_TD_22", "@art/FS_TD_24" };
+        static readonly string[] Stumps = { "00_Common/Props_And_Ruins/BrokenLogs/Broken_tree1_4", "00_Common/Props_And_Ruins/BrokenLogs/Broken_tree2_4", "00_Common/Props_And_Ruins/BrokenLogs/Broken_tree3_4", "00_Common/Props_And_Ruins/BrokenLogs/Broken_tree2_3", "@art/FS_TD_02", "@art/FS_TD_03" };
+        static readonly string[] Logs = { "00_Common/Props_And_Ruins/BrokenLogs/Broken_tree1_1", "00_Common/Props_And_Ruins/BrokenLogs/Broken_tree2_1", "00_Common/Props_And_Ruins/BrokenLogs/Broken_tree3_1", "@art/FS_TD_02", "@art/FS_TD_03" };
+        static readonly string[] Boulders = { "00_Common/Props_And_Ruins/Rocks/Rock_shadow3_1", "00_Common/Props_And_Ruins/Rocks/Rock_shadow3_2", "00_Common/Props_And_Ruins/Rocks/Rock_shadow3_3", "00_Common/Props_And_Ruins/Rocks/Rock_shadow3_4", "00_Common/Props_And_Ruins/Rocks/Rock_shadow1_1", "00_Common/Props_And_Ruins/Rocks/Rock_shadow2_1" };
+        static readonly string[] RuinRubble = { "00_Common/Props_And_Ruins/Ruins/Ruin_shadow1_3", "00_Common/Props_And_Ruins/Ruins/Ruin_shadow2_3", "00_Common/Props_And_Ruins/Ruins/Ruin_shadow3_3", "00_Common/Props_And_Ruins/Ruins/Ruin_shadow1_4", "00_Common/Props_And_Ruins/Ruins/Ruin_shadow2_4", "00_Common/Props_And_Ruins/Ruins/Ruin_shadow3_4", "00_Common/Props_And_Ruins/Ruins/Ruin_shadow1_5", "00_Common/Props_And_Ruins/Ruins/Ruin_shadow2_5" };
+        static readonly string[] RuinBig = { "00_Common/Props_And_Ruins/Ruins/Ruin_shadow1_1", "00_Common/Props_And_Ruins/Ruins/Ruin_shadow2_1", "00_Common/Props_And_Ruins/Ruins/Ruin_shadow3_1", "00_Common/Props_And_Ruins/Ruins/Ruin_shadow1_2", "00_Common/Props_And_Ruins/Ruins/Ruin_shadow2_2", "00_Common/Props_And_Ruins/Ruins/Ruin_shadow3_2" };
+
+        void AddForage(float x, float y, string key, string item, int amount, string depleted, float respawn, int order = 0)
+        {
+            int xi = (int)Math.Floor(x), yi = (int)Math.Floor(y);
+            Season s = In(xi, yi) ? D.season[IX(xi), IY(yi)] : Season.Center;
+            D.props.Add(new PropSpawn { x = x, y = y, season = s, cls = PropClass.Forage, key = key, item = item, amount = amount, depleted = depleted, respawn = respawn, order = order });
+        }
+
+        void BuildFeatures()
+        {
+            float bd = Math.Max(0.2f, S.biomeDensity);
+            // ---------- 1) vùng rừng sâu + đầm lầy + đồng cỏ
+            foreach (var z in zoneList)
+            {
+                float ex = MX(z.px), ey = MY(z.py), rx = z.rx / MM * W, ry = z.ry / MM * W;
+                int x0 = (int)(ex - rx * 1.2f), x1 = (int)(ex + rx * 1.2f), y0 = (int)(ey - ry * 1.2f), y1 = (int)(ey + ry * 1.2f);
+                if (z.type == "DarkForest")
+                {
+                    for (float gy = y0; gy <= y1; gy += 1.8f / bd)
+                        for (float gx = x0; gx <= x1; gx += 1.8f / bd)
+                        {
+                            float px = gx + (Rf(gx, gy, 301) - 0.5f) * 2f, py = gy + (Rf(gx, gy, 302) - 0.5f) * 2f;
+                            int xi = (int)Math.Floor(px), yi = (int)Math.Floor(py);
+                            if (!FreeSpot(xi, yi, true)) continue;
+                            float s = ZoneStrength(z, xi, yi); if (s <= 0f) continue;
+                            if (Rf(px, py, 303) > 0.95f * s) continue;
+                            Sp sp = Pick(DarkTrees, Rf(px, py, 304));
+                            AddProp(px, py, PropClass.Tree, sp.name, sp.col, 1f, 0, 0.8f);
+                        }
+                    for (float gy = y0; gy <= y1; gy += 1.5f / bd)
+                        for (float gx = x0; gx <= x1; gx += 1.5f / bd)
+                        {
+                            float px = gx + (Rf(gx, gy, 311) - 0.5f) * 1.4f, py = gy + (Rf(gx, gy, 312) - 0.5f) * 1.4f;
+                            int xi = (int)Math.Floor(px), yi = (int)Math.Floor(py);
+                            if (!FreeSpot(xi, yi, false)) continue;
+                            float s = ZoneStrength(z, xi, yi); if (s <= 0f) continue;
+                            float r = Rf(px, py, 313);
+                            if (r < 0.20f * s) { Sp sp = Pick(DarkBushes, Rf(px, py, 314)); AddProp(px, py, sp.name.StartsWith(PL) ? PropClass.Bush : PropClass.Bush, sp.name, 0f, 1f, 0, sp.name.StartsWith(PL) ? 0.7f : 0f); }
+                            else if (r < 0.46f * s) { Sp sp = Pick(Ferns, Rf(px, py, 315)); AddProp(px, py, PropClass.Cover, sp.name); }
+                            else if (r < 0.475f * s) AddForage(px, py, Mushrooms[(int)(Rf(px, py, 316) * Mushrooms.Length) % Mushrooms.Length], "red_mushroom", 1 + (int)(Rf(px, py, 317) * 3f), null, 90f);
+                            else if (r < 0.49f * s) AddProp(px, py, PropClass.Decor, Stumps[(int)(Rf(px, py, 318) * Stumps.Length) % Stumps.Length], 0f, 1f, 0, 0.6f);
+                            else if (r < 0.497f * s) AddProp(px, py, PropClass.Decor, Logs[(int)(Rf(px, py, 319) * Logs.Length) % Logs.Length], 0.3f, 1f, 0);
+                        }
+                }
+                else if (z.type == "Swamp")
+                {
+                    for (float gy = y0; gy <= y1; gy += 2.6f / bd)
+                        for (float gx = x0; gx <= x1; gx += 2.6f / bd)
+                        {
+                            float px = gx + (Rf(gx, gy, 321) - 0.5f) * 2.4f, py = gy + (Rf(gx, gy, 322) - 0.5f) * 2.4f;
+                            int xi = (int)Math.Floor(px), yi = (int)Math.Floor(py);
+                            if (!FreeSpot(xi, yi, true)) continue;
+                            float s = ZoneStrength(z, xi, yi); if (s <= 0f) continue;
+                            float r = Rf(px, py, 323);
+                            if (r < 0.20f * s) { Sp sp = Pick(SwampDead, Rf(px, py, 324)); AddProp(px, py, PropClass.Tree, sp.name, sp.col, 1f, 0, 0.7f); }
+                            else if (r < 0.30f * s) AddProp(px, py, PropClass.Tree, "02_Summer_Ha/Trees/willow_weeping_1_summer", 0.35f, 1f, 0, 0.8f);
+                        }
+                    for (float gy = y0; gy <= y1; gy += 1.3f / bd)
+                        for (float gx = x0; gx <= x1; gx += 1.3f / bd)
+                        {
+                            float px = gx + (Rf(gx, gy, 331) - 0.5f) * 1.2f, py = gy + (Rf(gx, gy, 332) - 0.5f) * 1.2f;
+                            int xi = (int)Math.Floor(px), yi = (int)Math.Floor(py);
+                            if (!In(xi, yi) || InPlaza(xi, yi, 0)) continue;
+                            int ix = IX(xi), iy = IY(yi);
+                            if (D.water[ix, iy] != 0 || D.path[ix, iy] || D.bridge[ix, iy] || D.cliff[ix, iy]) continue;
+                            float s = ZoneStrength(z, xi, yi); if (s <= 0f) continue;
+                            bool nearWater = fWaterBig[ix, iy];
+                            float r = Rf(px, py, 333);
+                            if (nearWater && r < 0.55f * s) { Sp sp = Pick(Cattails, Rf(px, py, 334)); AddProp(px, py, PropClass.Cover, sp.name); }
+                            else if (r < 0.14f * s) { Sp sp = Pick(Ferns, Rf(px, py, 335)); AddProp(px, py, PropClass.Cover, sp.name); }
+                            else if (r < 0.165f * s) AddForage(px, py, Mushrooms[(int)(Rf(px, py, 336) * Mushrooms.Length) % Mushrooms.Length], "swamp_mushroom", 1 + (int)(Rf(px, py, 337) * 2f), null, 120f);
+                            else if (r < 0.18f * s) AddProp(px, py, PropClass.Decor, Stumps[(int)(Rf(px, py, 338) * Stumps.Length) % Stumps.Length], 0f, 1f, 0, 0.6f);
+                            else if (r < 0.185f * s) AddProp(px, py, PropClass.Decor, Logs[(int)(Rf(px, py, 339) * Logs.Length) % Logs.Length], 0.3f, 1f, 0);
+                        }
+                }
+                else // Meadow: đồng cỏ khô cao (mùa Thu)
+                {
+                    for (float gy = y0; gy <= y1; gy += 0.75f / bd)
+                        for (float gx = x0; gx <= x1; gx += 0.75f / bd)
+                        {
+                            float px = gx + (Rf(gx, gy, 341) - 0.5f) * 0.9f, py = gy + (Rf(gx, gy, 342) - 0.5f) * 0.9f;
+                            int xi = (int)Math.Floor(px), yi = (int)Math.Floor(py);
+                            if (!In(xi, yi)) continue;
+                            int ix = IX(xi), iy = IY(yi);
+                            if (D.water[ix, iy] != 0 || D.path[ix, iy] || D.bridge[ix, iy] || D.cliff[ix, iy] || InPlaza(xi, yi, 0) || D.clearing[ix, iy] > 90) continue;
+                            float s = ZoneStrength(z, xi, yi); if (s <= 0f) continue;
+                            float nz = Fbm(px * 0.12f + 5f, py * 0.12f, 343);
+                            if (Rf(px, py, 344) > (0.32f + nz * 0.9f) * s) continue;
+                            float rk = Rf(px, py, 345);
+                            string nm = rk < 0.30f ? "FS_DryGrass_tall1" : (rk < 0.58f ? "FS_DryGrass_tall2" : (rk < 0.82f ? "FS_RustGrass_tall1" : "FS_RustGrass_tall2"));
+                            AddProp(px, py, PropClass.Cover, "@art/" + nm);
+                        }
+                }
+            }
+
+            // ---------- 2) phế tích
+            foreach (var rs in ruinSites)
+            {
+                float cx0 = rs.x + 0.5f, cy0 = rs.y + 0.5f;
+                string P = "@art/";
+                if (rs.kind == 0)        // đền tượng: 2 tượng đối diện + bia + miếu nhỏ
+                {
+                    AddProp(cx0, cy0 - 0.6f, PropClass.Decor, P + "FS_PlazaDisc", 0f, 1f, -2);
+                    AddProp(cx0 - 2.6f, cy0, PropClass.Decor, P + "FS_StatueA", 0.55f, 1f, 0, 0.9f);
+                    AddProp(cx0 + 2.6f, cy0, PropClass.Decor, P + "FS_StatueB", 0.55f, 1f, 0, 0.9f);
+                    AddProp(cx0, cy0 + 2.4f, PropClass.Decor, P + "FS_Obelisk", 0.45f, 1f, 0, 0.9f);
+                    AddProp(cx0, cy0 - 3.3f, PropClass.Decor, P + "FS_StepStones", 0f, 1f, -2);
+                }
+                else if (rs.kind == 1)   // vọng đài giữa vòng đá
+                {
+                    AddProp(cx0, cy0 - 0.2f, PropClass.Decor, P + "FS_StoneCircle", 0f, 1f, -2);
+                    AddProp(cx0, cy0 - 0.4f, PropClass.Decor, P + "FS_Gazebo", 1.0f, 1f, 0, 1.0f);
+                    AddProp(cx0 + 0.5f, cy0 - 4.2f, PropClass.Decor, P + "FS_StepStones", 0f, 1f, -2);
+                    AddProp(cx0 - 3.4f, cy0 + 1.2f, PropClass.Decor, P + "FS_Shrine", 0.4f, 1f, 0, 0.9f);
+                }
+                else                     // cổng đá + 2 tượng canh + bia rune
+                {
+                    AddProp(cx0, cy0 + 0.6f, PropClass.Decor, P + "FS_PortalGate", 1.3f, 1f, 0, 0.9f);
+                    AddProp(cx0 - 4.2f, cy0 - 0.8f, PropClass.Decor, P + "FS_StatueA", 0.55f, 1f, 0, 0.9f);
+                    AddProp(cx0 + 4.2f, cy0 - 0.8f, PropClass.Decor, P + "FS_StatueB", 0.55f, 1f, 0, 0.9f);
+                    AddProp(cx0 + 0.2f, cy0 - 3.4f, PropClass.Decor, P + "FS_StoneScatter", 0f, 1f, -2);
+                    AddProp(cx0 + 3.1f, cy0 + 2.6f, PropClass.Decor, P + "FS_RuneSlab", 0.45f, 1f, 0, 0.9f);
+                }
+                // đống đổ nát rải quanh: vùng tối dùng phế tích đen, nơi khác dùng đá/cột màu be
+                bool darkSite = In(rs.x, rs.y) && D.shade[IX(rs.x), IY(rs.y)] > 80;
+                string[] beige = { "@art/FS_TD_29", "@art/FS_TD_31", "@art/FS_TD_33", "@art/FS_TD_21", "@art/FS_TD_23", "@art/FS_TD_25" };
+                int nb = 5 + (int)(Rf(cx0, cy0, 351) * 4f);
+                for (int q = 0; q < nb; q++)
+                {
+                    float a = Rf(cx0, cy0, 352 + q) * 6.2832f, rr = 4.2f + Rf(cx0, cy0, 370 + q) * 3.8f;
+                    float px = cx0 + (float)Math.Cos(a) * rr, py = cy0 + (float)Math.Sin(a) * rr * 0.75f;
+                    int xi = (int)Math.Floor(px), yi = (int)Math.Floor(py);
+                    if (!In(xi, yi) || D.water[IX(xi), IY(yi)] != 0 || D.path[IX(xi), IY(yi)] || D.cliff[IX(xi), IY(yi)]) continue;
+                    float r = Rf(px, py, 353);
+                    if (darkSite && r < 0.18f) AddProp(px, py, PropClass.Decor, RuinBig[(int)(Rf(px, py, 354) * RuinBig.Length) % RuinBig.Length], 0.9f, 1f, 0, 0.7f);
+                    else if (r < 0.32f) AddProp(px, py, PropClass.Decor, "@art/" + (Rf(px, py, 355) < 0.5f ? "FS_BrokenPillar" : "FS_FallenPillar"), 0.4f);
+                    else if (darkSite) AddProp(px, py, PropClass.Decor, RuinRubble[(int)(Rf(px, py, 356) * RuinRubble.Length) % RuinRubble.Length], 0.35f);
+                    else AddProp(px, py, PropClass.Decor, beige[(int)(Rf(px, py, 356) * beige.Length) % beige.Length], 0.3f);
+                }
+                // cây leo, dương xỉ mọc quanh phế tích
+                for (int q = 0; q < 14; q++)
+                {
+                    float a = Rf(cx0, cy0, 380 + q) * 6.2832f, rr = 1.5f + Rf(cx0, cy0, 400 + q) * 7f;
+                    float px = cx0 + (float)Math.Cos(a) * rr, py = cy0 + (float)Math.Sin(a) * rr * 0.75f;
+                    int xi = (int)Math.Floor(px), yi = (int)Math.Floor(py);
+                    if (!In(xi, yi) || D.water[IX(xi), IY(yi)] != 0 || D.path[IX(xi), IY(yi)]) continue;
+                    Sp sp = Pick(Ferns, Rf(px, py, 357)); AddProp(px, py, PropClass.Cover, sp.name);
+                }
+            }
+
+            // ---------- 3) cây cổ thụ
+            foreach (var g in giantSites)
+            {
+                AddProp(g[0] + 0.5f, g[1] + 0.5f, PropClass.Tree, "@art/FS_GiantTree", 1.5f, 1f, 0, 0.95f);
+                // vài đá + bụi quanh gốc
+                for (int q = 0; q < 6; q++)
+                {
+                    float a = Rf(g[0], g[1], 410 + q) * 6.2832f, rr = 3.5f + Rf(g[0], g[1], 420 + q) * 4f;
+                    float px = g[0] + (float)Math.Cos(a) * rr, py = g[1] + (float)Math.Sin(a) * rr * 0.7f;
+                    int xi = (int)Math.Floor(px), yi = (int)Math.Floor(py);
+                    if (!In(xi, yi) || D.water[IX(xi), IY(yi)] != 0 || D.path[IX(xi), IY(yi)]) continue;
+                    if (q % 2 == 0) AddProp(px, py, PropClass.Rock, "00_Common/Props_And_Ruins/Rocks/Rock_shadow1_" + (1 + q % 3), 0.38f);
+                    else AddProp(px, py, PropClass.Cover, Ferns[(int)(Rf(px, py, 430) * Ferns.Length) % Ferns.Length].name);
+                }
+            }
+
+            // ---------- 4) đá tảng (cụm 1-3 tảng, phóng to) + cây chết rải rác + điểm thu thập chung
+            float stepB = 8.5f / (float)Math.Sqrt(bd);
+            for (float gy = D.minY; gy < D.minY + D.h; gy += stepB)
+                for (float gx = D.minX; gx < D.minX + D.w; gx += stepB)
+                {
+                    float px = gx + (Rf(gx, gy, 441) - 0.5f) * stepB, py = gy + (Rf(gx, gy, 442) - 0.5f) * stepB;
+                    int xi = (int)Math.Floor(px), yi = (int)Math.Floor(py);
+                    if (!FreeSpot(xi, yi, true)) continue;
+                    int ix = IX(xi), iy = IY(yi);
+                    Season s = D.season[ix, iy];
+                    float p = s == Season.Autumn ? 0.42f : (D.shadeKind[ix, iy] == 1 ? 0.35f : (s == Season.Winter ? 0.22f : 0.14f));
+                    if (Rf(px, py, 443) > p) continue;
+                    int cnt = 1 + (int)(Rf(px, py, 444) * 2.6f);
+                    for (int q = 0; q < cnt; q++)
+                    {
+                        float bx = px + (q == 0 ? 0f : (Rf(px, py, 445 + q) - 0.5f) * 4.2f), by = py + (q == 0 ? 0f : (Rf(px, py, 450 + q) - 0.5f) * 2.4f);
+                        int bxi = (int)Math.Floor(bx), byi = (int)Math.Floor(by);
+                        if (!FreeSpot(bxi, byi, false)) continue;
+                        float sc = q == 0 ? 1.45f + Rf(px, py, 455) * 0.55f : 0.9f + Rf(bx, by, 456) * 0.4f;
+                        string key = Boulders[(int)(Rf(bx, by, 457) * Boulders.Length) % Boulders.Length];
+                        AddProp(bx, by, PropClass.Rock, key, 0.9f * sc * 0.5f + 0.2f, sc);
+                    }
+                }
+            // cây chết rải rác (Thu nhiều nhất)
+            float stepD = 6.5f / (float)Math.Sqrt(bd);
+            for (float gy = D.minY; gy < D.minY + D.h; gy += stepD)
+                for (float gx = D.minX; gx < D.minX + D.w; gx += stepD)
+                {
+                    float px = gx + (Rf(gx, gy, 461) - 0.5f) * stepD, py = gy + (Rf(gx, gy, 462) - 0.5f) * stepD;
+                    int xi = (int)Math.Floor(px), yi = (int)Math.Floor(py);
+                    if (!FreeSpot(xi, yi, true)) continue;
+                    Season s = D.season[IX(xi), IY(yi)];
+                    float p = s == Season.Autumn ? 0.30f : (s == Season.Winter ? 0.08f : (s == Season.Summer ? 0.05f : 0.03f));
+                    if (Rf(px, py, 463) > p) continue;
+                    string key = Rf(px, py, 464) < 0.6f ? Art("FS_DeadTree" + "ABC"[(int)(Rf(px, py, 465) * 3f) % 3]) : "00_Common/Props_And_Ruins/BrokenLogs/Broken_tree2_" + (Rf(px, py, 466) < 0.5f ? "1-1" : "2-1");
+                    AddProp(px, py, PropClass.Tree, key, 0.25f, 1f, 0, 0.7f);
+                }
+            // điểm thu thập chung: bụi quả đỏ (holly), đống hạt / nấm theo mùa
+            float stepF = 10f / (float)Math.Sqrt(bd);
+            for (float gy = D.minY; gy < D.minY + D.h; gy += stepF)
+                for (float gx = D.minX; gx < D.minX + D.w; gx += stepF)
+                {
+                    float px = gx + (Rf(gx, gy, 471) - 0.5f) * stepF, py = gy + (Rf(gx, gy, 472) - 0.5f) * stepF;
+                    int xi = (int)Math.Floor(px), yi = (int)Math.Floor(py);
+                    if (!FreeSpot(xi, yi, false)) continue;
+                    Season s = D.season[IX(xi), IY(yi)];
+                    Season ps = PropSeason(xi, yi, s);
+                    if (Rf(px, py, 473) > 0.55f) continue;
+                    float r = Rf(px, py, 474);
+                    if (ps == Season.Winter)
+                    {
+                        if (r < 0.5f) AddForage(px, py, "04_Winter_Dong/Props_And_Ice/frostpine_ice_crystal", "ice_crystal", 1 + (int)(Rf(px, py, 475) * 2f), null, 150f);
+                    }
+                    else if (ps == Season.Autumn && r < 0.5f)
+                        AddForage(px, py, AutumnDecor[(int)(Rf(px, py, 476) * AutumnDecor.Length) % AutumnDecor.Length], "forest_nuts", 2 + (int)(Rf(px, py, 477) * 4f), null, 100f);
+                    else if (r < 0.6f)
+                        AddForage(px, py, BushKey(ps, "sf_holly"), "crimberry", 3 + (int)(Rf(px, py, 478) * 4f), BushKey(ps, "bush_round_1"), 120f);
+                    else
+                        AddForage(px, py, Mushrooms[(int)(Rf(px, py, 479) * Mushrooms.Length) % Mushrooms.Length], "red_mushroom", 1 + (int)(Rf(px, py, 480) * 3f), null, 90f);
+                }
+        }
+
+        // độ tối của vùng rừng sâu / đầm lầy cho từng vật thể
+        void ApplyShadeToProps()
+        {
+            foreach (var p in D.props)
+            {
+                int xi = (int)Math.Floor(p.x), yi = (int)Math.Floor(p.y);
+                if (!In(xi, yi)) continue;
+                p.shade = D.shade[IX(xi), IY(yi)]; p.shadeKind = D.shadeKind[IX(xi), IY(yi)];
+            }
         }
     }
 }

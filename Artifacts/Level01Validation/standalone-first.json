@@ -1,0 +1,32 @@
+{
+    "method": "Standalone persistence smoke; victory is seeded, no combat balance claim.",
+    "phase": "first",
+    "persistentDataPath": "C:/Users/Admin/AppData/LocalLow/DungeonMerchantQA20261209/Level01Persistence",
+    "passed": true,
+    "checks": [
+        "PASS Boot into Hub",
+        "PASS Player build enforces cooldown and resource costs",
+        "PASS New character starts at level 1",
+        "PASS Starter gold and one potion of each kind",
+        "PASS Starter sword equipped",
+        "PASS Starter quick slots assigned",
+        "PASS Buy and equip starter bow using inventory transaction",
+        "PASS Change skill assignment",
+        "PASS Save before entering Crypt",
+        "PASS Crypt begins at entry/zone 1 without seals",
+        "PASS Use a real HP potion after damage",
+        "PASS Persist seeded clear flag",
+        "PASS Return through scene/save transition",
+        "PASS Returned/reopened at Hub",
+        "PASS Gold purchase persisted exactly once",
+        "PASS Consumed potion remains consumed",
+        "PASS Both weapons persisted",
+        "PASS Weapon wear persisted",
+        "PASS Experience persisted",
+        "PASS Quick slots persisted",
+        "PASS Changed skill slot persisted",
+        "PASS World map clear persisted",
+        "PASS Save v1 contains durable clear flag"
+    ],
+    "failures": []
+}

@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-10",
+  "enemyPrefabs": 14,
+  "combatChecks": 403,
+  "flowChecks": 49,
+  "bossCancellationChecks": 38,
+  "ritualCircleWorld": [
+    96.74,
+    -22.82
+  ],
+  "ritualInteractionWorld": [
+    97,
+    -23
+  ],
+  "interactionRadius": 3.5,
+  "keyboardFTest": {
+    "input": "KeyboardState(Key.F) queued through Unity InputSystem in isolated preview",
+    "zone": 5,
+    "sealsOffered": true,
+    "actors": 1,
+    "pendingSpawns": 0
+  },
+  "mainSaveSHA256Before": "509836A52846C7438FDDCEEB5DD28549A17ECFA4D07567CF21FC91D5F5B249C9",
+  "screenshots": [
+    "ritual-prompt-fixed.png",
+    "boss-after-f-fixed.png"
+  ],
+  "mainSaveSHA256After": "509836A52846C7438FDDCEEB5DD28549A17ECFA4D07567CF21FC91D5F5B249C9",
+  "mainSaveUnchanged": true
+}

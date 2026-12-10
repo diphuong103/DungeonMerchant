@@ -182,6 +182,7 @@ public static class CryptLevelSetup
                 for (int i = 0; i < source.Length; i++) property.GetArrayElementAtIndex(i).objectReferenceValue = source[i];
             }
             animation.ApplyModifiedPropertiesWithoutUndo();
+            CryptEnemyHitboxSetup.Fit(go);
             var brain = go.AddComponent<EnemyBrain>(); var data = new SerializedObject(brain);
             data.FindProperty("enemyId").stringValue = enemy.id; data.FindProperty("maxHealth").intValue = enemy.health;
             data.FindProperty("damage").intValue = enemy.damage; data.FindProperty("moveSpeed").floatValue = enemy.speed;
