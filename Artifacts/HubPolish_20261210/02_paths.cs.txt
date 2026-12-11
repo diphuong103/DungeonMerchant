@@ -1,0 +1,38 @@
+string dir="Assets/Game/Art/Environments/FourSeasons/00_Common/HubPolish/Tiles/";
+var g=UnityEngine.GameObject.Find("Ground").GetComponent<UnityEngine.Tilemaps.Tilemap>();var h=UnityEngine.GameObject.Find("Layer 1 - Grass").GetComponent<UnityEngine.Tilemaps.Tilemap>();var path=UnityEngine.GameObject.Find("TM_Hub_Paths").GetComponent<UnityEngine.Tilemaps.Tilemap>();var steps=UnityEngine.GameObject.Find("TM_Hub_South_SteppingStones").GetComponent<UnityEngine.Tilemaps.Tilemap>();var bridge=UnityEngine.GameObject.Find("Bridges").GetComponent<UnityEngine.Tilemaps.Tilemap>();
+var source=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Tilemaps.Tile>("Assets/Game/Art/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_27.asset");
+var raw=new UnityEngine.Texture2D(2,2);UnityEngine.ImageConversion.LoadImage(raw,System.IO.File.ReadAllBytes(UnityEditor.AssetDatabase.GetAssetPath(source.sprite.texture)));var rect=source.sprite.rect;
+var stones=new System.Collections.Generic.List<UnityEngine.Tilemaps.Tile>();
+for(int v=0;v<6;v++){
+ int width=v>=4?64:32;var tx=new UnityEngine.Texture2D(width,32,UnityEngine.TextureFormat.RGBA32,false);tx.filterMode=UnityEngine.FilterMode.Point;tx.name="BrokenStonePixels";
+ for(int y=0;y<32;y++)for(int x=0;x<width;x++){
+  int inset=3+(v%3);bool inside=x>=inset&&x<width-inset&&y>=4&&y<28;
+  if(x<inset+5&&y<9+(v%2)*2)inside=false;if(x>width-inset-6&&y>23-v%3)inside=false;
+  var c=raw.GetPixel((int)rect.x+x%32,(int)rect.y+y);c=UnityEngine.Color.Lerp(c,new UnityEngine.Color(.53f,.55f,.52f),.12f);
+  if(y==5||x==inset)c*=.78f;if(y==26)c=UnityEngine.Color.Lerp(c,UnityEngine.Color.white,.18f);
+  if((x==width/2+(y/4)%3&&y>18)||(y==15+x%3&&x<inset+7))c*=.7f;
+  c.a=inside?1:0;tx.SetPixel(x,y,c);
+ }tx.Apply();var tile=UnityEngine.ScriptableObject.CreateInstance<UnityEngine.Tilemaps.Tile>();tile.name="HP_BrokenStone_"+v;tile.colliderType=UnityEngine.Tilemaps.Tile.ColliderType.None;UnityEditor.AssetDatabase.CreateAsset(tile,dir+tile.name+".asset");UnityEditor.AssetDatabase.AddObjectToAsset(tx,tile);var sp=UnityEngine.Sprite.Create(tx,new UnityEngine.Rect(0,0,width,32),new UnityEngine.Vector2(.5f,.5f),32,0,UnityEngine.SpriteMeshType.FullRect);sp.name=tile.name;UnityEditor.AssetDatabase.AddObjectToAsset(sp,tile);tile.sprite=sp;UnityEditor.EditorUtility.SetDirty(tile);stones.Add(tile);
+}UnityEngine.Object.DestroyImmediate(raw);
+var original=Newtonsoft.Json.Linq.JArray.Parse(System.IO.File.ReadAllText("Artifacts/HubPolish_20261210/before-cells.json"));var edits=new System.Collections.Generic.List<object>();
+var swCells=new System.Collections.Generic.List<UnityEngine.Vector3Int>();
+foreach(var p in path.cellBounds.allPositionsWithin){if(p.x>=-5||p.y>=-2||p.y< -20||!path.HasTile(p)||bridge.HasTile(p))continue;swCells.Add(p);}
+foreach(var p in swCells){var t=path.GetTile<UnityEngine.Tilemaps.Tile>(p);if(p.y<=-7){path.SetTile(p,null);g.SetTile(p,UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Tilemaps.TileBase>("Assets/FourSeasonsWorld/Tiles/winter_tileset_"+System.Math.Abs(p.x*7+p.y*3)%8+".asset"));
+ // Zero-padded asset names; the first lookup intentionally falls through to the canonical name.
+ var snow=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Tilemaps.TileBase>("Assets/FourSeasonsWorld/Tiles/winter_tileset_"+(System.Math.Abs(p.x*7+p.y*3)%8).ToString("D4")+".asset");g.SetTile(p,snow);h.SetTile(p,null);
+ }else if(t!=null){var nt=UnityEngine.Object.Instantiate(t);nt.name="HP_SW_Sand_"+p.x+"_"+p.y;nt.color=new UnityEngine.Color(1,1,1,1);UnityEditor.AssetDatabase.CreateAsset(nt,dir+nt.name+".asset");path.SetTile(p,nt);}
+ edits.Add(new {x=p.x,y=p.y,kind="SW"});}
+// Sparse stepping stones follow the existing route and continue to the eastern abutment.
+int count=0;for(int y=-3;y>=-17;y--){float cx=-7.8f+(y+3)*.82f;int center=UnityEngine.Mathf.RoundToInt(cx);for(int j=-1;j<=1;j++){if(y< -7&&(y+j+30)%3==0)continue;int x=center+j;var p=new UnityEngine.Vector3Int(x,y,0);if(bridge.HasTile(p))continue;var under=g.GetTile(p);if(under!=null&&(under.name.Contains("Water")||under.name.StartsWith("HP_Water")))continue;int v=System.Math.Abs(x*5+y*3)%4;steps.SetTile(p,stones[v]);count++;}}
+// Two wide slabs near the trail shoulder, away from neighboring stones.
+steps.SetTile(new UnityEngine.Vector3Int(-12,-8,0),stones[4]);steps.SetTile(new UnityEngine.Vector3Int(-16,-12,0),stones[5]);
+for(int x=-21;x<=-18;x++){var p=new UnityEngine.Vector3Int(x,-18,0);if(!bridge.HasTile(p)){steps.SetTile(p,stones[System.Math.Abs(x)%4]);g.SetTile(p,UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Tilemaps.TileBase>("Assets/FourSeasonsWorld/Tiles/winter_tileset_0000.asset"));h.SetTile(p,null);}}
+// Blend SE sand/dirt using mottled sub-tile patches, retaining each existing edge silhouette.
+var cache=new System.Collections.Generic.Dictionary<string,UnityEngine.Tilemaps.Tile>();
+foreach(var p in path.cellBounds.allPositionsWithin){if(p.x<10||p.y> -7||p.y< -17||!path.HasTile(p))continue;var old=path.GetTile<UnityEngine.Tilemaps.Tile>(p);if(old==null)continue;int level=UnityEngine.Mathf.Clamp(-p.y-8,0,4);string key=old.sprite.name+"_"+level;
+ UnityEngine.Tilemaps.Tile tile;if(!cache.TryGetValue(key,out tile)){
+  var texture=new UnityEngine.Texture2D(2,2);UnityEngine.ImageConversion.LoadImage(texture,System.IO.File.ReadAllBytes(UnityEditor.AssetDatabase.GetAssetPath(old.sprite.texture)));var sr=old.sprite.rect;var tx=new UnityEngine.Texture2D(32,32,UnityEngine.TextureFormat.RGBA32,false);tx.filterMode=UnityEngine.FilterMode.Point;tx.name="SandDirtPixels";
+  float[] ratio={.15f,.3f,.5f,.7f,.85f};for(int y=0;y<32;y++)for(int x=0;x<32;x++){var c=texture.GetPixel((int)sr.x+x,(int)sr.y+y);float noise=UnityEngine.Mathf.PerlinNoise((x+level*3)*.24f,y*.24f);float cutoff=.68f-ratio[level]*.36f;bool dirt=noise>cutoff;var tint=dirt?new UnityEngine.Color(.67f,.55f,.34f):new UnityEngine.Color(1f,.97f,.83f);float alpha=c.a;c*=tint;c.a=alpha;tx.SetPixel(x,y,c);}tx.Apply();UnityEngine.Object.DestroyImmediate(texture);
+  tile=UnityEngine.ScriptableObject.CreateInstance<UnityEngine.Tilemaps.Tile>();tile.name="HP_SE_"+key;tile.colliderType=UnityEngine.Tilemaps.Tile.ColliderType.None;UnityEditor.AssetDatabase.CreateAsset(tile,dir+tile.name+".asset");UnityEditor.AssetDatabase.AddObjectToAsset(tx,tile);var sp=UnityEngine.Sprite.Create(tx,new UnityEngine.Rect(0,0,32,32),new UnityEngine.Vector2(.5f,.5f),32,0,UnityEngine.SpriteMeshType.FullRect);sp.name=tile.name;UnityEditor.AssetDatabase.AddObjectToAsset(sp,tile);tile.sprite=sp;UnityEditor.EditorUtility.SetDirty(tile);cache[key]=tile;
+ }path.SetTile(p,tile);edits.Add(new {x=p.x,y=p.y,kind="SE"});}
+UnityEditor.AssetDatabase.SaveAssets();steps.RefreshAllTiles();path.RefreshAllTiles();System.IO.File.WriteAllText("Artifacts/HubPolish_20261210/path-changes.json",Newtonsoft.Json.JsonConvert.SerializeObject(edits));UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(UnityEngine.SceneManagement.SceneManager.GetActiveScene());UnityEditor.SceneView.RepaintAll();return new {pathCells=edits.Count,steppingStones=count,transitionTiles=cache.Count};

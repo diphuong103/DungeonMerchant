@@ -1,0 +1,58 @@
+string dir="Assets/Game/Art/Environments/FourSeasons/00_Common/HubPolish/Tiles/",src="Assets/Game/Art/Environments/FourSeasons/";
+var hub=UnityEngine.GameObject.Find("Layer 1 - Grass").GetComponent<UnityEngine.Tilemaps.Tilemap>();var g=UnityEngine.GameObject.Find("Ground").GetComponent<UnityEngine.Tilemaps.Tilemap>();var paths=UnityEngine.GameObject.Find("TM_Hub_Paths").GetComponent<UnityEngine.Tilemaps.Tilemap>();var stone=UnityEngine.GameObject.Find("Layer 1 - Stone Ground").GetComponent<UnityEngine.Tilemaps.Tilemap>();var decals=UnityEngine.GameObject.Find("TM_Hub_Ground_Decals").GetComponent<UnityEngine.Tilemaps.Tilemap>();var edge=UnityEngine.GameObject.Find("TM_Hub_Platform_EdgeOverlay").GetComponent<UnityEngine.Tilemaps.Tilemap>();var shadow=UnityEngine.GameObject.Find("TM_Hub_Platform_ContactShadow").GetComponent<UnityEngine.Tilemaps.Tilemap>();var waterDetails=UnityEngine.GameObject.Find("TM_Hub_Water_Details").GetComponent<UnityEngine.Tilemaps.Tilemap>();
+var material=hub.GetComponent<UnityEngine.Tilemaps.TilemapRenderer>().sharedMaterial;
+var tiles=new System.Collections.Generic.Dictionary<string,UnityEngine.Tilemaps.Tile>();
+System.Func<string,string,UnityEngine.Rect,float,UnityEngine.Tilemaps.Tile> crop=(name,file,rect,ppu)=>{
+ var texture=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Texture2D>(src+file);if(texture==null){UnityEditor.AssetDatabase.ImportAsset(src+file,UnityEditor.ImportAssetOptions.ForceSynchronousImport);texture=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Texture2D>(src+file);}if(texture==null)throw new System.Exception("Missing texture "+file);
+ var t=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Tilemaps.Tile>(dir+"HP_"+name+".asset");if(t!=null&&t.sprite!=null){tiles[name]=t;return t;}if(t==null){t=UnityEngine.ScriptableObject.CreateInstance<UnityEngine.Tilemaps.Tile>();t.name="HP_"+name;t.colliderType=UnityEngine.Tilemaps.Tile.ColliderType.None;UnityEditor.AssetDatabase.CreateAsset(t,dir+t.name+".asset");}rect.width=System.Math.Min(rect.width,texture.width-rect.x);rect.height=System.Math.Min(rect.height,texture.height-rect.y);var sp=UnityEngine.Sprite.Create(texture,rect,new UnityEngine.Vector2(.5f,.5f),ppu,0,UnityEngine.SpriteMeshType.FullRect);sp.name=t.name;UnityEditor.AssetDatabase.AddObjectToAsset(sp,t);t.sprite=sp;UnityEditor.EditorUtility.SetDirty(t);tiles[name]=t;return t;
+};
+crop("Petals","01_Spring_Xuan/GroundOverlays/blossom_carpet.png",new UnityEngine.Rect(0,32,32,32),32);
+crop("Flowers","01_Spring_Xuan/GroundOverlays/wildflower_carpet.png",new UnityEngine.Rect(0,32,32,32),32);
+crop("LeavesGold","03_Autumn_Thu/GroundOverlays/leaf_carpet_gold.png",new UnityEngine.Rect(0,32,32,32),32);
+crop("LeavesRed","03_Autumn_Thu/GroundOverlays/leaf_carpet_red.png",new UnityEngine.Rect(0,32,32,32),32);
+crop("SnowMelt","04_Winter_Dong/GroundOverlays/snow_drift.png",new UnityEngine.Rect(0,32,32,32),32);
+crop("Fern","00_Common/Props_And_Ruins/TopDownForest_Decorations.png",new UnityEngine.Rect(136,232,16,16),16);
+crop("Reeds","00_Common/Props_And_Ruins/TopDownForest_Decorations.png",new UnityEngine.Rect(64,160,32,32),32);
+crop("GrassEdge","00_Common/Props_And_Ruins/TopDownForest_Decorations.png",new UnityEngine.Rect(0,160,32,32),32);
+crop("RockMoss","00_Common/Props_And_Ruins/ValleyRuin_StoneAndBush.png",new UnityEngine.Rect(0,304,32,32),32);
+crop("Bush","00_Common/Props_And_Ruins/ValleyRuin_StoneAndBush.png",new UnityEngine.Rect(0,272,48,32),32);
+crop("RockFrost","04_Winter_Dong/Props_And_Ice/frostpine_rock_s.png",new UnityEngine.Rect(0,0,16,16),16);
+// Small surface details are native pixel tiles, with no runtime component.
+foreach(string name in new[]{"ContactShadow","Crack","Silt","FloatLeaves","Ripple"}){
+ int size=name=="ContactShadow"?34:32;var tx=new UnityEngine.Texture2D(size,size,UnityEngine.TextureFormat.RGBA32,false);tx.filterMode=UnityEngine.FilterMode.Point;tx.name=name+"Pixels";
+ for(int y=0;y<size;y++)for(int x=0;x<size;x++){
+  var c=UnityEngine.Color.clear;
+  if(name=="ContactShadow"&&x>0&&x<size-1&&y>0&&y<size-1)c=new UnityEngine.Color(.13f,.16f,.12f,.14f);
+  if(name=="Crack"&&x>=20&&x==25-(y/4)%4&&y>15)c=new UnityEngine.Color(.28f,.29f,.25f,.5f);
+  if(name=="Silt"&&y<7&&x>3&&x<28&&(x*13+y*7)%11<4)c=new UnityEngine.Color(.6f,.51f,.3f,.45f);
+  if(name=="FloatLeaves")foreach(var p in new[]{new UnityEngine.Vector2(10,13),new UnityEngine.Vector2(20,18),new UnityEngine.Vector2(14,24)}){float dx=x-p.x,dy=(y-p.y)*1.5f;if(dx*dx+dy*dy<13&&!(dx>0&&dy>0))c=new UnityEngine.Color(.32f,.53f,.27f,.95f);}
+  if(name=="Ripple"){float d=(x-16)*(x-16)/110f+(y-16)*(y-16)/18f;if(d>.75f&&d<1.05f&&((x+y)%5!=0))c=new UnityEngine.Color(.65f,.9f,.93f,.55f);}
+  tx.SetPixel(x,y,c);
+ }tx.Apply();var t=UnityEngine.ScriptableObject.CreateInstance<UnityEngine.Tilemaps.Tile>();t.name="HP_"+name;t.colliderType=UnityEngine.Tilemaps.Tile.ColliderType.None;UnityEditor.AssetDatabase.CreateAsset(t,dir+t.name+".asset");UnityEditor.AssetDatabase.AddObjectToAsset(tx,t);var sp=UnityEngine.Sprite.Create(tx,new UnityEngine.Rect(0,0,size,size),new UnityEngine.Vector2(.5f,.5f),32,0,UnityEngine.SpriteMeshType.FullRect);sp.name=t.name;UnityEditor.AssetDatabase.AddObjectToAsset(sp,t);t.sprite=sp;UnityEditor.EditorUtility.SetDirty(t);tiles[name]=t;
+}
+var root=new UnityEngine.GameObject("Hub Micro Props");root.transform.SetParent(UnityEngine.GameObject.Find("MAP_CANVAS/01_HUB").transform,false);
+int objects=0,placed=0;
+System.Func<int,int,bool> free=(x,y)=>{var p=new UnityEngine.Vector3Int(x,y,0);var t=g.GetTile(p);return !paths.HasTile(p)&&!stone.HasTile(p)&&t!=null&&!t.name.Contains("Water")&&!t.name.Contains("Paths");};
+System.Action<string,int,int> decal=(name,x,y)=>{if(!free(x,y))return;decals.SetTile(new UnityEngine.Vector3Int(x,y,0),tiles[name]);placed++;};
+System.Action<string,float,float,float> prop=(name,x,y,scale)=>{var go=new UnityEngine.GameObject("HP_"+name+"_"+objects);go.transform.SetParent(root.transform,false);go.transform.position=new UnityEngine.Vector3(x,y+.45f*scale,0);go.transform.localScale=UnityEngine.Vector3.one*scale;var r=go.AddComponent<UnityEngine.SpriteRenderer>();r.sprite=tiles[name].sprite;r.sharedMaterial=material;r.sortingLayerName="Layer 3";r.sortingOrder=0;r.spriteSortPoint=UnityEngine.SpriteSortPoint.Pivot;objects++;};
+int[,] petals={{-6,20},{-5,18},{-3,20},{-2,18},{0,21},{1,19},{-8,16},{-7,14},{-3,15},{2,18}};for(int i=0;i<petals.GetLength(0);i++)decal("Petals",petals[i,0],petals[i,1]);
+foreach(var p in new[]{new UnityEngine.Vector2Int(-4,21),new UnityEngine.Vector2Int(-7,18),new UnityEngine.Vector2Int(0,20),new UnityEngine.Vector2Int(-6,15)})decal("Flowers",p.x,p.y);
+foreach(var p in new[]{new UnityEngine.Vector2(8,16.5f),new UnityEngine.Vector2(12.7f,15),new UnityEngine.Vector2(14,12),new UnityEngine.Vector2(8,14),new UnityEngine.Vector2(15,15)})if(free((int)p.x,(int)p.y))prop("Fern",p.x,p.y,.8f);
+prop("Bush",14.7f,15.8f,.7f);prop("Bush",8,17.2f,.6f);prop("RockMoss",13.8f,16.2f,.8f);prop("RockMoss",7.4f,14.5f,.55f);
+foreach(var p in new[]{new UnityEngine.Vector2Int(-8,-3),new UnityEngine.Vector2Int(-7,1),new UnityEngine.Vector2Int(-6,-5),new UnityEngine.Vector2Int(-9,-1),new UnityEngine.Vector2Int(-6,-7)})decal("SnowMelt",p.x,p.y);
+prop("RockFrost",-7.2f,-2.8f,.8f);prop("RockFrost",-6.5f,1.4f,.6f);
+int[,] leaves={{12,-4},{13,-2},{15,-3},{15,-5},{17,-6},{19,-7},{23,-12},{24,-10},{20,-13},{10,-10},{8,-11},{14,-9}};
+for(int i=0;i<leaves.GetLength(0);i++)decal(i%3==0?"LeavesRed":"LeavesGold",leaves[i,0],leaves[i,1]);
+foreach(var p in new[]{new UnityEngine.Vector2Int(15,-4),new UnityEngine.Vector2Int(12,-10),new UnityEngine.Vector2Int(23,-13)})decal("GrassEdge",p.x,p.y);
+// Pond accents stay on the outer bank, leaving the western approach clear.
+prop("Reeds",22.5f,-7.5f,.9f);prop("Reeds",22.9f,-10.9f,.85f);prop("Reeds",20.3f,-11.8f,.7f);prop("RockMoss",23.1f,-8.6f,.7f);prop("RockMoss",19,-11.8f,.5f);
+waterDetails.SetTile(new UnityEngine.Vector3Int(21,-9,0),tiles["FloatLeaves"]);waterDetails.SetTile(new UnityEngine.Vector3Int(20,-10,0),tiles["FloatLeaves"]);waterDetails.SetTile(new UnityEngine.Vector3Int(19,-8,0),tiles["Ripple"]);waterDetails.SetTile(new UnityEngine.Vector3Int(21,-10,0),tiles["Ripple"]);
+// Keep all six existing platforms and their functional objects fixed.
+var centers=new[]{new UnityEngine.Vector2(4.64f,15.13f),new UnityEngine.Vector2(10.76f,12.41f),new UnityEngine.Vector2(13.12f,5.28f),new UnityEngine.Vector2(-3.96f,-1.88f),new UnityEngine.Vector2(9.19f,-1.46f),new UnityEngine.Vector2(6,-6.4f)};
+var summaries=new System.Collections.Generic.List<object>();
+for(int k=0;k<centers.Length;k++){
+ var border=new System.Collections.Generic.List<UnityEngine.Vector3Int>();foreach(var p in stone.cellBounds.allPositionsWithin){if(!stone.HasTile(p)||UnityEngine.Vector2.Distance(new UnityEngine.Vector2(p.x+.5f,p.y+.5f),centers[k])>3.2f)continue;bool b=!stone.HasTile(p+UnityEngine.Vector3Int.left)||!stone.HasTile(p+UnityEngine.Vector3Int.right)||!stone.HasTile(p+UnityEngine.Vector3Int.up)||!stone.HasTile(p+UnityEngine.Vector3Int.down);if(b){border.Add(p);shadow.SetTile(p,tiles["ContactShadow"]);}}
+ border.Sort((a,b)=>{float aa=UnityEngine.Mathf.Atan2(a.y-centers[k].y,a.x-centers[k].x),bb=UnityEngine.Mathf.Atan2(b.y-centers[k].y,b.x-centers[k].x);return aa.CompareTo(bb);});
+ int ei=0;foreach(var p in border){if(p.y<centers[k].y-1.1f)continue;string kind=ei%3==0?"GrassEdge":ei%3==1?"Crack":(k==0?"Petals":k==3?"SnowMelt":k==4?"LeavesGold":"Silt");if(ei%2==0&&ei<8){edge.SetTile(p,tiles[kind]);edge.SetTileFlags(p,UnityEngine.Tilemaps.TileFlags.None);edge.SetTransformMatrix(p,UnityEngine.Matrix4x4.TRS(new UnityEngine.Vector3(-.12f,.1f,0),UnityEngine.Quaternion.identity,UnityEngine.Vector3.one*.65f));}ei++;}summaries.Add(new {platform=k,border=border.Count});
+}
+UnityEditor.AssetDatabase.SaveAssets();UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(UnityEngine.SceneManagement.SceneManager.GetActiveScene());UnityEditor.SceneView.RepaintAll();System.IO.File.WriteAllText("Artifacts/HubPolish_20261210/decor-summary.json",Newtonsoft.Json.JsonConvert.SerializeObject(new {objects=objects,decals=placed,platforms=summaries}));return new {objects=objects,decals=placed,platforms=summaries};

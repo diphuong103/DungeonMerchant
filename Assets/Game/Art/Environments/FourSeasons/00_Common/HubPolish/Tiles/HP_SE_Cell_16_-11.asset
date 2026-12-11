@@ -1,0 +1,292 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!213 &-7224460139833264849
+Sprite:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: HP_SE_Cell_16_-11
+  m_Rect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 32
+    height: 32
+  m_Offset: {x: 0, y: 0}
+  m_Border: {x: 0, y: 0, z: 0, w: 0}
+  m_PixelsToUnits: 32
+  m_Pivot: {x: 0.5, y: 0.5}
+  m_Extrude: 0
+  m_IsPolygon: 0
+  m_PackingTag: 
+  m_RenderDataKey:
+    00000000000000000000000000000000: 0
+  m_AtlasTags: []
+  m_SpriteAtlas: {fileID: 0}
+  m_RD:
+    serializedVersion: 3
+    texture: {fileID: -3510070853064435416}
+    alphaTexture: {fileID: 0}
+    secondaryTextures: []
+    m_SubMeshes:
+    - serializedVersion: 2
+      firstByte: 0
+      indexCount: 6
+      topology: 0
+      baseVertex: 0
+      firstVertex: 0
+      vertexCount: 4
+      localAABB:
+        m_Center: {x: 0, y: 0, z: 0}
+        m_Extent: {x: 0, y: 0, z: 0}
+    m_IndexBuffer: 000001000200020001000300
+    m_VertexData:
+      serializedVersion: 3
+      m_VertexCount: 4
+      m_Channels:
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 3
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 1
+        offset: 0
+        format: 0
+        dimension: 2
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      m_DataSize: 80
+      _typelessdata: 000000bf0000003f000000000000003f0000003f00000000000000bf000000bf000000000000003f000000bf000000000000000000000000000000000000000000000000000000000000000000000000
+    m_Bindpose: []
+    textureRect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 32
+      height: 32
+    textureRectOffset: {x: 0, y: 0}
+    atlasRectOffset: {x: -1, y: -1}
+    settingsRaw: 0
+    uvTransform: {x: 32, y: 16, z: 32, w: 16}
+    downscaleMultiplier: 1
+  m_AtlasRD:
+    serializedVersion: 3
+    texture: {fileID: -3510070853064435416}
+    alphaTexture: {fileID: 0}
+    secondaryTextures: []
+    m_SubMeshes:
+    - serializedVersion: 2
+      firstByte: 0
+      indexCount: 6
+      topology: 0
+      baseVertex: 0
+      firstVertex: 0
+      vertexCount: 4
+      localAABB:
+        m_Center: {x: 0, y: 0, z: 0}
+        m_Extent: {x: 0, y: 0, z: 0}
+    m_IndexBuffer: 000001000200020001000300
+    m_VertexData:
+      serializedVersion: 3
+      m_VertexCount: 4
+      m_Channels:
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 3
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 1
+        offset: 0
+        format: 0
+        dimension: 2
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      m_DataSize: 80
+      _typelessdata: 000000bf0000003f000000000000003f0000003f00000000000000bf000000bf000000000000003f000000bf000000000000000000000000000000000000000000000000000000000000000000000000
+    m_Bindpose: []
+    textureRect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 32
+      height: 32
+    textureRectOffset: {x: 0, y: 0}
+    atlasRectOffset: {x: -1, y: -1}
+    settingsRaw: 0
+    uvTransform: {x: 32, y: 16, z: 32, w: 16}
+    downscaleMultiplier: 1
+  m_PhysicsShape: []
+  m_Bones: []
+  m_ScriptableObjects: []
+  m_SpriteID: 
+--- !u!28 &-3510070853064435416
+Texture2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: WorldSpaceSandDirt
+  m_ImageContentsHash:
+    serializedVersion: 2
+    Hash: 00000000000000000000000000000000
+  m_IsAlphaChannelOptional: 0
+  serializedVersion: 4
+  m_Width: 32
+  m_Height: 32
+  m_CompleteImageSize: 4096
+  m_MipsStripped: 0
+  m_TextureFormat: 4
+  m_MipCount: 1
+  m_IsReadable: 1
+  m_IsPreProcessed: 0
+  m_IgnoreMipmapLimit: 1
+  m_MipmapLimitGroupName: 
+  m_StreamingMipmaps: 0
+  m_StreamingMipmapsPriority: 0
+  m_VTOnly: 0
+  m_AlphaIsTransparency: 0
+  m_ImageCount: 1
+  m_TextureDimension: 2
+  m_TextureSettings:
+    serializedVersion: 2
+    m_FilterMode: 0
+    m_Aniso: 1
+    m_MipBias: 0
+    m_WrapU: 0
+    m_WrapV: 0
+    m_WrapW: 0
+  m_LightmapFormat: 0
+  m_ColorSpace: 1
+  m_PlatformBlob: 
+  image data: 4096
+  _typelessdata: c2aa7bffc0a879ffb09768ffc9ae7effb99d6cffc2a472ffbe9e6bffae8d5affb5925dff9a7644ffa27c47ffab834bffa07944ffa07944ffa07944ffa07944ffab834bffa07944ffa07944ffab834bff946f3cffa07944ffa07944ffa07944ffa07944ffa07944ffa07944ffa07944ffab834bffa07944ffab834bffa07944ffb69f71ffc4ad7effc2ab7cffc0a878ffbea474ffbba070ffb89c6bffa78a5affa48555ffa18150ffb6935effa7834fffa47f4bffa27b47ffa07944ffab834bffa07944ff946f3cffa07944ff946f3cff946f3cffa07944ffa07944ffab834bff956f3dff95703effa27c47ffae8851ffa47f4affa5804cffa6814dffa7834fffc7b284ffc7b183ffc6b082ffd2bc8effc3ab7cffc1a879ffbea475ffbba070ffb89c6bffb59866ffb29462ffb0905dffad8c59ffab8955ffa98652ff9b7947ffa7834effa6824effa6824eff9a7745ffa7834fffa88451ffa98652ffaa8754ffab8955ffac8a57ffa07f4fffa18150ffbb9a66ffb0905dffb0915fff91744bffbba678ffcab688ffcab588ffc9b486ffb9a375ffc6b081ffc4ad7effc1a97affbfa676ffbda272ffc7ab7bffb89b6affb59867ffb49564ffb29361ffa48554ffb0905effa38353ffb0905effb0915effb19260ffa58656ffb39563ffb49665ffa88b5bff957a51ffc4a776ffab8f5fffc6aa79ffc7ac7bffbba070ffbca171ffccb88bffcdb98cffcdba8dffcdb98cffccb88bffcbb689ffc9b487ffc7b284ffd3bd8fffc3ac7dffc1a97affbfa677ffbda374ffbca171ffbb9f6fffba9e6effc6aa79ffb99d6cffc6aa79ffba9e6effbba06fffbca171ffbda373ffbea575ffbfa677ffc0a879ffc2a97affc3ab7cffc4ac7effc5ae7fffc6af81ffc6b182ffbeaa7dffbeaa7dffcdba8dffbeaa7dffbeaa7dffcdba8dffcdba8dffccb98cffa6926bffbba578ffd5c193ffc6b082ffc5ae80ffc4ac7effc3ab7cffc2aa7bffc2aa7affc2aa7bffcfb889ffc3ab7dffb69e70ffa28b64ffd4bf91ffc8b284ffd7c396ffcab689ffcbb88affcdb98cffbeaa7dffcdba8dffcdba8dffdbc99dffcdba8dffcdba8dffdbc99dffdbc99dffbeaa7dffbeaa7dffdbc99dffcdba8dffcdba8dffcdba8dffa8946effccb98cffbda87bffd8c599ffcab688ffa5906affbba578ffcab588ffcab689ffbda87bffdbc89cffbeaa7dffdbc99dffcdba8dffbeaa7dffcdba8dffcdba8dffbeaa7dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffbeaa7dffcdba8dffcdba8dffbeaa7dffcdba8dffdbc99dffcdba8dffcdba8dffcdba8dffcdba8dffbeaa7dffbeaa7dffcdba8dffcdba8dffcdba8dffdbc99dffdbc99dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffbeaa7dffcdba8dffcdba8dffdbc99dffcdba8dffcdba8dffcdba8dffcdba8dffbeaa7dffdbc99dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffbeaa7dffcdba8dffcdba8dffcdba8dffdbc99dffcdba8dffcdba8dffbeaa7dffcdba8dffcdba8dffbeaa7dffcdba8dffcdba8dffbeaa7dffcdba8dffdbc99dffcdba8dffcdba8dffcdba8dffdbc99dffcdba8dffdbc99dffcdba8dffdbc99dffa8946effdbc99dffcdba8dffdbc99dffcdba8dffa8946effcdba8dffdbc99dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffa8946effcdba8dffcdba8dffcdba8dffcdba8dffbeaa7dffcdba8dffcdba8dffbeaa7dffa8946effcdba8dffcdba8dffbeaa7dffbeaa7dffcdba8dffa8946effcdba8dffcdba8dffdbc99dffbeaa7dffbeaa7dffbeaa7dffbeaa7dffcdba8dffcdba8dffcdba8dffdbc99dffcdba8dffcdba8dffdbc99dffbeaa7dffcdba8dffbeaa7dffcdba8dffcdba8dffcdba8dffbeaa7dffcdba8dffa8946effcdba8dffdbc99dffcdba8dffcdba8dffcdba8dffcdba8dffbeaa7dffcdba8dffcdba8dffcdba8dffbeaa7dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffa8946effcdba8dffbeaa7dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffdbc99dffcdba8dffdbc99dffcdba8dffbeaa7dffcdba8dffcdba8dffbeaa7dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffdbc99dffcdba8dffbeaa7dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffa8946effcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffbeaa7dffbeaa7dffcdba8dffcdba8dffbeaa7dffcdba8dffcdba8dffbeaa7dffdbc99dffbeaa7dffbeaa7dffcdba8dffcdba8dffcdba8dffcdba8dffbeaa7dffcdba8dffcdba8dffdbc99dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffdbc99dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffdbc99dffcdba8dffdbc99dffcdba8dffcdba8dffbeaa7dffcdba8dffcdba8dffcdba8dffbeaa7dffcdba8dffdbc99dffcdba8dffcdba8dffcdba8dffdbc99dffdbc99dffcdba8dffcdba8dffdbc99dffa8946effbeaa7dffcdba8dffcdba8dffcdba8dffcdba8dffdbc99dffcdba8dffbeaa7dffdbc99dffdbc99dffbeaa7dffcdba8dffcdba8dffbeaa7dffcdba8dffcdba8dffcdba8dffcdba8dffa8946effdbc99dffbeaa7dffbeaa7dffbeaa7dffcbb78affcdba8dffcdba8dffbeaa7dffbeaa7dffcdba8dffcdba8dffbeaa7dffdbc99dffcdba8dffcdba8dffdbc99dffa8946effdbc99dffcdba8dffcdba8dffcdba8dffdbc99dffbeaa7dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffbeaa7dffdbc99dffcdba8dffdbc99dffcdba8dffa8946effcdba8dffd6c194ffd8c498ffccb88bffdbc99dffcdba8dffdbc99dffcdba8dffa8946effcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffdbc99dffcdba8dffdbc99dffcdba8dffcdba8dffcdba8dffdbc99dffcdba8dffcdba8dffdbc99dffcdba8dffcdba8dffdbc99dffa8946effcdba8dffcdba8dffbeaa7dffcdba8dffa8946effc5ae80ffc6b082ffd6c194ffc9b587ffcbb78affcdba8cffcdba8dffbeaa7dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffa8946effdbc99dffcdba8dffdbc99dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffdbc99dffdbc99dffcdba8dffcdba8dffcdba8dffcdba8dffc1a979ffc2aa7bffc3ac7effd2bc8effa28c65ffc8b285ffd7c397ffcbb88affcdba8dffdbc99dffbeaa7dffbeaa7dffcdba8dffbeaa7dffcdba8dffa8946effbeaa7dffbeaa7dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffbeaa7dffcdba8dffbeaa7dffbeaa7dffcdba8dffbeaa7dffcdba8dffcdba8dffcab080ffb09667ffbfa576ffc0a777ffc1a979ffd0b88affc4ad7effc6b081ffb9a376ffcab689ffbeaa7dffcdba8dffcdba8dffcdba8dffcdba8dffbeaa7dffcdba8dffdbc99dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffbeaa7dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffbeaa7dffb89c6bffb99d6cffb99d6dffba9f6effbba070ffc9af7fffbea475ffb2996affc2aa7bffc4ae7fffc7b284ffcab689ffcdba8dffdbc99dffcdba8dffdbc99dffbeaa7dffbeaa7dffdbc99dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffdbc99dffbeaa7dffcdba8dffcdba8dffbeaa7dffcdba8dffb39563ffb39563ffb49564ffb49664ffb59766ffb69968ffb79b6affb99e6dffbba171ffbea475ffc1a97affc4ae7fffd6c194ffccb98cffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffa8946effcdba8dffcdba8dffcdba8dffcdba8dffbeaa7dffbeaa7dffcdba8dffdbc99dffdbc99dffcdba8dffae8d5bffa18150ffad8d5affba9864ffa28151ffaf8f5dffb1915fffb29462ffb59765ffb79b6affba9f6fffcbb182ffc2aa7bffc6b082ffcbb78affcdba8dffcdba8dffcdba8dffcdba8dffdbc99dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffbeaa7dffcdba8dffdbc99dffcdba8dffcdba8dffcdba8dffcdba8dffa98552ffa88450ffa78350ffb38e58ffa78450ffb4905affaa8753ffab8956ffad8d5affb0905effb39563ff967b52ffbba070ffc0a778ffb69f71ffcab689ffdbc99dffcdba8dffbeaa7dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffdbc99dffa37d49ffa27b47ffa17a45ffa07a45ffab844cffa17b46ff96723fffaf8953ffa6824effa98652ffac8b58ffb0905effb49765ffb99e6dffbfa576ffb69e70ffcab688ffcdba8dffa8946effcdba8dffcdba8dffcdba8dffcdba8dffdbc99dffdbc99dffcdba8dffcdba8dffcdba8dffdbc99dffdbc99dffbeaa7dffcdba8dffa07944ffa07944ffa07944ff946f3cffa07944ffa07944ff946f3cffa07944ff836035ffa27b46ffa5804cffb5915cffae8d5affb39462ffb89c6bffbea475ffc4ad7fffcbb78affcdba8dffcdba8dffcdba8dffa8946effcdba8dffdbc99dffcdba8dffcdba8dffcdba8dffcdba8dffbeaa7dffcdba8dffcdba8dffbeaa7dffab834bffab834bffa07944ff836035ffa07944ff946f3cffa07944ff836035ffa07944ffa07944ff946f3cffad864fffa7834fffac8a57ffb29261ffb89b6bffbea575ffc5af80ffdac89cffcdba8dffbeaa7dffcdba8dffbeaa7dffdbc99dffbeaa7dffcdba8dffdbc99dffcdba8dffcdba8dffcdba8dffcdba8dffbeaa7dffa07944ff836035ffab834bffa07944ffa07944ffa07944ffab834bff946f3cffa07944ffa07944ffab834bffa07944ffab834bffa5814dffab8956ffb29361ffab8f5fffc0a777ffb9a274ffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffdbc99dffdbc99dffdbc99dffbeaa7dffcdba8dffcdba8dffcdba8dffbeaa7dffa07944ffa07944ffa07944ffab834bffa07944ffa07944ff946f3cffab834bffab834bffab834bffa07944ffa07944ffa07944ffab834bffa5814cffac8a57ffa68857ffba9f6fffcfb889ffd8c497ffcdba8dffcdba8dffdbc99dffbeaa7dffcdba8dffbeaa7dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffa07944ffa07944ffa07944ffa07944ff946f3cffab834bffa07944ffa07944ffa07944ff946f3cffab834bffab834bffa07944ffa07944ffa07944ff9a7745ffae8d5affb59866ffbda373ffd3bd8fffdbc99dffdbc99dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffbeaa7dffcdba8dffcdba8dffa07944ffa07944ffa07944ffa07944ffa07944ffa07944ffa07944ffa07944ffab834bffa07944ffa07944ff836035ff836035ffa07944ff946f3cffac854effb4905bffb1915fffb99d6cffc1a97affc9b587ffbeaa7dffdbc99dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffdbc99dffcdba8dffa07944ffa07944ffa07944ff946f3cffa07944ffa07944ffa07944ffa07944ffab834bffa07944ffab834bffa07944ff946f3cffab834bffa07944ffab834bffa47f4bffac8b58ffb59766ffbda373ffc6b081ffdbc99dffbeaa7dffbeaa7dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dffcdba8dff
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: HP_SE_Cell_16_-11
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
+  m_Sprite: {fileID: -7224460139833264849}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Transform:
+    e00: 1
+    e01: 0
+    e02: 0
+    e03: 0
+    e10: 0
+    e11: 1
+    e12: 0
+    e13: 0
+    e20: 0
+    e21: 0
+    e22: 1
+    e23: 0
+    e30: 0
+    e31: 0
+    e32: 0
+    e33: 1
+  m_InstancedGameObject: {fileID: 0}
+  m_Flags: 1
+  m_ColliderType: 0

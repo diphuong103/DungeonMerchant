@@ -1,0 +1,67 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.path!="Assets/Game/Scenes/Gameplay/Gameplay.unity" || UnityEditor.EditorApplication.isPlaying) throw new System.Exception("Expected Gameplay edit mode");
+string root="Assets/Game/Art/Environments/FourSeasons/00_Common/HubGroundBlend";
+System.IO.Directory.CreateDirectory(root+"/Tiles");
+var recipe=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText("Artifacts/HubGroundBlend_20261210/placement.json"));
+var masks=recipe["masks"].ToObject<int[]>();
+var sourceNames=new[]{"winter_tileset_0000","winter_tileset_0001","autumn_tileset_0016","autumn_tileset_0017","RiverBank_Spring_f0_0047"};
+var sources=new System.Collections.Generic.List<UnityEngine.Texture2D>();
+var rects=new System.Collections.Generic.List<UnityEngine.Rect>();
+foreach(var n in sourceNames){var t=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Tilemaps.Tile>("Assets/FourSeasonsWorld/Tiles/"+n+".asset"); var tex=new UnityEngine.Texture2D(2,2,UnityEngine.TextureFormat.RGBA32,false);UnityEngine.ImageConversion.LoadImage(tex,System.IO.File.ReadAllBytes(UnityEditor.AssetDatabase.GetAssetPath(t.sprite.texture)));sources.Add(tex);rects.Add(t.sprite.rect);}
+var atlas=new UnityEngine.Texture2D(47*32,4*32,UnityEngine.TextureFormat.RGBA32,false);
+var clear=new UnityEngine.Color32[47*32*4*32];atlas.SetPixels32(clear);
+for(int mi=0;mi<masks.Length;mi++){
+ int mask=masks[mi];bool n=(mask&1)!=0,e=(mask&4)!=0,s=(mask&16)!=0,w=(mask&64)!=0;
+ bool[,] alpha=new bool[32,32];
+ for(int py=0;py<32;py++)for(int px=0;px<32;px++){
+  int edge=3+((px/3*7+2)%3==0?1:0),edgeY=3+((py/3*7+2)%3==0?1:0);
+  bool keep=!((!n&&py>=32-edge)||(!s&&py<edge)||(!e&&px>=32-edgeY)||(!w&&px<edgeY));
+  int[] cx={0,31,0,31},cy={0,0,31,31},db={32,8,128,2};bool[] c1={w,e,w,e},c2={s,s,n,n};
+  for(int k=0;k<4;k++){int dx=System.Math.Abs(px-cx[k]),dy=System.Math.Abs(py-cy[k]);if(!c1[k]&&!c2[k]&&dx<16&&dy<16&&(16-dx)*(16-dx)+(16-dy)*(16-dy)>196)keep=false;if(c1[k]&&c2[k]&&(mask&db[k])==0&&dx*dx+dy*dy<49)keep=false;}
+  alpha[px,py]=keep;
+ }
+ for(int row=0;row<4;row++)for(int py=0;py<32;py++)for(int px=0;px<32;px++){
+  if(!alpha[px,py])continue;
+  var sr=rects[row];var gr=rects[4];
+  var color=sources[row].GetPixel((int)sr.x+px*(int)sr.width/32,(int)sr.y+py*(int)sr.height/32);
+  var green=sources[4].GetPixel((int)gr.x+px,(int)gr.y+py);
+  int dist=4;for(int oy=-3;oy<=3;oy++)for(int ox=-3;ox<=3;ox++){int qx=px+ox,qy=py+oy;if(qx>=0&&qx<32&&qy>=0&&qy<32&&!alpha[qx,qy])dist=System.Math.Min(dist,System.Math.Abs(ox)+System.Math.Abs(oy));}
+  if(dist<3){float mix=row<2?(dist==1?.38f:.16f):(dist==1?.45f:.22f);color=UnityEngine.Color.Lerp(color,green,mix);}
+  color.a=1;atlas.SetPixel(mi*32+px,row*32+py,color);
+ }
+}
+atlas.Apply();string atlasPath=root+"/HubGroundBlend_Blob47.png";
+System.IO.File.WriteAllBytes(atlasPath,UnityEngine.ImageConversion.EncodeToPNG(atlas));
+foreach(var t in sources)UnityEngine.Object.DestroyImmediate(t);UnityEngine.Object.DestroyImmediate(atlas);
+UnityEditor.AssetDatabase.ImportAsset(atlasPath,UnityEditor.ImportAssetOptions.ForceSynchronousImport);
+var importer=(UnityEditor.TextureImporter)UnityEditor.AssetImporter.GetAtPath(atlasPath);importer.textureType=UnityEditor.TextureImporterType.Default;importer.filterMode=UnityEngine.FilterMode.Point;importer.textureCompression=UnityEditor.TextureImporterCompression.Uncompressed;importer.mipmapEnabled=false;importer.npotScale=UnityEditor.TextureImporterNPOTScale.None;importer.alphaIsTransparency=true;importer.maxTextureSize=2048;importer.SaveAndReimport();
+var texture=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Texture2D>(atlasPath);
+var tileLookup=new System.Collections.Generic.Dictionary<string,UnityEngine.Tilemaps.Tile>();
+for(int row=0;row<4;row++)for(int mi=0;mi<masks.Length;mi++){
+ string name="HB_"+(row<2?"Snow":"Autumn")+"_"+masks[mi].ToString("D3")+"_v"+(row%2);
+ string path=root+"/Tiles/"+name+".asset";
+ if(UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Object>(path)!=null)throw new System.Exception("Asset already exists: "+path);
+ var tile=UnityEngine.ScriptableObject.CreateInstance<UnityEngine.Tilemaps.Tile>();tile.name=name;tile.colliderType=UnityEngine.Tilemaps.Tile.ColliderType.None;
+ var sp=UnityEngine.Sprite.Create(texture,new UnityEngine.Rect(mi*32,row*32,32,32),new UnityEngine.Vector2(.5f,.5f),32,0,UnityEngine.SpriteMeshType.FullRect);sp.name=name+"_Sprite";
+ UnityEditor.AssetDatabase.CreateAsset(tile,path);UnityEditor.AssetDatabase.AddObjectToAsset(sp,tile);tile.sprite=sp;UnityEditor.EditorUtility.SetDirty(tile);
+ tileLookup.Add((row<2?1:2)+"_"+masks[mi]+"_"+(row%2),tile);
+}
+UnityEditor.AssetDatabase.SaveAssets();
+var ground=UnityEngine.GameObject.Find("Ground").GetComponent<UnityEngine.Tilemaps.Tilemap>();
+var hub=UnityEngine.GameObject.Find("Layer 1 - Grass").GetComponent<UnityEngine.Tilemaps.Tilemap>();
+if(UnityEngine.GameObject.Find("TM_Hub_Ground_Blend")!=null)throw new System.Exception("Blend already exists");
+var go=new UnityEngine.GameObject("TM_Hub_Ground_Blend");go.transform.SetParent(hub.transform.parent,false);
+var blend=go.AddComponent<UnityEngine.Tilemaps.Tilemap>();var renderer=go.AddComponent<UnityEngine.Tilemaps.TilemapRenderer>();renderer.sortingLayerName="Layer 1";renderer.sortingOrder=0;renderer.sharedMaterial=hub.GetComponent<UnityEngine.Tilemaps.TilemapRenderer>().sharedMaterial;
+UnityEditor.Undo.RegisterCreatedObjectUndo(go,"Hub ground transitions");UnityEditor.Undo.RegisterCompleteObjectUndo(ground,"Hub ground transitions");UnityEditor.Undo.RegisterCompleteObjectUndo(hub,"Hub ground transitions");
+var greenTile=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Tilemaps.Tile>("Assets/FourSeasonsWorld/Tiles/RiverBank_Spring_f0_0047.asset");
+int count=0;
+foreach(var cell in recipe["cells"]){int x=(int)cell["x"],y=(int)cell["y"];var p=new UnityEngine.Vector3Int(x,y,0);var world=ground.GetCellCenterWorld(p);var hp=hub.WorldToCell(world);var bp=blend.WorldToCell(world);
+ var old=ground.GetTile(p);if(old!=null&&(old.name.Contains("Water")||old.name.Contains("GrassDetails_And_Paths")))throw new System.Exception("Protected cell "+p);
+ ground.SetTile(p,greenTile);hub.SetTile(hp,null);
+ if((bool)cell["selected"]){string key=(int)cell["biome"]+"_"+(int)cell["mask"]+"_"+(int)cell["variant"];blend.SetTile(bp,tileLookup[key]);count++;}
+}
+ground.GetComponent<UnityEngine.Tilemaps.TilemapRenderer>().sortingOrder=-2;hub.GetComponent<UnityEngine.Tilemaps.TilemapRenderer>().sortingOrder=-1;
+ground.RefreshAllTiles();hub.RefreshAllTiles();blend.RefreshAllTiles();
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+UnityEditor.AssetDatabase.SaveAssets();UnityEditor.SceneView.RepaintAll();
+return new {tilesCreated=tileLookup.Count,baseCells=((Newtonsoft.Json.Linq.JArray)recipe["cells"]).Count,blendCells=count};

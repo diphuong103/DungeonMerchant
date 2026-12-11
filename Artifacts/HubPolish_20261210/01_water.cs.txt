@@ -1,0 +1,35 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+string art="Assets/Game/Art/Environments/FourSeasons/00_Common/HubPolish";
+System.IO.Directory.CreateDirectory(art+"/Tiles");
+var ground=UnityEngine.GameObject.Find("Ground").GetComponent<UnityEngine.Tilemaps.Tilemap>();
+var hub=UnityEngine.GameObject.Find("Layer 1 - Grass").GetComponent<UnityEngine.Tilemaps.Tilemap>();
+var paths=UnityEngine.GameObject.Find("TM_Hub_Paths").GetComponent<UnityEngine.Tilemaps.Tilemap>();
+var collision=UnityEngine.GameObject.Find("Collision").GetComponent<UnityEngine.Tilemaps.Tilemap>();
+var blend=UnityEngine.GameObject.Find("TM_Hub_Ground_Blend").GetComponent<UnityEngine.Tilemaps.Tilemap>();
+var orders=new System.Collections.Generic.Dictionary<string,int>{{"Ground",-20},{"Layer 1 - Grass",-10},{"TM_Hub_Ground_Blend",0},{"Paths",20},{"TM_Hub_Paths",20},{"Layer 1 - Stone Ground",30},{"Cliffs",30},{"Bridges",50}};
+foreach(var r in UnityEngine.Object.FindObjectsByType<UnityEngine.Renderer>(UnityEngine.FindObjectsSortMode.None)){if(r.sortingLayerName!="Layer 1")continue;if(orders.ContainsKey(r.name))r.sortingOrder=orders[r.name];else if(r.sortingOrder==2)r.sortingOrder=30;else if(r.sortingOrder==3)r.sortingOrder=50;else if(r.sortingOrder==1)r.sortingOrder=20;}
+string[] layerNames={"TM_Hub_Ground_Decals","TM_Hub_Platform_ContactShadow","TM_Hub_South_SteppingStones","TM_Hub_Platform_EdgeOverlay","TM_Hub_Water_Details"};int[] order={10,25,30,40,10};
+for(int i=0;i<layerNames.Length;i++){if(UnityEngine.GameObject.Find(layerNames[i])!=null)throw new System.Exception("Layer already exists");var go=new UnityEngine.GameObject(layerNames[i]);go.transform.SetParent(hub.transform.parent,false);go.AddComponent<UnityEngine.Tilemaps.Tilemap>();var r=go.AddComponent<UnityEngine.Tilemaps.TilemapRenderer>();r.sortingLayerName="Layer 1";r.sortingOrder=order[i];r.sharedMaterial=hub.GetComponent<UnityEngine.Tilemaps.TilemapRenderer>().sharedMaterial;}
+int[] masks={0,1,4,5,7,16,17,20,21,23,28,29,31,64,65,68,69,71,80,81,84,85,87,92,93,95,112,113,116,117,119,124,125,127,193,197,199,209,213,215,221,223,241,245,247,253,255};
+var water=new System.Collections.Generic.HashSet<UnityEngine.Vector3Int>();foreach(var p in ground.cellBounds.allPositionsWithin){var t=ground.GetTile(p);if(t!=null&&t.name.StartsWith("FSWater"))water.Add(p);}
+var added=new System.Collections.Generic.List<UnityEngine.Vector3Int>();
+for(int y=-12;y<=-7;y++)for(int x=18;x<=23;x++){float dx=(x+.5f-20.5f)/2.6f,dy=(y+.5f+9.2f)/2.1f;if(dx*dx+dy*dy>1)continue;var p=new UnityEngine.Vector3Int(x,y,0);if(paths.HasTile(p))continue;if(water.Add(p))added.Add(p);}
+var changed=new System.Collections.Generic.List<object>();
+for(int y=-13;y<=-5;y++)for(int x=17;x<=24;x++){
+ var p=new UnityEngine.Vector3Int(x,y,0);if(!water.Contains(p))continue;
+ int m=0;int[] dx={0,1,1,1,0,-1,-1,-1},dy={1,1,0,-1,-1,-1,0,1};for(int k=0;k<8;k++)if(water.Contains(p+new UnityEngine.Vector3Int(dx[k],dy[k],0)))m|=1<<k;
+ if((m&5)!=5)m&=~2;if((m&20)!=20)m&=~8;if((m&80)!=80)m&=~32;if((m&65)!=65)m&=~128;
+ int idx=System.Array.IndexOf(masks,m);string asset=art+"/Tiles/HP_Water_"+idx.ToString("D2")+".asset";
+ var tile=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Tilemaps.Tile>(asset);if(tile==null){var source=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Tilemaps.TileBase>("Assets/FourSeasonsWorld/Tiles/FSWater_Summer_"+idx.ToString("D2")+".asset");if(source==null)throw new System.Exception("Missing water source "+idx);var frames=(UnityEngine.Sprite[])source.GetType().GetField("sprites").GetValue(source);tile=UnityEngine.ScriptableObject.CreateInstance<UnityEngine.Tilemaps.Tile>();tile.sprite=frames[0];tile.colliderType=UnityEngine.Tilemaps.Tile.ColliderType.None;UnityEditor.AssetDatabase.CreateAsset(tile,asset);}
+ ground.SetTile(p,tile);hub.SetTile(p,null);blend.SetTile(p,null);collision.SetTile(p,UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Tilemaps.TileBase>("Assets/FourSeasonsWorld/Tiles/FS_Collider.asset"));changed.Add(new {x=x,y=y});
+}
+// Keep pre-existing scenery out of the new water, preserving all interactables.
+var moved=new System.Collections.Generic.List<object>();var roots=new System.Collections.Generic.HashSet<UnityEngine.Transform>();
+foreach(var r in UnityEngine.Object.FindObjectsByType<UnityEngine.SpriteRenderer>(UnityEngine.FindObjectsSortMode.None)){
+ var t=r.transform;if(t.parent==null||!t.parent.name.StartsWith("Chunk"))continue;
+ var p=ground.WorldToCell(t.position);if(!added.Contains(p))continue;if(!roots.Add(t))continue;
+ var old=t.position;float nx=24.8f+moved.Count*.8f;t.position=new UnityEngine.Vector3(nx,old.y+(moved.Count%2==0?1.2f:-1.2f),old.z);moved.Add(new {name=t.name,oldX=old.x,oldY=old.y,x=t.position.x,y=t.position.y});
+}
+collision.RefreshAllTiles();var tc=collision.GetComponent<UnityEngine.Tilemaps.TilemapCollider2D>();tc.ProcessTilemapChanges();var cc=collision.GetComponent<UnityEngine.CompositeCollider2D>();if(cc!=null)cc.GenerateGeometry();UnityEngine.Physics2D.SyncTransforms();
+System.IO.File.WriteAllText("Artifacts/HubPolish_20261210/water-changes.json",Newtonsoft.Json.JsonConvert.SerializeObject(new {cells=changed,moved=moved,added=added.Count,paths=cc==null?0:cc.pathCount}));
+UnityEditor.AssetDatabase.SaveAssets();UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);UnityEditor.SceneView.RepaintAll();return new {waterCells=changed.Count,newWater=added.Count,movedProps=moved.Count,colliderPaths=cc.pathCount};
