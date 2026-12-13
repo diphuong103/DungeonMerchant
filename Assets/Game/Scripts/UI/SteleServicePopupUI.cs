@@ -477,7 +477,7 @@ namespace Cainos.PixelArtTopDown_Basic
             BindPlayerQuests();
             if (playerSpellbook == null || string.IsNullOrEmpty(selectedCombatSkillId)) return;
 
-            playerSpellbook.TryLearnOrUpgrade(selectedCombatSkillId, playerInventory, playerStats, playerQuests, out string msg);
+            if (playerSpellbook.TryLearnOrUpgrade(selectedCombatSkillId, playerInventory, playerStats, playerQuests, out string msg)) ServiceFeedback.Play(gameObject, "learn_combat", true);
             lastCombatStatus = msg;
             UpdateCombatLayout(lastCombatStatus);
         }
@@ -626,6 +626,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 Transform slot = listPanel.Find("Skill Slot " + i);
                 if (slot == null) continue;
                 bool hasSkill = i < skills.Count;
+                SkillDragSource.Configure(slot, playerSpellbook, hasSkill ? skills[i].id : null);
                 Button btn = slot.GetComponent<Button>();
                 Image bg = slot.GetComponent<Image>();
                 EnsureMagicSlotChrome(slot, out Image accentBar, out Image iconImg, out TMP_Text nameText, out TMP_Text lvText, out TMP_Text keyText);
@@ -1117,7 +1118,7 @@ namespace Cainos.PixelArtTopDown_Basic
             BindPlayerQuests();
             if (playerSpellbook == null || string.IsNullOrEmpty(selectedMagicId)) return;
 
-            playerSpellbook.TryLearnOrUpgrade(selectedMagicId, playerInventory, playerStats, playerQuests, out string msg);
+            if (playerSpellbook.TryLearnOrUpgrade(selectedMagicId, playerInventory, playerStats, playerQuests, out string msg)) ServiceFeedback.Play(gameObject, "learn_magic", true);
             lastMagicStatus = msg;
             UpdateMagicLayout(lastMagicStatus);
         }
@@ -1959,7 +1960,7 @@ namespace Cainos.PixelArtTopDown_Basic
                     string tag;
                     if (state == 2) tag = "  <color=#FFD25C>★ NHẬN THƯỞNG</color>";
                     else if (state == 1) tag = isTracked ? "  <color=#6EE0FF>★ THEO DÕI</color>" : "  <color=#8BE9FD>• ĐANG LÀM</color>";
-                    else if (state == 3) tag = "  <color=#7CE89A>✓ XONG</color>";
+                    else if (state == 3) tag = "  <color=#7CE89A>[x] XONG</color>";
                     else if (!unlocked) tag = "  <color=#999999>[KHÓA]</color>";
                     else if (q.repeatable && doneCount > 0) tag = $"  <color=#B8E986>↻ ×{doneCount}</color>";
                     else tag = "  <color=#F8D57E>• MỚI</color>";
@@ -2032,7 +2033,7 @@ namespace Cainos.PixelArtTopDown_Basic
                         int cur = playerQuests.GetObjectiveProgress(quest.id, i);
                         int target = objs[i].EffectiveTarget;
                         bool done = cur >= target;
-                        string prefix = done ? "<color=#1F7A3E>✓</color> " : "• ";
+                        string prefix = done ? "<color=#1F7A3E>[x]</color> " : "• ";
                         string deliveryTag = objs[i].consumeOnClaim ? " [Giao nộp]" : "";
                         sb.Append(prefix).Append(objs[i].description).Append(deliveryTag)
                           .Append("  (").Append(cur).Append('/').Append(target).Append(')');
@@ -2189,6 +2190,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 if (slot == null) continue;
                 int idx = magicPage * 12 + i;
                 bool hasSpell = idx >= 0 && idx < totalSpells;
+                SkillDragSource.Configure(slot, playerSpellbook, hasSpell ? spells[idx].id : null);
                 Button btn = slot.GetComponent<Button>();
                 Image bg = slot.GetComponent<Image>();
 
@@ -2904,7 +2906,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 {
                     ItemData eq = playerEquipment.GetEquipped(slots[i]);
                     if (eq == null || !eq.IsEquipment) continue;
-                    if (tab == 2 && (eq.Durability <= 0 || playerEquipment.GetDurability(eq) < 1)) continue;
+                    if (tab == 2 && (eq.Durability <= 0 || (eq.Category == ItemCategory.Weapon && playerEquipment.GetDurability(eq) < 1))) continue;
                     if (seen.Add(eq.ItemId))
                         forgeEquipmentItems.Add(eq);
                 }
@@ -2915,7 +2917,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 {
                     ItemData item = stack != null ? stack.Item : null;
                     if (item == null || !item.IsEquipment) continue;
-                    if (tab == 2 && (item.Durability <= 0 || (playerEquipment != null && playerEquipment.GetDurability(item) < 1))) continue;
+                    if (tab == 2 && (item.Durability <= 0 || (item.Category == ItemCategory.Weapon && playerEquipment != null && playerEquipment.GetDurability(item) < 1))) continue;
                     if (seen.Add(item.ItemId))
                         forgeEquipmentItems.Add(item);
                 }
@@ -2939,7 +2941,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 if (selected < 0 || selected >= filteredForgeRecipes.Count) return;
                 CraftingRecipe recipe = filteredForgeRecipes[selected];
                 selectedForgeKey = recipe.outputItemId;
-                CraftingRecipeCatalog.TryCraft(recipe, playerInventory, playerQuests, Mathf.Max(1, forgeQuantity), out string msg);
+                if (CraftingRecipeCatalog.TryCraft(recipe, playerInventory, playerQuests, Mathf.Max(1, forgeQuantity), out string msg)) ServiceFeedback.Play(gameObject, "forge_craft", true);
                 lastForgeStatus = msg;
                 UpdateForgeLayout(msg);
                 return;
@@ -2952,13 +2954,13 @@ namespace Cainos.PixelArtTopDown_Basic
 
             if (tab == 1)
             {
-                ForgeEnhancementCatalog.TryEnhance(item, playerInventory, playerEquipment, playerQuests, out string msg);
+                if (ForgeEnhancementCatalog.TryEnhance(item, playerInventory, playerEquipment, playerQuests, out string msg)) ServiceFeedback.Play(gameObject, "forge_enhance", true);
                 lastForgeStatus = msg;
                 UpdateForgeLayout(msg);
             }
             else
             {
-                ForgeEnhancementCatalog.TryRepair(item, playerInventory, playerEquipment, out string msg, playerQuests);
+                if (ForgeEnhancementCatalog.TryRepair(item, playerInventory, playerEquipment, out string msg, playerQuests)) ServiceFeedback.Play(gameObject, "forge_repair", true);
                 lastForgeStatus = msg;
                 UpdateForgeLayout(msg);
             }

@@ -1,5 +1,22 @@
 # Dungeon Merchant — hoàn thiện gameplay màn 1
 
+## Cập nhật 13/12/2026 — các hệ thống Hub và bốn mùa
+
+- [x] 28 công thức rèn, khóa theo cấp nhân vật và sáu phụ kiện I136–I141.
+- [x] Chỉ bốn phép khởi đầu mở sẵn; giữ kỹ năng đã học khi tải save cũ và hai chiêu chuột phải mặc định theo vũ khí.
+- [x] Phản hồi âm thanh khi release chiêu, học/nâng cấp và dùng lò rèn thành công.
+- [x] 21 nhiệm vụ gồm clear/hunt Hầm Mộ, khám phá bốn miền, giao dược liệu và 4 bounty mùa lặp lại.
+- [x] Tích hợp Seasonal Illustrated Pack, minimap từ scene thật và save tiến trình khám phá.
+- [x] Sửa forage ngoài trời: cộng inventory thật, túi đầy không mất node.
+- [x] 117 kiểm tra Editor trong `Artifacts/TaskCompletion/validation.json` đạt, gồm giáp hỏng/sửa lại. Đây là kiểm tra dữ liệu/giao dịch/serialize/footprint, không thay thế chơi thật.
+- [x] 12 profile quái ngoài trời, 12 camp, respawn/leash/pool, 8 nguyên liệu mùa và các đầu ra đổi chác/rèn; nguồn Excel đồng bộ.
+- [x] Kéo thả chiêu đã học vào HUD; marker camp/bounty mùa trên minimap.
+- [x] Hồi quy mới nhất: 117 kiểm tra Editor + 67 outdoor Play Mode + 403 combat/persistence Hầm Mộ đạt. Build Windows thành công (0 lỗi, 3 cảnh báo API deprecated); xem `Artifacts/TaskCompletion/IMPLEMENTATION_REPORT.md`.
+
+Các mục nghiệm thu người chơi, nội dung màn tiếp theo và sản xuất mỹ thuật/âm thanh cuối vẫn chưa hoàn tất; giữ checkbox chưa đạt. Quái mùa hiện dùng animation Crypt và tint theo vùng. Không thêm checkpoint vì mục cũ phụ thuộc thiết kế mới và chưa có quy tắc cụ thể.
+
+---
+
 Cập nhật 10/12/2026. Mốc đầu: nhân vật mới cấp 1 đi từ Hub qua 5 khu Hầm Mộ, thu bốn Ấn, hạ boss, nhặt đồ, về Hub và giữ tiến độ. Phạm vi gồm 4 kiếm, 4 cung và 16 kỹ năng/phép.
 
 ## Đã triển khai và kiểm tra tự động
@@ -54,7 +71,8 @@ Menu Dungeon Merchant/Levels/Playtest All Weapons With Combat Pilot thăm dò b�
 
 ## Sau mốc màn 1
 
-- [ ] Gameplay màn tiếp theo và thế giới bốn mùa.
+- [x] Vòng gameplay thế giới bốn mùa: săn, nhặt đồ, đổi chác/rèn, nhiệm vụ và khám phá lưu được.
+- [ ] Gameplay dungeon màn tiếp theo (chưa có thiết kế màn cụ thể).
 - [ ] Kinh tế/crafting/tiến trình dài hạn.
 - [ ] Checkpoint hoặc tiếp tục lượt sau khi đóng game nếu có thiết kế mới.
 - [ ] Animation nhiều hướng cho cung, VFX và nhạc mỹ thuật cuối.

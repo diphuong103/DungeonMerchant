@@ -78,17 +78,38 @@ namespace FourSeasonsWorld
         /// <summary>Gọi từ input của bạn nếu tắt autoCollect.</summary>
         public bool Harvest()
         {
-            if (!ready) return false;
+            if (!ready || !PlayerInRange() || Time.timeScale <= 0f || Cainos.PixelArtTopDown_Basic.HubMenuHotkeys.WorldInputBlocked) return false;
+            var player = FindPlayer();
+            var inventory = player != null ? player.GetComponent<PlayerInventory>() : null;
+            var health = player != null ? player.GetComponent<DungeonMerchant.Player.PlayerHealth>() : null;
+            if (inventory == null || (health != null && health.IsDead)) return false;
+            string resolvedId = ResolveItemId(itemId);
+            if (!inventory.AddItem(resolvedId, amount)) return false;
             ready = false;
             respawnAt = Time.time + respawnSeconds;
             if (sr != null)
             {
                 if (depletedSprite != null) sr.sprite = depletedSprite; else sr.enabled = false;
             }
-            if (showPopup) FSFloatingText.Spawn(transform.position + Vector3.up * 0.8f, "+" + amount + " " + Pretty(itemId), PopupColor(itemId), sr != null ? sr.sortingLayerID : 0);
+            if (showPopup) FSFloatingText.Spawn(transform.position + Vector3.up * 0.8f, "+" + amount + " " + inventory.Database.Get(resolvedId).ItemName, PopupColor(itemId), sr != null ? sr.sortingLayerID : 0);
             if (onHarvested != null) onHarvested.Invoke(itemId, amount);
             if (Harvested != null) Harvested(this);
             return true;
+        }
+
+        // Legacy world-generator names map to existing authored materials.
+        // The notification events below are informational; inventory is committed here once.
+        public static string ResolveItemId(string id)
+        {
+            switch (id)
+            {
+                case "crimberry": return "I107";
+                case "red_mushroom": return "I109";
+                case "swamp_mushroom": return "I108";
+                case "forest_nuts": return "I101";
+                case "ice_crystal": return "I102";
+                default: return id;
+            }
         }
 
         void Restore()

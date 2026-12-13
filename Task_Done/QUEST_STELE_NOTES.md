@@ -1,4 +1,21 @@
+<!-- Rà soát task: 13/12/2026 -->
+> **Đã hoàn thành phạm vi chức năng hiện tại.** Đã đối chiếu mã/dữ liệu trong D:/projects/DungeonMerchant và báo cáo kiểm thử có sẵn: Artifacts/TaskCompletion/validation.json (117 kiểm tra đạt), outdoor-playmode.json (67 kiểm tra đạt). Lần rà soát này không chạy lại Play Mode. Các ghi chú cũ bên dưới là lịch sử; ưu tiên phần cập nhật 13/12/2026. Nghiệm thu cân bằng và âm thanh/mỹ thuật cuối tiếp tục được theo dõi trong Tasks_Not_Done/ROADMAP_CHECKLIST.md và STRATEGY_STELE_NOTES.md.
+
 # Ghi chú Hệ thống Bia Nhiệm Vụ (`Service.Quest`)
+
+## Cập nhật triển khai 13/12/2026
+
+Danh mục hiện có **21 nhiệm vụ**, bổ sung tám mục so với ghi chú lịch sử 13 nhiệm vụ bên dưới:
+
+- `main_05_crypt_liberation`: hoàn thành Hầm Mộ, sau main_04; 120 EXP, 180 vàng, 2 I106. Nhận biết cờ clear đã lưu.
+- `side_crypt_hunt`: hạ 10 quái thực trong scene Level01_Crypt sau khi nhận nhiệm vụ; 60 EXP, 75 vàng, 2 I127. EnemyBrain phát `kill:crypt` cùng giao dịch chết có sẵn.
+- `side_four_seasons`: khám phá Xuân/Hạ/Thu/Đông theo thứ tự tùy chọn; 70 EXP, 90 vàng, 3 I101. Vùng khám phá trước khi nhận nhiệm vụ vẫn được tính.
+- `bounty_seasonal_gathering`: sau nhiệm vụ khám phá, giao 4 I107 + 3 I102, lặp lại; 30 EXP, 65 vàng. Dùng collect/consumeOnClaim hiện có.
+- `bounty_outdoor_spring/summer/autumn/winter`: bốn bounty lặp lại sau khám phá; mỗi nhiệm vụ hạ 6 quái và 1 tinh anh đúng vùng, nhận 60 EXP/80 vàng. Minimap đánh dấu camp của vùng đang theo dõi.
+
+`SeasonalDiscoveryProgress` lưu `discoveredRegions` qua PlayerSaveAgent, chấp nhận save v1 không có trường mới. Thu thập ngoài trời chỉ tiêu hao node sau khi inventory nhận đủ, túi đầy giữ nguyên node. Forage cũ ánh xạ sang ItemData hiện có; tám nguyên liệu mùa mới I142–I149 nhận qua quái ngoài trời.
+
+---
 
 > **Trạng thái:** 13 nhiệm vụ hiện có. Nội dung quái và các nhiệm vụ tiêu diệt quái ở Hầm Mộ đã được gỡ; phần kịch bản quái sẽ được bổ sung lại sau.
 

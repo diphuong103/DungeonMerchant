@@ -12,6 +12,8 @@ public sealed class CraftingIngredient
 [Serializable]
 public sealed class CraftingRecipe
 {
+    public int requiredLevel = 1;
+    public string requiredDungeonClear;
     public string outputItemId;
     public int outputQuantity = 1;
     public int goldCost;
@@ -27,6 +29,30 @@ public sealed class CraftingRecipeTable
 public static class CraftingRecipeCatalog
 {
     public const string GoldItemId = "I017";
+    public static bool IsUnlocked(CraftingRecipe recipe, PlayerInventory inventory, out string reason)
+    {
+        reason = string.Empty;
+        if (recipe == null || inventory == null || inventory.Database == null)
+        {
+            reason = "Không tìm thấy công thức hoặc túi đồ.";
+            return false;
+        }
+        var output = inventory.Database.Get(recipe.outputItemId);
+        int required = Mathf.Max(1, recipe.requiredLevel, output != null ? output.RequiredLevel : 1);
+        var stats = inventory.GetComponent<DungeonMerchant.Player.PlayerStats>();
+        if ((stats != null ? stats.Level : 1) < required)
+        {
+            reason = $"Công thức mở khóa ở Cấp {required}.";
+            return false;
+        }
+        if (!string.IsNullOrEmpty(recipe.requiredDungeonClear) &&
+            !Cainos.PixelArtTopDown_Basic.WorldMapProgress.IsCleared(recipe.requiredDungeonClear))
+        {
+            reason = "Cần hoàn thành hầm ngục: " + recipe.requiredDungeonClear;
+            return false;
+        }
+        return true;
+    }
     private static CraftingRecipe[] cachedRecipes;
 
     public static IReadOnlyList<CraftingRecipe> Recipes
@@ -48,6 +74,7 @@ public static class CraftingRecipeCatalog
 
     public static int GetMaxCraftable(CraftingRecipe recipe, PlayerInventory inventory)
     {
+        if (!IsUnlocked(recipe, inventory, out _)) return 0;
         if (recipe == null || inventory == null || inventory.Database == null)
             return 0;
 
@@ -93,6 +120,8 @@ public static class CraftingRecipeCatalog
             reason = "Vật phẩm đích không tồn tại.";
             return false;
         }
+
+        if (!IsUnlocked(recipe, inventory, out reason)) return false;
 
         int totalGold = recipe.goldCost * times;
         if (totalGold > 0 && inventory.Gold < totalGold)

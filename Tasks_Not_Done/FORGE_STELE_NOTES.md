@@ -1,5 +1,19 @@
 # Ghi chú Hệ thống Bia Lò Rèn (`Service.Forge`)
 
+## Cập nhật triển khai 13/12/2026
+
+- [x] `CraftingRecipeCatalog.IsUnlocked` kiểm tra cấp nhân vật theo `max(recipe.requiredLevel, ItemData.RequiredLevel)` ngay trong giao dịch; công thức khóa không trừ tiền/nguyên liệu. Có trường `requiredDungeonClear` cho công thức cần mốc dungeon (chưa áp đặt lên công thức hiện tại).
+- [x] Bổ sung sáu công thức phụ kiện I136–I141; tổng 28 công thức. Cấp 6/12/18/20/24/28, dùng nguyên liệu mùa I142–I149 và đồng bộ nguồn Excel.
+- [x] Âm thanh riêng và flash Canvas khi chế tạo/cường hóa/sửa chữa thành công; thất bại không phát hiệu ứng thành công.
+- [x] Kiểm tra tự động chuỗi mòn giáp → sửa giảm max → cường hóa hồi max và tuần tự serialize/restore.
+- [ ] Nghiệm thu cảm giác UI bằng người chơi, cân bằng kinh tế dài hạn và bản vẽ rơi từ boss.
+- [x] Giáp/mũ ở độ bền 0 không cộng chỉ số; cho phép sửa lại để khôi phục. Vũ khí giữ luật hủy khi hỏng hiện có.
+- [ ] Phân tách/tái chế vẫn là đề xuất tùy chọn, chưa có quy tắc sản phẩm.
+
+Công thức khóa vẫn có trong danh sách để xem nguyên liệu; phần trạng thái nêu cấp cần đạt và nút chế tạo bị vô hiệu hóa. Không thay bố cục Canvas đã chỉnh tay. Xem báo cáo `Artifacts/TaskCompletion/validation.json`.
+
+---
+
 > **Trạng thái:** Tạm dừng phát triển (đã hoàn thiện phần lõi, biên dịch sạch 0 lỗi trong Unity — sẽ tiếp tục bổ sung & tinh chỉnh về sau).
 
 ---
@@ -68,8 +82,9 @@ Quản lý trong `Assets/Game/Scripts/Inventory/ItemSlotBadgeHelper.cs`, tích h
 ---
 
 ## 4. Hạng mục tạm dừng — Kế hoạch tiếp tục về sau
-- [ ] **Ràng buộc mở khóa công thức chế tạo:** Hiện tab `CHẾ TẠO` đang mở full 22 công thức để tiện phát triển; về sau thêm điều kiện mở khóa theo cấp nhân vật / tiến độ màn chơi / bản vẽ rơi từ Boss.
-- [ ] **Công thức chế tạo phụ kiện (`I136`–`I141`):** Bổ sung vào `CraftingRecipes.json` khi cân bằng xong trang bị giữa/cuối game.
+- [x] **Ràng buộc mở khóa công thức chế tạo (cập nhật theo mục đầu tài liệu):** 28 công thức kiểm tra cấp nhân vật; có trường mốc dungeon, chưa có hệ bản vẽ rơi từ boss.
+- [x] **Công thức chế tạo phụ kiện (`I136`–`I141`, đã bổ sung):** Bổ sung vào `CraftingRecipes.json` khi cân bằng xong trang bị giữa/cuối game.
 - [ ] **Kiểm thử Play Mode tổng thể & cân chỉnh layout trong Scene `Gameplay`:** Chỉnh vị trí/cỡ chữ các nút trong `Popup Canvas - Forge` cho vừa mắt và test đủ vòng lặp: nhận sát thương mòn giáp → sửa chữa giảm max → cường hóa hồi max → chuyển scene & Save/Load.
-- [ ] **Phản hồi âm thanh & hiệu ứng (SFX/VFX):** Thêm tiếng búa rèn, hiệu ứng lóe sáng khi chế tạo / cường hóa / sửa chữa thành công.
-- [ ] **Mở rộng (tùy chọn):** Cân nhắc thêm Tab Phân tách / Tái chế (Salvage) hoặc xử lý hiệu ứng khi Giáp/Mũ hỏng (`0/max` giảm phòng thủ).
+- [x] **Phản hồi âm thanh & hiệu ứng (SFX/VFX):** Cue tổng hợp và hiệu ứng lóe sáng khi chế tạo / cường hóa / sửa chữa thành công; âm thanh mỹ thuật cuối vẫn cần sản xuất.
+- [x] **Giáp/Mũ hỏng:** `0/max` không cộng chỉ số; sửa lại để phục hồi.
+- [ ] **Mở rộng (tùy chọn):** Tab Phân tách / Tái chế (Salvage), cần quy tắc đầu vào/đầu ra.

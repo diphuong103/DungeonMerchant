@@ -1,5 +1,21 @@
 # Kế hoạch tích hợp Công trình & Cây cối `Seasonal_Illustrated_Pack` vào 4 khu vực Xuân - Hạ - Thu - Đông
 
+## Kết quả triển khai 13/12/2026
+
+- [x] `SeasonalPackSetupTool`: 69 prefab, Sprite/Single 32 PPU, Point, không nén; pivot (0.5, 0.1), scale theo nhóm, vật liệu MapSpritesLit, Layer 3 và pivot sorting. Pivot chân đế dùng quy ước chung, chưa đo alpha riêng từng sprite.
+- [x] `SeasonalLayoutData` + asset `Assets/Game/Settings/SeasonalLayout.asset`: 177 placement, cấu hình vị trí/scale/flip/clearRadius.
+- [x] `SeasonalPackPlacer`: prepare, validate/resolve, place all/by season, ẩn prop chồng có Undo, sync vị trí từ scene, remove/restore prop cũ.
+- [x] Đặt trong `MAP_CANVAS/05_SEASONAL_LANDMARKS`: 32 công trình, 145 cây/cụm thực vật. Bốn prefab cầu được tạo nhưng không đặt; chọn phương án A giữ cầu Tilemap.
+- [x] Kiểm tra footprint theo generator mặc định và Tilemap Collision hiện tại; tránh nước/đường/vách/cầu/Hub/portal và overlap placement. 92 vị trí được dịch quanh điểm đề xuất, không còn vị trí lỗi trong 177 điểm.
+- [x] 360 prop cũ được ẩn và ghi tham chiếu để phục hồi. Không xóa Tilemap/Hub.
+- [x] Kiểm tra kết nối trên collider thực: 34.270 ô đi được nối từ Hub; cả 12 camp đều có vùng tiếp cận. Báo cáo `Artifacts/TaskCompletion/outdoor-navigation.json`.
+- [x] Chụp và kiểm tra tổng thể scene; ảnh tại `Artifacts/TaskCompletion/seasonal-spring-detail.png`, nền toàn cảnh tại `Assets/Game/UI/WorldMap/SeasonalTerrain.png`.
+- [ ] Cần nghiệm thu bằng điều khiển thực: đi sau mái nhà, qua cả bốn cầu, đổi Day/Dusk và chỉnh pivot riêng nếu cần.
+
+Menu: `Tools > Four Seasons > Place Seasonal Illustrated Pack`. Nếu thay seed/kích thước generator, cần cập nhật validator trước khi dùng lại; không coi kiểm tra với GenSettings mặc định là chứng minh cho mọi bản đồ khác.
+
+---
+
 ## Mục tiêu
 
 Tích hợp đầy đủ bộ asset minh hoạ trong `Assets/Game/Art/Environments/Seasonal_Illustrated_Pack` gồm **36 công trình** (9 công trình/mùa) và **33 cây/thực vật** (9 Xuân gồm `FS_L_SakuraAncient`, 8 Hạ, 8 Thu, 8 Đông) vào 4 khu vực tương ứng trong `Assets/Game/Scenes/Gameplay/Gameplay.unity`:

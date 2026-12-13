@@ -32,6 +32,7 @@ public sealed class PlayerSaveData
     public string[] equippedSpells;
     public int[] statAllocations;
     public bool cryptCleared;
+    public List<string> discoveredRegions;
 }
 
 /// <summary>Owns the character save across scene changes and application restarts.</summary>
@@ -47,6 +48,7 @@ public sealed class PlayerSaveAgent : MonoBehaviour
     private PlayerEquipment equipment;
     private PlayerStats stats;
     private PlayerQuestLog quests;
+    private FourSeasonsWorld.SeasonalDiscoveryProgress discovery;
     private PlayerSpellbook spellbook;
     private ConsumableQuickBarUI quickBar;
     private string[] quickSlots = new string[QuickSlotBindings.Capacity];
@@ -95,6 +97,7 @@ public sealed class PlayerSaveAgent : MonoBehaviour
         equipment = GetComponent<PlayerEquipment>();
         stats = GetComponent<PlayerStats>();
         quests = GetComponent<PlayerQuestLog>();
+        discovery = GetComponent<FourSeasonsWorld.SeasonalDiscoveryProgress>() ?? gameObject.AddComponent<FourSeasonsWorld.SeasonalDiscoveryProgress>();
         spellbook = GetComponent<PlayerSpellbook>();
         if (spellbook == null) spellbook = gameObject.AddComponent<PlayerSpellbook>();
         if (inventory == null || equipment == null || stats == null || quests == null || inventory.Database == null)
@@ -111,6 +114,7 @@ public sealed class PlayerSaveAgent : MonoBehaviour
         stats.Changed += MarkDirty;
         quests.Changed += MarkDirty;
         spellbook.Changed += MarkDirty;
+        discovery.Changed += MarkDirty;
         if (!loadFailed) dirty = true;
     }
 
@@ -121,6 +125,7 @@ public sealed class PlayerSaveAgent : MonoBehaviour
         if (stats != null) stats.Changed -= MarkDirty;
         if (quests != null) quests.Changed -= MarkDirty;
         if (spellbook != null) spellbook.Changed -= MarkDirty;
+        if (discovery != null) discovery.Changed -= MarkDirty;
         if (quickBar != null) quickBar.Changed -= CaptureQuickBar;
     }
 
@@ -183,6 +188,7 @@ public sealed class PlayerSaveAgent : MonoBehaviour
             equipment.RestoreDurabilities(data.durabilities);
             stats.RestoreSavedState(data.totalExperience, data.spentSkillPoints, data.health, data.mana);
             stats.RestoreStatAllocations(data.statAllocations);
+            discovery.Restore(data.discoveredRegions);
             quests.Restore(data.quests, data.trackedQuestId);
             if (spellbook != null && (data.spells != null || data.equippedSpells != null))
                 spellbook.Restore(data.spells, data.equippedSpells);
@@ -262,6 +268,7 @@ public sealed class PlayerSaveAgent : MonoBehaviour
                 spells = spellbook != null ? spellbook.CaptureSpells() : null,
                 equippedSpells = spellbook != null ? spellbook.CaptureEquippedSlots() : null,
                 statAllocations = stats.CaptureStatAllocations(),
+                discoveredRegions = discovery != null ? discovery.Capture() : null,
                 cryptCleared = cryptCleared
             };
             foreach (InventoryStack stack in inventory.Stacks)

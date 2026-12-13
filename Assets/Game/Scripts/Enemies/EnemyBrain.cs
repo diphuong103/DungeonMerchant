@@ -306,6 +306,7 @@ namespace DungeonMerchant.Enemies
                     if (!string.IsNullOrEmpty(enemyId))
                     {
                         quests.NotifyEvent("kill:any");
+                        if (gameObject.scene.name == "Level01_Crypt") quests.NotifyEvent("kill:crypt");
                         quests.NotifyEvent("kill:" + enemyId);
                     }
                     if (IsBoss && !string.IsNullOrEmpty(enemyId))

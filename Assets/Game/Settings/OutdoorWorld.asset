@@ -1,0 +1,300 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfc6c33ed3f01b44c9284454bde265a4, type: 3}
+  m_Name: OutdoorWorld
+  m_EditorClassIdentifier: Assembly-CSharp::FourSeasonsWorld.OutdoorWorldDefinition
+  min: {x: -101, y: -97}
+  size: {x: 200, y: 200}
+  enemies:
+  - id: outdoor_spring_woodling
+    displayName: "M\u1ED9c Linh"
+    region: Spring
+    materialId: I142
+    prefab: {fileID: 4617840556695933183, guid: 65f817b8dead2dc4a972a076543cd4fe,
+      type: 3}
+    attack: 0
+    elite: 0
+    health: 42
+    damage: 7
+    experience: 6
+    gold: 4
+    lootQuantity: 1
+    speed: 1.8
+    range: 1.35
+    cooldown: 2.4
+    windup: 0.75
+    color: {r: 0.7, g: 1, b: 0.7, a: 1}
+  - id: outdoor_spring_bee
+    displayName: "Ong R\u1EEBng"
+    region: Spring
+    materialId: I143
+    prefab: {fileID: 8188095644806163552, guid: a2298b7b13e071442b62a60f7d02e945,
+      type: 3}
+    attack: 1
+    elite: 0
+    health: 30
+    damage: 7
+    experience: 6
+    gold: 4
+    lootQuantity: 1
+    speed: 2.2
+    range: 6
+    cooldown: 2.4
+    windup: 0.75
+    color: {r: 0.7, g: 1, b: 0.7, a: 1}
+  - id: outdoor_spring_guardian
+    displayName: "C\u1ED5 M\u1ED9c H\u1ED9 L\xE2m"
+    region: Spring
+    materialId: I142
+    prefab: {fileID: 6907074124762013399, guid: 2154a8b43e9d9064dbd843fd90c5f483,
+      type: 3}
+    attack: 3
+    elite: 1
+    health: 180
+    damage: 16
+    experience: 35
+    gold: 18
+    lootQuantity: 4
+    speed: 1.8
+    range: 6
+    cooldown: 3
+    windup: 1.05
+    color: {r: 0.7, g: 1, b: 0.7, a: 1}
+  - id: outdoor_summer_boar
+    displayName: "L\u1EE3n R\u1EEBng"
+    region: Summer
+    materialId: I144
+    prefab: {fileID: 8232075218911712779, guid: 2e0698c5a49641249a1145047a6e4b99,
+      type: 3}
+    attack: 1
+    elite: 0
+    health: 30
+    damage: 7
+    experience: 6
+    gold: 4
+    lootQuantity: 1
+    speed: 2.2
+    range: 6
+    cooldown: 2.4
+    windup: 0.75
+    color: {r: 1, g: 0.85, b: 0.55, a: 1}
+  - id: outdoor_summer_beetle
+    displayName: "B\u1ECD Gi\xE1p"
+    region: Summer
+    materialId: I145
+    prefab: {fileID: 6132481139176245572, guid: 39bd9a9c4aa6fa14f9a4d776639de8cc,
+      type: 3}
+    attack: 0
+    elite: 0
+    health: 42
+    damage: 7
+    experience: 6
+    gold: 4
+    lootQuantity: 1
+    speed: 1.8
+    range: 1.35
+    cooldown: 2.4
+    windup: 0.75
+    color: {r: 1, g: 0.85, b: 0.55, a: 1}
+  - id: outdoor_summer_sun_beetle
+    displayName: "B\u1ECD Gi\xE1p Th\xE1i D\u01B0\u01A1ng"
+    region: Summer
+    materialId: I145
+    prefab: {fileID: 6582861553469670681, guid: 351877b86e6bb6f48b6a73ecad47ada0,
+      type: 3}
+    attack: 1
+    elite: 1
+    health: 180
+    damage: 16
+    experience: 35
+    gold: 18
+    lootQuantity: 4
+    speed: 2.2
+    range: 6
+    cooldown: 3
+    windup: 1.05
+    color: {r: 1, g: 0.85, b: 0.55, a: 1}
+  - id: outdoor_autumn_spore
+    displayName: "N\u1EA5m \u0110\u1ED9c"
+    region: Autumn
+    materialId: I146
+    prefab: {fileID: 5716268400101648666, guid: ac05f04cf70048a44b32f9f1b85989e7,
+      type: 3}
+    attack: 2
+    elite: 0
+    health: 30
+    damage: 7
+    experience: 6
+    gold: 4
+    lootQuantity: 1
+    speed: 1.8
+    range: 7
+    cooldown: 2.4
+    windup: 0.75
+    color: {r: 1, g: 0.6, b: 0.8, a: 1}
+  - id: outdoor_autumn_crow
+    displayName: "Qu\u1EA1 Y\xEAu"
+    region: Autumn
+    materialId: I147
+    prefab: {fileID: 2172429035229312766, guid: 4b68cb873d3555149a0fbc4a86483747,
+      type: 3}
+    attack: 1
+    elite: 0
+    health: 30
+    damage: 7
+    experience: 6
+    gold: 4
+    lootQuantity: 1
+    speed: 2.2
+    range: 6
+    cooldown: 2.4
+    windup: 0.75
+    color: {r: 1, g: 0.6, b: 0.8, a: 1}
+  - id: outdoor_autumn_spore_king
+    displayName: "N\u1EA5m Ch\xFAa L\xE1 \u0110\u1ED3ng"
+    region: Autumn
+    materialId: I146
+    prefab: {fileID: 2393756296348697016, guid: 5cc7b278604ee134595e4e7c1cdd6d16,
+      type: 3}
+    attack: 3
+    elite: 1
+    health: 180
+    damage: 16
+    experience: 35
+    gold: 18
+    lootQuantity: 4
+    speed: 1.8
+    range: 6
+    cooldown: 3
+    windup: 1.05
+    color: {r: 1, g: 0.6, b: 0.8, a: 1}
+  - id: outdoor_winter_wolf
+    displayName: "S\xF3i Tuy\u1EBFt"
+    region: Winter
+    materialId: I148
+    prefab: {fileID: 7137594873188715325, guid: 778b0c24216141f4f8864247472a7112,
+      type: 3}
+    attack: 0
+    elite: 0
+    health: 42
+    damage: 7
+    experience: 6
+    gold: 4
+    lootQuantity: 1
+    speed: 1.8
+    range: 1.35
+    cooldown: 2.4
+    windup: 0.75
+    color: {r: 0.6, g: 0.85, b: 1, a: 1}
+  - id: outdoor_winter_spirit
+    displayName: "Linh Th\u1EC3 B\u0103ng"
+    region: Winter
+    materialId: I149
+    prefab: {fileID: 7514833262148727517, guid: 44b8a59406f77934ba6522e2e237d857,
+      type: 3}
+    attack: 2
+    elite: 0
+    health: 30
+    damage: 7
+    experience: 6
+    gold: 4
+    lootQuantity: 1
+    speed: 1.8
+    range: 7
+    cooldown: 2.4
+    windup: 0.75
+    color: {r: 0.6, g: 0.85, b: 1, a: 1}
+  - id: outdoor_winter_spirit_king
+    displayName: "Linh V\u01B0\u01A1ng S\u01B0\u01A1ng Gi\xE1"
+    region: Winter
+    materialId: I149
+    prefab: {fileID: 2175523679088554042, guid: 9b457db2b8a94bd45bc3109d7ea54744,
+      type: 3}
+    attack: 3
+    elite: 1
+    health: 180
+    damage: 16
+    experience: 35
+    gold: 18
+    lootQuantity: 4
+    speed: 1.8
+    range: 6
+    cooldown: 3
+    windup: 1.05
+    color: {r: 0.6, g: 0.85, b: 1, a: 1}
+  camps:
+  - id: spring_near
+    region: Spring
+    center: {x: -58, y: 44}
+    enemies: 000000000100000000000000
+    respawnSeconds: 75
+  - id: spring_deep
+    region: Spring
+    center: {x: -48, y: 78}
+    enemies: 010000000000000001000000
+    respawnSeconds: 75
+  - id: spring_elite
+    region: Spring
+    center: {x: -87, y: 81}
+    enemies: 02000000
+    respawnSeconds: 300
+  - id: summer_near
+    region: Summer
+    center: {x: 42, y: 64}
+    enemies: 030000000400000003000000
+    respawnSeconds: 75
+  - id: summer_deep
+    region: Summer
+    center: {x: 82, y: 64}
+    enemies: 040000000300000004000000
+    respawnSeconds: 75
+  - id: summer_elite
+    region: Summer
+    center: {x: 84, y: 93}
+    enemies: 05000000
+    respawnSeconds: 300
+  - id: autumn_near
+    region: Autumn
+    center: {x: 44, y: -30}
+    enemies: 060000000700000006000000
+    respawnSeconds: 75
+  - id: autumn_deep
+    region: Autumn
+    center: {x: 56, y: -61}
+    enemies: 070000000600000007000000
+    respawnSeconds: 75
+  - id: autumn_elite
+    region: Autumn
+    center: {x: 84, y: -86}
+    enemies: 08000000
+    respawnSeconds: 300
+  - id: winter_near
+    region: Winter
+    center: {x: -47, y: -31}
+    enemies: 090000000a00000009000000
+    respawnSeconds: 75
+  - id: winter_deep
+    region: Winter
+    center: {x: -76, y: -49}
+    enemies: 0a000000090000000a000000
+    respawnSeconds: 75
+  - id: winter_elite
+    region: Winter
+    center: {x: -72, y: -81}
+    enemies: 0b000000
+    respawnSeconds: 300
+  regularBudget: 12
+  eliteBudget: 1
+  activateDistance: 48
+  despawnDistance: 65
+  minimumSpawnDistance: 16
+  leashDistance: 26

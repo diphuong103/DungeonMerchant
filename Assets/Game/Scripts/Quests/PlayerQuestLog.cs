@@ -220,6 +220,14 @@ public sealed class PlayerQuestLog : MonoBehaviour
         int state = GetState(questId);
         if (state == 3) return obj.EffectiveTarget;
 
+        if (obj.eventKey != null && obj.eventKey.StartsWith("discover:", StringComparison.Ordinal))
+        {
+            var discovery = GetComponent<FourSeasonsWorld.SeasonalDiscoveryProgress>();
+            return discovery != null && discovery.Contains(obj.eventKey.Substring(9)) ? obj.EffectiveTarget : 0;
+        }
+        if (obj.eventKey == "dungeon:clear:crypt" && Cainos.PixelArtTopDown_Basic.WorldMapProgress.IsCleared("crypt"))
+            return obj.EffectiveTarget;
+
         if (obj.IsCollectObjective)
         {
             PlayerInventory inv = cachedInventory != null ? cachedInventory : GetComponent<PlayerInventory>();
@@ -508,7 +516,7 @@ public sealed class PlayerQuestLog : MonoBehaviour
         {
             int cur = GetObjectiveProgress(q.id, i);
             int target = objs[i].EffectiveTarget;
-            string mark = cur >= target ? "✓ " : "• ";
+            string mark = cur >= target ? "[x] " : "• ";
             sb.Append('\n').Append(mark).Append(objs[i].description).Append(" (").Append(cur).Append('/').Append(target).Append(')');
         }
         return sb.ToString();

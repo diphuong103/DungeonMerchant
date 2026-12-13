@@ -419,6 +419,7 @@ public sealed class PlayerEquipment : MonoBehaviour
         {
             ItemData item = equippedItems[i];
             if (item == null) continue;
+            if (item.Durability > 0 && GetDurability(item) <= 0) continue;
             // Reserve weapon in slot 1 (Vũ khí 2) does not stack stats until swapped to slot 0
             if (i == 1 && item.Category == ItemCategory.Weapon) continue;
             value += selector(item);
@@ -434,6 +435,7 @@ public sealed class PlayerEquipment : MonoBehaviour
         {
             ItemData item = equippedItems[i];
             if (item == null) continue;
+            if (item.Durability > 0 && GetDurability(item) <= 0) continue;
             if (i == 1 && item.Category == ItemCategory.Weapon) continue;
             value += selector(item);
         }

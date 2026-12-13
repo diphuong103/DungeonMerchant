@@ -1,4 +1,19 @@
+<!-- Rà soát task: 13/12/2026 -->
+> **Đã hoàn thành phạm vi chức năng hiện tại.** Đã đối chiếu mã/dữ liệu trong D:/projects/DungeonMerchant và báo cáo kiểm thử có sẵn: Artifacts/TaskCompletion/validation.json (117 kiểm tra đạt), outdoor-playmode.json (67 kiểm tra đạt). Lần rà soát này không chạy lại Play Mode. Các ghi chú cũ bên dưới là lịch sử; ưu tiên phần cập nhật 13/12/2026. Nghiệm thu cân bằng và âm thanh/mỹ thuật cuối tiếp tục được theo dõi trong Tasks_Not_Done/ROADMAP_CHECKLIST.md và STRATEGY_STELE_NOTES.md.
+
 # Ghi chú Hệ thống Bia Phù Thủy (`Service.Magic`)
+
+## Cập nhật triển khai 13/12/2026
+
+- [x] Nhóm Physical và bộ lọc ở Bia Chiến Lược đã có trong mã nguồn; dùng chung Q/E/R/T với phép thuật.
+- [x] Nhân vật mới chỉ mở bốn phép khởi đầu. Bốn phép nâng cao và sáu võ kỹ học được cần giao dịch học. `sword_dash` và `bow_backstep` là chiêu mặc định chuột phải theo thiết kế hiện tại, không đưa trở lại ô học/gán.
+- [x] Học/nâng cấp có SFX và flash thành công; từng ID chiêu có âm thanh phát tại thời điểm release. VFX chiến đấu hiện có được giữ nguyên.
+- [x] Kiểm tra học phép khóa, nâng cấp, serialize/restore; không xóa kỹ năng đã học trong save cũ.
+- [x] Kéo thả kỹ năng đã học từ popup vào HUD Q/E/R/T; giữ quy tắc hoán đổi của PlayerSpellbook, không cho kéo chiêu weaponDefault/chưa học. Popup nhường raycast trong lúc kéo và phục hồi khi kết thúc.
+
+Âm thanh mới là cue tổng hợp trong `ServiceFeedback`, chưa phải bản âm thanh mỹ thuật cuối.
+
+---
 
 > **Trạng thái:** Tạm dừng phát triển (đã hoàn thiện phần lõi, bộ 8 icon pixel-art, thanh gán phím `Magic Equip Bar` dạng Canvas thực và biên dịch sạch 0 lỗi trong Unity — sẽ tiếp tục tinh chỉnh & nối thêm chiêu vật lý từ Bia Chiến Lược về sau).
 
@@ -51,6 +66,6 @@
   - Người chơi có thể gắn tùy ý 4 chiêu bất kỳ vào `Q / E / R / T` (pha trộn tự do giữa **Phép Thuật** từ Bia Phù Thủy và **Chiêu Vật Lý / Vũ Khí** từ Bia Chiến Lược sau này).
   - `SpellDefinition.category` đã sẵn sàng phân loại `"Magic"` (Bia Phù Thủy) và `"Physical"` (Bia Chiến Lược — chiêu đặc biệt của Kiếm, Cung, v.v.).
 - **Các hạng mục dự kiến tiếp tục sau khi hoàn thiện Bia Chiến Lược:**
-  - [ ] Thêm nhóm chiêu vật lý (`category = "Physical"`) học từ Bia Chiến Lược và hiển thị lọc theo nguồn/loại chiêu.
-  - [ ] Bổ sung hiệu ứng VFX/SFX riêng khi học phép, nâng cấp và tung từng chiêu.
-  - [ ] Kéo-thả (Drag & Drop) trực tiếp chiêu vào thanh `HUD - Skills` (tùy chọn).
+  - [x] Thêm nhóm chiêu vật lý (`category = "Physical"`) học từ Bia Chiến Lược và hiển thị lọc theo nguồn/loại chiêu.
+  - [x] Bổ sung hiệu ứng VFX/SFX riêng khi học phép, nâng cấp và tung từng chiêu.
+  - [x] Kéo-thả (Drag & Drop) trực tiếp chiêu đã học vào thanh `HUD - Skills`.

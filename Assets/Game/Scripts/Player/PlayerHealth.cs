@@ -49,6 +49,7 @@ namespace DungeonMerchant.Player
 
         public void TakeDamage(int amount, Vector2 hitDirection, float knockback = 0f)
         {
+            if (gameObject.scene.name == "Gameplay" && FourSeasonsWorld.SeasonalDiscoveryProgress.InSafeHub(transform.position)) return;
             if (IsDead || Time.time < invulnerableUntil || amount <= 0) return;
             stats.ApplyPhysicalDamage(amount);
             if (equipment != null) equipment.ConsumeArmorDurability(1);

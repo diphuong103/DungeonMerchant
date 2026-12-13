@@ -153,7 +153,7 @@ namespace DungeonMerchant.Player
             Action release = () =>
             {
                 if (!isActiveAndEnabled || controller.IsDead || !controller.CanUseSkillWithCurrentWeapon(def, out _)) return;
-                Released?.Invoke(def.id);
+                ServiceFeedback.Play(gameObject, def.id); Released?.Invoke(def.id);
                 // Preserve original VFX independently of the corrected character/release timeline.
                 Execute(def, level, damage, heal, aim, target, profile != null && profile.useOriginalVfx ? null : profile);
             };

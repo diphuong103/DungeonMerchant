@@ -249,7 +249,7 @@ public static class ForgeEnhancementCatalog
         }
 
         ForgeRepairPreview preview = GetRepairPreview(item, equipment);
-        if (preview.CurrentDurability < 1)
+        if (preview.CurrentDurability < 1 && item.Category == ItemCategory.Weapon)
         {
             reason = "Trang bị đã hết độ bền (0) — không thể sửa chữa.";
             return false;

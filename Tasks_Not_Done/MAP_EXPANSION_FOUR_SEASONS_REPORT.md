@@ -1,5 +1,24 @@
 # BÁO CÁO THIẾT KẾ VÀ PHÁT TRIỂN MỞ RỘNG MAP TRUNG TÂM — BỐN MIỀN MÙA
 
+## Hiện trạng triển khai 13/12/2026 (ưu tiên hơn giả định trong báo cáo cũ)
+
+- Scene hiện có bounds X [-101,99], Y [-97,103], kích thước **200×200 unit**. Giữ địa hình đang dùng theo kế hoạch đặt pack; chưa mở rộng thành 512×512.
+- [x] Bốn miền cảnh quan, 69 prefab minh họa, 177 placement và kiểm tra footprint; xem kế hoạch placement.
+- [x] Minimap 2048×2048 xuất từ camera của scene thật, crop cục bộ 256px / toàn cảnh 768px bằng phím N. Marker người chơi, bia và portal; map giữ hướng Bắc ở trên, tự ẩn khi popup chặn input.
+- [x] Khám phá bốn vùng lưu trong save v1 bằng trường tùy chọn `discoveredRegions`; nhiệm vụ có thể nhận sau khi đã khám phá.
+- [x] Forage cộng vật phẩm thật, không mất node khi túi đầy, không cộng hai lần, giữ cooldown hồi node hiện có.
+- [x] PlayerHealth chặn sát thương/knockback trong vùng Hub an toàn ở Gameplay; không áp dụng cho dungeon.
+- [x] Nhiệm vụ khám phá và giao vật tư lặp lại; dùng ID vật phẩm hiện hữu.
+- [x] 8 profile quái thường/4 tinh anh, 8 camp thường/4 camp elite; pool, ngân sách 12 thường + 1 elite, hồi 75/300 giây, spawn ngoài camera và cách người chơi 16m, leash và trở về. Cooldown giữ qua chuyển scene trong cùng phiên.
+- [x] Melee/charge/projectile/area có báo đòn; Hub an toàn; chết ngoài trời trở về Hub và giữ inventory. Loot chống nhận hai lần, túi đầy giữ vật phẩm, không lưu loot đang nằm đất.
+- [x] 8 nguyên liệu I142–I149, bảng loot, 8 đổi chác và 6 công thức phụ kiện; đồng bộ Items/Recipes/RecipeIngredients trong nguồn Excel.
+- [x] Minimap góc trái, camp chỉ hiện ở vùng đã khám phá; tô vàng vùng bounty đang theo dõi. 4 bounty mùa bổ sung vào tổng 21 nhiệm vụ.
+- [ ] Cân bằng tài nguyên/phút, hình quái/icon nguyên liệu riêng, ambience bốn vùng và nghiệm thu P95/bộ nhớ 20–30 phút trong Windows build.
+
+Vòng săn → loot → đổi chác/rèn → nhiệm vụ đã được triển khai. Profile quái hiện tái sử dụng animation Crypt, icon nguyên liệu tái sử dụng icon hiện có; không coi đây là 12 bộ mỹ thuật mới. Kiểm thử tự động không thay thế nghiệm thu độ vui/cân bằng bằng lượt chơi thật. Xem `Artifacts/TaskCompletion/IMPLEMENTATION_REPORT.md`.
+
+---
+
 **Dự án:** DungeonMerchant  
 **Ngày lập:** 06/12/2026  
 **Phiên bản tài liệu:** 1.0  

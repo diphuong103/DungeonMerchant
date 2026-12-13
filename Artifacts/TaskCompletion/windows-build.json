@@ -1,0 +1,13 @@
+{
+  "result": "Succeeded",
+  "errors": 0,
+  "warnings": 3,
+  "sizeBytes": 654617836,
+  "outputPath": "C:/Users/dinhphuong/Desktop/DungeonMerchant/Builds/TaskCompletion/DungeonMerchant.exe",
+  "completedUtc": "2026-12-13T13:03:26.6957378Z",
+  "messages": [
+    "Assets\\Game\\Scripts\\World\\FourSeasons\\OutdoorProjectile.cs(26,19): warning CS0618: 'Physics2D.CircleCastNonAlloc(Vector2, float, Vector2, RaycastHit2D[], float)' is obsolete: 'CircleCastNonAlloc has been deprecated. Please use CircleCast instead.'",
+    "Assets\\Game\\Scripts\\World\\FourSeasons\\OutdoorCampController.cs(111,19): warning CS0618: 'Physics2D.OverlapCircleNonAlloc(Vector2, float, Collider2D[])' is obsolete: 'OverlapCircleNonAlloc has been deprecated. Please use OverlapCircle.'",
+    "Assets\\Game\\Scripts\\World\\FourSeasons\\OutdoorCampController.cs(118,39): warning CS0618: 'Physics2D.RaycastNonAlloc(Vector2, Vector2, RaycastHit2D[], float)' is obsolete: 'RaycastNonAlloc has been deprecated. Please use Raycast.'"
+  ]
+}

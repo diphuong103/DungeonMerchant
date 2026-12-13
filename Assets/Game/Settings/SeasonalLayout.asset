@@ -1,0 +1,1254 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab48e676f37c63444bfb10ebb7f6823e, type: 3}
+  m_Name: SeasonalLayout
+  m_EditorClassIdentifier: Assembly-CSharp-Editor::FourSeasonsWorld.SeasonalLayoutData
+  placements:
+  - assetName: spring_building_hero_dai_hoa
+    season: Spring
+    group: Buildings
+    position: {x: -69, y: 87}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: spring_building_pavilion
+    season: Spring
+    group: Buildings
+    position: {x: -31, y: 72}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: spring_building_wishing_well
+    season: Spring
+    group: Buildings
+    position: {x: -36, y: 65}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: spring_building_cottage_a
+    season: Spring
+    group: Buildings
+    position: {x: -78.92314, y: 36.78036}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: spring_building_cottage_b
+    season: Spring
+    group: Buildings
+    position: {x: -64, y: 37}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: spring_building_greenhouse
+    season: Spring
+    group: Buildings
+    position: {x: -71, y: 29}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: spring_building_windmill
+    season: Spring
+    group: Buildings
+    position: {x: -80.21964, y: 44.92314}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: spring_building_mushroom_house
+    season: Spring
+    group: Buildings
+    position: {x: -89, y: 54}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: summer_building_pier_boat
+    season: Summer
+    group: Buildings
+    position: {x: 39.585785, y: 46.414215}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: summer_building_herb_hut
+    season: Summer
+    group: Buildings
+    position: {x: 56, y: 33}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: summer_building_treehouse
+    season: Summer
+    group: Buildings
+    position: {x: 67, y: 72}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: summer_building_stone_circle
+    season: Summer
+    group: Buildings
+    position: {x: 16.44443, y: 65.16853}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: summer_building_watchtower
+    season: Summer
+    group: Buildings
+    position: {x: 37.11114, y: 52.66294}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: summer_building_cottage_a
+    season: Summer
+    group: Buildings
+    position: {x: 64, y: 27}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: summer_building_cottage_b
+    season: Summer
+    group: Buildings
+    position: {x: 72.60982, y: 26.96157}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: summer_building_hero_sun_temple
+    season: Summer
+    group: Buildings
+    position: {x: 67.66294, y: 84.88886}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: autumn_building_windmill
+    season: Autumn
+    group: Buildings
+    position: {x: 50, y: -11}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: autumn_building_granary
+    season: Autumn
+    group: Buildings
+    position: {x: 61, y: -13}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: autumn_building_forge
+    season: Autumn
+    group: Buildings
+    position: {x: 20, y: -44}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: autumn_building_bell_tower
+    season: Autumn
+    group: Buildings
+    position: {x: 26, y: -40}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: autumn_building_cottage_a
+    season: Autumn
+    group: Buildings
+    position: {x: 29.15224, y: -48.765366}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: autumn_building_cottage_b
+    season: Autumn
+    group: Buildings
+    position: {x: 22, y: -52}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: autumn_building_witch_house
+    season: Autumn
+    group: Buildings
+    position: {x: 13, y: -75}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: autumn_building_hero_harvest_altar
+    season: Autumn
+    group: Buildings
+    position: {x: 68, y: -70}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: winter_building_fishing_hut
+    season: Winter
+    group: Buildings
+    position: {x: -28.771639, y: -45.14805}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: winter_building_beacon
+    season: Winter
+    group: Buildings
+    position: {x: -37, y: -22}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: winter_building_cabin_a
+    season: Winter
+    group: Buildings
+    position: {x: -80, y: -10}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: winter_building_cabin_b
+    season: Winter
+    group: Buildings
+    position: {x: -72, y: -16}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: winter_building_wind_shrine
+    season: Winter
+    group: Buildings
+    position: {x: -78.14805, y: -7.771639}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: winter_building_ice_cave
+    season: Winter
+    group: Buildings
+    position: {x: -84, y: -64}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: winter_building_ice_tower
+    season: Winter
+    group: Buildings
+    position: {x: -82, y: -39}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: winter_building_hero_observatory
+    season: Winter
+    group: Buildings
+    position: {x: -53, y: -54}
+    scale: 1
+    clearRadius: 4
+    flipX: 0
+  - assetName: FS_L_SakuraAncient
+    season: Spring
+    group: Plants
+    position: {x: -34, y: 94}
+    scale: 1
+    clearRadius: 3
+    flipX: 0
+  - assetName: spring_plant_moon_cherry
+    season: Spring
+    group: Plants
+    position: {x: -70.37157, y: 95.12843}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: spring_plant_cherry_large
+    season: Spring
+    group: Plants
+    position: {x: -65.431465, y: 91.74443}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: spring_plant_cherry_medium
+    season: Spring
+    group: Plants
+    position: {x: -73.2, y: 85.2}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: spring_plant_cherry_sapling
+    season: Spring
+    group: Plants
+    position: {x: -64.6, y: 88.2}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: spring_plant_wisteria
+    season: Spring
+    group: Plants
+    position: {x: -34.817318, y: 74.37612}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: spring_plant_bellflowers
+    season: Spring
+    group: Plants
+    position: {x: -26.6, y: 75.3}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: spring_plant_dandelion
+    season: Spring
+    group: Plants
+    position: {x: -35.2, y: 71.2}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: spring_plant_glass_rose
+    season: Spring
+    group: Plants
+    position: {x: -26.6, y: 71.2}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: spring_plant_moon_cherry
+    season: Spring
+    group: Plants
+    position: {x: -39.817318, y: 67.37612}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: spring_plant_cherry_large
+    season: Spring
+    group: Plants
+    position: {x: -31.6, y: 68.3}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: spring_plant_cherry_medium
+    season: Spring
+    group: Plants
+    position: {x: -40.2, y: 64.2}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: spring_plant_cherry_sapling
+    season: Spring
+    group: Plants
+    position: {x: -31.6, y: 64.2}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: spring_plant_wisteria
+    season: Spring
+    group: Plants
+    position: {x: -77.2, y: 39.3}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: spring_plant_bellflowers
+    season: Spring
+    group: Plants
+    position: {x: -68.93706, y: 38.188858}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: spring_plant_dandelion
+    season: Spring
+    group: Plants
+    position: {x: -79.2, y: 35.2}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: spring_plant_glass_rose
+    season: Spring
+    group: Plants
+    position: {x: -69.6, y: 35.2}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: spring_plant_moon_cherry
+    season: Spring
+    group: Plants
+    position: {x: -67.2, y: 40.3}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: spring_plant_cherry_large
+    season: Spring
+    group: Plants
+    position: {x: -59.6, y: 40.3}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: spring_plant_cherry_medium
+    season: Spring
+    group: Plants
+    position: {x: -67.2, y: 36.2}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: spring_plant_cherry_sapling
+    season: Spring
+    group: Plants
+    position: {x: -59.6, y: 36.2}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: spring_plant_wisteria
+    season: Spring
+    group: Plants
+    position: {x: -72.2, y: 32.3}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: spring_plant_bellflowers
+    season: Spring
+    group: Plants
+    position: {x: -66.6, y: 32.3}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: spring_plant_dandelion
+    season: Spring
+    group: Plants
+    position: {x: -75.2, y: 28.2}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: spring_plant_glass_rose
+    season: Spring
+    group: Plants
+    position: {x: -66.6, y: 28.2}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: spring_plant_moon_cherry
+    season: Spring
+    group: Plants
+    position: {x: -85.2, y: 44.3}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: spring_plant_cherry_large
+    season: Spring
+    group: Plants
+    position: {x: -75.83463, y: 46.14776}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: spring_plant_cherry_medium
+    season: Spring
+    group: Plants
+    position: {x: -85.2, y: 40.2}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: spring_plant_cherry_sapling
+    season: Spring
+    group: Plants
+    position: {x: -83.067154, y: 37.521217}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: spring_plant_wisteria
+    season: Spring
+    group: Plants
+    position: {x: -93.2, y: 57.3}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: spring_plant_bellflowers
+    season: Spring
+    group: Plants
+    position: {x: -84.6, y: 57.3}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: spring_plant_dandelion
+    season: Spring
+    group: Plants
+    position: {x: -93.2, y: 53.2}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: spring_plant_glass_rose
+    season: Spring
+    group: Plants
+    position: {x: -84.6, y: 53.2}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: summer_plant_elder_tree
+    season: Summer
+    group: Plants
+    position: {x: 35.96853, y: 47.74443}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: summer_plant_sun_oak
+    season: Summer
+    group: Plants
+    position: {x: 40.411186, y: 44.966576}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: summer_plant_sun_fruit_tree
+    season: Summer
+    group: Plants
+    position: {x: 36.8, y: 44.2}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: summer_plant_giant_fern
+    season: Summer
+    group: Plants
+    position: {x: 40.496075, y: 43.22455}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: summer_plant_sunflower
+    season: Summer
+    group: Plants
+    position: {x: 51.8, y: 36.3}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: summer_plant_jade_bamboo
+    season: Summer
+    group: Plants
+    position: {x: 60.4, y: 36.3}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: summer_plant_lake_reeds
+    season: Summer
+    group: Plants
+    position: {x: 51.8, y: 32.2}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: summer_plant_firefly_mushroom
+    season: Summer
+    group: Plants
+    position: {x: 60.79018, y: 34.16157}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: summer_plant_elder_tree
+    season: Summer
+    group: Plants
+    position: {x: 59.688858, y: 76.962944}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: summer_plant_sun_oak
+    season: Summer
+    group: Plants
+    position: {x: 69.4, y: 75.3}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: summer_plant_sun_fruit_tree
+    season: Summer
+    group: Plants
+    position: {x: 58.67868, y: 73.32132}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: summer_plant_giant_fern
+    season: Summer
+    group: Plants
+    position: {x: 70.4, y: 71.2}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: summer_plant_sunflower
+    season: Summer
+    group: Plants
+    position: {x: 12.8, y: 69.3}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: summer_plant_jade_bamboo
+    season: Summer
+    group: Plants
+    position: {x: 20.568531, y: 68.74443}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: summer_plant_lake_reeds
+    season: Summer
+    group: Plants
+    position: {x: 12.8, y: 65.2}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: summer_plant_firefly_mushroom
+    season: Summer
+    group: Plants
+    position: {x: 21.4, y: 65.2}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: summer_plant_elder_tree
+    season: Summer
+    group: Plants
+    position: {x: 31.8, y: 54.3}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: summer_plant_sun_oak
+    season: Summer
+    group: Plants
+    position: {x: 40.4, y: 54.3}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: summer_plant_sun_fruit_tree
+    season: Summer
+    group: Plants
+    position: {x: 30.13329, y: 47.705593}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: summer_plant_giant_fern
+    season: Summer
+    group: Plants
+    position: {x: 41.930737, y: 53.89552}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: summer_plant_sunflower
+    season: Summer
+    group: Plants
+    position: {x: 60.91114, y: 28.63706}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: summer_plant_jade_bamboo
+    season: Summer
+    group: Plants
+    position: {x: 67.568535, y: 29.744429}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: summer_plant_lake_reeds
+    season: Summer
+    group: Plants
+    position: {x: 59.8, y: 26.2}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: summer_plant_firefly_mushroom
+    season: Summer
+    group: Plants
+    position: {x: 68.4, y: 26.2}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: summer_plant_elder_tree
+    season: Summer
+    group: Plants
+    position: {x: 69.8, y: 28.3}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: summer_plant_sun_oak
+    season: Summer
+    group: Plants
+    position: {x: 78.37545, y: 23.396072}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: summer_plant_sun_fruit_tree
+    season: Summer
+    group: Plants
+    position: {x: 66.305595, y: 25.86671}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: summer_plant_giant_fern
+    season: Summer
+    group: Plants
+    position: {x: 75.27868, y: 22.07868}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: summer_plant_sunflower
+    season: Summer
+    group: Plants
+    position: {x: 60.819214, y: 89.10491}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: summer_plant_jade_bamboo
+    season: Summer
+    group: Plants
+    position: {x: 71.4, y: 89.3}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: summer_plant_lake_reeds
+    season: Summer
+    group: Plants
+    position: {x: 60.13706, y: 86.311134}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: summer_plant_firefly_mushroom
+    season: Summer
+    group: Plants
+    position: {x: 68.98579, y: 83.78578}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: autumn_plant_ginkgo
+    season: Autumn
+    group: Plants
+    position: {x: 45.8, y: -3.6999998}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: autumn_plant_maple_red
+    season: Autumn
+    group: Plants
+    position: {x: 54.4, y: -7.7}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: autumn_plant_maple_gold
+    season: Autumn
+    group: Plants
+    position: {x: 45.409817, y: -13.761571}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: autumn_plant_oak_amber
+    season: Autumn
+    group: Plants
+    position: {x: 54.4, y: -11.8}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: autumn_plant_haunted_tree
+    season: Autumn
+    group: Plants
+    position: {x: 56.8, y: -9.7}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: autumn_plant_persimmon_lantern
+    season: Autumn
+    group: Plants
+    position: {x: 65.4, y: -9.7}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: autumn_plant_wheat
+    season: Autumn
+    group: Plants
+    position: {x: 56.8, y: -13.8}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: autumn_plant_pumpkin_vine
+    season: Autumn
+    group: Plants
+    position: {x: 65.4, y: -13.8}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: autumn_plant_ginkgo
+    season: Autumn
+    group: Plants
+    position: {x: 13.838429, y: -40.30982}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: autumn_plant_maple_red
+    season: Autumn
+    group: Plants
+    position: {x: 23.568531, y: -41.25557}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: autumn_plant_maple_gold
+    season: Autumn
+    group: Plants
+    position: {x: 15.8, y: -44.8}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: autumn_plant_oak_amber
+    season: Autumn
+    group: Plants
+    position: {x: 24.4, y: -44.8}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: autumn_plant_haunted_tree
+    season: Autumn
+    group: Plants
+    position: {x: 21.214727, y: -39.642357}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: autumn_plant_persimmon_lantern
+    season: Autumn
+    group: Plants
+    position: {x: 30.4, y: -36.7}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: autumn_plant_wheat
+    season: Autumn
+    group: Plants
+    position: {x: 20.87612, y: -41.182682}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: autumn_plant_pumpkin_vine
+    season: Autumn
+    group: Plants
+    position: {x: 30.4, y: -40.8}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: autumn_plant_ginkgo
+    season: Autumn
+    group: Plants
+    position: {x: 26.8, y: -44.7}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: autumn_plant_maple_red
+    season: Autumn
+    group: Plants
+    position: {x: 38.228428, y: -41.871574}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: autumn_plant_maple_gold
+    season: Autumn
+    group: Plants
+    position: {x: 26.244429, y: -47.96853}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: autumn_plant_oak_amber
+    season: Autumn
+    group: Plants
+    position: {x: 38.342358, y: -49.38527}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: autumn_plant_haunted_tree
+    season: Autumn
+    group: Plants
+    position: {x: 17.8, y: -48.7}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: autumn_plant_persimmon_lantern
+    season: Autumn
+    group: Plants
+    position: {x: 26.204908, y: -49.680786}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: autumn_plant_wheat
+    season: Autumn
+    group: Plants
+    position: {x: 17.8, y: -52.8}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: autumn_plant_pumpkin_vine
+    season: Autumn
+    group: Plants
+    position: {x: 26.4, y: -52.8}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: autumn_plant_ginkgo
+    season: Autumn
+    group: Plants
+    position: {x: 8.8, y: -71.7}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: autumn_plant_maple_red
+    season: Autumn
+    group: Plants
+    position: {x: 17.4, y: -71.7}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: autumn_plant_maple_gold
+    season: Autumn
+    group: Plants
+    position: {x: 8.8, y: -75.8}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: autumn_plant_oak_amber
+    season: Autumn
+    group: Plants
+    position: {x: 17.4, y: -75.8}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: autumn_plant_haunted_tree
+    season: Autumn
+    group: Plants
+    position: {x: 66.628426, y: -61.87157}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: autumn_plant_persimmon_lantern
+    season: Autumn
+    group: Plants
+    position: {x: 73.18036, y: -60.776855}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: autumn_plant_wheat
+    season: Autumn
+    group: Plants
+    position: {x: 60.857643, y: -69.38528}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: autumn_plant_pumpkin_vine
+    season: Autumn
+    group: Plants
+    position: {x: 70.27868, y: -70.921326}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: autumn_plant_wheat
+    season: Autumn
+    group: Plants
+    position: {x: 55, y: -18}
+    scale: 1
+    clearRadius: 0
+    flipX: 0
+  - assetName: autumn_plant_wheat
+    season: Autumn
+    group: Plants
+    position: {x: 56.4, y: -18}
+    scale: 1
+    clearRadius: 0
+    flipX: 0
+  - assetName: autumn_plant_wheat
+    season: Autumn
+    group: Plants
+    position: {x: 57.8, y: -18}
+    scale: 1
+    clearRadius: 0
+    flipX: 0
+  - assetName: autumn_plant_wheat
+    season: Autumn
+    group: Plants
+    position: {x: 59.582684, y: -17.07612}
+    scale: 1
+    clearRadius: 0
+    flipX: 0
+  - assetName: autumn_plant_wheat
+    season: Autumn
+    group: Plants
+    position: {x: 53.585785, y: -17.885786}
+    scale: 1
+    clearRadius: 0
+    flipX: 0
+  - assetName: autumn_plant_wheat
+    season: Autumn
+    group: Plants
+    position: {x: 57.54805, y: -16.52836}
+    scale: 1
+    clearRadius: 0
+    flipX: 0
+  - assetName: autumn_plant_wheat
+    season: Autumn
+    group: Plants
+    position: {x: 61.125877, y: -17.077719}
+    scale: 1
+    clearRadius: 0
+    flipX: 0
+  - assetName: autumn_plant_wheat
+    season: Autumn
+    group: Plants
+    position: {x: 62.52588, y: -17.077719}
+    scale: 1
+    clearRadius: 0
+    flipX: 0
+  - assetName: autumn_plant_wheat
+    season: Autumn
+    group: Plants
+    position: {x: 55.78036, y: -16.676859}
+    scale: 1
+    clearRadius: 0
+    flipX: 0
+  - assetName: autumn_plant_wheat
+    season: Autumn
+    group: Plants
+    position: {x: 54.177723, y: -23.92588}
+    scale: 1
+    clearRadius: 0
+    flipX: 0
+  - assetName: autumn_plant_wheat
+    season: Autumn
+    group: Plants
+    position: {x: 55.57772, y: -23.92588}
+    scale: 1
+    clearRadius: 0
+    flipX: 0
+  - assetName: autumn_plant_wheat
+    season: Autumn
+    group: Plants
+    position: {x: 60.86671, y: -23.094408}
+    scale: 1
+    clearRadius: 0
+    flipX: 0
+  - assetName: autumn_plant_wheat
+    season: Autumn
+    group: Plants
+    position: {x: 52.87868, y: -24.02132}
+    scale: 1
+    clearRadius: 0
+    flipX: 0
+  - assetName: autumn_plant_wheat
+    season: Autumn
+    group: Plants
+    position: {x: 56.790184, y: -23.86157}
+    scale: 1
+    clearRadius: 0
+    flipX: 0
+  - assetName: autumn_plant_wheat
+    season: Autumn
+    group: Plants
+    position: {x: 58.19018, y: -23.86157}
+    scale: 1
+    clearRadius: 0
+    flipX: 0
+  - assetName: autumn_plant_wheat
+    season: Autumn
+    group: Plants
+    position: {x: 59.590183, y: -23.86157}
+    scale: 1
+    clearRadius: 0
+    flipX: 0
+  - assetName: winter_plant_pine_large
+    season: Winter
+    group: Plants
+    position: {x: -30.2, y: -40.7}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: winter_plant_pine_small
+    season: Winter
+    group: Plants
+    position: {x: -16.696074, y: -39.72455}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: winter_plant_ice_pine
+    season: Winter
+    group: Plants
+    position: {x: -29.80982, y: -42.83843}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: winter_plant_frost_tree
+    season: Winter
+    group: Plants
+    position: {x: -25.295519, y: -46.330734}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: winter_plant_star_tree
+    season: Winter
+    group: Plants
+    position: {x: -38.2, y: -18.7}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: winter_plant_holly_bush
+    season: Winter
+    group: Plants
+    position: {x: -31.130733, y: -15.004482}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: winter_plant_snowdrop
+    season: Winter
+    group: Plants
+    position: {x: -39.180786, y: -22.99509}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: winter_plant_ice_crystals
+    season: Winter
+    group: Plants
+    position: {x: -28.834633, y: -24.647758}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: winter_plant_pine_large
+    season: Winter
+    group: Plants
+    position: {x: -83.41963, y: -10.62314}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: winter_plant_pine_small
+    season: Winter
+    group: Plants
+    position: {x: -74.6, y: -6.7}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: winter_plant_ice_pine
+    season: Winter
+    group: Plants
+    position: {x: -83.809814, y: -12.761571}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: winter_plant_frost_tree
+    season: Winter
+    group: Plants
+    position: {x: -75.6, y: -10.8}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: winter_plant_star_tree
+    season: Winter
+    group: Plants
+    position: {x: -76.2, y: -12.7}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: winter_plant_holly_bush
+    season: Winter
+    group: Plants
+    position: {x: -67.6, y: -12.7}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: winter_plant_snowdrop
+    season: Winter
+    group: Plants
+    position: {x: -76.2, y: -16.8}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: winter_plant_ice_crystals
+    season: Winter
+    group: Plants
+    position: {x: -67.6, y: -16.8}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: winter_plant_pine_large
+    season: Winter
+    group: Plants
+    position: {x: -80.644424, y: -0.8685304}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: winter_plant_pine_small
+    season: Winter
+    group: Plants
+    position: {x: -71.83463, y: 0.14775896}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: winter_plant_ice_pine
+    season: Winter
+    group: Plants
+    position: {x: -82.86671, y: -8.29441}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: winter_plant_frost_tree
+    season: Winter
+    group: Plants
+    position: {x: -73.74805, y: -8.571639}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: winter_plant_star_tree
+    season: Winter
+    group: Plants
+    position: {x: -88.2, y: -60.7}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: winter_plant_holly_bush
+    season: Winter
+    group: Plants
+    position: {x: -79.6, y: -60.7}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: winter_plant_snowdrop
+    season: Winter
+    group: Plants
+    position: {x: -88.2, y: -64.8}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: winter_plant_ice_crystals
+    season: Winter
+    group: Plants
+    position: {x: -79.6, y: -64.8}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: winter_plant_pine_large
+    season: Winter
+    group: Plants
+    position: {x: -86.2, y: -35.7}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: winter_plant_pine_small
+    season: Winter
+    group: Plants
+    position: {x: -77.6, y: -35.7}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: winter_plant_ice_pine
+    season: Winter
+    group: Plants
+    position: {x: -86.2, y: -39.8}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: winter_plant_frost_tree
+    season: Winter
+    group: Plants
+    position: {x: -77.6, y: -39.8}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: winter_plant_star_tree
+    season: Winter
+    group: Plants
+    position: {x: -52.42215, y: -46.542652}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: winter_plant_holly_bush
+    season: Winter
+    group: Plants
+    position: {x: -44.93329, y: -53.19441}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0
+  - assetName: winter_plant_snowdrop
+    season: Winter
+    group: Plants
+    position: {x: -52.257645, y: -55.38527}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 1
+  - assetName: winter_plant_ice_crystals
+    season: Winter
+    group: Plants
+    position: {x: -44.6, y: -54.8}
+    scale: 1
+    clearRadius: 1.2
+    flipX: 0

@@ -19,7 +19,10 @@
       "experienceReward": 25,
       "goldReward": 50,
       "itemRewards": [
-        { "itemId": "I127", "quantity": 2 }
+        {
+          "itemId": "I127",
+          "quantity": 2
+        }
       ]
     },
     {
@@ -46,7 +49,10 @@
       "experienceReward": 40,
       "goldReward": 80,
       "itemRewards": [
-        { "itemId": "I101", "quantity": 3 }
+        {
+          "itemId": "I101",
+          "quantity": 3
+        }
       ]
     },
     {
@@ -78,7 +84,10 @@
       "experienceReward": 50,
       "goldReward": 100,
       "itemRewards": [
-        { "itemId": "I102", "quantity": 2 }
+        {
+          "itemId": "I102",
+          "quantity": 2
+        }
       ]
     },
     {
@@ -100,7 +109,10 @@
       "experienceReward": 80,
       "goldReward": 120,
       "itemRewards": [
-        { "itemId": "I128", "quantity": 2 }
+        {
+          "itemId": "I128",
+          "quantity": 2
+        }
       ]
     },
     {
@@ -122,7 +134,10 @@
       "experienceReward": 45,
       "goldReward": 60,
       "itemRewards": [
-        { "itemId": "I103", "quantity": 2 }
+        {
+          "itemId": "I103",
+          "quantity": 2
+        }
       ]
     },
     {
@@ -144,7 +159,10 @@
       "experienceReward": 40,
       "goldReward": 50,
       "itemRewards": [
-        { "itemId": "I105", "quantity": 2 }
+        {
+          "itemId": "I105",
+          "quantity": 2
+        }
       ]
     },
     {
@@ -166,7 +184,10 @@
       "experienceReward": 45,
       "goldReward": 90,
       "itemRewards": [
-        { "itemId": "I013", "quantity": 1 }
+        {
+          "itemId": "I013",
+          "quantity": 1
+        }
       ]
     },
     {
@@ -193,7 +214,10 @@
       "experienceReward": 60,
       "goldReward": 80,
       "itemRewards": [
-        { "itemId": "I130", "quantity": 2 }
+        {
+          "itemId": "I130",
+          "quantity": 2
+        }
       ]
     },
     {
@@ -215,7 +239,10 @@
       "experienceReward": 55,
       "goldReward": 70,
       "itemRewards": [
-        { "itemId": "I133", "quantity": 2 }
+        {
+          "itemId": "I133",
+          "quantity": 2
+        }
       ]
     },
     {
@@ -242,7 +269,10 @@
       "experienceReward": 50,
       "goldReward": 60,
       "itemRewards": [
-        { "itemId": "I107", "quantity": 3 }
+        {
+          "itemId": "I107",
+          "quantity": 3
+        }
       ]
     },
     {
@@ -273,7 +303,10 @@
       "experienceReward": 75,
       "goldReward": 140,
       "itemRewards": [
-        { "itemId": "I128", "quantity": 2 }
+        {
+          "itemId": "I128",
+          "quantity": 2
+        }
       ]
     },
     {
@@ -323,6 +356,223 @@
       ],
       "experienceReward": 40,
       "goldReward": 85,
+      "itemRewards": []
+    },
+    {
+      "id": "main_05_crypt_liberation",
+      "category": "Main",
+      "title": "PHÁ ẤN HẦM MỘ",
+      "giverHint": "Hầm Mộ Vong Hồn",
+      "description": "Thu đủ bốn Ấn và đánh bại chủ nhân Hầm Mộ. Trở về Bia Nhiệm Vụ nhận thưởng.",
+      "prerequisiteQuestId": "main_04_crypt_expedition",
+      "requiredLevel": 1,
+      "repeatable": false,
+      "objectives": [
+        {
+          "description": "Hoàn thành Hầm Mộ Vong Hồn",
+          "eventKey": "dungeon:clear:crypt",
+          "targetCount": 1
+        }
+      ],
+      "experienceReward": 120,
+      "goldReward": 180,
+      "itemRewards": [
+        {
+          "itemId": "I106",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "side_crypt_hunt",
+      "category": "Side",
+      "title": "DỌN ĐƯỜNG HẦM MỘ",
+      "giverHint": "Hầm Mộ Vong Hồn",
+      "description": "Hạ 10 quái trong Hầm Mộ sau khi nhận nhiệm vụ.",
+      "prerequisiteQuestId": "",
+      "requiredLevel": 1,
+      "repeatable": false,
+      "objectives": [
+        {
+          "description": "Tiêu diệt quái Hầm Mộ",
+          "eventKey": "kill:crypt",
+          "targetCount": 10
+        }
+      ],
+      "experienceReward": 60,
+      "goldReward": 75,
+      "itemRewards": [
+        {
+          "itemId": "I127",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "side_four_seasons",
+      "category": "Side",
+      "title": "BỐN MIỀN MÙA",
+      "giverHint": "Bốn tuyến đường ngoài Sảnh Cây Cổ Thụ",
+      "description": "Khám phá Xuân, Hạ, Thu, Đông theo thứ tự tùy chọn. Các vùng đã khám phá được ghi nhớ.",
+      "prerequisiteQuestId": "",
+      "requiredLevel": 1,
+      "repeatable": false,
+      "objectives": [
+        {
+          "description": "Khám phá miền Xuân",
+          "eventKey": "discover:Spring",
+          "targetCount": 1
+        },
+        {
+          "description": "Khám phá miền Hạ",
+          "eventKey": "discover:Summer",
+          "targetCount": 1
+        },
+        {
+          "description": "Khám phá miền Thu",
+          "eventKey": "discover:Autumn",
+          "targetCount": 1
+        },
+        {
+          "description": "Khám phá miền Đông",
+          "eventKey": "discover:Winter",
+          "targetCount": 1
+        }
+      ],
+      "experienceReward": 70,
+      "goldReward": 90,
+      "itemRewards": [
+        {
+          "itemId": "I101",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "bounty_seasonal_gathering",
+      "category": "Bounty",
+      "title": "DƯỢC LIỆU BỐN MÙA",
+      "giverHint": "Điểm thu thập ngoài trời / Bia Nhiệm Vụ",
+      "description": "Giao thảo dược và khoáng thạch. Vật phẩm giao nộp bị trừ khi nhận thưởng.",
+      "prerequisiteQuestId": "side_four_seasons",
+      "requiredLevel": 1,
+      "repeatable": true,
+      "objectives": [
+        {
+          "description": "Giao 4 Huyết Thảo",
+          "collectItemId": "I107",
+          "consumeOnClaim": true,
+          "targetCount": 4
+        },
+        {
+          "description": "Giao 3 Huyền Thạch",
+          "collectItemId": "I102",
+          "consumeOnClaim": true,
+          "targetCount": 3
+        }
+      ],
+      "experienceReward": 30,
+      "goldReward": 65,
+      "itemRewards": []
+    },
+    {
+      "id": "bounty_outdoor_spring",
+      "category": "Bounty",
+      "title": "TUẦN TRA MIỀN XUÂN",
+      "giverHint": "Bãi quái miền Xuân",
+      "description": "Hạ quái và tinh anh miền Xuân sau khi nhận nhiệm vụ.",
+      "prerequisiteQuestId": "side_four_seasons",
+      "requiredLevel": 1,
+      "repeatable": true,
+      "objectives": [
+        {
+          "description": "Hạ 6 quái miền Xuân",
+          "eventKey": "kill:outdoor:Spring",
+          "targetCount": 6
+        },
+        {
+          "description": "Hạ tinh anh miền Xuân",
+          "eventKey": "elite:Spring",
+          "targetCount": 1
+        }
+      ],
+      "experienceReward": 60,
+      "goldReward": 80,
+      "itemRewards": []
+    },
+    {
+      "id": "bounty_outdoor_summer",
+      "category": "Bounty",
+      "title": "TUẦN TRA MIỀN HẠ",
+      "giverHint": "Bãi quái miền Hạ",
+      "description": "Hạ quái và tinh anh miền Hạ sau khi nhận nhiệm vụ.",
+      "prerequisiteQuestId": "side_four_seasons",
+      "requiredLevel": 1,
+      "repeatable": true,
+      "objectives": [
+        {
+          "description": "Hạ 6 quái miền Hạ",
+          "eventKey": "kill:outdoor:Summer",
+          "targetCount": 6
+        },
+        {
+          "description": "Hạ tinh anh miền Hạ",
+          "eventKey": "elite:Summer",
+          "targetCount": 1
+        }
+      ],
+      "experienceReward": 60,
+      "goldReward": 80,
+      "itemRewards": []
+    },
+    {
+      "id": "bounty_outdoor_autumn",
+      "category": "Bounty",
+      "title": "TUẦN TRA MIỀN THU",
+      "giverHint": "Bãi quái miền Thu",
+      "description": "Hạ quái và tinh anh miền Thu sau khi nhận nhiệm vụ.",
+      "prerequisiteQuestId": "side_four_seasons",
+      "requiredLevel": 1,
+      "repeatable": true,
+      "objectives": [
+        {
+          "description": "Hạ 6 quái miền Thu",
+          "eventKey": "kill:outdoor:Autumn",
+          "targetCount": 6
+        },
+        {
+          "description": "Hạ tinh anh miền Thu",
+          "eventKey": "elite:Autumn",
+          "targetCount": 1
+        }
+      ],
+      "experienceReward": 60,
+      "goldReward": 80,
+      "itemRewards": []
+    },
+    {
+      "id": "bounty_outdoor_winter",
+      "category": "Bounty",
+      "title": "TUẦN TRA MIỀN ĐÔNG",
+      "giverHint": "Bãi quái miền Đông",
+      "description": "Hạ quái và tinh anh miền Đông sau khi nhận nhiệm vụ.",
+      "prerequisiteQuestId": "side_four_seasons",
+      "requiredLevel": 1,
+      "repeatable": true,
+      "objectives": [
+        {
+          "description": "Hạ 6 quái miền Đông",
+          "eventKey": "kill:outdoor:Winter",
+          "targetCount": 6
+        },
+        {
+          "description": "Hạ tinh anh miền Đông",
+          "eventKey": "elite:Winter",
+          "targetCount": 1
+        }
+      ],
+      "experienceReward": 60,
+      "goldReward": 80,
       "itemRewards": []
     }
   ]

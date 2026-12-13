@@ -1,0 +1,96 @@
+using UnityEngine;
+using UnityEngine.UI;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+#endif
+
+namespace FourSeasonsWorld
+{
+    /// <summary>North-up terrain map baked from the actual Gameplay scene, with world-space markers.</summary>
+    public sealed class SeasonalMinimap : MonoBehaviour
+    {
+        public Texture2D terrain;
+        public Vector2 worldMin = new Vector2(-101,-97), worldSize = new Vector2(200,200);
+        private RectTransform panel, playerMarker;
+        private RawImage map;
+        private Text heading;
+        private Transform player;
+        private Canvas canvas;
+        private bool expanded;
+        private readonly System.Collections.Generic.List<RectTransform> markers = new System.Collections.Generic.List<RectTransform>();
+        private readonly System.Collections.Generic.List<Vector2> points = new System.Collections.Generic.List<Vector2>();
+        private readonly System.Collections.Generic.Dictionary<int,string> campRegions = new System.Collections.Generic.Dictionary<int,string>();
+        public Vector2 WorldToUV(Vector2 p) => new Vector2((p.x-worldMin.x)/worldSize.x,(p.y-worldMin.y)/worldSize.y);
+        void Start()
+        {
+            var go=new GameObject("Seasonal Minimap Canvas",typeof(RectTransform),typeof(Canvas),typeof(CanvasScaler));
+            go.transform.SetParent(transform,false);canvas=go.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=10;
+            var scaler=go.GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(1920,1080);
+            panel=Rect("Map",go.transform,new Vector2(256,256));
+            map=panel.gameObject.AddComponent<RawImage>();map.texture=terrain;map.raycastTarget=false;
+            panel.gameObject.AddComponent<RectMask2D>();
+            heading=Label("Heading",go.transform); heading.rectTransform.anchorMin=heading.rectTransform.anchorMax=new Vector2(0,1);heading.rectTransform.pivot=new Vector2(0,1);
+            heading.rectTransform.sizeDelta=new Vector2(310,30);heading.rectTransform.anchoredPosition=new Vector2(24,-18);
+            foreach(var stele in Object.FindObjectsByType<Cainos.PixelArtTopDown_Basic.SteleInteractable>(FindObjectsSortMode.None)) Marker(stele.transform.position,new Color(1,.8f,.3f));
+            foreach(var p in new[]{new Vector2(-76.1f,90.6f),new Vector2(75,84),new Vector2(75.5f,-67),new Vector2(-58,-58)})Marker(p,new Color(.5f,.8f,1));
+            var world=Object.FindFirstObjectByType<OutdoorCampController>();
+            if(world!=null && world.definition!=null)foreach(var camp in world.definition.camps)
+            {campRegions[markers.Count]=camp.region;Marker(camp.center,camp.enemies.Length==1?new Color(1,.4f,.2f):new Color(1,.7f,.4f));}
+            playerMarker=Rect("Player",panel,new Vector2(9,9));var image=playerMarker.gameObject.AddComponent<Image>();image.color=Color.white;image.raycastTarget=false;
+            Layout();
+        }
+        static RectTransform Rect(string name,Transform parent,Vector2 size)
+        {
+            var go=new GameObject(name,typeof(RectTransform));go.transform.SetParent(parent,false);var r=(RectTransform)go.transform;r.sizeDelta=size;return r;
+        }
+        static Text Label(string name,Transform parent)
+        {
+            var r=Rect(name,parent,new Vector2(300,30));var t=r.gameObject.AddComponent<Text>();t.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");t.fontSize=18;t.alignment=TextAnchor.MiddleLeft;t.color=Color.white;t.raycastTarget=false;return t;
+        }
+        void Marker(Vector2 p,Color color)
+        {var r=Rect("Landmark",panel,new Vector2(6,6));var i=r.gameObject.AddComponent<Image>();i.color=color;i.raycastTarget=false;markers.Add(r);points.Add(p);}
+        void Layout()
+        {
+            panel.anchorMin=panel.anchorMax=expanded?new Vector2(.5f,.5f):new Vector2(0,1);
+            panel.pivot=expanded?new Vector2(.5f,.5f):new Vector2(0,1);
+            panel.anchoredPosition=expanded?Vector2.zero:new Vector2(24,-52);
+            panel.sizeDelta=Vector2.one*(expanded?768:256);
+        }
+        void Update()
+        {
+            if(canvas==null)return;
+            bool blocked=Cainos.PixelArtTopDown_Basic.HubMenuHotkeys.WorldInputBlocked;
+            canvas.enabled=!blocked;
+            if(blocked)return;
+#if ENABLE_INPUT_SYSTEM
+            bool toggle=Keyboard.current!=null && Keyboard.current.nKey.wasPressedThisFrame;
+#else
+            bool toggle=Input.GetKeyDown(KeyCode.N);
+#endif
+            if(toggle){expanded=!expanded;Layout();}
+            if(player==null){var go=GameObject.FindGameObjectWithTag("Player");if(go!=null)player=go.transform;}
+            if(player==null)return;
+            Vector2 uv=WorldToUV(player.position);
+            float span=expanded?1:.28f;
+            Vector2 origin=expanded?Vector2.zero:new Vector2(Mathf.Clamp(uv.x-span*.5f,0,1-span),Mathf.Clamp(uv.y-span*.5f,0,1-span));
+            map.uvRect=new Rect(origin,Vector2.one*span);
+            Position(playerMarker,uv,origin,span);
+            var discovery=player.GetComponent<SeasonalDiscoveryProgress>();
+            var quests=player.GetComponent<PlayerQuestLog>();
+            for(int i=0;i<markers.Count;i++)
+            {
+                Position(markers[i],WorldToUV(points[i]),origin,span);
+                if(campRegions.TryGetValue(i,out string region))
+                {
+                    if(discovery==null || !discovery.Contains(region))markers[i].gameObject.SetActive(false);
+                    bool tracked=quests!=null && quests.TrackedQuestId=="bounty_outdoor_"+region.ToLowerInvariant();
+                    markers[i].sizeDelta=Vector2.one*(tracked?11:6);
+                    markers[i].GetComponent<Image>().color=tracked?Color.yellow:new Color(1,.45f,.25f);
+                }
+            }
+            heading.text=SeasonalDiscoveryProgress.RegionAt(player.position)+"  •  [N] "+(expanded?"Thu nhỏ":"Toàn cảnh");
+        }
+        void Position(RectTransform marker,Vector2 uv,Vector2 origin,float span)
+        {Vector2 p=(uv-origin)/span;marker.gameObject.SetActive(p.x>=0 && p.y>=0 && p.x<=1 && p.y<=1);marker.anchoredPosition=(p-Vector2.one*.5f)*panel.rect.width;}
+    }
+}

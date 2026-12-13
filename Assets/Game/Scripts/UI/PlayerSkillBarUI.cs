@@ -80,6 +80,8 @@ namespace DungeonMerchant.UI
             {
                 Transform slot = bar.Find("Skill Slot " + (i + 1));
                 if (slot == null) continue;
+                var dropTarget = slot.GetComponent<SkillSlotDropTarget>() ?? slot.gameObject.AddComponent<SkillSlotDropTarget>();
+                dropTarget.slotIndex = i;
 
                 slotBackgrounds[i] = slot.GetComponent<Image>();
 
