@@ -11,8 +11,17 @@ namespace FourSeasonsWorld
     {
         public Texture2D terrain;
         public Vector2 worldMin = new Vector2(-101,-97), worldSize = new Vector2(200,200);
+        [Header("Hub Refresh artwork")]
+        [SerializeField] private Sprite minimapMask;
+        [SerializeField] private Sprite minimapFrame;
+        [SerializeField] private Sprite bigMapFrame;
+        [SerializeField] private Sprite playerIcon;
+        [SerializeField] private Sprite portalIcon;
+        [SerializeField] private Sprite questIcon;
         private RectTransform panel, playerMarker;
         private RawImage map;
+        private Image panelImage, frameImage;
+        private Mask circularMask;
         private Text heading;
         private Transform player;
         private Canvas canvas;
@@ -27,16 +36,21 @@ namespace FourSeasonsWorld
             go.transform.SetParent(transform,false);canvas=go.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=10;
             var scaler=go.GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(1920,1080);
             panel=Rect("Map",go.transform,new Vector2(256,256));
-            map=panel.gameObject.AddComponent<RawImage>();map.texture=terrain;map.raycastTarget=false;
-            panel.gameObject.AddComponent<RectMask2D>();
-            heading=Label("Heading",go.transform); heading.rectTransform.anchorMin=heading.rectTransform.anchorMax=new Vector2(0,1);heading.rectTransform.pivot=new Vector2(0,1);
-            heading.rectTransform.sizeDelta=new Vector2(310,30);heading.rectTransform.anchoredPosition=new Vector2(24,-18);
-            foreach(var stele in Object.FindObjectsByType<Cainos.PixelArtTopDown_Basic.SteleInteractable>(FindObjectsSortMode.None)) Marker(stele.transform.position,new Color(1,.8f,.3f));
-            foreach(var p in new[]{new Vector2(-76.1f,90.6f),new Vector2(75,84),new Vector2(75.5f,-67),new Vector2(-58,-58)})Marker(p,new Color(.5f,.8f,1));
+            panelImage=panel.gameObject.AddComponent<Image>();panelImage.sprite=minimapMask;panelImage.raycastTarget=false;
+            circularMask=panel.gameObject.AddComponent<Mask>();circularMask.showMaskGraphic=false;
+            var mapRect=Rect("Terrain",panel,Vector2.zero);
+            mapRect.anchorMin=Vector2.zero;mapRect.anchorMax=Vector2.one;mapRect.offsetMin=mapRect.offsetMax=Vector2.zero;
+            map=mapRect.gameObject.AddComponent<RawImage>();map.texture=terrain;map.raycastTarget=false;
+            heading=Label("Heading",go.transform); heading.rectTransform.anchorMin=heading.rectTransform.anchorMax=new Vector2(1,1);heading.rectTransform.pivot=new Vector2(1,1);
+            heading.rectTransform.sizeDelta=new Vector2(310,30);heading.rectTransform.anchoredPosition=new Vector2(-24,-18);
+            foreach(var stele in Object.FindObjectsByType<Cainos.PixelArtTopDown_Basic.SteleInteractable>(FindObjectsSortMode.None)) Marker(stele.transform.position,new Color(1,.8f,.3f),null);
+            foreach(var p in new[]{new Vector2(-76.1f,90.6f),new Vector2(75,84),new Vector2(75.5f,-67),new Vector2(-58,-58)})Marker(p,Color.white,portalIcon);
             var world=Object.FindFirstObjectByType<OutdoorCampController>();
             if(world!=null && world.definition!=null)foreach(var camp in world.definition.camps)
-            {campRegions[markers.Count]=camp.region;Marker(camp.center,camp.enemies.Length==1?new Color(1,.4f,.2f):new Color(1,.7f,.4f));}
-            playerMarker=Rect("Player",panel,new Vector2(9,9));var image=playerMarker.gameObject.AddComponent<Image>();image.color=Color.white;image.raycastTarget=false;
+            {campRegions[markers.Count]=camp.region;Marker(camp.center,camp.enemies.Length==1?new Color(1,.4f,.2f):new Color(1,.7f,.4f),questIcon);}
+            playerMarker=Rect("Player",panel,new Vector2(14,14));var image=playerMarker.gameObject.AddComponent<Image>();image.sprite=playerIcon;image.color=Color.white;image.raycastTarget=false;
+            var frameRect=Rect("Map Frame",go.transform,new Vector2(264,264));
+            frameImage=frameRect.gameObject.AddComponent<Image>();frameImage.sprite=minimapFrame;frameImage.raycastTarget=false;
             Layout();
         }
         static RectTransform Rect(string name,Transform parent,Vector2 size)
@@ -47,14 +61,29 @@ namespace FourSeasonsWorld
         {
             var r=Rect(name,parent,new Vector2(300,30));var t=r.gameObject.AddComponent<Text>();t.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");t.fontSize=18;t.alignment=TextAnchor.MiddleLeft;t.color=Color.white;t.raycastTarget=false;return t;
         }
-        void Marker(Vector2 p,Color color)
-        {var r=Rect("Landmark",panel,new Vector2(6,6));var i=r.gameObject.AddComponent<Image>();i.color=color;i.raycastTarget=false;markers.Add(r);points.Add(p);}
+        void Marker(Vector2 p,Color color,Sprite sprite)
+        {var r=Rect("Landmark",panel,new Vector2(sprite!=null?14:6,sprite!=null?14:6));var i=r.gameObject.AddComponent<Image>();i.sprite=sprite;i.color=color;i.raycastTarget=false;markers.Add(r);points.Add(p);}
         void Layout()
         {
-            panel.anchorMin=panel.anchorMax=expanded?new Vector2(.5f,.5f):new Vector2(0,1);
-            panel.pivot=expanded?new Vector2(.5f,.5f):new Vector2(0,1);
-            panel.anchoredPosition=expanded?Vector2.zero:new Vector2(24,-52);
-            panel.sizeDelta=Vector2.one*(expanded?768:256);
+            panel.anchorMin=panel.anchorMax=expanded?new Vector2(.5f,.5f):new Vector2(1,1);
+            panel.pivot=expanded?new Vector2(.5f,.5f):new Vector2(1,1);
+            panel.anchoredPosition=expanded?new Vector2(0,60):new Vector2(-24,-52);
+            panel.sizeDelta=Vector2.one*(expanded?620:256);
+            circularMask.enabled=!expanded;
+            panelImage.enabled=!expanded;
+            var frameRect=(RectTransform)frameImage.transform;
+            frameRect.anchorMin=panel.anchorMin;frameRect.anchorMax=panel.anchorMax;frameRect.pivot=panel.pivot;
+            frameRect.anchoredPosition=panel.anchoredPosition;
+            frameRect.sizeDelta=panel.sizeDelta+Vector2.one*(expanded?24:8);
+            frameImage.sprite=expanded?bigMapFrame:minimapFrame;
+            frameImage.type=expanded?Image.Type.Sliced:Image.Type.Simple;
+            frameImage.fillCenter=false;
+            heading.rectTransform.anchorMin=heading.rectTransform.anchorMax=expanded?new Vector2(.5f,.5f):new Vector2(1,1);
+            heading.rectTransform.pivot=expanded?new Vector2(.5f,0):new Vector2(1,1);
+            heading.rectTransform.anchoredPosition=expanded?new Vector2(0,390):new Vector2(-24,-18);
+            heading.rectTransform.sizeDelta=new Vector2(expanded?620:310,32);
+            heading.alignment=TextAnchor.MiddleCenter;
+            heading.fontSize=22;
         }
         void Update()
         {
@@ -62,11 +91,7 @@ namespace FourSeasonsWorld
             bool blocked=Cainos.PixelArtTopDown_Basic.HubMenuHotkeys.WorldInputBlocked;
             canvas.enabled=!blocked;
             if(blocked)return;
-#if ENABLE_INPUT_SYSTEM
-            bool toggle=Keyboard.current!=null && Keyboard.current.nKey.wasPressedThisFrame;
-#else
-            bool toggle=Input.GetKeyDown(KeyCode.N);
-#endif
+            bool toggle=DungeonMerchant.Core.GameInputService.UIPressed("Map");
             if(toggle){expanded=!expanded;Layout();}
             if(player==null){var go=GameObject.FindGameObjectWithTag("Player");if(go!=null)player=go.transform;}
             if(player==null)return;
@@ -88,7 +113,7 @@ namespace FourSeasonsWorld
                     markers[i].GetComponent<Image>().color=tracked?Color.yellow:new Color(1,.45f,.25f);
                 }
             }
-            heading.text=SeasonalDiscoveryProgress.RegionAt(player.position)+"  •  [N] "+(expanded?"Thu nhỏ":"Toàn cảnh");
+            heading.text=SeasonalDiscoveryProgress.RegionAt(player.position)+"  •  ["+DungeonMerchant.Core.GameInputService.Label("UI/Map")+"] "+(expanded?"Thu nhỏ":"Toàn cảnh");
         }
         void Position(RectTransform marker,Vector2 uv,Vector2 origin,float span)
         {Vector2 p=(uv-origin)/span;marker.gameObject.SetActive(p.x>=0 && p.y>=0 && p.x<=1 && p.y<=1);marker.anchoredPosition=(p-Vector2.one*.5f)*panel.rect.width;}

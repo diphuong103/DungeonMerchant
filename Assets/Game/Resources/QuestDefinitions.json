@@ -454,7 +454,7 @@
       "title": "DƯỢC LIỆU BỐN MÙA",
       "giverHint": "Điểm thu thập ngoài trời / Bia Nhiệm Vụ",
       "description": "Giao thảo dược và khoáng thạch. Vật phẩm giao nộp bị trừ khi nhận thưởng.",
-      "prerequisiteQuestId": "side_four_seasons",
+      "prerequisiteQuestId": "",
       "requiredLevel": 1,
       "repeatable": true,
       "objectives": [
@@ -481,7 +481,7 @@
       "title": "TUẦN TRA MIỀN XUÂN",
       "giverHint": "Bãi quái miền Xuân",
       "description": "Hạ quái và tinh anh miền Xuân sau khi nhận nhiệm vụ.",
-      "prerequisiteQuestId": "side_four_seasons",
+      "prerequisiteQuestId": "",
       "requiredLevel": 1,
       "repeatable": true,
       "objectives": [
@@ -506,7 +506,7 @@
       "title": "TUẦN TRA MIỀN HẠ",
       "giverHint": "Bãi quái miền Hạ",
       "description": "Hạ quái và tinh anh miền Hạ sau khi nhận nhiệm vụ.",
-      "prerequisiteQuestId": "side_four_seasons",
+      "prerequisiteQuestId": "",
       "requiredLevel": 1,
       "repeatable": true,
       "objectives": [
@@ -531,7 +531,7 @@
       "title": "TUẦN TRA MIỀN THU",
       "giverHint": "Bãi quái miền Thu",
       "description": "Hạ quái và tinh anh miền Thu sau khi nhận nhiệm vụ.",
-      "prerequisiteQuestId": "side_four_seasons",
+      "prerequisiteQuestId": "",
       "requiredLevel": 1,
       "repeatable": true,
       "objectives": [
@@ -556,7 +556,7 @@
       "title": "TUẦN TRA MIỀN ĐÔNG",
       "giverHint": "Bãi quái miền Đông",
       "description": "Hạ quái và tinh anh miền Đông sau khi nhận nhiệm vụ.",
-      "prerequisiteQuestId": "side_four_seasons",
+      "prerequisiteQuestId": "",
       "requiredLevel": 1,
       "repeatable": true,
       "objectives": [
@@ -574,6 +574,132 @@
       "experienceReward": 60,
       "goldReward": 80,
       "itemRewards": []
+    },
+    {
+      "id": "side_craft_spring",
+      "category": "Side",
+      "title": "THUẬT GIẢ KIM MIỀN XUÂN",
+      "giverHint": "Miền Xuân & Bia Lò Rèn",
+      "description": "Dùng Nhựa Linh Mộc và Phấn Hoa Linh thu được ở miền Xuân để chế tạo thuốc hồi phục tại Bia Lò Rèn.",
+      "prerequisiteQuestId": "",
+      "requiredLevel": 1,
+      "repeatable": false,
+      "objectives": [
+        {
+          "description": "Chế tạo 1 Bình Huyết Nguyên I (I127)",
+          "eventKey": "craft:I127",
+          "targetCount": 1
+        },
+        {
+          "description": "Chế tạo 1 Bình Nguyệt Hoa I (I130)",
+          "eventKey": "craft:I130",
+          "targetCount": 1
+        }
+      ],
+      "experienceReward": 55,
+      "goldReward": 80,
+      "itemRewards": [
+        {
+          "itemId": "I142",
+          "quantity": 2
+        },
+        {
+          "itemId": "I143",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "side_craft_summer",
+      "category": "Side",
+      "title": "TRANG BỊ MIỀN HẠ",
+      "giverHint": "Miền Hạ & Bia Lò Rèn",
+      "description": "Thu thập Da Thú Nắng Hạ và Mảnh Giáp Thái Dương tại miền Hạ để rèn Nhẫn Đá Thề.",
+      "prerequisiteQuestId": "",
+      "requiredLevel": 6,
+      "repeatable": false,
+      "objectives": [
+        {
+          "description": "Chế tạo 1 Nhẫn Đá Thề (I136)",
+          "eventKey": "craft:I136",
+          "targetCount": 1
+        }
+      ],
+      "experienceReward": 90,
+      "goldReward": 130,
+      "itemRewards": [
+        {
+          "itemId": "I144",
+          "quantity": 2
+        },
+        {
+          "itemId": "I145",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "side_craft_autumn",
+      "category": "Side",
+      "title": "BÙA CHÚ MIỀN THU",
+      "giverHint": "Miền Thu & Bia Lò Rèn",
+      "description": "Kết hợp Bào Tử Lá Đồng và Tinh Chất Phong Diệp miền Thu để chế tạo Bình Phong Hành I và Bùa Phong Diệp.",
+      "prerequisiteQuestId": "",
+      "requiredLevel": 12,
+      "repeatable": false,
+      "objectives": [
+        {
+          "description": "Chế tạo 1 Bình Phong Hành I (I133)",
+          "eventKey": "craft:I133",
+          "targetCount": 1
+        },
+        {
+          "description": "Chế tạo 1 Bùa Phong Diệp (I137)",
+          "eventKey": "craft:I137",
+          "targetCount": 1
+        }
+      ],
+      "experienceReward": 130,
+      "goldReward": 180,
+      "itemRewards": [
+        {
+          "itemId": "I146",
+          "quantity": 2
+        },
+        {
+          "itemId": "I147",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "side_craft_winter",
+      "category": "Side",
+      "title": "DI VẬT BĂNG GIÁ MIỀN ĐÔNG",
+      "giverHint": "Miền Đông & Bia Lò Rèn",
+      "description": "Thu thập Nanh Sói Tuyết và Tinh Thể Sương từ quái miền Đông để chế tạo Mặt Dây Sương Giá.",
+      "prerequisiteQuestId": "",
+      "requiredLevel": 18,
+      "repeatable": false,
+      "objectives": [
+        {
+          "description": "Chế tạo 1 Mặt Dây Sương Giá (I138)",
+          "eventKey": "craft:I138",
+          "targetCount": 1
+        }
+      ],
+      "experienceReward": 160,
+      "goldReward": 240,
+      "itemRewards": [
+        {
+          "itemId": "I148",
+          "quantity": 2
+        },
+        {
+          "itemId": "I149",
+          "quantity": 2
+        }
+      ]
     }
   ]
 }

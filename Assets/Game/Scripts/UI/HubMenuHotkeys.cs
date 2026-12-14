@@ -205,17 +205,7 @@ namespace Cainos.PixelArtTopDown_Basic
 
         private static bool KeyPressed(KeyCode key)
         {
-#if ENABLE_INPUT_SYSTEM
-            if (Keyboard.current == null)
-                return false;
-
-            Key inputKey = key == KeyCode.B ? Key.B
-                : key == KeyCode.Tab ? Key.Tab
-                : Key.Escape;
-            return Keyboard.current[inputKey].wasPressedThisFrame;
-#else
-            return Input.GetKeyDown(key);
-#endif
+            return DungeonMerchant.Core.GameInputService.UIPressed(key == KeyCode.B ? "Inventory" : key == KeyCode.Tab ? "Character" : "Cancel");
         }
 
         private static void TogglePanel(GameObject panelToToggle, GameObject otherPanel, GameObject thirdPanel, GameObject fourthPanel)

@@ -171,49 +171,25 @@ namespace DungeonMerchant.Player
         }
         private static Vector2 MousePosition()
         {
-#if ENABLE_INPUT_SYSTEM
-            return Mouse.current != null ? Mouse.current.position.ReadValue() : Vector2.zero;
-#else
-            return Input.mousePosition;
-#endif
+            return DungeonMerchant.Core.GameInputService.Pointer;
         }
         private static bool LeftPressed()
         {
-#if ENABLE_INPUT_SYSTEM
-            if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
-                return true;
-#endif
-#if ENABLE_LEGACY_INPUT_MANAGER
-            return Input.GetMouseButtonDown(0);
-#else
-            return false;
-#endif
+            return DungeonMerchant.Core.GameInputService.UIPressed("ConfirmTarget");
         }
         private static bool RightPressed()
         {
-#if ENABLE_INPUT_SYSTEM
-            if (Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame)
-                return true;
-#endif
-#if ENABLE_LEGACY_INPUT_MANAGER
-            return Input.GetMouseButtonDown(1);
-#else
-            return false;
-#endif
+            return DungeonMerchant.Core.GameInputService.UIPressed("CancelTarget");
         }
         private static bool EscapePressed()
         {
-#if ENABLE_INPUT_SYSTEM
-            return Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
-#else
-            return Input.GetKeyDown(KeyCode.Escape);
-#endif
+            return DungeonMerchant.Core.GameInputService.UIPressed("Cancel");
         }
         private void OnGUI()
         {
             if (!IsTargeting || Time.timeScale <= 0f || HubMenuHotkeys.WorldInputBlocked) return;
             if (hintStyle == null) hintStyle = new GUIStyle(GUI.skin.box){fontSize=16,alignment=TextAnchor.MiddleCenter,richText=true};
-            string title = selected.name + " · Chuột trái: tung chiêu | Chuột phải / Esc: hủy";
+            string title = selected.name + " · " + DungeonMerchant.Core.GameInputService.Label("Gameplay/Attack") + ": tung chiêu | " + DungeonMerchant.Core.GameInputService.Label("Gameplay/WeaponSkill") + " / Esc: hủy";
             string detail = TargetValid ? selected.castType == "RadialNova" ? "Chọn tâm phát nổ; cầu lửa tỏa ra ngoài vòng" : "Chọn vùng tác dụng" : "<color=#FF7777>"+InvalidReason+"</color>";
             float width = Mathf.Min(680f,Screen.width-20f);
             GUI.Box(new Rect((Screen.width-width)*0.5f,Screen.height-120f,width,55f),title+"\n"+detail,hintStyle);

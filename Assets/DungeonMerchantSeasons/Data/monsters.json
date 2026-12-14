@@ -1,0 +1,369 @@
+{
+ "monsters": [
+  {
+   "id": "moc_linh",
+   "name": "Mộc Linh",
+   "season": "Xuan",
+   "size": "Nhỏ",
+   "hpMultiplier": 0.6,
+   "attacks": "Đánh thường: Quật cành cận chiến",
+   "drops": [
+    {
+     "id": "I142",
+     "chance": 0.7,
+     "count": 1
+    },
+    {
+     "id": "I143",
+     "chance": 0.1,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "ong_rung",
+   "name": "Ong Rừng",
+   "season": "Xuan",
+   "size": "Nhỏ",
+   "hpMultiplier": 0.6,
+   "attacks": "Đánh thường: Chích thường (dừng ngắn trước khi đánh)",
+   "drops": [
+    {
+     "id": "I143",
+     "chance": 0.75,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "hoa_gai",
+   "name": "Hoa Gai",
+   "season": "Xuan",
+   "size": "Vừa",
+   "hpMultiplier": 1.0,
+   "attacks": "Đánh thường: Bắn 1 gai thẳng (Tầm xa)",
+   "drops": [
+    {
+     "id": "I142",
+     "chance": 0.35,
+     "count": 1
+    },
+    {
+     "id": "I143",
+     "chance": 0.4,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "lon_reu",
+   "name": "Lợn Rêu",
+   "season": "Xuan",
+   "size": "Lớn",
+   "hpMultiplier": 2.5,
+   "attacks": "Thường: Húc | Special: Lao thẳng sau báo đòn (≥0.8s)",
+   "drops": [
+    {
+     "id": "I142",
+     "chance": 1.0,
+     "count": 2
+    },
+    {
+     "id": "I143",
+     "chance": 0.35,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "co_moc",
+   "name": "Cổ Mộc Hộ Lâm",
+   "season": "Xuan",
+   "size": "Tinh anh",
+   "hpMultiplier": 5.0,
+   "attacks": "Thường: Quật tay | Special: Rễ lan theo 3 dải có báo trước",
+   "drops": [
+    {
+     "id": "I142",
+     "chance": 1.0,
+     "count": 4
+    },
+    {
+     "id": "I143",
+     "chance": 1.0,
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "bo_giap",
+   "name": "Bọ Giáp",
+   "season": "Ha",
+   "size": "Nhỏ",
+   "hpMultiplier": 0.6,
+   "attacks": "Đánh thường: Cắn cận chiến",
+   "drops": [
+    {
+     "id": "I145",
+     "chance": 0.7,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "lon_rung",
+   "name": "Lợn Rừng",
+   "season": "Ha",
+   "size": "Vừa",
+   "hpMultiplier": 1.0,
+   "attacks": "Đánh thường: Húc cận chiến",
+   "drops": [
+    {
+     "id": "I144",
+     "chance": 0.8,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "than_lan",
+   "name": "Thằn Lằn Nắng",
+   "season": "Ha",
+   "size": "Vừa",
+   "hpMultiplier": 1.0,
+   "attacks": "Đánh thường: Bắn 1 viên lửa nhỏ (Tầm xa)",
+   "drops": [
+    {
+     "id": "I144",
+     "chance": 0.4,
+     "count": 1
+    },
+    {
+     "id": "I145",
+     "chance": 0.35,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "cu_giap",
+   "name": "Cự Giáp Nắng",
+   "season": "Ha",
+   "size": "Lớn",
+   "hpMultiplier": 2.5,
+   "attacks": "Thường: Cắn | Special: Giậm đất vòng tròn có báo trước",
+   "drops": [
+    {
+     "id": "I145",
+     "chance": 1.0,
+     "count": 2
+    },
+    {
+     "id": "I144",
+     "chance": 0.4,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "bo_thai_duong",
+   "name": "Bọ Giáp Thái Dương",
+   "season": "Ha",
+   "size": "Tinh anh",
+   "hpMultiplier": 5.0,
+   "attacks": "Thường: Húc | Special: Lao qua 3 điểm báo trước",
+   "drops": [
+    {
+     "id": "I145",
+     "chance": 1.0,
+     "count": 4
+    },
+    {
+     "id": "I144",
+     "chance": 1.0,
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "nam_doc",
+   "name": "Nấm Độc",
+   "season": "Thu",
+   "size": "Nhỏ",
+   "hpMultiplier": 0.6,
+   "attacks": "Đánh thường: Phun 1 bào tử (Tầm xa)",
+   "drops": [
+    {
+     "id": "I146",
+     "chance": 0.75,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "qua_yeu",
+   "name": "Quạ Yêu",
+   "season": "Thu",
+   "size": "Nhỏ",
+   "hpMultiplier": 0.6,
+   "attacks": "Đánh thường: Mổ cận chiến",
+   "drops": [
+    {
+     "id": "I147",
+     "chance": 0.65,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "bu_nhin",
+   "name": "Bù Nhìn Lá",
+   "season": "Thu",
+   "size": "Vừa",
+   "hpMultiplier": 1.0,
+   "attacks": "Đánh thường: Quật tay cận chiến",
+   "drops": [
+    {
+     "id": "I146",
+     "chance": 0.35,
+     "count": 1
+    },
+    {
+     "id": "I147",
+     "chance": 0.45,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "huou_muc",
+   "name": "Hươu Mục",
+   "season": "Thu",
+   "size": "Lớn",
+   "hpMultiplier": 2.5,
+   "attacks": "Thường: Húc sừng | Special: Quét sừng hình quạt",
+   "drops": [
+    {
+     "id": "I147",
+     "chance": 1.0,
+     "count": 2
+    },
+    {
+     "id": "I146",
+     "chance": 0.4,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "nam_chua",
+   "name": "Nấm Chúa Lá Đồng",
+   "season": "Thu",
+   "size": "Tinh anh",
+   "hpMultiplier": 5.0,
+   "attacks": "Thường: Đập thân | Special: 3 vùng bào tử nổ chậm",
+   "drops": [
+    {
+     "id": "I146",
+     "chance": 1.0,
+     "count": 4
+    },
+    {
+     "id": "I147",
+     "chance": 1.0,
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "soi_tuyet",
+   "name": "Sói Tuyết",
+   "season": "Dong",
+   "size": "Nhỏ",
+   "hpMultiplier": 0.6,
+   "attacks": "Đánh thường: Cắn truy đuổi",
+   "drops": [
+    {
+     "id": "I148",
+     "chance": 0.75,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "linh_the",
+   "name": "Linh Thể Băng",
+   "season": "Dong",
+   "size": "Nhỏ",
+   "hpMultiplier": 0.6,
+   "attacks": "Đánh thường: Bắn 1 tia băng (Tầm xa)",
+   "drops": [
+    {
+     "id": "I149",
+     "chance": 0.65,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "giap_bang",
+   "name": "Giáp Băng",
+   "season": "Dong",
+   "size": "Vừa",
+   "hpMultiplier": 1.0,
+   "attacks": "Đánh thường: Đập tay cận chiến",
+   "drops": [
+    {
+     "id": "I149",
+     "chance": 0.5,
+     "count": 1
+    },
+    {
+     "id": "I148",
+     "chance": 0.25,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "gau_suong",
+   "name": "Gấu Sương",
+   "season": "Dong",
+   "size": "Lớn",
+   "hpMultiplier": 2.5,
+   "attacks": "Thường: Vả tay | Special: Đập đất 3 khe băng",
+   "drops": [
+    {
+     "id": "I148",
+     "chance": 1.0,
+     "count": 2
+    },
+    {
+     "id": "I149",
+     "chance": 0.4,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "linh_vuong",
+   "name": "Linh Vương Sương Giá",
+   "season": "Dong",
+   "size": "Tinh anh",
+   "hpMultiplier": 5.0,
+   "attacks": "Thường: Bắn tia | Special: Vòng băng mở dần có khe né",
+   "drops": [
+    {
+     "id": "I149",
+     "chance": 1.0,
+     "count": 4
+    },
+    {
+     "id": "I148",
+     "chance": 1.0,
+     "count": 2
+    }
+   ]
+  }
+ ]
+}

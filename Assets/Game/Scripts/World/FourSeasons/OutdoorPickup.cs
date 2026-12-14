@@ -9,14 +9,14 @@ namespace FourSeasonsWorld
         private OutdoorCampController world;
         private float expiresAt,nextMessage;
         private bool claimed;
-        public static OutdoorPickup Create(OutdoorCampController world,Vector2 position,string id,int amount)
+        public static OutdoorPickup Create(OutdoorCampController world,Vector2 position,string id,int amount,float displaySeconds=120f)
         {
             var database=Resources.Load<PlayerSaveSettings>("PlayerSaveSettings")?.ItemDatabase;
             var item=database!=null?database.Get(id):null;if(item==null || amount<=0)return null;
             var go=new GameObject("Outdoor loot "+id);go.transform.SetParent(world.transform);go.transform.position=position;
             var sr=go.AddComponent<SpriteRenderer>();sr.sprite=item.Icon;sr.sortingLayerName="Layer 3";sr.sortingOrder=2;
             if(sr.sprite!=null)go.transform.localScale=Vector3.one*(.55f/Mathf.Max(sr.sprite.bounds.size.x,sr.sprite.bounds.size.y));
-            var pickup=go.AddComponent<OutdoorPickup>();pickup.world=world;pickup.itemId=id;pickup.quantity=amount;pickup.expiresAt=Time.time+120;return pickup;
+            var pickup=go.AddComponent<OutdoorPickup>();pickup.world=world;pickup.itemId=id;pickup.quantity=amount;pickup.expiresAt=Time.time+Mathf.Max(5f,displaySeconds);return pickup;
         }
         public bool TryCollect(PlayerInventory inventory)
         {

@@ -103,7 +103,7 @@ namespace Cainos.PixelArtTopDown_Basic
                     OpenPanel(focusedStele);
             }
 
-            if (Input.GetMouseButtonDown(0) && (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject()))
+            if (DungeonMerchant.Core.GameInputService.Pressed("Attack") && (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject()))
                 TryInteractAtPointer();
         }
 

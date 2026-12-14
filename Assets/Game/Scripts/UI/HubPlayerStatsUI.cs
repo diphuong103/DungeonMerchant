@@ -179,7 +179,7 @@ namespace Cainos.PixelArtTopDown_Basic
             textRect.offsetMax = Vector2.zero;
             staminaText = textObj.GetComponent<TMP_Text>();
             if (template != null) staminaText.font = template.font;
-            staminaText.fontSize = 12;
+            staminaText.fontSize = 18;
             staminaText.fontStyle = FontStyles.Bold;
             staminaText.alignment = TextAlignmentOptions.Center;
             staminaText.color = Color.white;
@@ -201,7 +201,7 @@ namespace Cainos.PixelArtTopDown_Basic
             rect.sizeDelta = new Vector2(354, 24);
             experienceText = go.GetComponent<TMP_Text>();
             experienceText.font = template.font;
-            experienceText.fontSize = 13;
+            experienceText.fontSize = 18;
             experienceText.alignment = TextAlignmentOptions.Center;
             experienceText.color = Color.white;
             experienceText.raycastTarget = false;

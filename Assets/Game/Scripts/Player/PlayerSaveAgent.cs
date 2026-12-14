@@ -86,6 +86,8 @@ public sealed class PlayerSaveAgent : MonoBehaviour
         {
             #if UNITY_EDITOR
             if (!string.IsNullOrWhiteSpace(EditorSavePathOverride)) return EditorSavePathOverride;
+            string foundationTestDirectory = UnityEditor.SessionState.GetString("DungeonMerchant.FoundationTestDirectory", "");
+            if (!string.IsNullOrEmpty(foundationTestDirectory)) return Path.Combine(foundationTestDirectory, "player-save-v1.json");
             #endif
             return Path.Combine(Application.persistentDataPath, "player-save-v1.json");
         }

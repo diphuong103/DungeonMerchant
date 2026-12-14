@@ -42,7 +42,8 @@ public static class ItemDatabaseExcelImporter
     {
         try
         {
-            var sheets = ReadWorkbook(WorkbookPath);
+            var sheets = ReadWorkbook(WorkbookPath, out Dictionary<string, int> uncachedFormulas);
+            EnsureCachedValuesPresent(uncachedFormulas, "PlayerProgression");
             var rows = GetRows(sheets, "PlayerProgression");
             var levels = new List<PlayerProgressionRow>();
             foreach (var row in rows)
@@ -100,11 +101,13 @@ public static class ItemDatabaseExcelImporter
         try
         {
             EnsureFolder(GeneratedFolder);
-            Dictionary<string, List<Dictionary<string, string>>> sheets = ReadWorkbook(WorkbookPath);
+            Dictionary<string, List<Dictionary<string, string>>> sheets = ReadWorkbook(WorkbookPath, out Dictionary<string, int> uncachedFormulas);
+            EnsureCachedValuesPresent(uncachedFormulas, "Items", "Equipment", "Consumables");
             List<Dictionary<string, string>> itemRows = GetRows(sheets, "Items");
             List<Dictionary<string, string>> equipmentRows = GetRows(sheets, "Equipment");
             List<Dictionary<string, string>> consumableRows = GetRows(sheets, "Consumables");
 
+            Dictionary<string, ItemData> existingById = IndexExistingItemsById(GeneratedFolder);
             Dictionary<string, Dictionary<string, string>> equipmentById = IndexById(equipmentRows, "ItemID");
             Dictionary<string, Dictionary<string, string>> consumablesById = IndexById(consumableRows, "ItemID");
             List<ItemData> importedItems = new List<ItemData>();
@@ -125,11 +128,15 @@ public static class ItemDatabaseExcelImporter
 
                     string itemName = Value(row, "Tên vật phẩm");
                     string assetPath = $"{GeneratedFolder}/{SafeFileName(itemId + "_" + itemName)}.asset";
-                    ItemData item = AssetDatabase.LoadAssetAtPath<ItemData>(assetPath);
+                    if (!existingById.TryGetValue(itemId.Trim(), out ItemData item) || item == null)
+                    {
+                        item = AssetDatabase.LoadAssetAtPath<ItemData>(assetPath);
+                    }
                     if (item == null)
                     {
                         item = ScriptableObject.CreateInstance<ItemData>();
                         AssetDatabase.CreateAsset(item, assetPath);
+                        existingById[itemId.Trim()] = item;
                         created++;
                     }
                     else
@@ -153,14 +160,17 @@ public static class ItemDatabaseExcelImporter
 
                     string iconPath = Value(row, "IconPath");
                     Sprite icon = string.IsNullOrWhiteSpace(iconPath)
-                        ? null
+                        ? item.Icon
                         : AssetDatabase.LoadAssetAtPath<Sprite>(iconPath);
                     if (icon == null && !string.IsNullOrWhiteSpace(iconPath))
                     {
                         missingIcons++;
                         Debug.LogWarning($"Icon not found for {itemId}: {iconPath}");
                     }
-                    SetObject(serialized, "icon", icon);
+                    if (!string.IsNullOrWhiteSpace(iconPath) || item.Icon == null)
+                    {
+                        SetObject(serialized, "icon", icon);
+                    }
 
                     if (equipmentById.TryGetValue(itemId, out Dictionary<string, string> equipment))
                     {
@@ -232,6 +242,12 @@ public static class ItemDatabaseExcelImporter
 
     private static Dictionary<string, List<Dictionary<string, string>>> ReadWorkbook(string path)
     {
+        return ReadWorkbook(path, out _);
+    }
+
+    private static Dictionary<string, List<Dictionary<string, string>>> ReadWorkbook(string path, out Dictionary<string, int> uncachedFormulaCounts)
+    {
+        uncachedFormulaCounts = new Dictionary<string, int>();
         Dictionary<string, List<Dictionary<string, string>>> result = new Dictionary<string, List<Dictionary<string, string>>>();
         using (ZipArchive archive = ZipFile.OpenRead(path))
         {
@@ -269,11 +285,12 @@ public static class ItemDatabaseExcelImporter
                     continue;
                 }
 
-                Dictionary<string, string> header = ReadRow(rows[0], sharedStrings);
+                int uncachedInSheet = 0;
+                Dictionary<string, string> header = ReadRow(rows[0], sharedStrings, ref uncachedInSheet);
                 List<Dictionary<string, string>> data = new List<Dictionary<string, string>>();
                 foreach (XElement row in rows.Skip(1))
                 {
-                    Dictionary<string, string> cells = ReadRow(row, sharedStrings);
+                    Dictionary<string, string> cells = ReadRow(row, sharedStrings, ref uncachedInSheet);
                     Dictionary<string, string> named = new Dictionary<string, string>();
                     foreach (KeyValuePair<string, string> cell in cells)
                     {
@@ -285,9 +302,47 @@ public static class ItemDatabaseExcelImporter
                     data.Add(named);
                 }
                 result[name] = data;
+                uncachedFormulaCounts[name] = uncachedInSheet;
             }
         }
         return result;
+    }
+
+    private static void EnsureCachedValuesPresent(Dictionary<string, int> uncachedFormulaCounts, params string[] sheetNames)
+    {
+        List<string> badSheets = new List<string>();
+        foreach (string sheetName in sheetNames)
+        {
+            if (uncachedFormulaCounts.TryGetValue(sheetName, out int count) && count > 0)
+            {
+                badSheets.Add($"{sheetName} ({count})");
+            }
+        }
+        if (badSheets.Count > 0)
+        {
+            throw new InvalidDataException(
+                $"Aborted import to prevent data loss: workbook '{WorkbookPath}' has formula cells without cached values in [{string.Join(", ", badSheets)}]. " +
+                "Open the .xlsx file in Microsoft Excel and Save (Ctrl+S) so cached formula values are written before importing.");
+        }
+    }
+
+    private static Dictionary<string, ItemData> IndexExistingItemsById(string folder)
+    {
+        Dictionary<string, ItemData> map = new Dictionary<string, ItemData>(StringComparer.OrdinalIgnoreCase);
+        if (!AssetDatabase.IsValidFolder(folder))
+        {
+            return map;
+        }
+        foreach (string guid in AssetDatabase.FindAssets("t:ItemData", new[] { folder }))
+        {
+            string assetPath = AssetDatabase.GUIDToAssetPath(guid);
+            ItemData existing = AssetDatabase.LoadAssetAtPath<ItemData>(assetPath);
+            if (existing != null && !string.IsNullOrWhiteSpace(existing.ItemId) && !map.ContainsKey(existing.ItemId.Trim()))
+            {
+                map[existing.ItemId.Trim()] = existing;
+            }
+        }
+        return map;
     }
 
     private static Dictionary<int, string> ReadSharedStrings(ZipArchive archive)
@@ -308,7 +363,7 @@ public static class ItemDatabaseExcelImporter
         return values;
     }
 
-    private static Dictionary<string, string> ReadRow(XElement row, Dictionary<int, string> sharedStrings)
+    private static Dictionary<string, string> ReadRow(XElement row, Dictionary<int, string> sharedStrings, ref int uncachedFormulaCells)
     {
         Dictionary<string, string> values = new Dictionary<string, string>();
         foreach (XElement cell in row.Elements(MainNs + "c"))
@@ -324,7 +379,12 @@ public static class ItemDatabaseExcelImporter
             }
             else
             {
-                string raw = cell.Element(MainNs + "v")?.Value ?? string.Empty;
+                XElement vEl = cell.Element(MainNs + "v");
+                if (cell.Element(MainNs + "f") != null && (vEl == null || string.IsNullOrEmpty(vEl.Value)))
+                {
+                    uncachedFormulaCells++;
+                }
+                string raw = vEl?.Value ?? string.Empty;
                 if (type == "s" && int.TryParse(raw, out int sharedIndex))
                 {
                     sharedStrings.TryGetValue(sharedIndex, out value);

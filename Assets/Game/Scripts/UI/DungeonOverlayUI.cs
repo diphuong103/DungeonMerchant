@@ -49,7 +49,7 @@ namespace DungeonMerchant.UI
         {
             if (resultShown) return;
 
-            if (Input.GetKeyDown(KeyCode.P))
+            if (DungeonMerchant.Core.GameInputService.UIPressed("Pause"))
             {
                 if (settingsPanel != null && settingsPanel.activeSelf)
                     ReturnToPause();
@@ -59,7 +59,7 @@ namespace DungeonMerchant.UI
                     PauseGame();
             }
 
-            if (!HubMenuHotkeys.IsActive && !DungeonMerchant.Player.PlayerGroundTargeting.EscapeConsumedThisFrame && Input.GetKeyDown(KeyCode.Escape))
+            if (!HubMenuHotkeys.IsActive && !DungeonMerchant.Player.PlayerGroundTargeting.EscapeConsumedThisFrame && DungeonMerchant.Core.GameInputService.UIPressed("Cancel"))
                 if (Cainos.PixelArtTopDown_Basic.WorldMapScreen.Instance == null || !Cainos.PixelArtTopDown_Basic.WorldMapScreen.Instance.IsOpen)
                     PauseGame();
         }

@@ -1,0 +1,2488 @@
+{
+  "timestamp": "2026-12-14T10:01:34.019077+00:00",
+  "scope": "Static source audit; does not validate loaded Unity components, local fileID references, runtime or licenses",
+  "counts": {
+    "prefabs": 468,
+    "scenes": 20,
+    "items": 77,
+    "recipes": 28,
+    "quests": 21,
+    "packMonsters": 20,
+    "packSheets": 86
+  },
+  "errors": [
+    "Unresolved GUID 0aa919ae96c49304095a9fee362e55e3: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PrePortalCenterOnly_20261209.unity",
+    "Unresolved GUID 16104f65710158b41a2fdcfc9f4d7574: Assets\\Game\\Scenes\\Samples\\SC Demo.unity",
+    "Unresolved GUID 2b72493183151514096f932bd7a62014: Assets\\Game\\Scenes\\Gameplay\\Gameplay.unity",
+    "Unresolved GUID 2b72493183151514096f932bd7a62014: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreCongDc_20261209.unity",
+    "Unresolved GUID 2b72493183151514096f932bd7a62014: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreExpansion_Backup.unity",
+    "Unresolved GUID 2b72493183151514096f932bd7a62014: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreGroundBlend_20261210.unity",
+    "Unresolved GUID 2b72493183151514096f932bd7a62014: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreHubIntegration_20261209.unity",
+    "Unresolved GUID 2b72493183151514096f932bd7a62014: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreHubPolish_20261210.unity",
+    "Unresolved GUID 2b72493183151514096f932bd7a62014: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreLandmarks_Backup.unity",
+    "Unresolved GUID 2b72493183151514096f932bd7a62014: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreMap2_20261209.unity",
+    "Unresolved GUID 2b72493183151514096f932bd7a62014: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreMapCanvas_20261209.unity",
+    "Unresolved GUID 2b72493183151514096f932bd7a62014: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PrePortalCenterOnly_20261209.unity",
+    "Unresolved GUID 2b72493183151514096f932bd7a62014: Assets\\Game\\Scenes\\Samples\\MapVisualBenchmark.unity",
+    "Unresolved GUID 3af3c9cd71eea194680b0a6a917e20c7: Assets\\Game\\Scenes\\Gameplay\\Gameplay.unity",
+    "Unresolved GUID 3af3c9cd71eea194680b0a6a917e20c7: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreCongDc_20261209.unity",
+    "Unresolved GUID 3af3c9cd71eea194680b0a6a917e20c7: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreExpansion_Backup.unity",
+    "Unresolved GUID 3af3c9cd71eea194680b0a6a917e20c7: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreGroundBlend_20261210.unity",
+    "Unresolved GUID 3af3c9cd71eea194680b0a6a917e20c7: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreHubIntegration_20261209.unity",
+    "Unresolved GUID 3af3c9cd71eea194680b0a6a917e20c7: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreHubPolish_20261210.unity",
+    "Unresolved GUID 3af3c9cd71eea194680b0a6a917e20c7: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreLandmarks_Backup.unity",
+    "Unresolved GUID 3af3c9cd71eea194680b0a6a917e20c7: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreMap2_20261209.unity",
+    "Unresolved GUID 3af3c9cd71eea194680b0a6a917e20c7: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreMapCanvas_20261209.unity",
+    "Unresolved GUID 3af3c9cd71eea194680b0a6a917e20c7: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PrePortalCenterOnly_20261209.unity",
+    "Unresolved GUID 3af3c9cd71eea194680b0a6a917e20c7: Assets\\Game\\Scenes\\Samples\\MapVisualBenchmark.unity",
+    "Unresolved GUID 4e34c91e34cc4a942974fb1360305462: Assets\\Game\\Scenes\\Gameplay\\Gameplay.unity",
+    "Unresolved GUID 4e34c91e34cc4a942974fb1360305462: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreCongDc_20261209.unity",
+    "Unresolved GUID 4e34c91e34cc4a942974fb1360305462: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreExpansion_Backup.unity",
+    "Unresolved GUID 4e34c91e34cc4a942974fb1360305462: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreGroundBlend_20261210.unity",
+    "Unresolved GUID 4e34c91e34cc4a942974fb1360305462: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreHubIntegration_20261209.unity",
+    "Unresolved GUID 4e34c91e34cc4a942974fb1360305462: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreHubPolish_20261210.unity",
+    "Unresolved GUID 4e34c91e34cc4a942974fb1360305462: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreLandmarks_Backup.unity",
+    "Unresolved GUID 4e34c91e34cc4a942974fb1360305462: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreMap2_20261209.unity",
+    "Unresolved GUID 4e34c91e34cc4a942974fb1360305462: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreMapCanvas_20261209.unity",
+    "Unresolved GUID 4e34c91e34cc4a942974fb1360305462: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PrePortalCenterOnly_20261209.unity",
+    "Unresolved GUID 4e34c91e34cc4a942974fb1360305462: Assets\\Game\\Scenes\\Samples\\MapVisualBenchmark.unity",
+    "Unresolved GUID 8fcf46ae39791f24db64369cfcc46bdf: Assets\\Game\\Scenes\\Gameplay\\Gameplay.unity",
+    "Unresolved GUID 8fcf46ae39791f24db64369cfcc46bdf: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreCongDc_20261209.unity",
+    "Unresolved GUID 8fcf46ae39791f24db64369cfcc46bdf: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreExpansion_Backup.unity",
+    "Unresolved GUID 8fcf46ae39791f24db64369cfcc46bdf: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreGroundBlend_20261210.unity",
+    "Unresolved GUID 8fcf46ae39791f24db64369cfcc46bdf: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreHubIntegration_20261209.unity",
+    "Unresolved GUID 8fcf46ae39791f24db64369cfcc46bdf: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreHubPolish_20261210.unity",
+    "Unresolved GUID 8fcf46ae39791f24db64369cfcc46bdf: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreLandmarks_Backup.unity",
+    "Unresolved GUID 8fcf46ae39791f24db64369cfcc46bdf: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreMap2_20261209.unity",
+    "Unresolved GUID 8fcf46ae39791f24db64369cfcc46bdf: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreMapCanvas_20261209.unity",
+    "Unresolved GUID 8fcf46ae39791f24db64369cfcc46bdf: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PrePortalCenterOnly_20261209.unity",
+    "Unresolved GUID 8fcf46ae39791f24db64369cfcc46bdf: Assets\\Game\\Scenes\\Samples\\MapVisualBenchmark.unity",
+    "Unresolved GUID c4ad586f077f11248a2a3f0eab66a88b: Assets\\Game\\Scenes\\Gameplay\\Gameplay.unity",
+    "Unresolved GUID c4ad586f077f11248a2a3f0eab66a88b: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreCongDc_20261209.unity",
+    "Unresolved GUID c4ad586f077f11248a2a3f0eab66a88b: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreExpansion_Backup.unity",
+    "Unresolved GUID c4ad586f077f11248a2a3f0eab66a88b: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreGroundBlend_20261210.unity",
+    "Unresolved GUID c4ad586f077f11248a2a3f0eab66a88b: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreHubIntegration_20261209.unity",
+    "Unresolved GUID c4ad586f077f11248a2a3f0eab66a88b: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreHubPolish_20261210.unity",
+    "Unresolved GUID c4ad586f077f11248a2a3f0eab66a88b: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreLandmarks_Backup.unity",
+    "Unresolved GUID c4ad586f077f11248a2a3f0eab66a88b: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreMap2_20261209.unity",
+    "Unresolved GUID c4ad586f077f11248a2a3f0eab66a88b: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreMapCanvas_20261209.unity",
+    "Unresolved GUID c4ad586f077f11248a2a3f0eab66a88b: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PrePortalCenterOnly_20261209.unity",
+    "Unresolved GUID c4ad586f077f11248a2a3f0eab66a88b: Assets\\Game\\Scenes\\Samples\\MapVisualBenchmark.unity",
+    "Unresolved GUID ef67ba864d1ecc042b5f4cf48455c0a6: Assets\\Game\\Scenes\\Samples\\SC Demo.unity",
+    "Unresolved GUID fa008780e9d073a4aaf2dbf817fd1929: Assets\\Game\\Scenes\\SC All Props.unity",
+    "Unresolved GUID fa4b7ff6325f9be448083a2ed30bc554: Assets\\Game\\Scenes\\Gameplay\\Gameplay.unity",
+    "Unresolved GUID fa4b7ff6325f9be448083a2ed30bc554: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreCongDc_20261209.unity",
+    "Unresolved GUID fa4b7ff6325f9be448083a2ed30bc554: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreExpansion_Backup.unity",
+    "Unresolved GUID fa4b7ff6325f9be448083a2ed30bc554: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreGroundBlend_20261210.unity",
+    "Unresolved GUID fa4b7ff6325f9be448083a2ed30bc554: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreHubIntegration_20261209.unity",
+    "Unresolved GUID fa4b7ff6325f9be448083a2ed30bc554: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreHubPolish_20261210.unity",
+    "Unresolved GUID fa4b7ff6325f9be448083a2ed30bc554: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreLandmarks_Backup.unity",
+    "Unresolved GUID fa4b7ff6325f9be448083a2ed30bc554: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreMap2_20261209.unity",
+    "Unresolved GUID fa4b7ff6325f9be448083a2ed30bc554: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PreMapCanvas_20261209.unity",
+    "Unresolved GUID fa4b7ff6325f9be448083a2ed30bc554: Assets\\Game\\Scenes\\Gameplay\\Gameplay_PrePortalCenterOnly_20261209.unity",
+    "Unresolved GUID fa4b7ff6325f9be448083a2ed30bc554: Assets\\Game\\Scenes\\Samples\\MapVisualBenchmark.unity"
+  ],
+  "warnings": [
+    "bounty_outdoor_spring depends on all four regions (phase 2)",
+    "bounty_outdoor_summer depends on all four regions (phase 2)",
+    "bounty_outdoor_autumn depends on all four regions (phase 2)",
+    "bounty_outdoor_winter depends on all four regions (phase 2)",
+    "Pack item IDs overlap existing catalog: review semantic mapping before phase 3 import",
+    "No license/provenance verification for supplied pack or BGM; approval status remains unverified"
+  ],
+  "unresolvedReferences": [
+    {
+      "guid": "fa008780e9d073a4aaf2dbf817fd1929",
+      "path": "Assets/Game/Scenes/SC All Props.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "2b72493183151514096f932bd7a62014",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay.unity",
+      "inBuild": true
+    },
+    {
+      "guid": "fa4b7ff6325f9be448083a2ed30bc554",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay.unity",
+      "inBuild": true
+    },
+    {
+      "guid": "8fcf46ae39791f24db64369cfcc46bdf",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay.unity",
+      "inBuild": true
+    },
+    {
+      "guid": "4e34c91e34cc4a942974fb1360305462",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay.unity",
+      "inBuild": true
+    },
+    {
+      "guid": "c4ad586f077f11248a2a3f0eab66a88b",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay.unity",
+      "inBuild": true
+    },
+    {
+      "guid": "3af3c9cd71eea194680b0a6a917e20c7",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay.unity",
+      "inBuild": true
+    },
+    {
+      "guid": "2b72493183151514096f932bd7a62014",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreCongDc_20261209.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "fa4b7ff6325f9be448083a2ed30bc554",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreCongDc_20261209.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "8fcf46ae39791f24db64369cfcc46bdf",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreCongDc_20261209.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "4e34c91e34cc4a942974fb1360305462",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreCongDc_20261209.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "c4ad586f077f11248a2a3f0eab66a88b",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreCongDc_20261209.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "3af3c9cd71eea194680b0a6a917e20c7",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreCongDc_20261209.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "8fcf46ae39791f24db64369cfcc46bdf",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreExpansion_Backup.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "2b72493183151514096f932bd7a62014",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreExpansion_Backup.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "c4ad586f077f11248a2a3f0eab66a88b",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreExpansion_Backup.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "4e34c91e34cc4a942974fb1360305462",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreExpansion_Backup.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "fa4b7ff6325f9be448083a2ed30bc554",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreExpansion_Backup.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "3af3c9cd71eea194680b0a6a917e20c7",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreExpansion_Backup.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "2b72493183151514096f932bd7a62014",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreGroundBlend_20261210.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "fa4b7ff6325f9be448083a2ed30bc554",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreGroundBlend_20261210.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "8fcf46ae39791f24db64369cfcc46bdf",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreGroundBlend_20261210.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "4e34c91e34cc4a942974fb1360305462",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreGroundBlend_20261210.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "c4ad586f077f11248a2a3f0eab66a88b",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreGroundBlend_20261210.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "3af3c9cd71eea194680b0a6a917e20c7",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreGroundBlend_20261210.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "2b72493183151514096f932bd7a62014",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreHubIntegration_20261209.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "fa4b7ff6325f9be448083a2ed30bc554",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreHubIntegration_20261209.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "8fcf46ae39791f24db64369cfcc46bdf",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreHubIntegration_20261209.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "4e34c91e34cc4a942974fb1360305462",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreHubIntegration_20261209.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "c4ad586f077f11248a2a3f0eab66a88b",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreHubIntegration_20261209.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "3af3c9cd71eea194680b0a6a917e20c7",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreHubIntegration_20261209.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "2b72493183151514096f932bd7a62014",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreHubPolish_20261210.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "fa4b7ff6325f9be448083a2ed30bc554",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreHubPolish_20261210.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "8fcf46ae39791f24db64369cfcc46bdf",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreHubPolish_20261210.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "4e34c91e34cc4a942974fb1360305462",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreHubPolish_20261210.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "c4ad586f077f11248a2a3f0eab66a88b",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreHubPolish_20261210.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "3af3c9cd71eea194680b0a6a917e20c7",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreHubPolish_20261210.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "2b72493183151514096f932bd7a62014",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreLandmarks_Backup.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "fa4b7ff6325f9be448083a2ed30bc554",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreLandmarks_Backup.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "8fcf46ae39791f24db64369cfcc46bdf",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreLandmarks_Backup.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "4e34c91e34cc4a942974fb1360305462",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreLandmarks_Backup.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "c4ad586f077f11248a2a3f0eab66a88b",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreLandmarks_Backup.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "3af3c9cd71eea194680b0a6a917e20c7",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreLandmarks_Backup.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "8fcf46ae39791f24db64369cfcc46bdf",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreMap2_20261209.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "2b72493183151514096f932bd7a62014",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreMap2_20261209.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "c4ad586f077f11248a2a3f0eab66a88b",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreMap2_20261209.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "4e34c91e34cc4a942974fb1360305462",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreMap2_20261209.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "fa4b7ff6325f9be448083a2ed30bc554",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreMap2_20261209.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "3af3c9cd71eea194680b0a6a917e20c7",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreMap2_20261209.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "2b72493183151514096f932bd7a62014",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreMapCanvas_20261209.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "fa4b7ff6325f9be448083a2ed30bc554",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreMapCanvas_20261209.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "8fcf46ae39791f24db64369cfcc46bdf",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreMapCanvas_20261209.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "4e34c91e34cc4a942974fb1360305462",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreMapCanvas_20261209.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "c4ad586f077f11248a2a3f0eab66a88b",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreMapCanvas_20261209.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "3af3c9cd71eea194680b0a6a917e20c7",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PreMapCanvas_20261209.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "2b72493183151514096f932bd7a62014",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PrePortalCenterOnly_20261209.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "fa4b7ff6325f9be448083a2ed30bc554",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PrePortalCenterOnly_20261209.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "8fcf46ae39791f24db64369cfcc46bdf",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PrePortalCenterOnly_20261209.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "4e34c91e34cc4a942974fb1360305462",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PrePortalCenterOnly_20261209.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "c4ad586f077f11248a2a3f0eab66a88b",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PrePortalCenterOnly_20261209.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "0aa919ae96c49304095a9fee362e55e3",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PrePortalCenterOnly_20261209.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "3af3c9cd71eea194680b0a6a917e20c7",
+      "path": "Assets/Game/Scenes/Gameplay/Gameplay_PrePortalCenterOnly_20261209.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "8fcf46ae39791f24db64369cfcc46bdf",
+      "path": "Assets/Game/Scenes/Samples/MapVisualBenchmark.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "2b72493183151514096f932bd7a62014",
+      "path": "Assets/Game/Scenes/Samples/MapVisualBenchmark.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "c4ad586f077f11248a2a3f0eab66a88b",
+      "path": "Assets/Game/Scenes/Samples/MapVisualBenchmark.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "4e34c91e34cc4a942974fb1360305462",
+      "path": "Assets/Game/Scenes/Samples/MapVisualBenchmark.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "fa4b7ff6325f9be448083a2ed30bc554",
+      "path": "Assets/Game/Scenes/Samples/MapVisualBenchmark.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "3af3c9cd71eea194680b0a6a917e20c7",
+      "path": "Assets/Game/Scenes/Samples/MapVisualBenchmark.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "ef67ba864d1ecc042b5f4cf48455c0a6",
+      "path": "Assets/Game/Scenes/Samples/SC Demo.unity",
+      "inBuild": false
+    },
+    {
+      "guid": "16104f65710158b41a2fdcfc9f4d7574",
+      "path": "Assets/Game/Scenes/Samples/SC Demo.unity",
+      "inBuild": false
+    }
+  ],
+  "buildScenes": [
+    "Assets/Game/Scenes/Gameplay/Gameplay.unity",
+    "Assets/Game/Scenes/Gameplay/Level01_Crypt.unity"
+  ],
+  "packItemOverlaps": [
+    {
+      "id": "I142",
+      "proposed": "Mầm Rễ Xuân (Spring Root)",
+      "existing": "Assets/Game/Data/Items/Generated/I142_Seasonal.asset"
+    },
+    {
+      "id": "I143",
+      "proposed": "Mật Hoa Rừng (Forest Nectar)",
+      "existing": "Assets/Game/Data/Items/Generated/I143_Seasonal.asset"
+    },
+    {
+      "id": "I144",
+      "proposed": "Nanh Lửa Hạ (Sunfire Fang)",
+      "existing": "Assets/Game/Data/Items/Generated/I144_Seasonal.asset"
+    },
+    {
+      "id": "I145",
+      "proposed": "Mảnh Giáp Hoàng Kim (Sunlit Carapace)",
+      "existing": "Assets/Game/Data/Items/Generated/I145_Seasonal.asset"
+    },
+    {
+      "id": "I146",
+      "proposed": "Bào Tử Mũ Đồng (Copper Spore)",
+      "existing": "Assets/Game/Data/Items/Generated/I146_Seasonal.asset"
+    },
+    {
+      "id": "I147",
+      "proposed": "Lông Quạ Lá Phong (Maple Crow Feather)",
+      "existing": "Assets/Game/Data/Items/Generated/I147_Seasonal.asset"
+    },
+    {
+      "id": "I148",
+      "proposed": "Lông Tuyết Sói (Frostwolf Pelt)",
+      "existing": "Assets/Game/Data/Items/Generated/I148_Seasonal.asset"
+    },
+    {
+      "id": "I149",
+      "proposed": "Tinh Thể Sương Giá (Frost Essence Crystal)",
+      "existing": "Assets/Game/Data/Items/Generated/I149_Seasonal.asset"
+    }
+  ],
+  "sheets": [
+    {
+      "file": "Art/Items/I142_mam_re_xuan.png",
+      "width": 64,
+      "height": 64,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/Items/I143_mat_hoa_rung.png",
+      "width": 64,
+      "height": 64,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/Items/I144_nanh_lua_ha.png",
+      "width": 64,
+      "height": 64,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/Items/I145_manh_giap_hoang_kim.png",
+      "width": 64,
+      "height": 64,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/Items/I146_bao_tu_mu_dong.png",
+      "width": 64,
+      "height": 64,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/Items/I147_long_qua_la_phong.png",
+      "width": 64,
+      "height": 64,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/Items/I148_long_tuyet_soi.png",
+      "width": 64,
+      "height": 64,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/Items/I149_tinh_the_suong_gia.png",
+      "width": 64,
+      "height": 64,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/Items/I150_bua_choi_non.png",
+      "width": 64,
+      "height": 64,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/Items/I151_thanh_an_co_moc.png",
+      "width": 64,
+      "height": 64,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/Items/I152_nhan_vo_nang.png",
+      "width": 64,
+      "height": 64,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/Items/I153_huy_hieu_thai_duong.png",
+      "width": 64,
+      "height": 64,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/Items/I154_khuyen_la_dong.png",
+      "width": 64,
+      "height": 64,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/Items/I155_mong_vuot_phong_thu.png",
+      "width": 64,
+      "height": 64,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/Items/I156_ngoc_suong_bac.png",
+      "width": 64,
+      "height": 64,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/Items/I157_vuong_an_bang_hoang.png",
+      "width": 64,
+      "height": 64,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/Monsters/Xuan/moc_linh.png",
+      "width": 240,
+      "height": 200,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.075
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "move",
+          "row": 1,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "row": 3,
+          "frames": 2,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "row": 4,
+          "frames": 6,
+          "fps": 8,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/Monsters/Xuan/ong_rung.png",
+      "width": 240,
+      "height": 200,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.075
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "move",
+          "row": 1,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "row": 3,
+          "frames": 2,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "row": 4,
+          "frames": 6,
+          "fps": 8,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/Monsters/Xuan/hoa_gai.png",
+      "width": 432,
+      "height": 360,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "move",
+          "row": 1,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "row": 3,
+          "frames": 2,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "row": 4,
+          "frames": 6,
+          "fps": 8,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/Monsters/Xuan/lon_reu.png",
+      "width": 672,
+      "height": 672,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.026785714285714284
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "move",
+          "row": 1,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "row": 3,
+          "frames": 2,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "row": 4,
+          "frames": 6,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "special",
+          "row": 5,
+          "frames": 6,
+          "fps": 7,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/Monsters/Xuan/co_moc.png",
+      "width": 768,
+      "height": 768,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.0234375
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "move",
+          "row": 1,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "row": 3,
+          "frames": 2,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "row": 4,
+          "frames": 6,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "special",
+          "row": 5,
+          "frames": 6,
+          "fps": 7,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/Monsters/Ha/bo_giap.png",
+      "width": 240,
+      "height": 200,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.075
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "move",
+          "row": 1,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "row": 3,
+          "frames": 2,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "row": 4,
+          "frames": 6,
+          "fps": 8,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/Monsters/Ha/lon_rung.png",
+      "width": 432,
+      "height": 360,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "move",
+          "row": 1,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "row": 3,
+          "frames": 2,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "row": 4,
+          "frames": 6,
+          "fps": 8,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/Monsters/Ha/than_lan.png",
+      "width": 432,
+      "height": 360,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "move",
+          "row": 1,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "row": 3,
+          "frames": 2,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "row": 4,
+          "frames": 6,
+          "fps": 8,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/Monsters/Ha/cu_giap.png",
+      "width": 672,
+      "height": 672,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.026785714285714284
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "move",
+          "row": 1,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "row": 3,
+          "frames": 2,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "row": 4,
+          "frames": 6,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "special",
+          "row": 5,
+          "frames": 6,
+          "fps": 7,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/Monsters/Ha/bo_thai_duong.png",
+      "width": 768,
+      "height": 768,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.0234375
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "move",
+          "row": 1,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "row": 3,
+          "frames": 2,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "row": 4,
+          "frames": 6,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "special",
+          "row": 5,
+          "frames": 6,
+          "fps": 7,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/Monsters/Thu/nam_doc.png",
+      "width": 240,
+      "height": 200,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.075
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "move",
+          "row": 1,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "row": 3,
+          "frames": 2,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "row": 4,
+          "frames": 6,
+          "fps": 8,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/Monsters/Thu/qua_yeu.png",
+      "width": 240,
+      "height": 200,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.075
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "move",
+          "row": 1,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "row": 3,
+          "frames": 2,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "row": 4,
+          "frames": 6,
+          "fps": 8,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/Monsters/Thu/bu_nhin.png",
+      "width": 432,
+      "height": 360,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "move",
+          "row": 1,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "row": 3,
+          "frames": 2,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "row": 4,
+          "frames": 6,
+          "fps": 8,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/Monsters/Thu/huou_muc.png",
+      "width": 672,
+      "height": 672,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.026785714285714284
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "move",
+          "row": 1,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "row": 3,
+          "frames": 2,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "row": 4,
+          "frames": 6,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "special",
+          "row": 5,
+          "frames": 6,
+          "fps": 7,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/Monsters/Thu/nam_chua.png",
+      "width": 768,
+      "height": 768,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.0234375
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "move",
+          "row": 1,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "row": 3,
+          "frames": 2,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "row": 4,
+          "frames": 6,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "special",
+          "row": 5,
+          "frames": 6,
+          "fps": 7,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/Monsters/Dong/soi_tuyet.png",
+      "width": 240,
+      "height": 200,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.075
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "move",
+          "row": 1,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "row": 3,
+          "frames": 2,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "row": 4,
+          "frames": 6,
+          "fps": 8,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/Monsters/Dong/linh_the.png",
+      "width": 240,
+      "height": 200,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.075
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "move",
+          "row": 1,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "row": 3,
+          "frames": 2,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "row": 4,
+          "frames": 6,
+          "fps": 8,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/Monsters/Dong/giap_bang.png",
+      "width": 432,
+      "height": 360,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "move",
+          "row": 1,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "row": 3,
+          "frames": 2,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "row": 4,
+          "frames": 6,
+          "fps": 8,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/Monsters/Dong/gau_suong.png",
+      "width": 672,
+      "height": 672,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.026785714285714284
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "move",
+          "row": 1,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "row": 3,
+          "frames": 2,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "row": 4,
+          "frames": 6,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "special",
+          "row": 5,
+          "frames": 6,
+          "fps": 7,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/Monsters/Dong/linh_vuong.png",
+      "width": 768,
+      "height": 768,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.0234375
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "move",
+          "row": 1,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "row": 3,
+          "frames": 2,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "row": 4,
+          "frames": 6,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "special",
+          "row": 5,
+          "frames": 6,
+          "fps": 7,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/VFX/lonreu_charge_line_warn.png",
+      "width": 1536,
+      "height": 48,
+      "ppu": 32,
+      "pivot": [
+        0,
+        0.5
+      ],
+      "clips": [
+        {
+          "name": "warn",
+          "row": 0,
+          "frames": 8,
+          "fps": 10,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/VFX/comoc_roots_warn.png",
+      "width": 1536,
+      "height": 32,
+      "ppu": 32,
+      "pivot": [
+        0,
+        0.5
+      ],
+      "clips": [
+        {
+          "name": "warn",
+          "row": 0,
+          "frames": 8,
+          "fps": 10,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/VFX/comoc_roots_hit.png",
+      "width": 1152,
+      "height": 32,
+      "ppu": 32,
+      "pivot": [
+        0,
+        0.5
+      ],
+      "clips": [
+        {
+          "name": "hit",
+          "row": 0,
+          "frames": 6,
+          "fps": 12,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/VFX/cugiap_stomp_warn.png",
+      "width": 1536,
+      "height": 192,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": [
+        {
+          "name": "warn",
+          "row": 0,
+          "frames": 8,
+          "fps": 10,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/VFX/cugiap_stomp_hit.png",
+      "width": 1536,
+      "height": 192,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": [
+        {
+          "name": "hit",
+          "row": 0,
+          "frames": 8,
+          "fps": 14,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/VFX/thaiduong_point_warn.png",
+      "width": 512,
+      "height": 64,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": [
+        {
+          "name": "warn",
+          "row": 0,
+          "frames": 8,
+          "fps": 10,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/VFX/thaiduong_point_trail.png",
+      "width": 768,
+      "height": 32,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": [
+        {
+          "name": "trail",
+          "row": 0,
+          "frames": 6,
+          "fps": 12,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/VFX/huoumuc_sweep_warn.png",
+      "width": 1280,
+      "height": 320,
+      "ppu": 32,
+      "pivot": [
+        0,
+        0.5
+      ],
+      "clips": [
+        {
+          "name": "warn",
+          "row": 0,
+          "frames": 8,
+          "fps": 10,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/VFX/huoumuc_sweep_hit.png",
+      "width": 960,
+      "height": 320,
+      "ppu": 32,
+      "pivot": [
+        0,
+        0.5
+      ],
+      "clips": [
+        {
+          "name": "hit",
+          "row": 0,
+          "frames": 6,
+          "fps": 14,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/VFX/namchua_slam_warn.png",
+      "width": 1024,
+      "height": 128,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": [
+        {
+          "name": "warn",
+          "row": 0,
+          "frames": 8,
+          "fps": 10,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/VFX/namchua_slam_hit.png",
+      "width": 1024,
+      "height": 128,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": [
+        {
+          "name": "hit",
+          "row": 0,
+          "frames": 8,
+          "fps": 14,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/VFX/namchua_spore_zone_warn.png",
+      "width": 768,
+      "height": 96,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": [
+        {
+          "name": "warn",
+          "row": 0,
+          "frames": 8,
+          "fps": 8,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/VFX/namchua_spore_zone_hit.png",
+      "width": 576,
+      "height": 96,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": [
+        {
+          "name": "hit",
+          "row": 0,
+          "frames": 6,
+          "fps": 10,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/VFX/gausuong_crack_warn.png",
+      "width": 1536,
+      "height": 32,
+      "ppu": 32,
+      "pivot": [
+        0,
+        0.5
+      ],
+      "clips": [
+        {
+          "name": "warn",
+          "row": 0,
+          "frames": 8,
+          "fps": 10,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/VFX/gausuong_crack_hit.png",
+      "width": 1152,
+      "height": 32,
+      "ppu": 32,
+      "pivot": [
+        0,
+        0.5
+      ],
+      "clips": [
+        {
+          "name": "hit",
+          "row": 0,
+          "frames": 6,
+          "fps": 12,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/VFX/linhvuong_ring_warn.png",
+      "width": 512,
+      "height": 64,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": [
+        {
+          "name": "warn",
+          "row": 0,
+          "frames": 8,
+          "fps": 10,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/VFX/linhvuong_ring_hit.png",
+      "width": 2048,
+      "height": 256,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": [
+        {
+          "name": "hit",
+          "row": 0,
+          "frames": 8,
+          "fps": 10,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/VFX/proj_thorn_fly.png",
+      "width": 128,
+      "height": 32,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": [
+        {
+          "name": "fly",
+          "row": 0,
+          "frames": 4,
+          "fps": 12,
+          "loop": true
+        }
+      ]
+    },
+    {
+      "file": "Art/VFX/proj_fire_fly.png",
+      "width": 128,
+      "height": 32,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": [
+        {
+          "name": "fly",
+          "row": 0,
+          "frames": 4,
+          "fps": 12,
+          "loop": true
+        }
+      ]
+    },
+    {
+      "file": "Art/VFX/proj_spore_fly.png",
+      "width": 128,
+      "height": 32,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": [
+        {
+          "name": "fly",
+          "row": 0,
+          "frames": 4,
+          "fps": 12,
+          "loop": true
+        }
+      ]
+    },
+    {
+      "file": "Art/VFX/proj_ice_fly.png",
+      "width": 128,
+      "height": 32,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": [
+        {
+          "name": "fly",
+          "row": 0,
+          "frames": 4,
+          "fps": 12,
+          "loop": true
+        }
+      ]
+    },
+    {
+      "file": "Art/NPC/linhnu_loren.png",
+      "width": 288,
+      "height": 128,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.05
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "appear",
+          "row": 1,
+          "frames": 6,
+          "fps": 10,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/NPC/linhnu_loren_portrait.png",
+      "width": 128,
+      "height": 128,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/NPC/linhnu_giaothuong.png",
+      "width": 288,
+      "height": 128,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.05
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "appear",
+          "row": 1,
+          "frames": 6,
+          "fps": 10,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/NPC/linhnu_giaothuong_portrait.png",
+      "width": 128,
+      "height": 128,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/NPC/linhnu_chienluoc.png",
+      "width": 288,
+      "height": 128,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.05
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "appear",
+          "row": 1,
+          "frames": 6,
+          "fps": 10,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/NPC/linhnu_chienluoc_portrait.png",
+      "width": 128,
+      "height": 128,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/NPC/linhnu_phuthuy.png",
+      "width": 288,
+      "height": 128,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.05
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "appear",
+          "row": 1,
+          "frames": 6,
+          "fps": 10,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/NPC/linhnu_phuthuy_portrait.png",
+      "width": 128,
+      "height": 128,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/NPC/linhnu_nhiemvu.png",
+      "width": 288,
+      "height": 128,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.05
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "appear",
+          "row": 1,
+          "frames": 6,
+          "fps": 10,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "Art/NPC/linhnu_nhiemvu_portrait.png",
+      "width": 128,
+      "height": 128,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/NPC/domhon_ngoc.png",
+      "width": 192,
+      "height": 32,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 6,
+          "fps": 8,
+          "loop": true
+        }
+      ]
+    },
+    {
+      "file": "Art/NPC/domhon_ngoc_portrait.png",
+      "width": 128,
+      "height": 128,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/NPC/domhon_vang.png",
+      "width": 192,
+      "height": 32,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 6,
+          "fps": 8,
+          "loop": true
+        }
+      ]
+    },
+    {
+      "file": "Art/NPC/domhon_vang_portrait.png",
+      "width": 128,
+      "height": 128,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/UI/Minimap/mm_player.png",
+      "width": 16,
+      "height": 16,
+      "ppu": 16,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/UI/Minimap/mm_shrine.png",
+      "width": 16,
+      "height": 16,
+      "ppu": 16,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/UI/Minimap/mm_portal.png",
+      "width": 16,
+      "height": 16,
+      "ppu": 16,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/UI/Minimap/mm_camp.png",
+      "width": 16,
+      "height": 16,
+      "ppu": 16,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/UI/Minimap/mm_seal.png",
+      "width": 16,
+      "height": 16,
+      "ppu": 16,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/UI/Minimap/mm_summon.png",
+      "width": 16,
+      "height": 16,
+      "ppu": 16,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/UI/Minimap/mm_exit.png",
+      "width": 16,
+      "height": 16,
+      "ppu": 16,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/UI/dialog.png",
+      "width": 48,
+      "height": 48,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/UI/panel.png",
+      "width": 48,
+      "height": 48,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/UI/button_normal.png",
+      "width": 48,
+      "height": 24,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/UI/button_selected.png",
+      "width": 48,
+      "height": 24,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/UI/button_locked.png",
+      "width": 48,
+      "height": 24,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/UI/button_error.png",
+      "width": 48,
+      "height": 24,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/UI/buff_exp_memorial.png",
+      "width": 64,
+      "height": 64,
+      "ppu": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": []
+    },
+    {
+      "file": "Art/VFX/memorial_aura_loop.png",
+      "width": 2048,
+      "height": 256,
+      "ppu": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "clips": [
+        {
+          "name": "loop",
+          "row": 0,
+          "frames": 8,
+          "fps": 8,
+          "loop": true
+        }
+      ]
+    }
+  ],
+  "inputSites": [
+    "Assets/Game/Scripts/Core/FoundationPlayModeProbe.cs:65: previousKeyboard=Keyboard.current;virtualKeyboard=InputSystem.AddDevice<Keyboard>(\"Foundation validation keyboard\");",
+    "Assets/Game/Scripts/Core/GameInputService.cs:106: var keyboard = Keyboard.current;",
+    "Assets/Game/Scripts/UI/WorldMapScreen.cs:172: Touch first = Input.GetTouch(0);",
+    "Assets/Game/Scripts/UI/WorldMapScreen.cs:173: Touch second = Input.GetTouch(1);"
+  ]
+}

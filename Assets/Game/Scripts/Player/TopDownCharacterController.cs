@@ -857,7 +857,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 return;
             }
 
-            movement = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+            movement = DungeonMerchant.Core.GameInputService.Movement;
 #if UNITY_EDITOR
             if (EditorInputEnabled) movement = EditorMovement;
 #endif
@@ -1975,90 +1975,37 @@ namespace Cainos.PixelArtTopDown_Basic
 
         private static Vector3 GetMouseScreenPosition()
         {
-#if ENABLE_INPUT_SYSTEM
-            if (Mouse.current != null)
-            {
-                Vector2 pos = Mouse.current.position.ReadValue();
-                return new Vector3(pos.x, pos.y, 0f);
-            }
-#endif
-            return Input.mousePosition;
+            return DungeonMerchant.Core.GameInputService.Pointer;
         }
 
         private static bool LeftMousePressedThisFrame()
         {
-#if ENABLE_INPUT_SYSTEM
-            if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
-                return true;
-#endif
-#if ENABLE_LEGACY_INPUT_MANAGER
-            return Input.GetMouseButtonDown(0);
-#else
-            return false;
-#endif
+            return DungeonMerchant.Core.GameInputService.Pressed("Attack");
         }
 
         private static bool RightMousePressedThisFrame()
         {
-#if ENABLE_INPUT_SYSTEM
-            if (Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame)
-                return true;
-#endif
-#if ENABLE_LEGACY_INPUT_MANAGER
-            return Input.GetMouseButtonDown(1);
-#else
-            return false;
-#endif
+            return DungeonMerchant.Core.GameInputService.Pressed("WeaponSkill");
         }
 
         private static bool SprintHeld()
         {
-#if ENABLE_INPUT_SYSTEM
-            return Keyboard.current != null &&
-                   (Keyboard.current.leftCtrlKey.isPressed || Keyboard.current.rightCtrlKey.isPressed);
-#else
-            return Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
-#endif
+            return DungeonMerchant.Core.GameInputService.Held("Sprint");
         }
 
         private static bool DodgePressedThisFrame()
         {
-#if ENABLE_INPUT_SYSTEM
-            if (Keyboard.current == null) return false;
-            if (Keyboard.current.leftMetaKey.isPressed || Keyboard.current.rightMetaKey.isPressed ||
-                Keyboard.current.leftCtrlKey.isPressed || Keyboard.current.rightCtrlKey.isPressed ||
-                Keyboard.current.leftAltKey.isPressed || Keyboard.current.rightAltKey.isPressed ||
-                Keyboard.current.printScreenKey.isPressed || Keyboard.current.printScreenKey.wasPressedThisFrame)
-                return false;
-            return Keyboard.current.leftShiftKey.wasPressedThisFrame;
-#else
-            if (Input.GetKey(KeyCode.LeftWindows) || Input.GetKey(KeyCode.RightWindows) ||
-                Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl) ||
-                Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt) ||
-                Input.GetKey(KeyCode.Print) || Input.GetKeyDown(KeyCode.Print))
-                return false;
-            return Input.GetKeyDown(KeyCode.LeftShift);
-#endif
+            return DungeonMerchant.Core.GameInputService.Pressed("Dodge");
         }
 
         private static bool JumpPressedThisFrame()
         {
-#if ENABLE_INPUT_SYSTEM
-            return Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame;
-#else
-            return Input.GetKeyDown(KeyCode.Space);
-#endif
+            return DungeonMerchant.Core.GameInputService.Pressed("Jump");
         }
 
         private static bool WeaponSwapPressedThisFrame()
         {
-#if ENABLE_INPUT_SYSTEM
-            bool key = Keyboard.current != null && Keyboard.current.xKey.wasPressedThisFrame;
-            bool scroll = Mouse.current != null && Mathf.Abs(Mouse.current.scroll.ReadValue().y) > 0.01f;
-            return key || scroll;
-#else
-            return Input.GetKeyDown(KeyCode.X) || Mathf.Abs(Input.mouseScrollDelta.y) > 0.01f;
-#endif
+            return DungeonMerchant.Core.GameInputService.Pressed("SwapWeapon");
         }
 
         private static int GetFacingState(Vector2 facing)

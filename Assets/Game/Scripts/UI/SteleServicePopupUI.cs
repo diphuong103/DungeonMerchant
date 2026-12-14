@@ -73,7 +73,7 @@ namespace Cainos.PixelArtTopDown_Basic
         }
         void Update()
         {
-            if (!HubMenuHotkeys.IsActive && IsOpen && Input.GetKeyDown(KeyCode.Escape))
+            if (!HubMenuHotkeys.IsActive && IsOpen && DungeonMerchant.Core.GameInputService.UIPressed("Cancel"))
             {
                 Close();
                 return;
@@ -87,10 +87,8 @@ namespace Cainos.PixelArtTopDown_Basic
         void HandleCombatQuickBindKeys()
         {
             int keySlot = -1;
-            if (Input.GetKeyDown(KeyCode.Q)) keySlot = 0;
-            else if (Input.GetKeyDown(KeyCode.E)) keySlot = 1;
-            else if (Input.GetKeyDown(KeyCode.R)) keySlot = 2;
-            else if (Input.GetKeyDown(KeyCode.T)) keySlot = 3;
+            for (int i = 0; i < 4; i++)
+                if (DungeonMerchant.Core.GameInputService.UIPressed("AssignSkill" + (i + 1))) { keySlot = i; break; }
             if (keySlot >= 0)
                 ExecuteCombatEquip(keySlot);
         }
@@ -98,10 +96,8 @@ namespace Cainos.PixelArtTopDown_Basic
         void HandleMagicQuickBindKeys()
         {
             int keySlot = -1;
-            if (Input.GetKeyDown(KeyCode.Q)) keySlot = 0;
-            else if (Input.GetKeyDown(KeyCode.E)) keySlot = 1;
-            else if (Input.GetKeyDown(KeyCode.R)) keySlot = 2;
-            else if (Input.GetKeyDown(KeyCode.T)) keySlot = 3;
+            for (int i = 0; i < 4; i++)
+                if (DungeonMerchant.Core.GameInputService.UIPressed("AssignSkill" + (i + 1))) { keySlot = i; break; }
             if (keySlot >= 0)
                 ExecuteMagicEquip(keySlot);
         }

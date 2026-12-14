@@ -10,6 +10,7 @@ using UnityEngine.InputSystem;
 /// <summary>Connects the four existing HUD slots to stable consumable assignments.</summary>
 public sealed class ConsumableQuickBarUI : MonoBehaviour
 {
+    private const string DefaultTitle = "VẬT PHẨM SỬ DỤNG";
     public const int SlotCount = QuickSlotBindings.Capacity;
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private PlayerConsumableUse consumableUse;
@@ -31,6 +32,7 @@ public sealed class ConsumableQuickBarUI : MonoBehaviour
 
     private void OnEnable()
     {
+        DungeonMerchant.Core.GameInputService.BindingsChanged += Refresh;
         ResolveReferences();
         if (inventory != null) inventory.Changed += Refresh;
         Refresh();
@@ -77,6 +79,7 @@ public sealed class ConsumableQuickBarUI : MonoBehaviour
 
     private void OnDisable()
     {
+        DungeonMerchant.Core.GameInputService.BindingsChanged -= Refresh;
         if (inventory != null) inventory.Changed -= Refresh;
     }
 
@@ -90,7 +93,7 @@ public sealed class ConsumableQuickBarUI : MonoBehaviour
     {
         if (title != null && statusUntil > 0 && Time.unscaledTime >= statusUntil)
         {
-            title.text = "VẬT PHẨM NHANH";
+            title.text = DefaultTitle;
             statusUntil = 0;
         }
         if (Cainos.PixelArtTopDown_Basic.HubMenuHotkeys.WorldInputBlocked) return;
@@ -100,19 +103,7 @@ public sealed class ConsumableQuickBarUI : MonoBehaviour
 
     private static bool Pressed(int index)
     {
-#if ENABLE_INPUT_SYSTEM
-        if (Keyboard.current == null) return false;
-        switch (index)
-        {
-            case 0: return Keyboard.current.digit1Key.wasPressedThisFrame;
-            case 1: return Keyboard.current.digit2Key.wasPressedThisFrame;
-            case 2: return Keyboard.current.digit3Key.wasPressedThisFrame;
-            case 3: return Keyboard.current.digit4Key.wasPressedThisFrame;
-            default: return false;
-        }
-#else
-        return Input.GetKeyDown(KeyCode.Alpha1 + index);
-#endif
+        return index >= 0 && index < SlotCount && DungeonMerchant.Core.GameInputService.Pressed("QuickItem" + (index + 1));
     }
 
     public string GetAssignment(int index) => assignments.Get(index);
@@ -166,8 +157,10 @@ public sealed class ConsumableQuickBarUI : MonoBehaviour
             icons[i].enabled = item != null && item.Icon != null;
             icons[i].color = amount > 0 ? Color.white : new Color(1, 1, 1, .35f);
             DungeonMerchant.UI.UIHoverTooltipTrigger.Set(icons[i].transform.parent, item != null ? item.ItemName : null,
-                item != null ? $"Phím [{i + 1}] • Còn: {amount}" : null);
+                item != null ? $"Phím [{DungeonMerchant.Core.GameInputService.Label("Gameplay/QuickItem" + (i + 1))}] • Còn: {amount}" : null);
             counts[i].text = item != null ? amount.ToString() : "";
+            Transform quantityBadge = buttons[i] != null ? buttons[i].transform.Find("Hub Refresh Quantity Badge") : null;
+            if (quantityBadge != null) quantityBadge.gameObject.SetActive(item != null && amount > 0);
             if (emptyLabels[i] != null) emptyLabels[i].gameObject.SetActive(item == null);
             if (buttons[i] != null) buttons[i].interactable = item != null;
         }
@@ -238,7 +231,7 @@ public sealed class ConsumableQuickBarUI : MonoBehaviour
             countRect.offsetMin = new Vector2(2, 1); countRect.offsetMax = new Vector2(-4, -2);
             counts[i] = countObject.GetComponent<TMP_Text>();
             if (template != null) counts[i].font = template.font;
-            counts[i].fontSize = 16; counts[i].alignment = TextAlignmentOptions.BottomRight;
+            counts[i].fontSize = 19; counts[i].alignment = TextAlignmentOptions.BottomRight;
             counts[i].color = Color.white; counts[i].raycastTarget = false;
         }
     }

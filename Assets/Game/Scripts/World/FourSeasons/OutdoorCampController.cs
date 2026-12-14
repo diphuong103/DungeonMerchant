@@ -80,9 +80,37 @@ namespace FourSeasonsWorld
             sessionCooldowns[slot.camp.id+":"+slot.index]=slot.readyAt;
             Vector2 point=slot.actor.transform.position;
             if(!Walkable(point,.2f,slot.actor.transform))FindWalkable(slot.camp.center,slot.index,out point);
-            OutdoorPickup.Create(this,point,slot.enemy.materialId,slot.enemy.lootQuantity);
+            SpawnEnemyLootDrops(slot,point);
             var quests=Player!=null?Player.GetComponent<PlayerQuestLog>():null;
             if(quests!=null){quests.NotifyEvent("kill:outdoor");quests.NotifyEvent("kill:outdoor:"+slot.enemy.region);if(slot.enemy.elite)quests.NotifyEvent("elite:"+slot.enemy.region);}
+        }
+        void SpawnEnemyLootDrops(Slot slot,Vector2 basePoint)
+        {
+            float displaySeconds=definition!=null?definition.lootDisplaySeconds:120f;
+            var table=slot.enemy.lootTable;
+            if(table==null || table.Length==0)
+            {
+                OutdoorPickup.Create(this,basePoint,slot.enemy.materialId,slot.enemy.lootQuantity,displaySeconds);
+                return;
+            }
+            int dropped=0;
+            for(int i=0;i<table.Length;i++)
+            {
+                var entry=table[i];
+                if(entry==null || string.IsNullOrWhiteSpace(entry.itemId) || entry.chance<=0f)continue;
+                if(entry.chance<1f && Random.value>entry.chance)continue;
+                int minQ=Mathf.Max(1,entry.minQuantity);
+                int maxQ=Mathf.Max(minQ,entry.maxQuantity);
+                int qty=minQ==maxQ?minQ:Random.Range(minQ,maxQ+1);
+                Vector2 dropPoint=basePoint;
+                if(dropped>0)
+                {
+                    float angle=(dropped*137.5f)*Mathf.Deg2Rad;
+                    Vector2 candidate=basePoint+new Vector2(Mathf.Cos(angle),Mathf.Sin(angle))*.45f;
+                    if(Walkable(candidate,.2f,slot.actor.transform))dropPoint=candidate;
+                }
+                if(OutdoorPickup.Create(this,dropPoint,entry.itemId.Trim(),qty,displaySeconds)!=null)dropped++;
+            }
         }
         bool FindSpawn(Vector2 center,int seed,out Vector2 point)
         {

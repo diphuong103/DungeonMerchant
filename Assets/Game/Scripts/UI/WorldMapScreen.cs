@@ -67,7 +67,7 @@ namespace Cainos.PixelArtTopDown_Basic
             if (!IsOpen)
                 return;
 
-            if (!HubMenuHotkeys.IsActive && Input.GetKeyDown(KeyCode.Escape))
+            if (!HubMenuHotkeys.IsActive && DungeonMerchant.Core.GameInputService.UIPressed("Cancel"))
             {
                 Close();
                 return;
@@ -154,7 +154,7 @@ namespace Cainos.PixelArtTopDown_Basic
 
         private void HandleMouseZoom()
         {
-            float scroll = Input.GetAxis("Mouse ScrollWheel");
+            float scroll = DungeonMerchant.Core.GameInputService.Scroll.y / 1200f;
             if (Mathf.Abs(scroll) < 0.001f || !PointerIsOverMapContent(Input.mousePosition))
                 return;
 

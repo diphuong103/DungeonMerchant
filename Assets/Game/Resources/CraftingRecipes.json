@@ -229,6 +229,22 @@
       ]
     },
     {
+      "outputItemId": "I127",
+      "outputQuantity": 1,
+      "requiredLevel": 1,
+      "goldCost": 8,
+      "ingredients": [
+        {
+          "itemId": "I142",
+          "quantity": 2
+        },
+        {
+          "itemId": "I143",
+          "quantity": 1
+        }
+      ]
+    },
+    {
       "outputItemId": "I128",
       "outputQuantity": 1,
       "goldCost": 25,
@@ -263,6 +279,22 @@
       ]
     },
     {
+      "outputItemId": "I130",
+      "outputQuantity": 1,
+      "requiredLevel": 1,
+      "goldCost": 10,
+      "ingredients": [
+        {
+          "itemId": "I143",
+          "quantity": 2
+        },
+        {
+          "itemId": "I142",
+          "quantity": 1
+        }
+      ]
+    },
+    {
       "outputItemId": "I131",
       "outputQuantity": 1,
       "goldCost": 25,
@@ -292,6 +324,22 @@
         },
         {
           "itemId": "I110",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "outputItemId": "I133",
+      "outputQuantity": 1,
+      "requiredLevel": 8,
+      "goldCost": 12,
+      "ingredients": [
+        {
+          "itemId": "I146",
+          "quantity": 1
+        },
+        {
+          "itemId": "I147",
           "quantity": 1
         }
       ]
@@ -357,8 +405,8 @@
           "quantity": 3
         },
         {
-          "itemId": "I142",
-          "quantity": 3
+          "itemId": "I146",
+          "quantity": 2
         }
       ]
     },

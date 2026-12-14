@@ -14,7 +14,7 @@ namespace DungeonMerchant.UI
     [DefaultExecutionOrder(-50)]
     public sealed class PlayerSkillBarUI : MonoBehaviour
     {
-        private static readonly string[] KeyLabels = { "Q", "E", "R", "T" };
+        private static string KeyLabel(int index) => DungeonMerchant.Core.GameInputService.Label("Gameplay/Skill" + (index + 1));
 
         private PlayerSkillCaster caster;
         private readonly TMP_Text[] keyTexts = new TMP_Text[SpellCatalog.SkillBarSlotCount];
@@ -39,6 +39,7 @@ namespace DungeonMerchant.UI
 
         private void OnEnable()
         {
+            DungeonMerchant.Core.GameInputService.BindingsChanged += RefreshSlotLabels;
             ResolveReferences();
             if (!built) Build();
             RefreshSlotLabels();
@@ -48,6 +49,11 @@ namespace DungeonMerchant.UI
         {
             if (spellbook != null)
                 spellbook.Changed -= RefreshSlotLabels;
+        }
+
+        private void OnDisable()
+        {
+            DungeonMerchant.Core.GameInputService.BindingsChanged -= RefreshSlotLabels;
         }
 
         private void ResolveReferences()
@@ -131,7 +137,7 @@ namespace DungeonMerchant.UI
                 {
                     keyTexts[i] = keyTransform.GetComponent<TMP_Text>();
                     if (keyTexts[i] != null)
-                        keyTexts[i].text = KeyLabels[i];
+                        keyTexts[i].text = KeyLabel(i);
                 }
 
                 Transform nameTransform = slot.Find("Skill Name");
@@ -149,13 +155,14 @@ namespace DungeonMerchant.UI
             var hintObject = new GameObject("Weapon Action Hint", typeof(RectTransform), typeof(TextMeshProUGUI));
             hintObject.transform.SetParent(bar, false);
             var hintRect = (RectTransform)hintObject.transform;
-            hintRect.anchorMin = new Vector2(0.48f, 0.76f);
-            hintRect.anchorMax = new Vector2(0.99f, 0.99f);
+            hintRect.anchorMin = new Vector2(0.08f, 0.05f);
+            hintRect.anchorMax = new Vector2(0.98f, 0.19f);
             hintRect.offsetMin = Vector2.zero;
             hintRect.offsetMax = Vector2.zero;
             weaponActionHint = hintObject.GetComponent<TextMeshProUGUI>();
             weaponActionHint.font = bar.GetComponentInChildren<TMP_Text>(true)?.font ?? TMP_Settings.defaultFontAsset;
             weaponActionHint.fontSize = 14f;
+            weaponActionHint.textWrappingMode = TextWrappingModes.NoWrap;
             weaponActionHint.alignment = TextAlignmentOptions.Right;
             weaponActionHint.color = new Color(1f, 0.84f, 0.48f, 1f);
             weaponActionHint.raycastTarget = true;
@@ -185,8 +192,8 @@ namespace DungeonMerchant.UI
                         string extra = string.Empty;
                         if (controller != null && !controller.CanUseSkillWithCurrentWeapon(def, out string reqReason))
                             extra = $"\n<color=#FF7B7B>{reqReason}</color>";
-                        if (SpellCatalog.IsGroundTargeted(def)) extra += "\nChọn vùng · Chuột trái xác nhận · Chuột phải / Esc hủy";
-                        UIHoverTooltipTrigger.Set(slotBackgrounds[i].transform, $"{def.name} (Cấp {lv})", $"Phím [{KeyLabels[i]}] • {costPart}{extra}");
+                        if (SpellCatalog.IsGroundTargeted(def)) extra += "\nChọn vùng · " + DungeonMerchant.Core.GameInputService.Label("Gameplay/Attack") + " xác nhận · " + DungeonMerchant.Core.GameInputService.Label("Gameplay/WeaponSkill") + " / Esc hủy";
+                        UIHoverTooltipTrigger.Set(slotBackgrounds[i].transform, $"{def.name} (Cấp {lv})", $"Phím [{KeyLabel(i)}] • {costPart}{extra}");
                     }
                     else
                     {
@@ -230,7 +237,7 @@ namespace DungeonMerchant.UI
                 SpellDefinition def = spellbook != null ? spellbook.GetEquippedSpell(i) : null;
                 float remaining = caster != null ? caster.GetCooldownRemaining(i) : 0f;
                 if (keyTexts[i] != null)
-                    keyTexts[i].text = remaining > 0.05f ? Mathf.CeilToInt(remaining).ToString() : KeyLabels[i];
+                    keyTexts[i].text = remaining > 0.05f ? Mathf.CeilToInt(remaining).ToString() : KeyLabel(i);
                 bool weaponBlocked = def != null && controller != null && !controller.CanUseSkillWithCurrentWeapon(def, out _);
                 var stats = controller != null ? controller.GetComponent<PlayerStats>() : null;
                 bool resourceBlocked = def != null && stats != null &&
@@ -264,7 +271,7 @@ namespace DungeonMerchant.UI
         {
             if (weaponActionHint == null || caster == null) return;
             SpellDefinition def = caster.WeaponAction;
-            string value = def == null ? string.Empty : $"Chuột phải · {(def.RequiresSword ? "Kiếm" : "Cung")} · {def.shortName}";
+            string value = def == null ? string.Empty : $"{DungeonMerchant.Core.GameInputService.Label("Gameplay/WeaponSkill")} · {(def.RequiresSword ? "Kiếm" : "Cung")} · {def.shortName}";
             float remaining = caster.GetWeaponActionCooldownRemaining();
             if (remaining > 0.05f) value += $"  {remaining:0.0}s";
             if (value != lastWeaponHint)
@@ -273,14 +280,15 @@ namespace DungeonMerchant.UI
                 weaponActionHint.text = value;
             }
             string id = def != null ? def.id : string.Empty;
-            if (id == lastWeaponTooltipId) return;
-            lastWeaponTooltipId = id;
+            string tooltipKey = id + DungeonMerchant.Core.GameInputService.Label("Gameplay/WeaponSkill");
+            if (tooltipKey == lastWeaponTooltipId) return;
+            lastWeaponTooltipId = tooltipKey;
             if (def == null) UIHoverTooltipTrigger.Set(weaponActionHint.transform, null);
             else
             {
                 int level = Mathf.Max(1, spellbook != null ? spellbook.GetSpellLevel(def.id) : 1);
                 UIHoverTooltipTrigger.Set(weaponActionHint.transform, def.name,
-                    $"Chuột phải: {def.description}\nMana: {SpellCatalog.GetManaCost(def)} · Thể lực: {SpellCatalog.GetStaminaCost(def):0} · Hồi chiêu: {SpellCatalog.GetCooldown(def, level):0.#} giây.");
+                    $"{DungeonMerchant.Core.GameInputService.Label("Gameplay/WeaponSkill")}: {def.description}\nMana: {SpellCatalog.GetManaCost(def)} · Thể lực: {SpellCatalog.GetStaminaCost(def):0} · Hồi chiêu: {SpellCatalog.GetCooldown(def, level):0.#} giây.");
             }
         }
 
@@ -297,26 +305,8 @@ namespace DungeonMerchant.UI
 
         private static bool SkillKeyPressed(int index)
         {
-#if ENABLE_INPUT_SYSTEM
-            if (Keyboard.current == null) return false;
-            switch (index)
-            {
-                case 0: return Keyboard.current.qKey.wasPressedThisFrame;
-                case 1: return Keyboard.current.eKey.wasPressedThisFrame;
-                case 2: return Keyboard.current.rKey.wasPressedThisFrame;
-                case 3: return Keyboard.current.tKey.wasPressedThisFrame;
-                default: return false;
-            }
-#else
-            switch (index)
-            {
-                case 0: return Input.GetKeyDown(KeyCode.Q);
-                case 1: return Input.GetKeyDown(KeyCode.E);
-                case 2: return Input.GetKeyDown(KeyCode.R);
-                case 3: return Input.GetKeyDown(KeyCode.T);
-                default: return false;
-            }
-#endif
+            return index >= 0 && index < SpellCatalog.SkillBarSlotCount &&
+                DungeonMerchant.Core.GameInputService.Pressed("Skill" + (index + 1));
         }
     }
 }

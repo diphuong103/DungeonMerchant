@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4365cf4b731609547bea5e0b4fedb2c7, type: 3}
+  m_Name: GameAudioCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.Core.AudioCatalog
+  mixer: {fileID: 24100000, guid: c9940341923eebb46809610bf6e1fcca, type: 2}
+  music: {fileID: -6587003464613218019, guid: c9940341923eebb46809610bf6e1fcca, type: 2}
+  sfx: {fileID: 1971558726120117685, guid: c9940341923eebb46809610bf6e1fcca, type: 2}
+  ui: {fileID: -8354939893441909643, guid: c9940341923eebb46809610bf6e1fcca, type: 2}
+  tracks:
+  - id: Hub
+    clip: {fileID: 8300000, guid: a36c3ebadae51a347be07411f9be99e9, type: 3}
+  - id: Spring
+    clip: {fileID: 8300000, guid: 909afe39a17e20b40a55ed61eb935f2d, type: 3}
+  - id: Summer
+    clip: {fileID: 8300000, guid: 5b6ae4b07ac439f45936367239c38101, type: 3}
+  - id: Autumn
+    clip: {fileID: 8300000, guid: 6eaaedaf128eb204eb690a5a68d85d90, type: 3}
+  - id: Winter
+    clip: {fileID: 8300000, guid: 2c6a3c898c8dfba42b845fa9633643b3, type: 3}
+  - id: Crypt
+    clip: {fileID: 8300000, guid: aa75bcae603550e44b525cf4df2c993b, type: 3}
+  - id: CryptBoss
+    clip: {fileID: 8300000, guid: 37b4c374aafe0ab4b8443c8c09d270e3, type: 3}
+  cues:
+  - id: attack
+    clip: {fileID: 0}
+    ui: 0
+    volume: 0.7
+    cooldown: 0.08
+  - id: weapon-skill
+    clip: {fileID: 0}
+    ui: 0
+    volume: 0.7
+    cooldown: 0.08
+  - id: hurt
+    clip: {fileID: 0}
+    ui: 0
+    volume: 0.7
+    cooldown: 0.08
+  - id: death
+    clip: {fileID: 0}
+    ui: 0
+    volume: 0.7
+    cooldown: 0.08
+  - id: pickup
+    clip: {fileID: 0}
+    ui: 0
+    volume: 0.7
+    cooldown: 0.08
+  - id: service
+    clip: {fileID: 0}
+    ui: 0
+    volume: 0.7
+    cooldown: 0.08
+  - id: npc
+    clip: {fileID: 0}
+    ui: 0
+    volume: 0.7
+    cooldown: 0.08
+  - id: ui
+    clip: {fileID: 0}
+    ui: 1
+    volume: 0.7
+    cooldown: 0.08
+  - id: warning
+    clip: {fileID: 0}
+    ui: 0
+    volume: 0.7
+    cooldown: 0.08
+  - id: impact
+    clip: {fileID: 0}
+    ui: 0
+    volume: 0.7
+    cooldown: 0.08
+  - id: victory
+    clip: {fileID: 0}
+    ui: 0
+    volume: 0.7
+    cooldown: 0.08
+  maxVoices: 12
+  crossfade: 1.5
+  regionDebounce: 0.6

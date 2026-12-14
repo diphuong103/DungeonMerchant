@@ -1,0 +1,23 @@
+{
+    "passed": true,
+    "startedIn": "Level01_Crypt",
+    "error": "",
+    "checks": [
+        "Services bootstrap when starting directly in Level01_Crypt",
+        "Character save uses test profile",
+        "Direct Crypt start selects Crypt music",
+        "Hub Settings opens and blocks gameplay",
+        "Bind key in test profile: ",
+        "Hub character saves before transition",
+        "Audio service survives Hub to Crypt",
+        "No duplicate services in Crypt",
+        "Crypt music replaces Hub music",
+        "Volume persists across scenes",
+        "Input override persists across scenes",
+        "Crypt Settings opens and blocks gameplay",
+        "Crypt has one AudioListener",
+        "Return to Hub preserves service and switches music",
+        "Hub has one AudioListener",
+        "Settings persist on return to Hub"
+    ]
+}

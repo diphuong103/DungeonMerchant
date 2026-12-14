@@ -9,11 +9,12 @@ namespace DungeonMerchant.UI
         public const string PreferenceKey = "DungeonMerchant.ScreenShake";
         public static bool ShakeEnabled
         {
-            get => PlayerPrefs.GetInt(PreferenceKey, 1) != 0;
-            set { PlayerPrefs.SetInt(PreferenceKey, value ? 1 : 0); PlayerPrefs.Save(); }
+            get => DungeonMerchant.Core.GameSettingsService.ScreenShakeEnabled;
+            set { var data = DungeonMerchant.Core.GameSettingsService.Current; data.screenShake = value; DungeonMerchant.Core.GameSettingsService.Apply(data, out _); }
         }
         public static void Install(GameObject panel)
         {
+            if (panel != null && panel.GetComponentInChildren<GameSettingsPanel>(true) != null) return;
             if (panel != null && panel.GetComponent<SkillEffectsSettings>() == null) panel.AddComponent<SkillEffectsSettings>();
         }
         private void Awake()

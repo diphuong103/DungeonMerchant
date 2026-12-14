@@ -19,7 +19,7 @@ namespace DungeonMerchant.World
         public Color Tint => tint;
         public bool IsProjectile => projectile;
         public float Intensity => source != null && source.enabled && source.sprite != null
-            ? 0.88f * source.color.a : 0f;
+            ? 0.88f * source.color.a * (DungeonMerchant.Core.GameSettingsService.EffectsLevel == 0 ? .45f : DungeonMerchant.Core.GameSettingsService.EffectsLevel == 1 ? .7f : 1f) : 0f;
         public float Radius => source == null ? 1f : projectile
             ? Mathf.Clamp(1f + source.bounds.extents.magnitude * 0.25f, 1.1f, 1.7f)
             : Mathf.Clamp(0.6f + Mathf.Max(source.bounds.extents.x, source.bounds.extents.y) * 0.7f, 0.85f, 4f);

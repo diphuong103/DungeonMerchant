@@ -1,0 +1,236 @@
+{
+ "items": [
+  {
+   "id": "I142",
+   "season": "Xuân",
+   "type": "Nguyên liệu mùa",
+   "name": "Mầm Rễ Xuân (Spring Root)",
+   "icon": "I142_mam_re_xuan",
+   "stats": "Nguyên liệu chế tạo (Common)",
+   "recipe": [],
+   "gold": 0
+  },
+  {
+   "id": "I143",
+   "season": "Xuân",
+   "type": "Nguyên liệu mùa",
+   "name": "Mật Hoa Rừng (Forest Nectar)",
+   "icon": "I143_mat_hoa_rung",
+   "stats": "Nguyên liệu chế tạo (Common)",
+   "recipe": [],
+   "gold": 0
+  },
+  {
+   "id": "I144",
+   "season": "Hạ",
+   "type": "Nguyên liệu mùa",
+   "name": "Nanh Lửa Hạ (Sunfire Fang)",
+   "icon": "I144_nanh_lua_ha",
+   "stats": "Nguyên liệu chế tạo (Common)",
+   "recipe": [],
+   "gold": 0
+  },
+  {
+   "id": "I145",
+   "season": "Hạ",
+   "type": "Nguyên liệu mùa",
+   "name": "Mảnh Giáp Hoàng Kim (Sunlit Carapace)",
+   "icon": "I145_manh_giap_hoang_kim",
+   "stats": "Nguyên liệu chế tạo (Common)",
+   "recipe": [],
+   "gold": 0
+  },
+  {
+   "id": "I146",
+   "season": "Thu",
+   "type": "Nguyên liệu mùa",
+   "name": "Bào Tử Mũ Đồng (Copper Spore)",
+   "icon": "I146_bao_tu_mu_dong",
+   "stats": "Nguyên liệu chế tạo (Common)",
+   "recipe": [],
+   "gold": 0
+  },
+  {
+   "id": "I147",
+   "season": "Thu",
+   "type": "Nguyên liệu mùa",
+   "name": "Lông Quạ Lá Phong (Maple Crow Feather)",
+   "icon": "I147_long_qua_la_phong",
+   "stats": "Nguyên liệu chế tạo (Common)",
+   "recipe": [],
+   "gold": 0
+  },
+  {
+   "id": "I148",
+   "season": "Đông",
+   "type": "Nguyên liệu mùa",
+   "name": "Lông Tuyết Sói (Frostwolf Pelt)",
+   "icon": "I148_long_tuyet_soi",
+   "stats": "Nguyên liệu chế tạo (Common)",
+   "recipe": [],
+   "gold": 0
+  },
+  {
+   "id": "I149",
+   "season": "Đông",
+   "type": "Nguyên liệu mùa",
+   "name": "Tinh Thể Sương Giá (Frost Essence Crystal)",
+   "icon": "I149_tinh_the_suong_gia",
+   "stats": "Nguyên liệu chế tạo (Common)",
+   "recipe": [],
+   "gold": 0
+  },
+  {
+   "id": "I150",
+   "season": "Xuân",
+   "type": "Phụ kiện Bậc I",
+   "name": "Bùa Chồi Non (Sprout Charm)",
+   "icon": "I150_bua_choi_non",
+   "stats": "Uncommon (Cấp 1) | +15 HP, +10 Mana",
+   "recipe": [
+    {
+     "id": "I142",
+     "count": 6
+    },
+    {
+     "id": "I143",
+     "count": 4
+    }
+   ],
+   "gold": 50
+  },
+  {
+   "id": "I151",
+   "season": "Xuân",
+   "type": "Phụ kiện Bậc II",
+   "name": "Thánh Ấn Cổ Mộc (Ancient Grove Signet)",
+   "icon": "I151_thanh_an_co_moc",
+   "stats": "Rare (Cấp 6) | +30 HP, +20 Mana",
+   "recipe": [
+    {
+     "id": "I142",
+     "count": 14
+    },
+    {
+     "id": "I143",
+     "count": 10
+    }
+   ],
+   "gold": 150
+  },
+  {
+   "id": "I152",
+   "season": "Hạ",
+   "type": "Phụ kiện Bậc I",
+   "name": "Nhẫn Vỏ Nắng (Sun-Shell Ring)",
+   "icon": "I152_nhan_vo_nang",
+   "stats": "Uncommon (Cấp 1) | +2 Attack, +1 Defense",
+   "recipe": [
+    {
+     "id": "I144",
+     "count": 6
+    },
+    {
+     "id": "I145",
+     "count": 4
+    }
+   ],
+   "gold": 50
+  },
+  {
+   "id": "I153",
+   "season": "Hạ",
+   "type": "Phụ kiện Bậc II",
+   "name": "Huy Hiệu Thái Dương (Solar Aegis Crest)",
+   "icon": "I153_huy_hieu_thai_duong",
+   "stats": "Rare (Cấp 6) | +4 Attack, +2 Defense",
+   "recipe": [
+    {
+     "id": "I144",
+     "count": 14
+    },
+    {
+     "id": "I145",
+     "count": 10
+    }
+   ],
+   "gold": 150
+  },
+  {
+   "id": "I154",
+   "season": "Thu",
+   "type": "Phụ kiện Bậc I",
+   "name": "Khuyên Lá Đồng (Bronze Leaf Brooch)",
+   "icon": "I154_khuyen_la_dong",
+   "stats": "Uncommon (Cấp 1) | +2% CritRate, +0.03 AtkSpd",
+   "recipe": [
+    {
+     "id": "I146",
+     "count": 6
+    },
+    {
+     "id": "I147",
+     "count": 4
+    }
+   ],
+   "gold": 50
+  },
+  {
+   "id": "I155",
+   "season": "Thu",
+   "type": "Phụ kiện Bậc II",
+   "name": "Móng Vuốt Phong Thu (Autumn Gale Talon)",
+   "icon": "I155_mong_vuot_phong_thu",
+   "stats": "Rare (Cấp 6) | +4% CritRate, +0.06 AtkSpd",
+   "recipe": [
+    {
+     "id": "I146",
+     "count": 14
+    },
+    {
+     "id": "I147",
+     "count": 10
+    }
+   ],
+   "gold": 150
+  },
+  {
+   "id": "I156",
+   "season": "Đông",
+   "type": "Phụ kiện Bậc I",
+   "name": "Ngọc Sương Bạc (Silver Frost Bead)",
+   "icon": "I156_ngoc_suong_bac",
+   "stats": "Uncommon (Cấp 1) | +2 MagicPower, +1 MagicDef",
+   "recipe": [
+    {
+     "id": "I148",
+     "count": 6
+    },
+    {
+     "id": "I149",
+     "count": 4
+    }
+   ],
+   "gold": 50
+  },
+  {
+   "id": "I157",
+   "season": "Đông",
+   "type": "Phụ kiện Bậc II",
+   "name": "Vương Ấn Băng Hoàng (Glacier Crown Relic)",
+   "icon": "I157_vuong_an_bang_hoang",
+   "stats": "Rare (Cấp 6) | +4 MagicPower, +2 MagicDef",
+   "recipe": [
+    {
+     "id": "I148",
+     "count": 14
+    },
+    {
+     "id": "I149",
+     "count": 10
+    }
+   ],
+   "gold": 150
+  }
+ ]
+}

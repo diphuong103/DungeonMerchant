@@ -1,0 +1,1993 @@
+{
+ "sheets": [
+  {
+   "file": "Art/Items/I142_mam_re_xuan.png",
+   "cellW": 64,
+   "cellH": 64,
+   "ppu": 64,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/Items/I143_mat_hoa_rung.png",
+   "cellW": 64,
+   "cellH": 64,
+   "ppu": 64,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/Items/I144_nanh_lua_ha.png",
+   "cellW": 64,
+   "cellH": 64,
+   "ppu": 64,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/Items/I145_manh_giap_hoang_kim.png",
+   "cellW": 64,
+   "cellH": 64,
+   "ppu": 64,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/Items/I146_bao_tu_mu_dong.png",
+   "cellW": 64,
+   "cellH": 64,
+   "ppu": 64,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/Items/I147_long_qua_la_phong.png",
+   "cellW": 64,
+   "cellH": 64,
+   "ppu": 64,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/Items/I148_long_tuyet_soi.png",
+   "cellW": 64,
+   "cellH": 64,
+   "ppu": 64,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/Items/I149_tinh_the_suong_gia.png",
+   "cellW": 64,
+   "cellH": 64,
+   "ppu": 64,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/Items/I150_bua_choi_non.png",
+   "cellW": 64,
+   "cellH": 64,
+   "ppu": 64,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/Items/I151_thanh_an_co_moc.png",
+   "cellW": 64,
+   "cellH": 64,
+   "ppu": 64,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/Items/I152_nhan_vo_nang.png",
+   "cellW": 64,
+   "cellH": 64,
+   "ppu": 64,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/Items/I153_huy_hieu_thai_duong.png",
+   "cellW": 64,
+   "cellH": 64,
+   "ppu": 64,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/Items/I154_khuyen_la_dong.png",
+   "cellW": 64,
+   "cellH": 64,
+   "ppu": 64,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/Items/I155_mong_vuot_phong_thu.png",
+   "cellW": 64,
+   "cellH": 64,
+   "ppu": 64,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/Items/I156_ngoc_suong_bac.png",
+   "cellW": 64,
+   "cellH": 64,
+   "ppu": 64,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/Items/I157_vuong_an_bang_hoang.png",
+   "cellW": 64,
+   "cellH": 64,
+   "ppu": 64,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/Monsters/Xuan/moc_linh.png",
+   "cellW": 40,
+   "cellH": 40,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.075,
+   "border": 0,
+   "animator": true,
+   "clips": [
+    {
+     "name": "idle",
+     "row": 0,
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "move",
+     "row": 1,
+     "frames": 6,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "row": 2,
+     "frames": 4,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "hurt",
+     "row": 3,
+     "frames": 2,
+     "fps": 8,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "row": 4,
+     "frames": 6,
+     "fps": 8,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/Monsters/Xuan/ong_rung.png",
+   "cellW": 40,
+   "cellH": 40,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.075,
+   "border": 0,
+   "animator": true,
+   "clips": [
+    {
+     "name": "idle",
+     "row": 0,
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "move",
+     "row": 1,
+     "frames": 6,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "row": 2,
+     "frames": 4,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "hurt",
+     "row": 3,
+     "frames": 2,
+     "fps": 8,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "row": 4,
+     "frames": 6,
+     "fps": 8,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/Monsters/Xuan/hoa_gai.png",
+   "cellW": 72,
+   "cellH": 72,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.041666666666666664,
+   "border": 0,
+   "animator": true,
+   "clips": [
+    {
+     "name": "idle",
+     "row": 0,
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "move",
+     "row": 1,
+     "frames": 6,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "row": 2,
+     "frames": 4,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "hurt",
+     "row": 3,
+     "frames": 2,
+     "fps": 8,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "row": 4,
+     "frames": 6,
+     "fps": 8,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/Monsters/Xuan/lon_reu.png",
+   "cellW": 112,
+   "cellH": 112,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.026785714285714284,
+   "border": 0,
+   "animator": true,
+   "clips": [
+    {
+     "name": "idle",
+     "row": 0,
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "move",
+     "row": 1,
+     "frames": 6,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "row": 2,
+     "frames": 4,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "hurt",
+     "row": 3,
+     "frames": 2,
+     "fps": 8,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "row": 4,
+     "frames": 6,
+     "fps": 8,
+     "loop": false
+    },
+    {
+     "name": "special",
+     "row": 5,
+     "frames": 6,
+     "fps": 7,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/Monsters/Xuan/co_moc.png",
+   "cellW": 128,
+   "cellH": 128,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.0234375,
+   "border": 0,
+   "animator": true,
+   "clips": [
+    {
+     "name": "idle",
+     "row": 0,
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "move",
+     "row": 1,
+     "frames": 6,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "row": 2,
+     "frames": 4,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "hurt",
+     "row": 3,
+     "frames": 2,
+     "fps": 8,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "row": 4,
+     "frames": 6,
+     "fps": 8,
+     "loop": false
+    },
+    {
+     "name": "special",
+     "row": 5,
+     "frames": 6,
+     "fps": 7,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/Monsters/Ha/bo_giap.png",
+   "cellW": 40,
+   "cellH": 40,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.075,
+   "border": 0,
+   "animator": true,
+   "clips": [
+    {
+     "name": "idle",
+     "row": 0,
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "move",
+     "row": 1,
+     "frames": 6,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "row": 2,
+     "frames": 4,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "hurt",
+     "row": 3,
+     "frames": 2,
+     "fps": 8,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "row": 4,
+     "frames": 6,
+     "fps": 8,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/Monsters/Ha/lon_rung.png",
+   "cellW": 72,
+   "cellH": 72,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.041666666666666664,
+   "border": 0,
+   "animator": true,
+   "clips": [
+    {
+     "name": "idle",
+     "row": 0,
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "move",
+     "row": 1,
+     "frames": 6,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "row": 2,
+     "frames": 4,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "hurt",
+     "row": 3,
+     "frames": 2,
+     "fps": 8,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "row": 4,
+     "frames": 6,
+     "fps": 8,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/Monsters/Ha/than_lan.png",
+   "cellW": 72,
+   "cellH": 72,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.041666666666666664,
+   "border": 0,
+   "animator": true,
+   "clips": [
+    {
+     "name": "idle",
+     "row": 0,
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "move",
+     "row": 1,
+     "frames": 6,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "row": 2,
+     "frames": 4,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "hurt",
+     "row": 3,
+     "frames": 2,
+     "fps": 8,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "row": 4,
+     "frames": 6,
+     "fps": 8,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/Monsters/Ha/cu_giap.png",
+   "cellW": 112,
+   "cellH": 112,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.026785714285714284,
+   "border": 0,
+   "animator": true,
+   "clips": [
+    {
+     "name": "idle",
+     "row": 0,
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "move",
+     "row": 1,
+     "frames": 6,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "row": 2,
+     "frames": 4,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "hurt",
+     "row": 3,
+     "frames": 2,
+     "fps": 8,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "row": 4,
+     "frames": 6,
+     "fps": 8,
+     "loop": false
+    },
+    {
+     "name": "special",
+     "row": 5,
+     "frames": 6,
+     "fps": 7,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/Monsters/Ha/bo_thai_duong.png",
+   "cellW": 128,
+   "cellH": 128,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.0234375,
+   "border": 0,
+   "animator": true,
+   "clips": [
+    {
+     "name": "idle",
+     "row": 0,
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "move",
+     "row": 1,
+     "frames": 6,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "row": 2,
+     "frames": 4,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "hurt",
+     "row": 3,
+     "frames": 2,
+     "fps": 8,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "row": 4,
+     "frames": 6,
+     "fps": 8,
+     "loop": false
+    },
+    {
+     "name": "special",
+     "row": 5,
+     "frames": 6,
+     "fps": 7,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/Monsters/Thu/nam_doc.png",
+   "cellW": 40,
+   "cellH": 40,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.075,
+   "border": 0,
+   "animator": true,
+   "clips": [
+    {
+     "name": "idle",
+     "row": 0,
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "move",
+     "row": 1,
+     "frames": 6,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "row": 2,
+     "frames": 4,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "hurt",
+     "row": 3,
+     "frames": 2,
+     "fps": 8,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "row": 4,
+     "frames": 6,
+     "fps": 8,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/Monsters/Thu/qua_yeu.png",
+   "cellW": 40,
+   "cellH": 40,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.075,
+   "border": 0,
+   "animator": true,
+   "clips": [
+    {
+     "name": "idle",
+     "row": 0,
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "move",
+     "row": 1,
+     "frames": 6,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "row": 2,
+     "frames": 4,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "hurt",
+     "row": 3,
+     "frames": 2,
+     "fps": 8,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "row": 4,
+     "frames": 6,
+     "fps": 8,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/Monsters/Thu/bu_nhin.png",
+   "cellW": 72,
+   "cellH": 72,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.041666666666666664,
+   "border": 0,
+   "animator": true,
+   "clips": [
+    {
+     "name": "idle",
+     "row": 0,
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "move",
+     "row": 1,
+     "frames": 6,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "row": 2,
+     "frames": 4,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "hurt",
+     "row": 3,
+     "frames": 2,
+     "fps": 8,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "row": 4,
+     "frames": 6,
+     "fps": 8,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/Monsters/Thu/huou_muc.png",
+   "cellW": 112,
+   "cellH": 112,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.026785714285714284,
+   "border": 0,
+   "animator": true,
+   "clips": [
+    {
+     "name": "idle",
+     "row": 0,
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "move",
+     "row": 1,
+     "frames": 6,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "row": 2,
+     "frames": 4,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "hurt",
+     "row": 3,
+     "frames": 2,
+     "fps": 8,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "row": 4,
+     "frames": 6,
+     "fps": 8,
+     "loop": false
+    },
+    {
+     "name": "special",
+     "row": 5,
+     "frames": 6,
+     "fps": 7,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/Monsters/Thu/nam_chua.png",
+   "cellW": 128,
+   "cellH": 128,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.0234375,
+   "border": 0,
+   "animator": true,
+   "clips": [
+    {
+     "name": "idle",
+     "row": 0,
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "move",
+     "row": 1,
+     "frames": 6,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "row": 2,
+     "frames": 4,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "hurt",
+     "row": 3,
+     "frames": 2,
+     "fps": 8,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "row": 4,
+     "frames": 6,
+     "fps": 8,
+     "loop": false
+    },
+    {
+     "name": "special",
+     "row": 5,
+     "frames": 6,
+     "fps": 7,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/Monsters/Dong/soi_tuyet.png",
+   "cellW": 40,
+   "cellH": 40,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.075,
+   "border": 0,
+   "animator": true,
+   "clips": [
+    {
+     "name": "idle",
+     "row": 0,
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "move",
+     "row": 1,
+     "frames": 6,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "row": 2,
+     "frames": 4,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "hurt",
+     "row": 3,
+     "frames": 2,
+     "fps": 8,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "row": 4,
+     "frames": 6,
+     "fps": 8,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/Monsters/Dong/linh_the.png",
+   "cellW": 40,
+   "cellH": 40,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.075,
+   "border": 0,
+   "animator": true,
+   "clips": [
+    {
+     "name": "idle",
+     "row": 0,
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "move",
+     "row": 1,
+     "frames": 6,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "row": 2,
+     "frames": 4,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "hurt",
+     "row": 3,
+     "frames": 2,
+     "fps": 8,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "row": 4,
+     "frames": 6,
+     "fps": 8,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/Monsters/Dong/giap_bang.png",
+   "cellW": 72,
+   "cellH": 72,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.041666666666666664,
+   "border": 0,
+   "animator": true,
+   "clips": [
+    {
+     "name": "idle",
+     "row": 0,
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "move",
+     "row": 1,
+     "frames": 6,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "row": 2,
+     "frames": 4,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "hurt",
+     "row": 3,
+     "frames": 2,
+     "fps": 8,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "row": 4,
+     "frames": 6,
+     "fps": 8,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/Monsters/Dong/gau_suong.png",
+   "cellW": 112,
+   "cellH": 112,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.026785714285714284,
+   "border": 0,
+   "animator": true,
+   "clips": [
+    {
+     "name": "idle",
+     "row": 0,
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "move",
+     "row": 1,
+     "frames": 6,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "row": 2,
+     "frames": 4,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "hurt",
+     "row": 3,
+     "frames": 2,
+     "fps": 8,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "row": 4,
+     "frames": 6,
+     "fps": 8,
+     "loop": false
+    },
+    {
+     "name": "special",
+     "row": 5,
+     "frames": 6,
+     "fps": 7,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/Monsters/Dong/linh_vuong.png",
+   "cellW": 128,
+   "cellH": 128,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.0234375,
+   "border": 0,
+   "animator": true,
+   "clips": [
+    {
+     "name": "idle",
+     "row": 0,
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "move",
+     "row": 1,
+     "frames": 6,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "row": 2,
+     "frames": 4,
+     "fps": 10,
+     "loop": false
+    },
+    {
+     "name": "hurt",
+     "row": 3,
+     "frames": 2,
+     "fps": 8,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "row": 4,
+     "frames": 6,
+     "fps": 8,
+     "loop": false
+    },
+    {
+     "name": "special",
+     "row": 5,
+     "frames": 6,
+     "fps": 7,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/VFX/lonreu_charge_line_warn.png",
+   "cellW": 192,
+   "cellH": 48,
+   "ppu": 32,
+   "pivotX": 0,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": [
+    {
+     "name": "warn",
+     "row": 0,
+     "frames": 8,
+     "fps": 10,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/VFX/comoc_roots_warn.png",
+   "cellW": 192,
+   "cellH": 32,
+   "ppu": 32,
+   "pivotX": 0,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": [
+    {
+     "name": "warn",
+     "row": 0,
+     "frames": 8,
+     "fps": 10,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/VFX/comoc_roots_hit.png",
+   "cellW": 192,
+   "cellH": 32,
+   "ppu": 32,
+   "pivotX": 0,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": [
+    {
+     "name": "hit",
+     "row": 0,
+     "frames": 6,
+     "fps": 12,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/VFX/cugiap_stomp_warn.png",
+   "cellW": 192,
+   "cellH": 192,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": [
+    {
+     "name": "warn",
+     "row": 0,
+     "frames": 8,
+     "fps": 10,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/VFX/cugiap_stomp_hit.png",
+   "cellW": 192,
+   "cellH": 192,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": [
+    {
+     "name": "hit",
+     "row": 0,
+     "frames": 8,
+     "fps": 14,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/VFX/thaiduong_point_warn.png",
+   "cellW": 64,
+   "cellH": 64,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": [
+    {
+     "name": "warn",
+     "row": 0,
+     "frames": 8,
+     "fps": 10,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/VFX/thaiduong_point_trail.png",
+   "cellW": 128,
+   "cellH": 32,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": [
+    {
+     "name": "trail",
+     "row": 0,
+     "frames": 6,
+     "fps": 12,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/VFX/huoumuc_sweep_warn.png",
+   "cellW": 160,
+   "cellH": 320,
+   "ppu": 32,
+   "pivotX": 0,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": [
+    {
+     "name": "warn",
+     "row": 0,
+     "frames": 8,
+     "fps": 10,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/VFX/huoumuc_sweep_hit.png",
+   "cellW": 160,
+   "cellH": 320,
+   "ppu": 32,
+   "pivotX": 0,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": [
+    {
+     "name": "hit",
+     "row": 0,
+     "frames": 6,
+     "fps": 14,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/VFX/namchua_slam_warn.png",
+   "cellW": 128,
+   "cellH": 128,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": [
+    {
+     "name": "warn",
+     "row": 0,
+     "frames": 8,
+     "fps": 10,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/VFX/namchua_slam_hit.png",
+   "cellW": 128,
+   "cellH": 128,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": [
+    {
+     "name": "hit",
+     "row": 0,
+     "frames": 8,
+     "fps": 14,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/VFX/namchua_spore_zone_warn.png",
+   "cellW": 96,
+   "cellH": 96,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": [
+    {
+     "name": "warn",
+     "row": 0,
+     "frames": 8,
+     "fps": 8,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/VFX/namchua_spore_zone_hit.png",
+   "cellW": 96,
+   "cellH": 96,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": [
+    {
+     "name": "hit",
+     "row": 0,
+     "frames": 6,
+     "fps": 10,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/VFX/gausuong_crack_warn.png",
+   "cellW": 192,
+   "cellH": 32,
+   "ppu": 32,
+   "pivotX": 0,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": [
+    {
+     "name": "warn",
+     "row": 0,
+     "frames": 8,
+     "fps": 10,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/VFX/gausuong_crack_hit.png",
+   "cellW": 192,
+   "cellH": 32,
+   "ppu": 32,
+   "pivotX": 0,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": [
+    {
+     "name": "hit",
+     "row": 0,
+     "frames": 6,
+     "fps": 12,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/VFX/linhvuong_ring_warn.png",
+   "cellW": 64,
+   "cellH": 64,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": [
+    {
+     "name": "warn",
+     "row": 0,
+     "frames": 8,
+     "fps": 10,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/VFX/linhvuong_ring_hit.png",
+   "cellW": 256,
+   "cellH": 256,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": [
+    {
+     "name": "hit",
+     "row": 0,
+     "frames": 8,
+     "fps": 10,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/VFX/proj_thorn_fly.png",
+   "cellW": 32,
+   "cellH": 32,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": [
+    {
+     "name": "fly",
+     "row": 0,
+     "frames": 4,
+     "fps": 12,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "file": "Art/VFX/proj_fire_fly.png",
+   "cellW": 32,
+   "cellH": 32,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": [
+    {
+     "name": "fly",
+     "row": 0,
+     "frames": 4,
+     "fps": 12,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "file": "Art/VFX/proj_spore_fly.png",
+   "cellW": 32,
+   "cellH": 32,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": [
+    {
+     "name": "fly",
+     "row": 0,
+     "frames": 4,
+     "fps": 12,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "file": "Art/VFX/proj_ice_fly.png",
+   "cellW": 32,
+   "cellH": 32,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": [
+    {
+     "name": "fly",
+     "row": 0,
+     "frames": 4,
+     "fps": 12,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "file": "Art/NPC/linhnu_loren.png",
+   "cellW": 48,
+   "cellH": 64,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.05,
+   "border": 0,
+   "animator": true,
+   "clips": [
+    {
+     "name": "idle",
+     "row": 0,
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "appear",
+     "row": 1,
+     "frames": 6,
+     "fps": 10,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/NPC/linhnu_loren_portrait.png",
+   "cellW": 128,
+   "cellH": 128,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/NPC/linhnu_giaothuong.png",
+   "cellW": 48,
+   "cellH": 64,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.05,
+   "border": 0,
+   "animator": true,
+   "clips": [
+    {
+     "name": "idle",
+     "row": 0,
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "appear",
+     "row": 1,
+     "frames": 6,
+     "fps": 10,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/NPC/linhnu_giaothuong_portrait.png",
+   "cellW": 128,
+   "cellH": 128,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/NPC/linhnu_chienluoc.png",
+   "cellW": 48,
+   "cellH": 64,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.05,
+   "border": 0,
+   "animator": true,
+   "clips": [
+    {
+     "name": "idle",
+     "row": 0,
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "appear",
+     "row": 1,
+     "frames": 6,
+     "fps": 10,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/NPC/linhnu_chienluoc_portrait.png",
+   "cellW": 128,
+   "cellH": 128,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/NPC/linhnu_phuthuy.png",
+   "cellW": 48,
+   "cellH": 64,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.05,
+   "border": 0,
+   "animator": true,
+   "clips": [
+    {
+     "name": "idle",
+     "row": 0,
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "appear",
+     "row": 1,
+     "frames": 6,
+     "fps": 10,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/NPC/linhnu_phuthuy_portrait.png",
+   "cellW": 128,
+   "cellH": 128,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/NPC/linhnu_nhiemvu.png",
+   "cellW": 48,
+   "cellH": 64,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.05,
+   "border": 0,
+   "animator": true,
+   "clips": [
+    {
+     "name": "idle",
+     "row": 0,
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "appear",
+     "row": 1,
+     "frames": 6,
+     "fps": 10,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "file": "Art/NPC/linhnu_nhiemvu_portrait.png",
+   "cellW": 128,
+   "cellH": 128,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/NPC/domhon_ngoc.png",
+   "cellW": 32,
+   "cellH": 32,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": true,
+   "clips": [
+    {
+     "name": "idle",
+     "row": 0,
+     "frames": 6,
+     "fps": 8,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "file": "Art/NPC/domhon_ngoc_portrait.png",
+   "cellW": 128,
+   "cellH": 128,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/NPC/domhon_vang.png",
+   "cellW": 32,
+   "cellH": 32,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": true,
+   "clips": [
+    {
+     "name": "idle",
+     "row": 0,
+     "frames": 6,
+     "fps": 8,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "file": "Art/NPC/domhon_vang_portrait.png",
+   "cellW": 128,
+   "cellH": 128,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/UI/Minimap/mm_player.png",
+   "cellW": 16,
+   "cellH": 16,
+   "ppu": 16,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/UI/Minimap/mm_shrine.png",
+   "cellW": 16,
+   "cellH": 16,
+   "ppu": 16,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/UI/Minimap/mm_portal.png",
+   "cellW": 16,
+   "cellH": 16,
+   "ppu": 16,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/UI/Minimap/mm_camp.png",
+   "cellW": 16,
+   "cellH": 16,
+   "ppu": 16,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/UI/Minimap/mm_seal.png",
+   "cellW": 16,
+   "cellH": 16,
+   "ppu": 16,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/UI/Minimap/mm_summon.png",
+   "cellW": 16,
+   "cellH": 16,
+   "ppu": 16,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/UI/Minimap/mm_exit.png",
+   "cellW": 16,
+   "cellH": 16,
+   "ppu": 16,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/UI/dialog.png",
+   "cellW": 48,
+   "cellH": 48,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 10,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/UI/panel.png",
+   "cellW": 48,
+   "cellH": 48,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 10,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/UI/button_normal.png",
+   "cellW": 48,
+   "cellH": 24,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 7,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/UI/button_selected.png",
+   "cellW": 48,
+   "cellH": 24,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 7,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/UI/button_locked.png",
+   "cellW": 48,
+   "cellH": 24,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 7,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/UI/button_error.png",
+   "cellW": 48,
+   "cellH": 24,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 7,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/UI/buff_exp_memorial.png",
+   "cellW": 64,
+   "cellH": 64,
+   "ppu": 64,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": false,
+   "clips": []
+  },
+  {
+   "file": "Art/VFX/memorial_aura_loop.png",
+   "cellW": 256,
+   "cellH": 256,
+   "ppu": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": 0,
+   "animator": true,
+   "clips": [
+    {
+     "name": "loop",
+     "row": 0,
+     "frames": 8,
+     "fps": 8,
+     "loop": true
+    }
+   ]
+  }
+ ]
+}

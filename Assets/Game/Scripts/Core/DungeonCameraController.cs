@@ -61,7 +61,7 @@ namespace Cainos.PixelArtTopDown_Basic
 
             if (HubMenuHotkeys.WorldInputBlocked || Time.timeScale <= 0f) return;
 
-            float scroll = Input.GetAxis("Mouse ScrollWheel");
+            float scroll = DungeonMerchant.Core.GameInputService.GameplayBlocked ? 0f : DungeonMerchant.Core.GameInputService.Scroll.y / 1200f;
             if (Mathf.Abs(scroll) > 0.001f)
             {
                 float zoom = controlledCamera.orthographicSize - scroll * zoomSpeed;

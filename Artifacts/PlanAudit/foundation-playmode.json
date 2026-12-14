@@ -1,0 +1,29 @@
+{
+    "passed": true,
+    "error": "",
+    "checks": [
+        "Isolated profile selected before startup",
+        "Persistent audio bootstrap creates a bounded pool",
+        "Authored Settings view enables without missing references",
+        "Slider updates Settings and persists",
+        "Volume slider reaches mixer parameter",
+        "Gameplay movement action receives keyboard input",
+        "Movement stops on release",
+        "Interactive rebind starts",
+        "Gameplay is suppressed during rebinding",
+        "Rebind cancel releases capture",
+        "Interactive rebind writes selected key",
+        "Selected held key does not trigger interaction",
+        "Input and Settings save separately inside test profile",
+        "Interactive operation completes",
+        "Display preview starts: ",
+        "Display has a 15-second confirmation window",
+        "Display timeout reverts even while paused",
+        "Confirmed display persists",
+        "Tabs switch authored pages",
+        "Hub music selected and crossfade runs",
+        "Crossfade leaves exactly one music source playing",
+        "Duplicate AudioService is discarded",
+        "Reopened Settings retains volume"
+    ]
+}
