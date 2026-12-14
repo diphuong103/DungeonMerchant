@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -120,7 +120,7 @@ namespace Cainos.PixelArtTopDown_Basic
             else if (service == Service.Magic) serviceTitle = "BIA PHÙ THỦY";
             else if (service == Service.Forge) serviceTitle = "LÒ RÈN - CHẾ TẠO TRANG BỊ";
             else if (service == Service.Trade) serviceTitle = "BIA GIAO THƯƠNG";
-            else if (service == Service.Memorial) serviceTitle = "BIA HỒI HƯƠNG - CỔNG VỀ NHÀ";
+            else if (service == Service.Memorial) serviceTitle = "CỔNG DỊCH CHUYỂN";
             SelectPopupCanvas(service);
             selected = -1; tab = 0; actionUsed = false;
             tradeFilter = 0; tradePage = 0; forgeFilter = 0; forgePage = 0; magicPage = 0;
@@ -168,6 +168,7 @@ namespace Cainos.PixelArtTopDown_Basic
         void OnQuestChanged()
         {
             if (IsOpen && service == Service.Quest) UpdateQuestLayout();
+            if (IsOpen && service == Service.Memorial) UpdateWaystoneLayout();
         }
 
         void BindPlayerSpellbook()
@@ -3399,118 +3400,129 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        static readonly string[] TravelRegions = { "MIỀN XUÂN", "MIỀN HẠ", "MIỀN THU", "MIỀN ĐÔNG" };
+        static readonly string[] TravelQuestIds = {
+            "bounty_outdoor_spring", "bounty_outdoor_summer",
+            "bounty_outdoor_autumn", "bounty_outdoor_winter"
+        };
+        static readonly Vector2[] TravelPositions = {
+            new Vector2(-76.1f, 90.6f), new Vector2(75, 84),
+            new Vector2(75.5f, -67), new Vector2(-58, -58)
+        };
+
         void BindWaystoneLayout()
         {
             Transform layout = body != null ? body.Find("Memorial Layout") : null;
             if (layout == null || !boundPopupRoots.Add(layout.GetInstanceID())) return;
-            Transform list = layout.Find("Blessings");
-            if (list != null)
+            for (int i = 0; i < 2; i++)
             {
-                for (int i = 0; i < 3; i++)
-                {
-                    int idx = i;
-                    Transform row = list.Find("Blessing Row " + i);
-                    if (row == null) continue;
-                    Button btn = row.GetComponent<Button>();
-                    if (btn == null) btn = row.gameObject.AddComponent<Button>();
-                    btn.targetGraphic = row.GetComponent<Image>();
-                    btn.onClick.RemoveAllListeners();
-                    btn.onClick.AddListener(() => { selected = idx; UpdateWaystoneLayout(); });
-                }
+                int index = i;
+                Button button = layout.Find("Travel Tabs/Tab " + i).GetComponent<Button>();
+                button.onClick.RemoveAllListeners();
+                button.onClick.AddListener(() => { tab = index; selected = 0; UpdateWaystoneLayout(); });
             }
-            Transform action = layout.Find("Blessing Details/Memorial Action");
-            if (action != null && action.GetComponent<Button>() != null)
+            for (int i = 0; i < 4; i++)
             {
-                action.GetComponent<Button>().onClick.RemoveAllListeners();
-                action.GetComponent<Button>().onClick.AddListener(ApplyWaystoneBlessing);
+                int index = i;
+                Button button = layout.Find("Destinations/Region " + i).GetComponent<Button>();
+                button.onClick.RemoveAllListeners();
+                button.onClick.AddListener(() => { selected = index; UpdateWaystoneLayout(); });
             }
+            Button action = layout.Find("Travel Details/Travel Action").GetComponent<Button>();
+            action.onClick.RemoveAllListeners();
+            action.onClick.AddListener(ExecuteWaystoneTravel);
+        }
+
+        bool CanTravelToRegion(int index, out string reason)
+        {
+            if (index < 0 || index >= TravelQuestIds.Length)
+            { reason = "Hãy chọn một vùng đất."; return false; }
+            if (playerStats == null || playerStats.CurrentHealth <= 0)
+            { reason = "Nhân vật chưa sẵn sàng dịch chuyển."; return false; }
+            if (FindFirstObjectByType<FourSeasonsWorld.SeasonalMinimap>() == null)
+            { reason = "Chỉ có thể dịch chuyển vùng đất từ bản đồ bốn mùa."; return false; }
+            if (playerQuests == null || !playerQuests.HasCompletedAtLeastOnce(TravelQuestIds[index]))
+            {
+                reason = "Hoàn thành và nhận thưởng nhiệm vụ TUẦN TRA " + TravelRegions[index] + " lần đầu tại Bia Nhiệm Vụ.";
+                return false;
+            }
+            reason = "Đã mở khóa vĩnh viễn bằng nhiệm vụ tuần tra.";
+            return true;
         }
 
         void UpdateWaystoneLayout(string feedback = null)
         {
             Transform layout = body != null ? body.Find("Memorial Layout") : null;
             if (layout == null) return;
-            if (selected < 0 || selected > 2) selected = 0;
-
-            string[] names = { "HỒI PHỤC HÀNH TRANG", "PHƯỚC LÀNH CHIẾN Ý", "PHƯỚC LÀNH HỘ THÂN" };
-            Transform heading = layout.Find("Blessings/Memorial Heading");
-            if (heading != null) heading.GetComponent<TMP_Text>().text = "CỔNG HỒI HƯƠNG";
-
-            for (int i = 0; i < 3; i++)
+            selected = Mathf.Clamp(selected, 0, 3);
+            bool regions = tab == 1;
+            for (int i = 0; i < 2; i++)
+                layout.Find("Travel Tabs/Tab " + i).GetComponent<Image>().sprite =
+                    SpriteFor(tab == i ? "tab_active" : "tab_inactive");
+            layout.Find("Destinations/Dungeon").gameObject.SetActive(!regions);
+            for (int i = 0; i < 4; i++)
             {
-                Transform row = layout.Find("Blessings/Blessing Row " + i);
-                if (row != null && row.GetComponent<Image>() != null)
-                    row.GetComponent<Image>().sprite = SpriteFor(i == selected ? "row_selected" : "row_normal");
-                Transform label = layout.Find("Blessings/Blessing Name " + i);
-                if (label != null && label.GetComponent<TMP_Text>() != null)
-                    label.GetComponent<TMP_Text>().text = names[i];
+                Transform row = layout.Find("Destinations/Region " + i);
+                row.gameObject.SetActive(regions);
+                row.GetComponent<Image>().sprite = SpriteFor(i == selected ? "row_selected" : "row_normal");
+                bool unlocked = playerQuests != null && playerQuests.HasCompletedAtLeastOnce(TravelQuestIds[i]);
+                row.Find("Label").GetComponent<TMP_Text>().text = TravelRegions[i] + (unlocked ? "\nĐÃ MỞ KHÓA" : "\nCHƯA MỞ KHÓA");
             }
-
-            int cleared = (WorldMapProgress.IsCleared("crypt") ? 1 : 0)
-                + (WorldMapProgress.IsCleared("spider") ? 1 : 0)
-                + (WorldMapProgress.IsCleared("demon") ? 1 : 0)
-                + (WorldMapProgress.IsCleared("moon") ? 1 : 0)
-                + (WorldMapProgress.IsCleared("eye") ? 1 : 0);
-
-            string progressLine = $"TIẾN ĐỘ ĐƯỜNG VỀ NHÀ: {cleared} / 5 HẦM NGỤC\n"
-                + $"• Hầm Mộ Cổ: {(WorldMapProgress.IsCleared("crypt") ? "Đã vượt" : "Chưa vượt")}\n\n";
-
-            string detailDesc = selected == 0
-                ? "HỒI PHỤC HÀNH TRANG\nHồi đầy 100% HP, Mana, Thể lực và sửa độ bền vũ khí đang trang bị."
-                : selected == 1
-                ? "PHƯỚC LÀNH CHIẾN Ý\nTăng +8 Tấn công trong 5 phút để chinh phục hầm ngục."
-                : "PHƯỚC LÀNH HỘ THÂN\nTăng +8 Phòng thủ trong 5 phút để sống sót trước Boss.";
-
-            if (!string.IsNullOrEmpty(feedback))
-                detailDesc += "\n\n" + feedback;
-
-            Transform info = layout.Find("Blessing Details/Memorial Info");
-            if (info != null && info.GetComponent<TMP_Text>() != null)
-                info.GetComponent<TMP_Text>().text = progressLine + detailDesc;
-
-            Transform btnLabel = layout.Find("Blessing Details/Memorial Action/Label");
-            if (btnLabel != null && btnLabel.GetComponent<TMP_Text>() != null)
-                btnLabel.GetComponent<TMP_Text>().text = selected == 0 ? "HỒI ĐẦY HP / MANA" : "NHẬN PHƯỚC LÀNH";
+            string reason = "";
+            bool available = regions ? CanTravelToRegion(selected, out reason) : WorldMapScreen.Instance != null;
+            string info = regions
+                ? TravelRegions[selected] + "\n\n" + reason
+                    + "\n\nĐiều kiện: hoàn thành và nhận thưởng nhiệm vụ TUẦN TRA " + TravelRegions[selected]
+                    + ".\n\nSau lần hoàn thành đầu tiên, nhận lại nhiệm vụ không khóa dịch chuyển."
+                : "BẢN ĐỒ HẦM NGỤC\n\nMở minimap hầm ngục để chọn điểm đến.\n\nMỗi hầm ngục giữ nguyên điều kiện cấp độ và tiến độ mở khóa."
+                    + (available ? "" : "\n\nBản đồ hầm ngục chưa sẵn sàng.");
+            if (!string.IsNullOrEmpty(feedback)) info += "\n\n" + feedback;
+            layout.Find("Travel Details/Travel Info").GetComponent<TMP_Text>().text = info;
+            Button action = layout.Find("Travel Details/Travel Action").GetComponent<Button>();
+            action.interactable = available;
+            action.transform.Find("Label").GetComponent<TMP_Text>().text = regions ? "DỊCH CHUYỂN" : "MỞ MINIMAP HẦM NGỤC";
         }
 
-        void ApplyWaystoneBlessing()
+        void ExecuteWaystoneTravel()
         {
-            if (playerStats == null) BindPlayerStats();
-            if (playerStats == null) return;
-
-            if (selected == 0)
+            if (tab == 0)
             {
-                playerStats.RestoreHealth(playerStats.MaxHealth);
-                playerStats.RestoreMana(playerStats.MaxMana);
-                playerStats.RestoreFullStamina();
-                if (playerEquipment != null) playerEquipment.RepairAllEquippedWeapons();
-                if (playerQuests != null)
-                {
-                    playerQuests.NotifyEvent("memorial:restore");
-                    playerQuests.NotifyEvent("memorial:any");
-                }
-                UpdateWaystoneLayout("Đã hồi đầy HP/Mana/Thể lực và sửa độ bền vũ khí!");
+                var map = WorldMapScreen.Instance;
+                if (map == null) { UpdateWaystoneLayout("Không tìm thấy bản đồ hầm ngục."); return; }
+                map.Open();
+                if (map.IsOpen) Close();
+                return;
             }
-            else if (selected == 1)
+            // Recheck progression on click; the visual state is not authorization.
+            BindPlayerStats();
+            BindPlayerQuests();
+            if (!CanTravelToRegion(selected, out string reason))
+            { UpdateWaystoneLayout(reason); return; }
+            Vector2 destination = TravelPositions[selected];
+            var collider = playerStats.GetComponent<Collider2D>();
+            Vector2 size = collider != null ? (Vector2)collider.bounds.size : new Vector2(.7f, .7f);
+            Vector2 offset = collider != null ? (Vector2)(collider.bounds.center - playerStats.transform.position) : Vector2.zero;
+            bool clear = false;
+            // Portal landmarks can contain scenery. Find a nearby unoccupied landing.
+            for (int step = 0; step < 49; step++)
             {
-                playerStats.AddTimedBuff(ItemEffectType.IncreaseAttack, 8f, 300f);
-                if (playerQuests != null)
-                {
-                    playerQuests.NotifyEvent("memorial:blessing");
-                    playerQuests.NotifyEvent("memorial:any");
-                }
-                UpdateWaystoneLayout("Đã nhận +8 Tấn công (5 phút)!");
+                float angle = (step % 8) * Mathf.PI / 4;
+                float radius = step == 0 ? 0 : (1 + (step - 1) / 8) * .75f;
+                Vector2 candidate = TravelPositions[selected] + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius;
+                bool blocked = false;
+                foreach (var hit in Physics2D.OverlapBoxAll(candidate + offset, size + Vector2.one * .15f, 0))
+                    if (!hit.isTrigger && hit != collider && !hit.transform.IsChildOf(playerStats.transform))
+                    { blocked = true; break; }
+                if (!blocked) { destination = candidate; clear = true; break; }
             }
-            else
-            {
-                playerStats.AddTimedBuff(ItemEffectType.IncreaseDefense, 8f, 300f);
-                if (playerQuests != null)
-                {
-                    playerQuests.NotifyEvent("memorial:blessing");
-                    playerQuests.NotifyEvent("memorial:any");
-                }
-                UpdateWaystoneLayout("Đã nhận +8 Phòng thủ (5 phút)!");
-            }
+            if (!clear) { UpdateWaystoneLayout("Điểm đến đang bị chắn. Hãy thử lại sau."); return; }
+            playerStats.GetComponent<TopDownCharacterController>()?.CancelCurrentAction();
+            var rb = playerStats.GetComponent<Rigidbody2D>();
+            if (rb != null) { rb.linearVelocity = Vector2.zero; rb.position = destination; }
+            var position = playerStats.transform.position;
+            playerStats.transform.position = new Vector3(destination.x, destination.y, position.z);
+            Physics2D.SyncTransforms();
+            Close();
         }
 
         void BuildShell()
@@ -3660,6 +3672,15 @@ namespace Cainos.PixelArtTopDown_Basic
             }
             if (service == Service.Memorial)
             {
+                Transform legacy = body.Find("Memorial Layout");
+                if (legacy != null && legacy.Find("Travel Tabs") == null)
+                {
+                    boundPopupRoots.Remove(legacy.GetInstanceID());
+                    legacy.gameObject.SetActive(false);
+                    legacy.name = "Legacy Memorial Layout";
+                    if (Application.isPlaying) Destroy(legacy.gameObject);
+                    else DestroyImmediate(legacy.gameObject);
+                }
                 if (body.Find("Memorial Layout") == null) Memorial();
                 SetStaticLayoutVisibility(Service.Memorial);
                 return;
@@ -4319,18 +4340,21 @@ void Forge()
         {
             SetFrame("popup_frame_brass");
             RectTransform layout = Rect("Memorial Layout", body, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-            RectTransform list = Panel("Blessings", layout, "panel_card", new Vector2(0,0), new Vector2(.42f,1), new Vector2(0,0), new Vector2(-10,0));
-            RectTransform detail = Panel("Blessing Details", layout, "panel_light", new Vector2(.42f,0), Vector2.one, new Vector2(10,0), Vector2.zero);
-            string[] names = { "LOI KHAN BINH AN", "TUONG NIEM ANH HUNG", "PHUOC LANH CHIEN BINH" };
-            Txt("Memorial Heading", list, "TUONG NIEM", 19, Gold, new Vector2(.04f,1), new Vector2(.96f,1), new Vector2(0,-44), new Vector2(0,-10), TextAlignmentOptions.Center);
-            for (int i = 0; i < names.Length; i++)
-            {
-                float top = -52 - i * 74;
-                Panel("Blessing Row " + i, list, i == 0 ? "row_selected" : "row_normal", new Vector2(.04f,1), new Vector2(.96f,1), new Vector2(0,top-64), new Vector2(0,top));
-                Txt("Blessing Name " + i, list, names[i], 15, Gold, new Vector2(.09f,1), new Vector2(.38f,1), new Vector2(0,top-62), new Vector2(0,top+2), TextAlignmentOptions.MidlineLeft);
-            }
-            Txt("Memorial Info", detail, "LOI KHAN BINH AN\n\nHieu ung minh hoa: tang tinh than\nThoi luong: 5 phut\n\nXem loi khan va tuong niem cac anh hung.\n\nPhan thuong se duoc ket noi voi du lieu game sau.", 18, new Color(.22f,.17f,.12f), new Vector2(.09f,.27f), new Vector2(.91f,.91f), Vector2.zero, Vector2.zero, TextAlignmentOptions.TopLeft);
-            Btn("Memorial Action", detail, "NHAN PHUOC LANH", "btn_ornate_gold", new Vector2(.5f,0), new Vector2(.5f,0), new Vector2(-132,12), new Vector2(264,52), delegate { });
+            RectTransform tabs = Rect("Travel Tabs", layout, new Vector2(0, 1), Vector2.one, new Vector2(0, -50), Vector2.zero);
+            for (int i = 0; i < 2; i++)
+                Btn("Tab " + i, tabs, i == 0 ? "HẦM NGỤC" : "VÙNG ĐẤT", "tab_inactive",
+                    new Vector2(i * .5f, 0), new Vector2((i + 1) * .5f, 1), new Vector2(4, 2), new Vector2(-4, -2), delegate { });
+            RectTransform list = Panel("Destinations", layout, "panel_card", Vector2.zero, new Vector2(.42f, 1), Vector2.zero, new Vector2(-10, -58));
+            RectTransform detail = Panel("Travel Details", layout, "panel_light", new Vector2(.42f, 0), Vector2.one, new Vector2(10, 0), new Vector2(0, -58));
+            Txt("Dungeon", list, "MINIMAP HẦM NGỤC", 20, Gold, new Vector2(.08f, .7f), new Vector2(.92f, .95f), Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
+            for (int i = 0; i < 4; i++)
+                Btn("Region " + i, list, TravelRegions[i], "row_normal",
+                    new Vector2(.04f, 1 - (i + 1) * .23f), new Vector2(.96f, .98f - i * .23f),
+                    Vector2.zero, Vector2.zero, delegate { });
+            Txt("Travel Info", detail, "", 18, new Color(.22f, .17f, .12f),
+                new Vector2(.08f, .22f), new Vector2(.92f, .94f), Vector2.zero, Vector2.zero, TextAlignmentOptions.TopLeft);
+            Btn("Travel Action", detail, "MỞ MINIMAP HẦM NGỤC", "btn_ornate_gold",
+                new Vector2(.08f, .04f), new Vector2(.92f, .16f), Vector2.zero, Vector2.zero, delegate { });
         }
 
         void Tabs(string[] labels)

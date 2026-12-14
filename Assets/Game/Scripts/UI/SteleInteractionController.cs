@@ -26,6 +26,7 @@ namespace Cainos.PixelArtTopDown_Basic
         private void Awake()
         {
             Instance = this;
+            LayoutInteractionPrompt();
             var playerObject = GameObject.FindGameObjectWithTag("Player");
             if (playerObject != null)
             {
@@ -50,6 +51,37 @@ namespace Cainos.PixelArtTopDown_Basic
                     button.onClick.AddListener(ClosePanel);
                 }
             }
+        }
+
+        private void LayoutInteractionPrompt()
+        {
+            if (promptRoot == null) return;
+            var rect = promptRoot.GetComponent<RectTransform>();
+            if (rect == null) return;
+
+            // Keep the prompt below the player HUD and clear of the central action bar.
+            rect.anchorMin = rect.anchorMax = new Vector2(0, 1);
+            rect.pivot = new Vector2(0, 1);
+            rect.anchoredPosition = new Vector2(32, -330);
+            rect.sizeDelta = new Vector2(460, 112);
+            LayoutPromptLabel(promptTitle, new Vector2(16, -12), new Vector2(-16, -38), 20);
+            LayoutPromptLabel(promptText, new Vector2(16, -42), new Vector2(-16, -100), 18);
+        }
+
+        private static void LayoutPromptLabel(TMP_Text label, Vector2 topLeft, Vector2 bottomRight, float size)
+        {
+            if (label == null) return;
+            var rect = label.rectTransform;
+            rect.anchorMin = new Vector2(0, 1);
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = new Vector2(topLeft.x, bottomRight.y);
+            rect.offsetMax = new Vector2(bottomRight.x, topLeft.y);
+            label.fontSize = size;
+            label.enableAutoSizing = true;
+            label.fontSizeMin = 14;
+            label.fontSizeMax = size;
+            label.alignment = TextAlignmentOptions.TopLeft;
+            label.textWrappingMode = TextWrappingModes.Normal;
         }
 
         private void Update()
@@ -215,10 +247,10 @@ namespace Cainos.PixelArtTopDown_Basic
 
         private void OpenPanel(SteleInteractable stele)
         {
-            if (stele != null && stele.OpensWorldMap && WorldMapScreen.Instance != null)
+            if (stele != null && stele.OpensWorldMap && SteleServicePopupUI.Instance != null)
             {
                 ClosePanel();
-                WorldMapScreen.Instance.Open();
+                SteleServicePopupUI.Instance.OpenFor("CỔNG DỊCH CHUYỂN");
                 return;
             }
 
