@@ -1,0 +1,3661 @@
+{
+ "tile_size": 16,
+ "ppu": 16,
+ "rect_origin": "bottom-left",
+ "transition_bits": "TL=8 TR=4 BL=2 BR=1",
+ "sheets": [
+  {
+   "file": "sheets/Ground_Tiles.png",
+   "width": 512,
+   "height": 256
+  },
+  {
+   "file": "sheets/Ruins_Architecture.png",
+   "width": 512,
+   "height": 364
+  },
+  {
+   "file": "sheets/Hub_Foliage_Props.png",
+   "width": 512,
+   "height": 192
+  },
+  {
+   "file": "sheets/Interactive_Hub_Props.png",
+   "width": 512,
+   "height": 240
+  }
+ ],
+ "assets": [
+  {
+   "id": "slab_00",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ground_Tiles/slab_00.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 0,
+    "y": 240,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "Ground"
+  },
+  {
+   "id": "slab_01",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ground_Tiles/slab_01.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 32,
+    "y": 240,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "Ground"
+  },
+  {
+   "id": "slab_02",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ground_Tiles/slab_02.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 64,
+    "y": 240,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "Ground"
+  },
+  {
+   "id": "slab_03",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ground_Tiles/slab_03.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 96,
+    "y": 240,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "Ground"
+  },
+  {
+   "id": "slab_04",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ground_Tiles/slab_04.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 128,
+    "y": 240,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "Ground"
+  },
+  {
+   "id": "slab_05",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ground_Tiles/slab_05.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 160,
+    "y": 240,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "Ground"
+  },
+  {
+   "id": "slab_06",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ground_Tiles/slab_06.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 192,
+    "y": 240,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "Ground"
+  },
+  {
+   "id": "slab_07",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ground_Tiles/slab_07.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 224,
+    "y": 240,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "Ground"
+  },
+  {
+   "id": "slab_08",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ground_Tiles/slab_08.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 256,
+    "y": 240,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "Ground"
+  },
+  {
+   "id": "slab_09",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ground_Tiles/slab_09.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 288,
+    "y": 240,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "Ground"
+  },
+  {
+   "id": "slab_10",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ground_Tiles/slab_10.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 320,
+    "y": 240,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "Ground"
+  },
+  {
+   "id": "slab_11",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ground_Tiles/slab_11.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 352,
+    "y": 240,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "Ground"
+  },
+  {
+   "id": "slab_frame_0",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ground_Tiles/slab_frame_0.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 384,
+    "y": 240,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "Ground"
+  },
+  {
+   "id": "slab_frame_1",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ground_Tiles/slab_frame_1.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 416,
+    "y": 240,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "Ground"
+  },
+  {
+   "id": "grass_00",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ground_Tiles/grass_00.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 448,
+    "y": 240,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "Ground"
+  },
+  {
+   "id": "dirt_00",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ground_Tiles/dirt_00.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 480,
+    "y": 240,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "Ground"
+  },
+  {
+   "id": "grass_01",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ground_Tiles/grass_01.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 0,
+    "y": 208,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "Ground"
+  },
+  {
+   "id": "dirt_01",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ground_Tiles/dirt_01.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 32,
+    "y": 208,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "Ground"
+  },
+  {
+   "id": "grass_02",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ground_Tiles/grass_02.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 64,
+    "y": 208,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "Ground"
+  },
+  {
+   "id": "dirt_02",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ground_Tiles/dirt_02.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 96,
+    "y": 208,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "Ground"
+  },
+  {
+   "id": "grass_03",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ground_Tiles/grass_03.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 128,
+    "y": 208,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "Ground"
+  },
+  {
+   "id": "dirt_03",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ground_Tiles/dirt_03.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 160,
+    "y": 208,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "Ground"
+  },
+  {
+   "id": "trans_grass_01",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "corner_mask": 1,
+   "file": "sprites/Ground_Tiles/trans_grass_01.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 192,
+    "y": 208,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundOverlay"
+  },
+  {
+   "id": "trans_grass_02",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "corner_mask": 2,
+   "file": "sprites/Ground_Tiles/trans_grass_02.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 224,
+    "y": 208,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundOverlay"
+  },
+  {
+   "id": "trans_grass_03",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "corner_mask": 3,
+   "file": "sprites/Ground_Tiles/trans_grass_03.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 256,
+    "y": 208,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundOverlay"
+  },
+  {
+   "id": "trans_grass_04",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "corner_mask": 4,
+   "file": "sprites/Ground_Tiles/trans_grass_04.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 288,
+    "y": 208,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundOverlay"
+  },
+  {
+   "id": "trans_grass_05",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "corner_mask": 5,
+   "file": "sprites/Ground_Tiles/trans_grass_05.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 320,
+    "y": 208,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundOverlay"
+  },
+  {
+   "id": "trans_grass_06",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "corner_mask": 6,
+   "file": "sprites/Ground_Tiles/trans_grass_06.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 352,
+    "y": 208,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundOverlay"
+  },
+  {
+   "id": "trans_grass_07",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "corner_mask": 7,
+   "file": "sprites/Ground_Tiles/trans_grass_07.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 384,
+    "y": 208,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundOverlay"
+  },
+  {
+   "id": "trans_grass_08",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "corner_mask": 8,
+   "file": "sprites/Ground_Tiles/trans_grass_08.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 416,
+    "y": 208,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundOverlay"
+  },
+  {
+   "id": "trans_grass_09",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "corner_mask": 9,
+   "file": "sprites/Ground_Tiles/trans_grass_09.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 448,
+    "y": 208,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundOverlay"
+  },
+  {
+   "id": "trans_grass_10",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "corner_mask": 10,
+   "file": "sprites/Ground_Tiles/trans_grass_10.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 480,
+    "y": 208,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundOverlay"
+  },
+  {
+   "id": "trans_grass_11",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "corner_mask": 11,
+   "file": "sprites/Ground_Tiles/trans_grass_11.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 0,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundOverlay"
+  },
+  {
+   "id": "trans_grass_12",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "corner_mask": 12,
+   "file": "sprites/Ground_Tiles/trans_grass_12.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 32,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundOverlay"
+  },
+  {
+   "id": "trans_grass_13",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "corner_mask": 13,
+   "file": "sprites/Ground_Tiles/trans_grass_13.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 64,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundOverlay"
+  },
+  {
+   "id": "trans_grass_14",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "corner_mask": 14,
+   "file": "sprites/Ground_Tiles/trans_grass_14.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 96,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundOverlay"
+  },
+  {
+   "id": "trans_grass_15",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "corner_mask": 15,
+   "file": "sprites/Ground_Tiles/trans_grass_15.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 128,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundOverlay"
+  },
+  {
+   "id": "trans_dirt_01",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "corner_mask": 1,
+   "file": "sprites/Ground_Tiles/trans_dirt_01.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 160,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundOverlay"
+  },
+  {
+   "id": "trans_dirt_02",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "corner_mask": 2,
+   "file": "sprites/Ground_Tiles/trans_dirt_02.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 192,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundOverlay"
+  },
+  {
+   "id": "trans_dirt_03",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "corner_mask": 3,
+   "file": "sprites/Ground_Tiles/trans_dirt_03.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 224,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundOverlay"
+  },
+  {
+   "id": "trans_dirt_04",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "corner_mask": 4,
+   "file": "sprites/Ground_Tiles/trans_dirt_04.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 256,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundOverlay"
+  },
+  {
+   "id": "trans_dirt_05",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "corner_mask": 5,
+   "file": "sprites/Ground_Tiles/trans_dirt_05.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 288,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundOverlay"
+  },
+  {
+   "id": "trans_dirt_06",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "corner_mask": 6,
+   "file": "sprites/Ground_Tiles/trans_dirt_06.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 320,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundOverlay"
+  },
+  {
+   "id": "trans_dirt_07",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "corner_mask": 7,
+   "file": "sprites/Ground_Tiles/trans_dirt_07.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 352,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundOverlay"
+  },
+  {
+   "id": "trans_dirt_08",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "corner_mask": 8,
+   "file": "sprites/Ground_Tiles/trans_dirt_08.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 384,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundOverlay"
+  },
+  {
+   "id": "trans_dirt_09",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "corner_mask": 9,
+   "file": "sprites/Ground_Tiles/trans_dirt_09.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 416,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundOverlay"
+  },
+  {
+   "id": "trans_dirt_10",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "corner_mask": 10,
+   "file": "sprites/Ground_Tiles/trans_dirt_10.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 448,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundOverlay"
+  },
+  {
+   "id": "trans_dirt_11",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "corner_mask": 11,
+   "file": "sprites/Ground_Tiles/trans_dirt_11.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 480,
+    "y": 176,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundOverlay"
+  },
+  {
+   "id": "trans_dirt_12",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "corner_mask": 12,
+   "file": "sprites/Ground_Tiles/trans_dirt_12.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 0,
+    "y": 144,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundOverlay"
+  },
+  {
+   "id": "trans_dirt_13",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "corner_mask": 13,
+   "file": "sprites/Ground_Tiles/trans_dirt_13.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 32,
+    "y": 144,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundOverlay"
+  },
+  {
+   "id": "trans_dirt_14",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "corner_mask": 14,
+   "file": "sprites/Ground_Tiles/trans_dirt_14.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 64,
+    "y": 144,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundOverlay"
+  },
+  {
+   "id": "trans_dirt_15",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "corner_mask": 15,
+   "file": "sprites/Ground_Tiles/trans_dirt_15.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 96,
+    "y": 144,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundOverlay"
+  },
+  {
+   "id": "fragments_0",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ground_Tiles/fragments_0.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 128,
+    "y": 144,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundDecal"
+  },
+  {
+   "id": "fragments_1",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ground_Tiles/fragments_1.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 160,
+    "y": 144,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundDecal"
+  },
+  {
+   "id": "fragments_2",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ground_Tiles/fragments_2.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 192,
+    "y": 144,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundDecal"
+  },
+  {
+   "id": "plaza_frame",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    4,
+    1
+   ],
+   "file": "sprites/Ground_Tiles/plaza_frame.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 64,
+    "h": 64
+   },
+   "rect": {
+    "x": 224,
+    "y": 96,
+    "w": 64,
+    "h": 64
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundDecal"
+  },
+  {
+   "id": "shrine_kerb",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    7,
+    1
+   ],
+   "file": "sprites/Ground_Tiles/shrine_kerb.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 112,
+    "h": 80
+   },
+   "rect": {
+    "x": 304,
+    "y": 80,
+    "w": 112,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundDecal"
+  },
+  {
+   "id": "portal_dais",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    6,
+    1
+   ],
+   "file": "sprites/Ground_Tiles/portal_dais.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 96,
+    "h": 64
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 96,
+    "h": 64
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundDecal"
+  },
+  {
+   "id": "seal_disc",
+   "category": "Ground_Tiles",
+   "collider": "walkable",
+   "footprint": [
+    2,
+    1
+   ],
+   "file": "sprites/Ground_Tiles/seal_disc.png",
+   "sheet": "sheets/Ground_Tiles.png",
+   "size_px": {
+    "w": 32,
+    "h": 24
+   },
+   "rect": {
+    "x": 112,
+    "y": 40,
+    "w": 32,
+    "h": 24
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundDecal"
+  },
+  {
+   "id": "wall_h_0",
+   "category": "Ruins_Architecture",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ruins_Architecture/wall_h_0.png",
+   "sheet": "sheets/Ruins_Architecture.png",
+   "size_px": {
+    "w": 16,
+    "h": 24
+   },
+   "rect": {
+    "x": 0,
+    "y": 340,
+    "w": 16,
+    "h": 24
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.3333
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "wall_h_1",
+   "category": "Ruins_Architecture",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ruins_Architecture/wall_h_1.png",
+   "sheet": "sheets/Ruins_Architecture.png",
+   "size_px": {
+    "w": 16,
+    "h": 24
+   },
+   "rect": {
+    "x": 32,
+    "y": 340,
+    "w": 16,
+    "h": 24
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.3333
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "wall_h_2",
+   "category": "Ruins_Architecture",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ruins_Architecture/wall_h_2.png",
+   "sheet": "sheets/Ruins_Architecture.png",
+   "size_px": {
+    "w": 16,
+    "h": 24
+   },
+   "rect": {
+    "x": 64,
+    "y": 340,
+    "w": 16,
+    "h": 24
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.3333
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "wall_h_3",
+   "category": "Ruins_Architecture",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ruins_Architecture/wall_h_3.png",
+   "sheet": "sheets/Ruins_Architecture.png",
+   "size_px": {
+    "w": 16,
+    "h": 24
+   },
+   "rect": {
+    "x": 96,
+    "y": 340,
+    "w": 16,
+    "h": 24
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.3333
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "wall_damaged",
+   "category": "Ruins_Architecture",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ruins_Architecture/wall_damaged.png",
+   "sheet": "sheets/Ruins_Architecture.png",
+   "size_px": {
+    "w": 16,
+    "h": 24
+   },
+   "rect": {
+    "x": 128,
+    "y": 340,
+    "w": 16,
+    "h": 24
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.3333
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "wall_v_0",
+   "category": "Ruins_Architecture",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ruins_Architecture/wall_v_0.png",
+   "sheet": "sheets/Ruins_Architecture.png",
+   "size_px": {
+    "w": 16,
+    "h": 24
+   },
+   "rect": {
+    "x": 160,
+    "y": 340,
+    "w": 16,
+    "h": 24
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.3333
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "wall_v_1",
+   "category": "Ruins_Architecture",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ruins_Architecture/wall_v_1.png",
+   "sheet": "sheets/Ruins_Architecture.png",
+   "size_px": {
+    "w": 16,
+    "h": 24
+   },
+   "rect": {
+    "x": 192,
+    "y": 340,
+    "w": 16,
+    "h": 24
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.3333
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "wall_diag_down_right",
+   "category": "Ruins_Architecture",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ruins_Architecture/wall_diag_down_right.png",
+   "sheet": "sheets/Ruins_Architecture.png",
+   "size_px": {
+    "w": 16,
+    "h": 40
+   },
+   "rect": {
+    "x": 224,
+    "y": 324,
+    "w": 16,
+    "h": 40
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.25
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "wall_diag_down_left",
+   "category": "Ruins_Architecture",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ruins_Architecture/wall_diag_down_left.png",
+   "sheet": "sheets/Ruins_Architecture.png",
+   "size_px": {
+    "w": 16,
+    "h": 40
+   },
+   "rect": {
+    "x": 256,
+    "y": 324,
+    "w": 16,
+    "h": 40
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.25
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "post",
+   "category": "Ruins_Architecture",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ruins_Architecture/post.png",
+   "sheet": "sheets/Ruins_Architecture.png",
+   "size_px": {
+    "w": 16,
+    "h": 40
+   },
+   "rect": {
+    "x": 288,
+    "y": 324,
+    "w": 16,
+    "h": 40
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.2
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "post_lamp",
+   "category": "Ruins_Architecture",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ruins_Architecture/post_lamp.png",
+   "sheet": "sheets/Ruins_Architecture.png",
+   "size_px": {
+    "w": 16,
+    "h": 40
+   },
+   "rect": {
+    "x": 320,
+    "y": 324,
+    "w": 16,
+    "h": 40
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.2
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "gate_front_pier_left",
+   "category": "Ruins_Architecture",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ruins_Architecture/gate_front_pier_left.png",
+   "sheet": "sheets/Ruins_Architecture.png",
+   "size_px": {
+    "w": 16,
+    "h": 80
+   },
+   "rect": {
+    "x": 352,
+    "y": 284,
+    "w": 16,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "gate_front_top",
+   "category": "Ruins_Architecture",
+   "collider": "decorative_no_collider",
+   "footprint": [
+    2,
+    1
+   ],
+   "file": "sprites/Ruins_Architecture/gate_front_top.png",
+   "sheet": "sheets/Ruins_Architecture.png",
+   "size_px": {
+    "w": 32,
+    "h": 80
+   },
+   "rect": {
+    "x": 384,
+    "y": 284,
+    "w": 32,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.0
+   },
+   "sorting_layer": "AbovePlayer"
+  },
+  {
+   "id": "gate_front_pier_right",
+   "category": "Ruins_Architecture",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ruins_Architecture/gate_front_pier_right.png",
+   "sheet": "sheets/Ruins_Architecture.png",
+   "size_px": {
+    "w": 16,
+    "h": 80
+   },
+   "rect": {
+    "x": 432,
+    "y": 284,
+    "w": 16,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "gate_diag_dr_pier_left",
+   "category": "Ruins_Architecture",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ruins_Architecture/gate_diag_dr_pier_left.png",
+   "sheet": "sheets/Ruins_Architecture.png",
+   "size_px": {
+    "w": 16,
+    "h": 108
+   },
+   "rect": {
+    "x": 464,
+    "y": 256,
+    "w": 16,
+    "h": 108
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.2037
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "gate_diag_dr_top",
+   "category": "Ruins_Architecture",
+   "collider": "decorative_no_collider",
+   "footprint": [
+    2,
+    1
+   ],
+   "file": "sprites/Ruins_Architecture/gate_diag_dr_top.png",
+   "sheet": "sheets/Ruins_Architecture.png",
+   "size_px": {
+    "w": 32,
+    "h": 108
+   },
+   "rect": {
+    "x": 0,
+    "y": 132,
+    "w": 32,
+    "h": 108
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.0648
+   },
+   "sorting_layer": "AbovePlayer"
+  },
+  {
+   "id": "gate_diag_dr_pier_right",
+   "category": "Ruins_Architecture",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ruins_Architecture/gate_diag_dr_pier_right.png",
+   "sheet": "sheets/Ruins_Architecture.png",
+   "size_px": {
+    "w": 16,
+    "h": 108
+   },
+   "rect": {
+    "x": 48,
+    "y": 132,
+    "w": 16,
+    "h": 108
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "gate_diag_dl_pier_left",
+   "category": "Ruins_Architecture",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ruins_Architecture/gate_diag_dl_pier_left.png",
+   "sheet": "sheets/Ruins_Architecture.png",
+   "size_px": {
+    "w": 16,
+    "h": 108
+   },
+   "rect": {
+    "x": 80,
+    "y": 132,
+    "w": 16,
+    "h": 108
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "gate_diag_dl_top",
+   "category": "Ruins_Architecture",
+   "collider": "decorative_no_collider",
+   "footprint": [
+    2,
+    1
+   ],
+   "file": "sprites/Ruins_Architecture/gate_diag_dl_top.png",
+   "sheet": "sheets/Ruins_Architecture.png",
+   "size_px": {
+    "w": 32,
+    "h": 108
+   },
+   "rect": {
+    "x": 112,
+    "y": 132,
+    "w": 32,
+    "h": 108
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.0648
+   },
+   "sorting_layer": "AbovePlayer"
+  },
+  {
+   "id": "gate_diag_dl_pier_right",
+   "category": "Ruins_Architecture",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ruins_Architecture/gate_diag_dl_pier_right.png",
+   "sheet": "sheets/Ruins_Architecture.png",
+   "size_px": {
+    "w": 16,
+    "h": 108
+   },
+   "rect": {
+    "x": 160,
+    "y": 132,
+    "w": 16,
+    "h": 108
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.2037
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "column_tall",
+   "category": "Ruins_Architecture",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ruins_Architecture/column_tall.png",
+   "sheet": "sheets/Ruins_Architecture.png",
+   "size_px": {
+    "w": 24,
+    "h": 72
+   },
+   "rect": {
+    "x": 192,
+    "y": 168,
+    "w": 24,
+    "h": 72
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "column_mid",
+   "category": "Ruins_Architecture",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ruins_Architecture/column_mid.png",
+   "sheet": "sheets/Ruins_Architecture.png",
+   "size_px": {
+    "w": 24,
+    "h": 56
+   },
+   "rect": {
+    "x": 232,
+    "y": 184,
+    "w": 24,
+    "h": 56
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "column_short",
+   "category": "Ruins_Architecture",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ruins_Architecture/column_short.png",
+   "sheet": "sheets/Ruins_Architecture.png",
+   "size_px": {
+    "w": 24,
+    "h": 40
+   },
+   "rect": {
+    "x": 272,
+    "y": 200,
+    "w": 24,
+    "h": 40
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "column_broken",
+   "category": "Ruins_Architecture",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ruins_Architecture/column_broken.png",
+   "sheet": "sheets/Ruins_Architecture.png",
+   "size_px": {
+    "w": 24,
+    "h": 40
+   },
+   "rect": {
+    "x": 312,
+    "y": 200,
+    "w": 24,
+    "h": 40
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "baluster",
+   "category": "Ruins_Architecture",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Ruins_Architecture/baluster.png",
+   "sheet": "sheets/Ruins_Architecture.png",
+   "size_px": {
+    "w": 16,
+    "h": 48
+   },
+   "rect": {
+    "x": 352,
+    "y": 192,
+    "w": 16,
+    "h": 48
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "gazebo_full",
+   "category": "Ruins_Architecture",
+   "collider": "solid_wall",
+   "footprint": [
+    5,
+    2
+   ],
+   "file": "sprites/Ruins_Architecture/gazebo_full.png",
+   "sheet": "sheets/Ruins_Architecture.png",
+   "size_px": {
+    "w": 80,
+    "h": 112
+   },
+   "rect": {
+    "x": 384,
+    "y": 128,
+    "w": 80,
+    "h": 112
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "gazebo_base",
+   "category": "Ruins_Architecture",
+   "collider": "solid_wall",
+   "footprint": [
+    5,
+    2
+   ],
+   "note": "collide the base only",
+   "file": "sprites/Ruins_Architecture/gazebo_base.png",
+   "sheet": "sheets/Ruins_Architecture.png",
+   "size_px": {
+    "w": 80,
+    "h": 112
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 112
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "gazebo_roof",
+   "category": "Ruins_Architecture",
+   "collider": "decorative_no_collider",
+   "footprint": [
+    5,
+    1
+   ],
+   "file": "sprites/Ruins_Architecture/gazebo_roof.png",
+   "sheet": "sheets/Ruins_Architecture.png",
+   "size_px": {
+    "w": 80,
+    "h": 112
+   },
+   "rect": {
+    "x": 96,
+    "y": 0,
+    "w": 80,
+    "h": 112
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "AbovePlayer"
+  },
+  {
+   "id": "tree_round_a",
+   "category": "Hub_Foliage_Props",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Hub_Foliage_Props/tree_round_a.png",
+   "sheet": "sheets/Hub_Foliage_Props.png",
+   "size_px": {
+    "w": 48,
+    "h": 64
+   },
+   "rect": {
+    "x": 0,
+    "y": 128,
+    "w": 48,
+    "h": 64
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "tree_round_b",
+   "category": "Hub_Foliage_Props",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Hub_Foliage_Props/tree_round_b.png",
+   "sheet": "sheets/Hub_Foliage_Props.png",
+   "size_px": {
+    "w": 48,
+    "h": 64
+   },
+   "rect": {
+    "x": 64,
+    "y": 128,
+    "w": 48,
+    "h": 64
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "tree_blossom",
+   "category": "Hub_Foliage_Props",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Hub_Foliage_Props/tree_blossom.png",
+   "sheet": "sheets/Hub_Foliage_Props.png",
+   "size_px": {
+    "w": 48,
+    "h": 64
+   },
+   "rect": {
+    "x": 128,
+    "y": 128,
+    "w": 48,
+    "h": 64
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "tree_gnarled",
+   "category": "Hub_Foliage_Props",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Hub_Foliage_Props/tree_gnarled.png",
+   "sheet": "sheets/Hub_Foliage_Props.png",
+   "size_px": {
+    "w": 64,
+    "h": 80
+   },
+   "rect": {
+    "x": 192,
+    "y": 112,
+    "w": 64,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "tree_dead",
+   "category": "Hub_Foliage_Props",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Hub_Foliage_Props/tree_dead.png",
+   "sheet": "sheets/Hub_Foliage_Props.png",
+   "size_px": {
+    "w": 48,
+    "h": 80
+   },
+   "rect": {
+    "x": 272,
+    "y": 112,
+    "w": 48,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "bush_round",
+   "category": "Hub_Foliage_Props",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Hub_Foliage_Props/bush_round.png",
+   "sheet": "sheets/Hub_Foliage_Props.png",
+   "size_px": {
+    "w": 24,
+    "h": 24
+   },
+   "rect": {
+    "x": 336,
+    "y": 168,
+    "w": 24,
+    "h": 24
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "bush_large",
+   "category": "Hub_Foliage_Props",
+   "collider": "solid_wall",
+   "footprint": [
+    2,
+    1
+   ],
+   "file": "sprites/Hub_Foliage_Props/bush_large.png",
+   "sheet": "sheets/Hub_Foliage_Props.png",
+   "size_px": {
+    "w": 40,
+    "h": 32
+   },
+   "rect": {
+    "x": 376,
+    "y": 160,
+    "w": 40,
+    "h": 32
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "bush_flowering",
+   "category": "Hub_Foliage_Props",
+   "collider": "decorative_no_collider",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Hub_Foliage_Props/bush_flowering.png",
+   "sheet": "sheets/Hub_Foliage_Props.png",
+   "size_px": {
+    "w": 24,
+    "h": 24
+   },
+   "rect": {
+    "x": 432,
+    "y": 168,
+    "w": 24,
+    "h": 24
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "weeds_0",
+   "category": "Hub_Foliage_Props",
+   "collider": "decorative_no_collider",
+   "footprint": [
+    2,
+    1
+   ],
+   "file": "sprites/Hub_Foliage_Props/weeds_0.png",
+   "sheet": "sheets/Hub_Foliage_Props.png",
+   "size_px": {
+    "w": 32,
+    "h": 24
+   },
+   "rect": {
+    "x": 472,
+    "y": 168,
+    "w": 32,
+    "h": 24
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundDecal"
+  },
+  {
+   "id": "weeds_1",
+   "category": "Hub_Foliage_Props",
+   "collider": "decorative_no_collider",
+   "footprint": [
+    2,
+    1
+   ],
+   "file": "sprites/Hub_Foliage_Props/weeds_1.png",
+   "sheet": "sheets/Hub_Foliage_Props.png",
+   "size_px": {
+    "w": 32,
+    "h": 24
+   },
+   "rect": {
+    "x": 0,
+    "y": 72,
+    "w": 32,
+    "h": 24
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundDecal"
+  },
+  {
+   "id": "weeds_2",
+   "category": "Hub_Foliage_Props",
+   "collider": "decorative_no_collider",
+   "footprint": [
+    2,
+    1
+   ],
+   "file": "sprites/Hub_Foliage_Props/weeds_2.png",
+   "sheet": "sheets/Hub_Foliage_Props.png",
+   "size_px": {
+    "w": 32,
+    "h": 24
+   },
+   "rect": {
+    "x": 48,
+    "y": 72,
+    "w": 32,
+    "h": 24
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sorting_layer": "GroundDecal"
+  },
+  {
+   "id": "pot_bush",
+   "category": "Hub_Foliage_Props",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Hub_Foliage_Props/pot_bush.png",
+   "sheet": "sheets/Hub_Foliage_Props.png",
+   "size_px": {
+    "w": 24,
+    "h": 32
+   },
+   "rect": {
+    "x": 96,
+    "y": 64,
+    "w": 24,
+    "h": 32
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "pot_orange",
+   "category": "Hub_Foliage_Props",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Hub_Foliage_Props/pot_orange.png",
+   "sheet": "sheets/Hub_Foliage_Props.png",
+   "size_px": {
+    "w": 24,
+    "h": 32
+   },
+   "rect": {
+    "x": 136,
+    "y": 64,
+    "w": 24,
+    "h": 32
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "pot_blue",
+   "category": "Hub_Foliage_Props",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Hub_Foliage_Props/pot_blue.png",
+   "sheet": "sheets/Hub_Foliage_Props.png",
+   "size_px": {
+    "w": 24,
+    "h": 32
+   },
+   "rect": {
+    "x": 176,
+    "y": 64,
+    "w": 24,
+    "h": 32
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "pot_pink",
+   "category": "Hub_Foliage_Props",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Hub_Foliage_Props/pot_pink.png",
+   "sheet": "sheets/Hub_Foliage_Props.png",
+   "size_px": {
+    "w": 24,
+    "h": 32
+   },
+   "rect": {
+    "x": 216,
+    "y": 64,
+    "w": 24,
+    "h": 32
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "flowers_yellow",
+   "category": "Hub_Foliage_Props",
+   "collider": "decorative_no_collider",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Hub_Foliage_Props/flowers_yellow.png",
+   "sheet": "sheets/Hub_Foliage_Props.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 256,
+    "y": 80,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "flowers_pink",
+   "category": "Hub_Foliage_Props",
+   "collider": "decorative_no_collider",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Hub_Foliage_Props/flowers_pink.png",
+   "sheet": "sheets/Hub_Foliage_Props.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 288,
+    "y": 80,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "flowers_blue",
+   "category": "Hub_Foliage_Props",
+   "collider": "decorative_no_collider",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Hub_Foliage_Props/flowers_blue.png",
+   "sheet": "sheets/Hub_Foliage_Props.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 320,
+    "y": 80,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "grass_tuft_0",
+   "category": "Hub_Foliage_Props",
+   "collider": "decorative_no_collider",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Hub_Foliage_Props/grass_tuft_0.png",
+   "sheet": "sheets/Hub_Foliage_Props.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 352,
+    "y": 80,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "grass_tuft_1",
+   "category": "Hub_Foliage_Props",
+   "collider": "decorative_no_collider",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Hub_Foliage_Props/grass_tuft_1.png",
+   "sheet": "sheets/Hub_Foliage_Props.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 384,
+    "y": 80,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "rock_small",
+   "category": "Hub_Foliage_Props",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Hub_Foliage_Props/rock_small.png",
+   "sheet": "sheets/Hub_Foliage_Props.png",
+   "size_px": {
+    "w": 16,
+    "h": 16
+   },
+   "rect": {
+    "x": 416,
+    "y": 80,
+    "w": 16,
+    "h": 16
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "rock_cluster",
+   "category": "Hub_Foliage_Props",
+   "collider": "solid_wall",
+   "footprint": [
+    2,
+    1
+   ],
+   "file": "sprites/Hub_Foliage_Props/rock_cluster.png",
+   "sheet": "sheets/Hub_Foliage_Props.png",
+   "size_px": {
+    "w": 32,
+    "h": 24
+   },
+   "rect": {
+    "x": 448,
+    "y": 72,
+    "w": 32,
+    "h": 24
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "ivy_hang_0",
+   "category": "Hub_Foliage_Props",
+   "collider": "decorative_no_collider",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Hub_Foliage_Props/ivy_hang_0.png",
+   "sheet": "sheets/Hub_Foliage_Props.png",
+   "size_px": {
+    "w": 16,
+    "h": 24
+   },
+   "rect": {
+    "x": 496,
+    "y": 72,
+    "w": 16,
+    "h": 24
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   },
+   "sorting_layer": "WallDecal"
+  },
+  {
+   "id": "ivy_hang_1",
+   "category": "Hub_Foliage_Props",
+   "collider": "decorative_no_collider",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Hub_Foliage_Props/ivy_hang_1.png",
+   "sheet": "sheets/Hub_Foliage_Props.png",
+   "size_px": {
+    "w": 16,
+    "h": 24
+   },
+   "rect": {
+    "x": 0,
+    "y": 24,
+    "w": 16,
+    "h": 24
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   },
+   "sorting_layer": "WallDecal"
+  },
+  {
+   "id": "bench",
+   "category": "Hub_Foliage_Props",
+   "collider": "solid_wall",
+   "footprint": [
+    2,
+    1
+   ],
+   "file": "sprites/Hub_Foliage_Props/bench.png",
+   "sheet": "sheets/Hub_Foliage_Props.png",
+   "size_px": {
+    "w": 40,
+    "h": 24
+   },
+   "rect": {
+    "x": 32,
+    "y": 24,
+    "w": 40,
+    "h": 24
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "notice_board",
+   "category": "Hub_Foliage_Props",
+   "collider": "interactive_trigger",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Hub_Foliage_Props/notice_board.png",
+   "sheet": "sheets/Hub_Foliage_Props.png",
+   "size_px": {
+    "w": 24,
+    "h": 40
+   },
+   "rect": {
+    "x": 88,
+    "y": 8,
+    "w": 24,
+    "h": 40
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "lamp_post",
+   "category": "Hub_Foliage_Props",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Hub_Foliage_Props/lamp_post.png",
+   "sheet": "sheets/Hub_Foliage_Props.png",
+   "size_px": {
+    "w": 16,
+    "h": 48
+   },
+   "rect": {
+    "x": 128,
+    "y": 0,
+    "w": 16,
+    "h": 48
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "urn",
+   "category": "Hub_Foliage_Props",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "file": "sprites/Hub_Foliage_Props/urn.png",
+   "sheet": "sheets/Hub_Foliage_Props.png",
+   "size_px": {
+    "w": 24,
+    "h": 40
+   },
+   "rect": {
+    "x": 160,
+    "y": 8,
+    "w": 24,
+    "h": 40
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "pedestal_leaf_idle",
+   "category": "Interactive_Hub_Props",
+   "collider": "interactive_trigger",
+   "footprint": [
+    2,
+    1
+   ],
+   "file": "sprites/Interactive_Hub_Props/pedestal_leaf_idle.png",
+   "sheet": "sheets/Interactive_Hub_Props.png",
+   "size_px": {
+    "w": 40,
+    "h": 48
+   },
+   "rect": {
+    "x": 0,
+    "y": 192,
+    "w": 40,
+    "h": 48
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "pedestal_leaf_active",
+   "category": "Interactive_Hub_Props",
+   "collider": "interactive_trigger",
+   "footprint": [
+    2,
+    1
+   ],
+   "file": "sprites/Interactive_Hub_Props/pedestal_leaf_active.png",
+   "sheet": "sheets/Interactive_Hub_Props.png",
+   "size_px": {
+    "w": 40,
+    "h": 48
+   },
+   "rect": {
+    "x": 56,
+    "y": 192,
+    "w": 40,
+    "h": 48
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "pedestal_swords_idle",
+   "category": "Interactive_Hub_Props",
+   "collider": "interactive_trigger",
+   "footprint": [
+    2,
+    1
+   ],
+   "file": "sprites/Interactive_Hub_Props/pedestal_swords_idle.png",
+   "sheet": "sheets/Interactive_Hub_Props.png",
+   "size_px": {
+    "w": 40,
+    "h": 48
+   },
+   "rect": {
+    "x": 112,
+    "y": 192,
+    "w": 40,
+    "h": 48
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "pedestal_swords_active",
+   "category": "Interactive_Hub_Props",
+   "collider": "interactive_trigger",
+   "footprint": [
+    2,
+    1
+   ],
+   "file": "sprites/Interactive_Hub_Props/pedestal_swords_active.png",
+   "sheet": "sheets/Interactive_Hub_Props.png",
+   "size_px": {
+    "w": 40,
+    "h": 48
+   },
+   "rect": {
+    "x": 168,
+    "y": 192,
+    "w": 40,
+    "h": 48
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "pedestal_painting_idle",
+   "category": "Interactive_Hub_Props",
+   "collider": "interactive_trigger",
+   "footprint": [
+    2,
+    1
+   ],
+   "file": "sprites/Interactive_Hub_Props/pedestal_painting_idle.png",
+   "sheet": "sheets/Interactive_Hub_Props.png",
+   "size_px": {
+    "w": 40,
+    "h": 48
+   },
+   "rect": {
+    "x": 224,
+    "y": 192,
+    "w": 40,
+    "h": 48
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "pedestal_painting_active",
+   "category": "Interactive_Hub_Props",
+   "collider": "interactive_trigger",
+   "footprint": [
+    2,
+    1
+   ],
+   "file": "sprites/Interactive_Hub_Props/pedestal_painting_active.png",
+   "sheet": "sheets/Interactive_Hub_Props.png",
+   "size_px": {
+    "w": 40,
+    "h": 48
+   },
+   "rect": {
+    "x": 280,
+    "y": 192,
+    "w": 40,
+    "h": 48
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "pedestal_statue_idle",
+   "category": "Interactive_Hub_Props",
+   "collider": "interactive_trigger",
+   "footprint": [
+    2,
+    1
+   ],
+   "file": "sprites/Interactive_Hub_Props/pedestal_statue_idle.png",
+   "sheet": "sheets/Interactive_Hub_Props.png",
+   "size_px": {
+    "w": 40,
+    "h": 48
+   },
+   "rect": {
+    "x": 336,
+    "y": 192,
+    "w": 40,
+    "h": 48
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "pedestal_statue_active",
+   "category": "Interactive_Hub_Props",
+   "collider": "interactive_trigger",
+   "footprint": [
+    2,
+    1
+   ],
+   "file": "sprites/Interactive_Hub_Props/pedestal_statue_active.png",
+   "sheet": "sheets/Interactive_Hub_Props.png",
+   "size_px": {
+    "w": 40,
+    "h": 48
+   },
+   "rect": {
+    "x": 392,
+    "y": 192,
+    "w": 40,
+    "h": 48
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "pedestal_crystal_idle",
+   "category": "Interactive_Hub_Props",
+   "collider": "interactive_trigger",
+   "footprint": [
+    2,
+    1
+   ],
+   "file": "sprites/Interactive_Hub_Props/pedestal_crystal_idle.png",
+   "sheet": "sheets/Interactive_Hub_Props.png",
+   "size_px": {
+    "w": 40,
+    "h": 48
+   },
+   "rect": {
+    "x": 448,
+    "y": 192,
+    "w": 40,
+    "h": 48
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "pedestal_crystal_active",
+   "category": "Interactive_Hub_Props",
+   "collider": "interactive_trigger",
+   "footprint": [
+    2,
+    1
+   ],
+   "file": "sprites/Interactive_Hub_Props/pedestal_crystal_active.png",
+   "sheet": "sheets/Interactive_Hub_Props.png",
+   "size_px": {
+    "w": 40,
+    "h": 48
+   },
+   "rect": {
+    "x": 0,
+    "y": 128,
+    "w": 40,
+    "h": 48
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "shrine_0",
+   "category": "Interactive_Hub_Props",
+   "collider": "interactive_trigger",
+   "footprint": [
+    4,
+    2
+   ],
+   "anim_frame": 0,
+   "file": "sprites/Interactive_Hub_Props/shrine_0.png",
+   "sheet": "sheets/Interactive_Hub_Props.png",
+   "size_px": {
+    "w": 64,
+    "h": 80
+   },
+   "rect": {
+    "x": 56,
+    "y": 96,
+    "w": 64,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "brazier_0",
+   "category": "Interactive_Hub_Props",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "anim_frame": 0,
+   "file": "sprites/Interactive_Hub_Props/brazier_0.png",
+   "sheet": "sheets/Interactive_Hub_Props.png",
+   "size_px": {
+    "w": 24,
+    "h": 48
+   },
+   "rect": {
+    "x": 136,
+    "y": 128,
+    "w": 24,
+    "h": 48
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "portal_active_0",
+   "category": "Interactive_Hub_Props",
+   "collider": "interactive_trigger",
+   "footprint": [
+    4,
+    1
+   ],
+   "anim_frame": 0,
+   "file": "sprites/Interactive_Hub_Props/portal_active_0.png",
+   "sheet": "sheets/Interactive_Hub_Props.png",
+   "size_px": {
+    "w": 64,
+    "h": 80
+   },
+   "rect": {
+    "x": 176,
+    "y": 96,
+    "w": 64,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "shrine_1",
+   "category": "Interactive_Hub_Props",
+   "collider": "interactive_trigger",
+   "footprint": [
+    4,
+    2
+   ],
+   "anim_frame": 1,
+   "file": "sprites/Interactive_Hub_Props/shrine_1.png",
+   "sheet": "sheets/Interactive_Hub_Props.png",
+   "size_px": {
+    "w": 64,
+    "h": 80
+   },
+   "rect": {
+    "x": 256,
+    "y": 96,
+    "w": 64,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "brazier_1",
+   "category": "Interactive_Hub_Props",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "anim_frame": 1,
+   "file": "sprites/Interactive_Hub_Props/brazier_1.png",
+   "sheet": "sheets/Interactive_Hub_Props.png",
+   "size_px": {
+    "w": 24,
+    "h": 48
+   },
+   "rect": {
+    "x": 336,
+    "y": 128,
+    "w": 24,
+    "h": 48
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "portal_active_1",
+   "category": "Interactive_Hub_Props",
+   "collider": "interactive_trigger",
+   "footprint": [
+    4,
+    1
+   ],
+   "anim_frame": 1,
+   "file": "sprites/Interactive_Hub_Props/portal_active_1.png",
+   "sheet": "sheets/Interactive_Hub_Props.png",
+   "size_px": {
+    "w": 64,
+    "h": 80
+   },
+   "rect": {
+    "x": 376,
+    "y": 96,
+    "w": 64,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "shrine_2",
+   "category": "Interactive_Hub_Props",
+   "collider": "interactive_trigger",
+   "footprint": [
+    4,
+    2
+   ],
+   "anim_frame": 2,
+   "file": "sprites/Interactive_Hub_Props/shrine_2.png",
+   "sheet": "sheets/Interactive_Hub_Props.png",
+   "size_px": {
+    "w": 64,
+    "h": 80
+   },
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "brazier_2",
+   "category": "Interactive_Hub_Props",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "anim_frame": 2,
+   "file": "sprites/Interactive_Hub_Props/brazier_2.png",
+   "sheet": "sheets/Interactive_Hub_Props.png",
+   "size_px": {
+    "w": 24,
+    "h": 48
+   },
+   "rect": {
+    "x": 80,
+    "y": 32,
+    "w": 24,
+    "h": 48
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "portal_active_2",
+   "category": "Interactive_Hub_Props",
+   "collider": "interactive_trigger",
+   "footprint": [
+    4,
+    1
+   ],
+   "anim_frame": 2,
+   "file": "sprites/Interactive_Hub_Props/portal_active_2.png",
+   "sheet": "sheets/Interactive_Hub_Props.png",
+   "size_px": {
+    "w": 64,
+    "h": 80
+   },
+   "rect": {
+    "x": 120,
+    "y": 0,
+    "w": 64,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "shrine_3",
+   "category": "Interactive_Hub_Props",
+   "collider": "interactive_trigger",
+   "footprint": [
+    4,
+    2
+   ],
+   "anim_frame": 3,
+   "file": "sprites/Interactive_Hub_Props/shrine_3.png",
+   "sheet": "sheets/Interactive_Hub_Props.png",
+   "size_px": {
+    "w": 64,
+    "h": 80
+   },
+   "rect": {
+    "x": 200,
+    "y": 0,
+    "w": 64,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "brazier_3",
+   "category": "Interactive_Hub_Props",
+   "collider": "solid_wall",
+   "footprint": [
+    1,
+    1
+   ],
+   "anim_frame": 3,
+   "file": "sprites/Interactive_Hub_Props/brazier_3.png",
+   "sheet": "sheets/Interactive_Hub_Props.png",
+   "size_px": {
+    "w": 24,
+    "h": 48
+   },
+   "rect": {
+    "x": 280,
+    "y": 32,
+    "w": 24,
+    "h": 48
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "portal_active_3",
+   "category": "Interactive_Hub_Props",
+   "collider": "interactive_trigger",
+   "footprint": [
+    4,
+    1
+   ],
+   "anim_frame": 3,
+   "file": "sprites/Interactive_Hub_Props/portal_active_3.png",
+   "sheet": "sheets/Interactive_Hub_Props.png",
+   "size_px": {
+    "w": 64,
+    "h": 80
+   },
+   "rect": {
+    "x": 320,
+    "y": 0,
+    "w": 64,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  },
+  {
+   "id": "portal_idle",
+   "category": "Interactive_Hub_Props",
+   "collider": "interactive_trigger",
+   "footprint": [
+    4,
+    1
+   ],
+   "file": "sprites/Interactive_Hub_Props/portal_idle.png",
+   "sheet": "sheets/Interactive_Hub_Props.png",
+   "size_px": {
+    "w": 64,
+    "h": 80
+   },
+   "rect": {
+    "x": 400,
+    "y": 0,
+    "w": 64,
+    "h": 80
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0
+   },
+   "sorting_layer": "Entities"
+  }
+ ]
+}
