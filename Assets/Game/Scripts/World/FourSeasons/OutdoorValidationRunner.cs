@@ -70,7 +70,7 @@ namespace FourSeasonsWorld
                 int beforeGold=inv.Gold;int beforeLoot=world.GetComponentsInChildren<OutdoorPickup>().Length;
                 actor.Health.TakeDamage(100000,Vector2.zero);actor.Health.TakeDamage(100000,Vector2.zero);
                 Check(inv.Gold==beforeGold+actor.Definition.gold,"Death awards gold exactly once in "+region);
-                Check(world.GetComponentsInChildren<OutdoorPickup>().Length==beforeLoot+1,"Death creates one material pickup in "+region);
+                Check(world.GetComponentsInChildren<OutdoorPickup>().Length>=beforeLoot+1,"Death creates the guaranteed material pickup and any rolled bonus pickups in "+region);
                 var pickup=world.GetComponentsInChildren<OutdoorPickup>().Last();
                 var preserved=inv.Stacks.Select(s=>new InventoryStack(s.Item,s.Quantity)).ToList();var full=new List<InventoryStack>();var potion=inv.Database.Get("I127");
                 for(int i=0;i<inv.Capacity;i++)full.Add(new InventoryStack(potion,potion.MaxStack));inv.RestoreStacks(full);

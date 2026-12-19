@@ -1,0 +1,585 @@
+fileFormatVersion: 2
+guid: b9b673293b8081c40a2039255d457454
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1011648445910410738
+    second: weapon_slash_strip_0
+  - first:
+      213: -6384422281663083938
+    second: weapon_slash_strip_1
+  - first:
+      213: 347768669117536459
+    second: weapon_slash_strip_2
+  - first:
+      213: 5656746734209347802
+    second: weapon_slash_strip_3
+  - first:
+      213: -5753119069621256748
+    second: weapon_slash_strip_4
+  - first:
+      213: -1430313362902681834
+    second: weapon_slash_strip_5
+  - first:
+      213: -261742434745463089
+    second: weapon_slash_strip_6
+  - first:
+      213: 8665208223264063983
+    second: weapon_slash_strip_7
+  - first:
+      213: 1010767864938673086
+    second: weapon_slash_strip_8
+  - first:
+      213: 4451143056842480898
+    second: weapon_slash_strip_9
+  - first:
+      213: 6756784790204211570
+    second: weapon_slash_strip_10
+  - first:
+      213: 8508872138259956232
+    second: weapon_slash_strip_11
+  - first:
+      213: 7605411876702176829
+    second: weapon_slash_strip_12
+  - first:
+      213: 1903901639802976639
+    second: weapon_slash_strip_13
+  - first:
+      213: 4071557677496273404
+    second: weapon_slash_strip_14
+  - first:
+      213: 4024687783320081751
+    second: weapon_slash_strip_15
+  - first:
+      213: -4373363310438256675
+    second: weapon_slash_strip_16
+  - first:
+      213: -4314296801796459391
+    second: weapon_slash_strip_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: weapon_slash_strip_0
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 96
+        width: 91
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f5e010d6e81a0e00800000000000000
+      internalID: 1011648445910410738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon_slash_strip_1
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 97
+        width: 20
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5a026dc2c9f567a0800000000000000
+      internalID: -6384422281663083938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon_slash_strip_2
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 16
+        width: 86
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc8d2c213c583d400800000000000000
+      internalID: 347768669117536459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon_slash_strip_3
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 16
+        width: 92
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad036ec1f2dc08e40800000000000000
+      internalID: 5656746734209347802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon_slash_strip_4
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 19
+        width: 104
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ddf2b000b0d820b0800000000000000
+      internalID: -5753119069621256748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon_slash_strip_5
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 18
+        width: 99
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 617f0b61391862ce0800000000000000
+      internalID: -1430313362902681834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon_slash_strip_6
+      rect:
+        serializedVersion: 2
+        x: 781
+        y: 9
+        width: 99
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcec95274aa1e5cf0800000000000000
+      internalID: -261742434745463089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon_slash_strip_7
+      rect:
+        serializedVersion: 2
+        x: 899
+        y: 6
+        width: 112
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe1c27408f0014870800000000000000
+      internalID: 8665208223264063983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon_slash_strip_8
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 7
+        width: 70
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb3bc049408f60e00800000000000000
+      internalID: 1010767864938673086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon_slash_strip_9
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 12
+        width: 97
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20dda8be603a5cd30800000000000000
+      internalID: 4451143056842480898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon_slash_strip_10
+      rect:
+        serializedVersion: 2
+        x: 645
+        y: 31
+        width: 9
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27162ebb7fbe4cd50800000000000000
+      internalID: 6756784790204211570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon_slash_strip_11
+      rect:
+        serializedVersion: 2
+        x: 1025
+        y: 6
+        width: 118
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8020438b026951670800000000000000
+      internalID: 8508872138259956232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon_slash_strip_12
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 80
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d36ce518ec9db8960800000000000000
+      internalID: 7605411876702176829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon_slash_strip_13
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 6
+        width: 117
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f797dbf34740c6a10800000000000000
+      internalID: 1903901639802976639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon_slash_strip_14
+      rect:
+        serializedVersion: 2
+        x: 1177
+        y: 70
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf90ea9b224118830800000000000000
+      internalID: 4071557677496273404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon_slash_strip_15
+      rect:
+        serializedVersion: 2
+        x: 1295
+        y: 8
+        width: 75
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 755d5a817309ad730800000000000000
+      internalID: 4024687783320081751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon_slash_strip_16
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 34
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddfe99f7d31be43c0800000000000000
+      internalID: -4373363310438256675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: weapon_slash_strip_17
+      rect:
+        serializedVersion: 2
+        x: 771
+        y: 30
+        width: 7
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1847159bae98024c0800000000000000
+      internalID: -4314296801796459391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      weapon_slash_strip_0: 1011648445910410738
+      weapon_slash_strip_1: -6384422281663083938
+      weapon_slash_strip_10: 6756784790204211570
+      weapon_slash_strip_11: 8508872138259956232
+      weapon_slash_strip_12: 7605411876702176829
+      weapon_slash_strip_13: 1903901639802976639
+      weapon_slash_strip_14: 4071557677496273404
+      weapon_slash_strip_15: 4024687783320081751
+      weapon_slash_strip_16: -4373363310438256675
+      weapon_slash_strip_17: -4314296801796459391
+      weapon_slash_strip_2: 347768669117536459
+      weapon_slash_strip_3: 5656746734209347802
+      weapon_slash_strip_4: -5753119069621256748
+      weapon_slash_strip_5: -1430313362902681834
+      weapon_slash_strip_6: -261742434745463089
+      weapon_slash_strip_7: 8665208223264063983
+      weapon_slash_strip_8: 1010767864938673086
+      weapon_slash_strip_9: 4451143056842480898
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

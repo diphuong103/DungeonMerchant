@@ -469,6 +469,16 @@ namespace DungeonMerchant.Player
             return true;
         }
 
+        /// <summary>Revives the player at a checkpoint without changing saved progression or inventory.</summary>
+        public void ReviveAtCheckpoint()
+        {
+            currentHealth = MaxHealth;
+            currentMana = MaxMana;
+            currentStamina = EffectiveMaxStamina;
+            activeBuffs.Clear();
+            PublishChanges();
+        }
+
         public bool RestoreMana(int amount)
         {
             if (amount <= 0 || currentHealth <= 0 || currentMana >= MaxMana) return false;

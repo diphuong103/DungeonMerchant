@@ -33,6 +33,7 @@ public sealed class PlayerSaveData
     public int[] statAllocations;
     public bool cryptCleared;
     public List<string> discoveredRegions;
+    public List<string> level2CollectedPickupIds;
 }
 
 /// <summary>Owns the character save across scene changes and application restarts.</summary>
@@ -57,6 +58,7 @@ public sealed class PlayerSaveAgent : MonoBehaviour
     private float retryAfter;
     private bool newProfile;
     private bool cryptCleared;
+    private readonly HashSet<string> level2CollectedPickupIds = new HashSet<string>();
 
     public bool HasSavedQuickSlots { get; private set; }
     public string[] QuickSlots => (string[])quickSlots.Clone();
@@ -167,6 +169,20 @@ public sealed class PlayerSaveAgent : MonoBehaviour
         return false;
     }
 
+    public static bool HasCollectedLevel2Pickup(string pickupId)
+    {
+        if (string.IsNullOrWhiteSpace(pickupId)) return false;
+        PlayerSaveAgent agent = FindFirstObjectByType<PlayerSaveAgent>();
+        return agent != null && agent.level2CollectedPickupIds.Contains(pickupId);
+    }
+
+    public static void RecordLevel2Pickup(string pickupId)
+    {
+        if (string.IsNullOrWhiteSpace(pickupId)) return;
+        PlayerSaveAgent agent = FindFirstObjectByType<PlayerSaveAgent>();
+        if (agent != null && agent.level2CollectedPickupIds.Add(pickupId)) agent.MarkDirty();
+    }
+
     private void Load()
     {
         try
@@ -197,6 +213,10 @@ public sealed class PlayerSaveAgent : MonoBehaviour
             quickSlots = (string[])data.quickSlots.Clone();
             HasSavedQuickSlots = true;
             cryptCleared = data.cryptCleared || Cainos.PixelArtTopDown_Basic.WorldMapProgress.IsCleared("crypt");
+            level2CollectedPickupIds.Clear();
+            if (data.level2CollectedPickupIds != null)
+                foreach (string pickupId in data.level2CollectedPickupIds)
+                    if (!string.IsNullOrWhiteSpace(pickupId)) level2CollectedPickupIds.Add(pickupId);
             if (cryptCleared) Cainos.PixelArtTopDown_Basic.WorldMapProgress.MarkDungeonCleared("crypt");
         }
         catch (Exception ex)
@@ -271,7 +291,8 @@ public sealed class PlayerSaveAgent : MonoBehaviour
                 equippedSpells = spellbook != null ? spellbook.CaptureEquippedSlots() : null,
                 statAllocations = stats.CaptureStatAllocations(),
                 discoveredRegions = discovery != null ? discovery.Capture() : null,
-                cryptCleared = cryptCleared
+                cryptCleared = cryptCleared,
+                level2CollectedPickupIds = new List<string>(level2CollectedPickupIds)
             };
             foreach (InventoryStack stack in inventory.Stacks)
                 data.inventory.Add(new SavedItemStack { itemId = stack.Item != null ? stack.Item.ItemId : null, quantity = stack.Quantity });

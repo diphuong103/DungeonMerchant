@@ -1,0 +1,536 @@
+{
+ "version": 1,
+ "atlas": "characters_sheet.json",
+ "dropAtlas": "items_sheet.json",
+ "notes": "Don vi: thoi gian = giay, khoang cach = pixel, toc do = pixel/giay. Moi quai chi co 4 goc nhin (view), map sang huong nhin trong 'views'. | Vat pham roi lay nguyen tu EnemyLoot cua enemyRef trong file Excel; tien = ItemID I017 (Vang) theo GoldMin/GoldMax.",
+ "statusEffects": {
+  "poison": {
+   "type": "dot",
+   "tickEvery": 1,
+   "stackable": true,
+   "maxStacks": 3
+  },
+  "slow": {
+   "type": "speedMultiplier",
+   "stackable": false
+  },
+  "stun": {
+   "type": "disableActions",
+   "stackable": false
+  },
+  "pulled": {
+   "type": "forcedMove",
+   "stackable": false
+  }
+ },
+ "monsters": {
+  "mushroom_monster": {
+   "name": "Nam doc (Poisonous Mushroom Creature)",
+   "tier": "normal",
+   "sprites": [
+    "mushroom_monster_01",
+    "mushroom_monster_02",
+    "mushroom_monster_03",
+    "mushroom_monster_04"
+   ],
+   "views": {
+    "down": 0,
+    "left": 1,
+    "right": 2,
+    "up": 3
+   },
+   "stats": {
+    "hp": 40,
+    "damage": 8,
+    "defense": 0,
+    "speed": 55,
+    "aggroRange": 130,
+    "attackRange": 28,
+    "attackCooldown": 1.2
+   },
+   "resist": {
+    "poison": 1.0
+   },
+   "ai": {
+    "type": "ambusher",
+    "idle": "stand_still",
+    "wakeRange": 90,
+    "leashRange": 260,
+    "fleeBelowHpPct": 0
+   },
+   "abilities": [
+    {
+     "id": "bite",
+     "kind": "melee",
+     "damage": 8,
+     "range": 28,
+     "cooldown": 1.2
+    },
+    {
+     "id": "spore_cloud",
+     "kind": "aoe_self",
+     "radius": 80,
+     "duration": 4,
+     "cooldown": 7,
+     "effect": {
+      "status": "poison",
+      "dps": 3,
+      "duration": 4
+     },
+     "trigger": "player_in_range:80"
+    },
+    {
+     "id": "toxic_burst",
+     "kind": "on_death",
+     "radius": 70,
+     "damage": 12,
+     "effect": {
+      "status": "poison",
+      "dps": 4,
+      "duration": 3
+     }
+    }
+   ],
+   "drops": [
+    {
+     "itemId": "I108",
+     "itemName": "Nguyệt Lộ Thảo",
+     "chance": 0.5,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "itemId": "I110",
+     "itemName": "Linh Dịch",
+     "chance": 0.35,
+     "min": 1,
+     "max": 1
+    }
+   ],
+   "xp": 15,
+   "enemyRef": {
+    "enemyId": "E014",
+    "enemyName": "Nấm Phun Bào Tử",
+    "enemyType": "Caster",
+    "lootTableId": "LT015",
+    "dungeonId": "D02",
+    "level": 10
+   },
+   "gold": {
+    "itemId": "I017",
+    "itemName": "Vàng",
+    "min": 26,
+    "max": 44
+   }
+  },
+  "toad_monster": {
+   "name": "Coc khong lo dot bien (Giant Mutated Toad)",
+   "tier": "elite",
+   "sprites": [
+    "toad_monster_01",
+    "toad_monster_02",
+    "toad_monster_03",
+    "toad_monster_04"
+   ],
+   "views": {
+    "down": 0,
+    "left": 1,
+    "right": 2,
+    "up": 3
+   },
+   "stats": {
+    "hp": 120,
+    "damage": 18,
+    "defense": 6,
+    "speed": 45,
+    "aggroRange": 180,
+    "attackRange": 36,
+    "attackCooldown": 1.8
+   },
+   "resist": {
+    "poison": 0.5
+   },
+   "ai": {
+    "type": "bruiser",
+    "idle": "patrol_near_water",
+    "leashRange": 320,
+    "fleeBelowHpPct": 0
+   },
+   "abilities": [
+    {
+     "id": "tongue_lash",
+     "kind": "ranged_pull",
+     "range": 160,
+     "damage": 10,
+     "cooldown": 6,
+     "effect": {
+      "status": "pulled",
+      "distance": 100
+     }
+    },
+    {
+     "id": "leap_slam",
+     "kind": "leap_aoe",
+     "range": 200,
+     "radius": 60,
+     "damage": 22,
+     "cooldown": 9,
+     "effect": {
+      "status": "stun",
+      "duration": 0.8
+     }
+    },
+    {
+     "id": "rock_hide",
+     "kind": "passive_threshold",
+     "hpBelowPct": 50,
+     "damageReduction": 0.4,
+     "speedMultiplier": 0.7
+    }
+   ],
+   "drops": [
+    {
+     "itemId": "I101",
+     "itemName": "Linh Mộc",
+     "chance": 1.0,
+     "min": 2,
+     "max": 4
+    },
+    {
+     "itemId": "I104",
+     "itemName": "Hắc Thiết",
+     "chance": 0.8,
+     "min": 1,
+     "max": 3
+    },
+    {
+     "itemId": "I103",
+     "itemName": "Thanh Đồng Cổ",
+     "chance": 0.6,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "itemId": "I049",
+     "itemName": "Chìa khóa",
+     "chance": 0.25,
+     "min": 1,
+     "max": 1
+    }
+   ],
+   "xp": 55,
+   "enemyRef": {
+    "enemyId": "E017",
+    "enemyName": "Cổ Thụ Độc",
+    "enemyType": "Elite",
+    "lootTableId": "LT018",
+    "dungeonId": "D02",
+    "level": 12
+   },
+   "gold": {
+    "itemId": "I017",
+    "itemName": "Vàng",
+    "min": 80,
+    "max": 136
+   }
+  },
+  "muck_elemental": {
+   "name": "Than bun lay (Swamp Muck Elemental)",
+   "tier": "miniboss",
+   "sprites": [
+    "muck_elemental_01",
+    "muck_elemental_02",
+    "muck_elemental_03",
+    "muck_elemental_04"
+   ],
+   "views": {
+    "down": 0,
+    "left": 1,
+    "right": 2,
+    "up": 3
+   },
+   "stats": {
+    "hp": 300,
+    "damage": 25,
+    "defense": 10,
+    "speed": 35,
+    "aggroRange": 220,
+    "attackRange": 48,
+    "attackCooldown": 2.2
+   },
+   "resist": {
+    "poison": 1.0,
+    "slow": 1.0
+   },
+   "ai": {
+    "type": "boss_phases",
+    "idle": "stand_still",
+    "leashRange": 400,
+    "phases": [
+     {
+      "name": "phase_1",
+      "hpAbovePct": 50,
+      "abilities": [
+       "mud_slam",
+       "bog_pit"
+      ]
+     },
+     {
+      "name": "phase_2",
+      "hpBelowPct": 50,
+      "abilities": [
+       "mud_slam",
+       "bog_pit",
+       "spawn_leeches",
+       "swamp_regen"
+      ]
+     }
+    ]
+   },
+   "abilities": [
+    {
+     "id": "mud_slam",
+     "kind": "melee_arc",
+     "damage": 25,
+     "range": 48,
+     "arcDegrees": 120,
+     "cooldown": 2.2
+    },
+    {
+     "id": "bog_pit",
+     "kind": "ground_zone",
+     "radius": 70,
+     "duration": 6,
+     "cooldown": 10,
+     "effect": {
+      "status": "slow",
+      "multiplier": 0.5
+     },
+     "targetsPlayer": true
+    },
+    {
+     "id": "spawn_leeches",
+     "kind": "summon",
+     "monster": "leech_small",
+     "count": 3,
+     "cooldown": 20,
+     "once_per_phase": false
+    },
+    {
+     "id": "swamp_regen",
+     "kind": "passive_tile",
+     "tile": "water",
+     "healPerSecond": 4
+    }
+   ],
+   "drops": [
+    {
+     "itemId": "I104",
+     "itemName": "Hắc Thiết",
+     "chance": 1.0,
+     "min": 2,
+     "max": 4
+    },
+    {
+     "itemId": "I108",
+     "itemName": "Nguyệt Lộ Thảo",
+     "chance": 1.0,
+     "min": 2,
+     "max": 3
+    },
+    {
+     "itemId": "I109",
+     "itemName": "Phong Diệp",
+     "chance": 1.0,
+     "min": 2,
+     "max": 3
+    },
+    {
+     "itemId": "I049",
+     "itemName": "Chìa khóa",
+     "chance": 0.5,
+     "min": 1,
+     "max": 1
+    }
+   ],
+   "xp": 200,
+   "enemyRef": {
+    "enemyId": "E018",
+    "enemyName": "Hộ Vệ Thợ Săn",
+    "enemyType": "MiniBoss",
+    "lootTableId": "LT019",
+    "dungeonId": "D02",
+    "level": 12
+   },
+   "gold": {
+    "itemId": "I017",
+    "itemName": "Vàng",
+    "min": 240,
+    "max": 408
+   }
+  },
+  "leech_large": {
+   "name": "Dia lon (Swamp Leech)",
+   "tier": "normal",
+   "sprites": [
+    "leech_large_01",
+    "leech_large_02",
+    "leech_large_03"
+   ],
+   "views": {
+    "down": 0,
+    "left": 1,
+    "right": 2,
+    "up": 0
+   },
+   "stats": {
+    "hp": 30,
+    "damage": 6,
+    "defense": 0,
+    "speed": 90,
+    "aggroRange": 150,
+    "attackRange": 24,
+    "attackCooldown": 1.0
+   },
+   "resist": {},
+   "ai": {
+    "type": "chaser",
+    "idle": "wander",
+    "leashRange": 240,
+    "fleeBelowHpPct": 20
+   },
+   "abilities": [
+    {
+     "id": "lunge",
+     "kind": "dash_attack",
+     "range": 120,
+     "damage": 9,
+     "cooldown": 5,
+     "speedMultiplier": 3
+    },
+    {
+     "id": "life_drain",
+     "kind": "on_hit",
+     "healPctOfDamage": 0.5
+    },
+    {
+     "id": "water_burrow",
+     "kind": "passive_tile",
+     "tile": "water",
+     "untargetable": true,
+     "surfaceOnAttack": true
+    }
+   ],
+   "drops": [
+    {
+     "itemId": "I109",
+     "itemName": "Phong Diệp",
+     "chance": 0.45,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "itemId": "I108",
+     "itemName": "Nguyệt Lộ Thảo",
+     "chance": 0.3,
+     "min": 1,
+     "max": 1
+    }
+   ],
+   "xp": 10,
+   "enemyRef": {
+    "enemyId": "E012",
+    "enemyName": "Rắn Lá Độc",
+    "enemyType": "Fast",
+    "lootTableId": "LT013",
+    "dungeonId": "D02",
+    "level": 9
+   },
+   "gold": {
+    "itemId": "I017",
+    "itemName": "Vàng",
+    "min": 16,
+    "max": 27
+   }
+  },
+  "leech_small": {
+   "name": "Bo ca nho (Bug Critters)",
+   "tier": "swarm",
+   "sprites": [
+    "leech_small_01",
+    "leech_small_02",
+    "leech_small_03",
+    "leech_small_04"
+   ],
+   "views": {
+    "down": 0,
+    "left": 1,
+    "right": 2,
+    "up": 3
+   },
+   "stats": {
+    "hp": 8,
+    "damage": 3,
+    "defense": 0,
+    "speed": 110,
+    "aggroRange": 120,
+    "attackRange": 16,
+    "attackCooldown": 0.8
+   },
+   "resist": {},
+   "ai": {
+    "type": "swarm",
+    "idle": "wander",
+    "leashRange": 200,
+    "fleeBelowHpPct": 0
+   },
+   "abilities": [
+    {
+     "id": "swarm_bonus",
+     "kind": "passive_aura",
+     "radius": 60,
+     "damagePerNearbyAlly": 0.2,
+     "maxBonus": 1.0
+    },
+    {
+     "id": "skitter",
+     "kind": "movement",
+     "zigzagAmplitude": 12,
+     "zigzagPeriod": 0.5
+    }
+   ],
+   "drops": [
+    {
+     "itemId": "I101",
+     "itemName": "Linh Mộc",
+     "chance": 0.55,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "itemId": "I107",
+     "itemName": "Huyết Thảo",
+     "chance": 0.35,
+     "min": 1,
+     "max": 2
+    }
+   ],
+   "xp": 3,
+   "enemyRef": {
+    "enemyId": "E011",
+    "enemyName": "Cây Độc Con",
+    "enemyType": "Normal",
+    "lootTableId": "LT012",
+    "dungeonId": "D02",
+    "level": 8
+   },
+   "gold": {
+    "itemId": "I017",
+    "itemName": "Vàng",
+    "min": 14,
+    "max": 24
+   }
+  }
+ },
+ "dataSource": "Dungeon_Merchant_Items_Complete.xlsx (sheets Items, Enemies, EnemyLoot)"
+}

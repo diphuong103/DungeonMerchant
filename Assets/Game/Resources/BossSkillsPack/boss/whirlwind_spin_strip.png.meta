@@ -1,0 +1,403 @@
+fileFormatVersion: 2
+guid: 3b7c41973b4d64149b5ebb09ea9ead9c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4023267872349815202
+    second: whirlwind_spin_strip_0
+  - first:
+      213: 2359978754785883823
+    second: whirlwind_spin_strip_1
+  - first:
+      213: -8738834085885135764
+    second: whirlwind_spin_strip_2
+  - first:
+      213: -7543712361724953172
+    second: whirlwind_spin_strip_3
+  - first:
+      213: 3325397426738701799
+    second: whirlwind_spin_strip_4
+  - first:
+      213: 9089652541945953052
+    second: whirlwind_spin_strip_5
+  - first:
+      213: -7931962564837103339
+    second: whirlwind_spin_strip_6
+  - first:
+      213: -960493298212751489
+    second: whirlwind_spin_strip_7
+  - first:
+      213: 878022881671858127
+    second: whirlwind_spin_strip_8
+  - first:
+      213: -568331934703654972
+    second: whirlwind_spin_strip_9
+  - first:
+      213: -2584092155830587262
+    second: whirlwind_spin_strip_10
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: whirlwind_spin_strip_0
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 9
+        width: 102
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5ef850bf2b7a28c0800000000000000
+      internalID: -4023267872349815202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whirlwind_spin_strip_1
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 7
+        width: 231
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa63b7c7c2450c020800000000000000
+      internalID: 2359978754785883823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whirlwind_spin_strip_2
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 5
+        width: 113
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c64bdbff2bc69b680800000000000000
+      internalID: -8738834085885135764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whirlwind_spin_strip_3
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 5
+        width: 127
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cad39a743995f4790800000000000000
+      internalID: -7543712361724953172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whirlwind_spin_strip_4
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 5
+        width: 124
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e522c5475f262e20800000000000000
+      internalID: 3325397426738701799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whirlwind_spin_strip_5
+      rect:
+        serializedVersion: 2
+        x: 642
+        y: 4
+        width: 123
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1b3a6ee3dee42e70800000000000000
+      internalID: 9089652541945953052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whirlwind_spin_strip_6
+      rect:
+        serializedVersion: 2
+        x: 769
+        y: 4
+        width: 122
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 519203792120ce190800000000000000
+      internalID: -7931962564837103339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whirlwind_spin_strip_7
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 6
+        width: 128
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f77b2e62f64aba2f0800000000000000
+      internalID: -960493298212751489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whirlwind_spin_strip_8
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 26
+        width: 11
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc747bea82d5f2c00800000000000000
+      internalID: 878022881671858127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whirlwind_spin_strip_9
+      rect:
+        serializedVersion: 2
+        x: 1052
+        y: 25
+        width: 83
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c76a75dd11ec18f0800000000000000
+      internalID: -568331934703654972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whirlwind_spin_strip_10
+      rect:
+        serializedVersion: 2
+        x: 1179
+        y: 8
+        width: 78
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28038d810e5732cd0800000000000000
+      internalID: -2584092155830587262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      whirlwind_spin_strip_0: -4023267872349815202
+      whirlwind_spin_strip_1: 2359978754785883823
+      whirlwind_spin_strip_10: -2584092155830587262
+      whirlwind_spin_strip_2: -8738834085885135764
+      whirlwind_spin_strip_3: -7543712361724953172
+      whirlwind_spin_strip_4: 3325397426738701799
+      whirlwind_spin_strip_5: 9089652541945953052
+      whirlwind_spin_strip_6: -7931962564837103339
+      whirlwind_spin_strip_7: -960493298212751489
+      whirlwind_spin_strip_8: 878022881671858127
+      whirlwind_spin_strip_9: -568331934703654972
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,40 @@
+﻿{
+  "grid": [54, 30],
+  "tile": 32,
+  "floorRects": [
+    [2, 5, 11, 10], [5, 9, 8, 14], [3, 13, 11, 19], [10, 9, 25, 12],
+    [15, 4, 23, 9], [20, 8, 34, 12], [33, 9, 41, 12], [40, 5, 51, 16],
+    [17, 11, 19, 15], [14, 13, 22, 20], [20, 15, 31, 18], [30, 17, 39, 25],
+    [8, 18, 15, 22], [12, 17, 16, 19], [44, 15, 47, 20], [40, 18, 51, 26], [44, 0, 46, 4]
+  ],
+  "placements": [
+    { "kind": "wall-piece", "sprite": "Portal_Arch_Blue_0", "col": 6, "row": 3 },
+    { "kind": "wall-piece", "sprite": "Door_N_Iron", "col": 44, "row": 2 },
+    { "kind": "wall-deco", "sprite": "torch_wall_a", "col": 2, "row": 5 },
+    { "kind": "wall-deco", "sprite": "torch_wall_b", "col": 10, "row": 5 },
+    { "kind": "object", "sprite": "brazier_a", "col": 4, "row": 7 },
+    { "kind": "object", "sprite": "brazier_b", "col": 8, "row": 7 },
+    { "kind": "object", "sprite": "chest", "col": 17, "row": 6 },
+    { "kind": "object", "sprite": "key", "col": 20, "row": 7 },
+    { "kind": "object", "sprite": "gold_coins", "col": 19, "row": 8 },
+    { "kind": "object", "sprite": "bones", "col": 5, "row": 15 },
+    { "kind": "object", "sprite": "goblin_spearman", "col": 7, "row": 15 },
+    { "kind": "object", "sprite": "goblin_spearman", "col": 18, "row": 11 },
+    { "kind": "object", "sprite": "goblin_spearman", "col": 44, "row": 13 },
+    { "kind": "supply-cache", "sprite": "Chest_Iron_Closed", "col": 13, "row": 18 },
+    { "kind": "object", "sprite": "potion_red", "col": 14, "row": 18 },
+    { "kind": "object", "sprite": "potion_blue", "col": 16, "row": 18 },
+    { "kind": "object", "sprite": "Altar_Ancient", "col": 9, "row": 18 },
+    { "kind": "object", "sprite": "skeleton_warrior", "col": 17, "row": 16 },
+    { "kind": "object", "sprite": "skeleton_warrior", "col": 35, "row": 21 },
+    { "kind": "object", "sprite": "skeleton_warrior", "col": 45, "row": 11 },
+    { "kind": "object", "sprite": "sword", "col": 33, "row": 21 },
+    { "kind": "object", "sprite": "shield", "col": 35, "row": 21 },
+    { "kind": "object", "sprite": "slime", "col": 23, "row": 16 },
+    { "kind": "object", "sprite": "slime", "col": 36, "row": 22 },
+    { "kind": "object", "sprite": "slime", "col": 49, "row": 13 },
+    { "kind": "object", "sprite": "brazier_a", "col": 41, "row": 7 },
+    { "kind": "object", "sprite": "brazier_b", "col": 49, "row": 7 },
+    { "kind": "object", "sprite": "orc_boss", "col": 47, "row": 8 }
+  ]
+}

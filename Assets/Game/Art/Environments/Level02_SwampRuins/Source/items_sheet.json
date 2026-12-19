@@ -1,0 +1,194 @@
+{
+ "image": "items_sheet.png",
+ "size": {
+  "w": 1172,
+  "h": 789
+ },
+ "cell": {
+  "w": 293,
+  "h": 263
+ },
+ "grid": {
+  "cols": 4,
+  "rows": 3
+ },
+ "anchor": "center-center",
+ "frames": {
+  "potion_health": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 293,
+    "h": 263
+   },
+   "trimmed_sprite": {
+    "x": 65,
+    "y": 22,
+    "w": 162,
+    "h": 219
+   },
+   "row": 0,
+   "col": 0
+  },
+  "potion_mana": {
+   "frame": {
+    "x": 293,
+    "y": 0,
+    "w": 293,
+    "h": 263
+   },
+   "trimmed_sprite": {
+    "x": 359,
+    "y": 22,
+    "w": 161,
+    "h": 219
+   },
+   "row": 0,
+   "col": 1
+  },
+  "potion_poison": {
+   "frame": {
+    "x": 586,
+    "y": 0,
+    "w": 293,
+    "h": 263
+   },
+   "trimmed_sprite": {
+    "x": 652,
+    "y": 22,
+    "w": 160,
+    "h": 219
+   },
+   "row": 0,
+   "col": 2
+  },
+  "coins_stack": {
+   "frame": {
+    "x": 879,
+    "y": 0,
+    "w": 293,
+    "h": 263
+   },
+   "trimmed_sprite": {
+    "x": 901,
+    "y": 38,
+    "w": 249,
+    "h": 187
+   },
+   "row": 0,
+   "col": 3
+  },
+  "sword_crystal": {
+   "frame": {
+    "x": 0,
+    "y": 263,
+    "w": 293,
+    "h": 263
+   },
+   "trimmed_sprite": {
+    "x": 36,
+    "y": 270,
+    "w": 221,
+    "h": 249
+   },
+   "row": 1,
+   "col": 0
+  },
+  "spear_stone": {
+   "frame": {
+    "x": 293,
+    "y": 263,
+    "w": 293,
+    "h": 263
+   },
+   "trimmed_sprite": {
+    "x": 334,
+    "y": 265,
+    "w": 211,
+    "h": 259
+   },
+   "row": 1,
+   "col": 1
+  },
+  "staff_nature": {
+   "frame": {
+    "x": 586,
+    "y": 263,
+    "w": 293,
+    "h": 263
+   },
+   "trimmed_sprite": {
+    "x": 604,
+    "y": 265,
+    "w": 257,
+    "h": 258
+   },
+   "row": 1,
+   "col": 2
+  },
+  "rune_disc": {
+   "frame": {
+    "x": 879,
+    "y": 263,
+    "w": 293,
+    "h": 263
+   },
+   "trimmed_sprite": {
+    "x": 916,
+    "y": 278,
+    "w": 218,
+    "h": 233
+   },
+   "row": 1,
+   "col": 3
+  },
+  "rune_stone": {
+   "frame": {
+    "x": 0,
+    "y": 526,
+    "w": 293,
+    "h": 263
+   },
+   "trimmed_sprite": {
+    "x": 47,
+    "y": 532,
+    "w": 198,
+    "h": 251
+   },
+   "row": 2,
+   "col": 0
+  },
+  "totem_mask": {
+   "frame": {
+    "x": 293,
+    "y": 526,
+    "w": 293,
+    "h": 263
+   },
+   "trimmed_sprite": {
+    "x": 351,
+    "y": 536,
+    "w": 176,
+    "h": 242
+   },
+   "row": 2,
+   "col": 1
+  },
+  "coin_bag": {
+   "frame": {
+    "x": 586,
+    "y": 526,
+    "w": 293,
+    "h": 263
+   },
+   "trimmed_sprite": {
+    "x": 588,
+    "y": 529,
+    "w": 289,
+    "h": 257
+   },
+   "row": 2,
+   "col": 2
+  }
+ }
+}

@@ -71,5 +71,15 @@ namespace DungeonMerchant.Player
         {
             return stats != null && stats.RestoreHealth(amount);
         }
+
+        public bool ReviveAtCheckpoint()
+        {
+            if (!IsDead || stats == null) return false;
+            stats.ReviveAtCheckpoint();
+            invulnerableUntil = Time.time + 1.25f;
+            if (body != null) body.linearVelocity = Vector2.zero;
+            gameObject.SendMessage("OnPlayerRevived", SendMessageOptions.DontRequireReceiver);
+            return true;
+        }
     }
 }

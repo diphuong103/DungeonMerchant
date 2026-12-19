@@ -1,0 +1,107 @@
+{
+ "campfire": {
+  "sheet": "campfire_sheet.png",
+  "frames": 6,
+  "cell": [
+   57,
+   66
+  ],
+  "fps": 8,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.0
+  ],
+  "note": "Lua trai: vong lap, dat o ngay chan (pivot day)"
+ },
+ "chest_glow": {
+  "sheet": "chest_glow_sheet.png",
+  "frames": 6,
+  "cell": [
+   51,
+   58
+  ],
+  "fps": 5,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.0
+  ],
+  "note": "Ruong vang: nhap nhay tu vang -> ngoc sang. Dung ping-pong neu muon muot"
+ },
+ "river_flow": {
+  "sheet": "river_flow_sheet.png",
+  "frames": 6,
+  "cell": [
+   48,
+   144
+  ],
+  "fps": 6,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.0
+  ],
+  "note": "Doan song 1x3 o (48x144). Xep doc de noi dai; 6 khung loop"
+ },
+ "pot_break": {
+  "sheet": "pot_break_sheet.png",
+  "frames": 6,
+  "cell": [
+   44,
+   49
+  ],
+  "fps": 10,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.0
+  ],
+  "note": "Binh vo + roi xu: chay 1 lan roi giu khung cuoi"
+ },
+ "mushroom_pulse": {
+  "sheet": "mushroom_pulse_sheet.png",
+  "frames": 6,
+  "cell": [
+   44,
+   66
+  ],
+  "fps": 6,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.0
+  ],
+  "note": "Nam phat sang + bao tu bay: loop"
+ },
+ "portcullis_open": {
+  "sheet": "portcullis_open_sheet.png",
+  "frames": 6,
+  "cell": [
+   48,
+   72
+  ],
+  "fps": 8,
+  "loop": false,
+  "pivot": [
+   0.5,
+   0.0
+  ],
+  "note": "Cong sat nang len: 1 lan (dao nguoc de dong). Cao 1.5 o"
+ },
+ "lantern_sway": {
+  "sheet": "lantern_sway_sheet.png",
+  "frames": 5,
+  "cell": [
+   58,
+   68
+  ],
+  "fps": 6,
+  "loop": true,
+  "pivot": [
+   0.5,
+   0.0
+  ],
+  "note": "Den long treo: 5 khung (anh goc ghi 6 nhan nhung chi co 5 den). Pivot day -> doi len dinh khi dung"
+ }
+}

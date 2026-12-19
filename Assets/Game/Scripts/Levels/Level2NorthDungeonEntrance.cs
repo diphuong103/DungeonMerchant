@@ -1,0 +1,171 @@
+using Cainos.PixelArtTopDown_Basic;
+using DungeonMerchant.Core;
+using DungeonMerchant.Enemies;
+using DungeonMerchant.Player;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace DungeonMerchant.Levels
+{
+    /// <summary>Locked northern exit that returns to Gameplay after the Level 2 boss is defeated.</summary>
+    [DisallowMultipleComponent]
+    public sealed class Level2NorthDungeonEntrance : MonoBehaviour
+    {
+        [SerializeField] private string returnScene = "Gameplay";
+        [SerializeField] private string dungeonId = "spider";
+        [SerializeField] private EnemyBrain guardedBoss;
+        [SerializeField, Min(0.5f)] private float interactionRadius = 1.7f;
+
+        private Transform player;
+        private SpriteRenderer portalGlow;
+        private float pulsePhase;
+        private string statusMessage;
+        private float statusUntil;
+        private static Sprite glowSprite;
+        private bool bossDefeated;
+
+        public void ConfigureBossExit(EnemyBrain boss, string returnToScene, string progressDungeonId)
+        {
+            guardedBoss = boss;
+            returnScene = returnToScene;
+            dungeonId = progressDungeonId;
+        }
+
+        private void Awake()
+        {
+            CreateGlow();
+        }
+
+        private void Update()
+        {
+            bossDefeated |= guardedBoss != null && guardedBoss.IsDead;
+            if (player == null)
+            {
+                GameObject candidate = GameObject.FindGameObjectWithTag("Player");
+                if (candidate != null) player = candidate.transform;
+            }
+
+            pulsePhase += Time.deltaTime * 2.2f;
+            if (portalGlow != null)
+            {
+                float pulse = (Mathf.Sin(pulsePhase) + 1f) * 0.5f;
+                Color locked = new Color(0.88f, 0.24f, 0.15f, 1f);
+                Color open = new Color(0.45f, 0.95f, 0.78f, 1f);
+                Color color = bossDefeated ? open : locked;
+                portalGlow.color = new Color(color.r, color.g, color.b, Mathf.Lerp(0.32f, 0.72f, pulse));
+                portalGlow.transform.localScale = new Vector3(1.2f + pulse * 0.14f, 0.47f + pulse * 0.05f, 1f);
+            }
+
+            if (player != null && Vector2.Distance(player.position, transform.position) <= interactionRadius
+                && GameplayInput.InteractionPressed)
+                LeaveLevel();
+        }
+
+        private void LeaveLevel()
+        {
+            if (guardedBoss == null)
+            {
+                ShowStatus("Lối thoát chưa liên kết với boss. Hãy báo lỗi màn chơi.");
+                Debug.LogError("Level 2 exit is fail-closed because its boss reference is missing.", this);
+                return;
+            }
+            if (!bossDefeated)
+            {
+                ShowStatus("Cổng bị khóa. Hãy hạ Cự Thần Đầm Lầy trước.");
+                return;
+            }
+            if (!Application.CanStreamedLevelBeLoaded(returnScene))
+            {
+                ShowStatus("Không tìm thấy Gameplay trong Build Settings.");
+                Debug.LogError("Level 2 exit cannot load scene: " + returnScene, this);
+                return;
+            }
+            WorldMapProgress.SetCurrentDungeonId(dungeonId);
+            WorldMapProgress.SetReturnScene(returnScene);
+            if (!PlayerSaveAgent.SaveBeforeTransition())
+            {
+                ShowStatus("Không thể lưu nhân vật để rời khu vực.");
+                return;
+            }
+
+            if (bossDefeated)
+            {
+                PlayerQuestLog quests = player != null ? player.GetComponent<PlayerQuestLog>() : null;
+                quests?.NotifyEvent("dungeon:clear:any");
+                quests?.NotifyEvent("dungeon:clear:spider");
+                WorldMapProgress.MarkDungeonCleared(dungeonId);
+                FindFirstObjectByType<Level2DungeonDirector>()?.NotifyDungeonExit();
+            }
+
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(returnScene);
+        }
+
+        private void CreateGlow()
+        {
+            if (glowSprite == null)
+            {
+                const int width = 64;
+                const int height = 32;
+                var texture = new Texture2D(width, height, TextureFormat.RGBA32, false)
+                {
+                    name = "Level2 North Entrance Glow",
+                    filterMode = FilterMode.Bilinear,
+                    wrapMode = TextureWrapMode.Clamp
+                };
+                var pixels = new Color[width * height];
+                Vector2 center = new Vector2((width - 1) * 0.5f, (height - 1) * 0.5f);
+                for (int y = 0; y < height; y++)
+                for (int x = 0; x < width; x++)
+                {
+                    Vector2 p = new Vector2((x - center.x) / 30f, (y - center.y) / 13f);
+                    float radius = p.magnitude;
+                    float ring = 1f - Mathf.Clamp01(Mathf.Abs(radius - 0.74f) / 0.22f);
+                    float feather = 1f - Mathf.Clamp01(Mathf.Max(0f, radius - 0.74f) / 0.48f);
+                    float alpha = Mathf.Max(ring * 0.9f, feather * 0.2f);
+                    pixels[y * width + x] = new Color(1f, 1f, 1f, alpha);
+                }
+                texture.SetPixels(pixels);
+                texture.Apply();
+                glowSprite = Sprite.Create(texture, new Rect(0, 0, width, height), new Vector2(0.5f, 0.5f), 64f);
+                glowSprite.name = "Level2 North Entrance Glow";
+            }
+
+            var glowObject = new GameObject("North Dungeon Entrance Glow");
+            glowObject.transform.SetParent(transform, false);
+            glowObject.transform.localPosition = new Vector3(0f, -0.42f, 0f);
+            glowObject.transform.localScale = new Vector3(1.2f, 0.47f, 1f);
+            portalGlow = glowObject.AddComponent<SpriteRenderer>();
+            portalGlow.sprite = glowSprite;
+            portalGlow.sortingLayerName = "Obstacles";
+            portalGlow.sortingOrder = 8;
+            portalGlow.color = new Color(0.45f, 0.95f, 0.78f, 0.5f);
+        }
+
+        private void OnGUI()
+        {
+            bool nearby = player != null && Vector2.Distance(player.position, transform.position) <= interactionRadius;
+            if (!nearby && Time.unscaledTime > statusUntil) return;
+
+            string message = nearby
+                ? bossDefeated ? "F  QUAY VỀ GAMEPLAY" : "HẠ CỰ THẦN ĐẦM LẦY ĐỂ MỞ CỔNG"
+                : statusMessage;
+            const float width = 360f;
+            const float height = 42f;
+            GUIStyle style = new GUIStyle(GUI.skin.box)
+            {
+                alignment = TextAnchor.MiddleCenter,
+                fontSize = 17,
+                fontStyle = FontStyle.Bold,
+                normal = { textColor = Color.white }
+            };
+            GUI.Box(new Rect((Screen.width - width) * 0.5f, Screen.height - 118f, width, height), message, style);
+        }
+
+        private void ShowStatus(string message)
+        {
+            statusMessage = message;
+            statusUntil = Time.unscaledTime + 3f;
+        }
+    }
+}
