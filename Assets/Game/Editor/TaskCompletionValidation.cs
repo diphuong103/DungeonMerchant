@@ -38,8 +38,8 @@ public static class TaskCompletionValidation
             for(int n=101;n<=110;n++)inv.AddItem("I"+n,100);
             for(int n=142;n<=149;n++)inv.AddItem("I"+n,100);
             var recipes=CraftingRecipeCatalog.Recipes;
-            Check(recipes.Count==28,"28 recipes including six accessories");
-            Check(recipes.Select(r=>r.outputItemId).Distinct().Count()==28,"Recipe outputs are unique");
+            Check(recipes.Count==38,"38 recipes including thirteen accessories");
+            Check(recipes.Select(r=>r.outputItemId).Distinct().Count()==38,"Recipe outputs are unique");
             foreach(var r in recipes){Check(db.Get(r.outputItemId)!=null,"Output exists: "+r.outputItemId);foreach(var ingredient in r.ingredients)Check(db.Get(ingredient.itemId)!=null,"Material exists: "+ingredient.itemId);}
             var high=recipes.First(r=>r.outputItemId=="I114");int gold=inv.Gold, wood=inv.CountOf("I101");
             Check(!CraftingRecipeCatalog.TryCraft(high,inv,null,out _) && inv.Gold==gold && inv.CountOf("I101")==wood,"Locked craft consumes no resources");
@@ -74,7 +74,7 @@ public static class TaskCompletionValidation
             Check(discovery.Capture().Count==0,"Old v1 saves accept missing discovery field");
             discovery.Restore(new List<string>{"Spring","Summer","Autumn","Winter"});
             var quests=fixture.AddComponent<PlayerQuestLog>();Awake(quests);
-            Check(quests.IsReady && quests.Definitions.Count==21,"21 quest definitions load");
+            Check(quests.IsReady && quests.Definitions.Count==27,"27 quest definitions load");
             Check(quests.Accept("side_four_seasons") && quests.AreAllObjectivesComplete("side_four_seasons"),"Exploration quest recognizes previously discovered regions");
             forageObject=new GameObject("Test forage");var forage=forageObject.AddComponent<FSForageable>();forage.itemId="crimberry";forage.amount=3;forage.showPopup=false;
             playerField.SetValue(null,fixture.transform);fixture.transform.position=forageObject.transform.position=Vector3.zero;

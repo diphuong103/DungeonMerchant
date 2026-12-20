@@ -4,14 +4,14 @@
       "id": "main_01_sanctuary_awakening",
       "category": "Main",
       "title": "THỨC TỈNH NƠI LẠC LỐI",
-      "giverHint": "Địa điểm: Bia Hồi Hương (Quảng Trường Tưởng Niệm)",
-      "description": "Sau cuộc tấn công bất ngờ, bạn bị cuốn lạc tới Sảnh Cây Cổ Thụ. Cổng Hồi Hương ở trung tâm sảnh đang bị 5 tầng phong ấn khóa chặt. Hãy tiến đến Bia Hồi Hương kiểm tra phong ấn và hồi phục hành trang hoặc nhận phước lành khởi đầu.",
+      "giverHint": "Địa điểm: Cổng Dịch Chuyển (trung tâm làng)",
+      "description": "Sau cuộc tấn công bất ngờ, bạn bị cuốn lạc tới Sảnh Cây Cổ Thụ. Cổng Hồi Hương ở trung tâm sảnh đang bị 5 tầng phong ấn khóa chặt, chỉ còn mở được đường tới các hầm ngục. Hãy đến Cổng Dịch Chuyển để kiểm tra phong ấn.",
       "prerequisiteQuestId": "",
       "requiredLevel": 1,
       "repeatable": false,
       "objectives": [
         {
-          "description": "Hồi phục hoặc nhận phước lành tại Bia Hồi Hương",
+          "description": "Kiểm tra Cổng Dịch Chuyển ở trung tâm làng",
           "eventKey": "memorial:any",
           "targetCount": 1
         }
@@ -380,6 +380,60 @@
         {
           "itemId": "I106",
           "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "main_06_swamp_expedition",
+      "category": "Main",
+      "title": "TIẾN VÀO TÀN TÍCH ĐẦM LẦY",
+      "giverHint": "Địa điểm: Cổng Dịch Chuyển → Tàn Tích Đầm Lầy",
+      "description": "Tầng phong ấn đầu tiên đã vỡ, để lộ lối xuống phế tích chìm dưới đầm lầy. Hãy chuẩn bị thuốc, mở Bản Đồ Thế Giới và bước vào Tàn Tích Đầm Lầy.",
+      "prerequisiteQuestId": "main_05_crypt_liberation",
+      "requiredLevel": 1,
+      "repeatable": false,
+      "objectives": [
+        {
+          "description": "Tiến vào Tàn Tích Đầm Lầy (Level 2)",
+          "eventKey": "scene:level2_v2",
+          "targetCount": 1
+        }
+      ],
+      "experienceReward": 150,
+      "goldReward": 220,
+      "itemRewards": [
+        {
+          "itemId": "I128",
+          "quantity": 2
+        },
+        {
+          "itemId": "I131",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "main_07_swamp_liberation",
+      "category": "Main",
+      "title": "PHÁ ẤN ĐẦM LẦY",
+      "giverHint": "Tàn Tích Đầm Lầy",
+      "description": "Cự Thần canh giữ phong ấn thứ hai ở phòng phía đông. Đánh bại nó rồi rời đi qua cổng phía bắc, sau đó trở về Bia Nhiệm Vụ nhận thưởng.",
+      "prerequisiteQuestId": "main_06_swamp_expedition",
+      "requiredLevel": 1,
+      "repeatable": false,
+      "objectives": [
+        {
+          "description": "Hạ Cự Thần và thoát qua cổng phía bắc",
+          "eventKey": "dungeon:clear:spider",
+          "targetCount": 1
+        }
+      ],
+      "experienceReward": 220,
+      "goldReward": 320,
+      "itemRewards": [
+        {
+          "itemId": "I106",
+          "quantity": 3
         }
       ]
     },

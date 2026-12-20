@@ -154,7 +154,11 @@ namespace Cainos.PixelArtTopDown_Basic
             if (closeButton != null) closeButton.SetAsLastSibling();
             root.SetActive(true);
             if (playerQuests != null)
+            {
                 playerQuests.NotifyEvent("service:" + service);
+                // The first main quest asks the player to inspect the sealed home gate.
+                if (service == Service.Memorial) playerQuests.NotifyEvent("memorial:any");
+            }
         }
 
         void BindPlayerQuests()

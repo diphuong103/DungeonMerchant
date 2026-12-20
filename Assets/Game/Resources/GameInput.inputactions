@@ -148,6 +148,24 @@
           "processors": "",
           "interactions": "",
           "initialStateCheck": false
+        },
+        {
+          "name": "ZoomIn",
+          "type": "Button",
+          "id": "30f1c6d5-eec8-4cc8-83d9-c8b027ed38cb",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
+          "name": "ZoomOut",
+          "type": "Button",
+          "id": "441e2a28-d3b4-4466-a529-e0c872fe32f8",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
         }
       ],
       "bindings": [
@@ -456,6 +474,50 @@
           "processors": "",
           "groups": "KeyboardMouse",
           "action": "QuickItem4",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "11db1e43-801b-418f-b6e0-5613b5699a86",
+          "path": "<Keyboard>/equals",
+          "interactions": "",
+          "processors": "",
+          "groups": "KeyboardMouse",
+          "action": "ZoomIn",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "29cceeb8-bc39-4c82-b45f-568732a85f12",
+          "path": "<Keyboard>/numpadPlus",
+          "interactions": "",
+          "processors": "",
+          "groups": "KeyboardMouse",
+          "action": "ZoomIn",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "137f7ee0-ec51-4fdf-8a51-55f498abd60b",
+          "path": "<Keyboard>/minus",
+          "interactions": "",
+          "processors": "",
+          "groups": "KeyboardMouse",
+          "action": "ZoomOut",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "e5c15087-ab80-43f1-b52e-117c1fa7e79e",
+          "path": "<Keyboard>/numpadMinus",
+          "interactions": "",
+          "processors": "",
+          "groups": "KeyboardMouse",
+          "action": "ZoomOut",
           "isComposite": false,
           "isPartOfComposite": false
         }

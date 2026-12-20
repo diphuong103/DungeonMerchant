@@ -154,7 +154,8 @@ namespace Cainos.PixelArtTopDown_Basic
 
         private void HandleMouseZoom()
         {
-            float scroll = DungeonMerchant.Core.GameInputService.Scroll.y / 1200f;
+            // The Input System reports about 1 per wheel notch.
+            float scroll = Mathf.Clamp(DungeonMerchant.Core.GameInputService.Scroll.y, -1f, 1f) * 0.1f;
             if (Mathf.Abs(scroll) < 0.001f || !PointerIsOverMapContent(Input.mousePosition))
                 return;
 

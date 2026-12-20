@@ -155,7 +155,7 @@ namespace DungeonMerchant.UI
         public static string DisplayAction(string id)
         {
             string name=id.Substring(id.LastIndexOf('/')+1);
-            var labels=new Dictionary<string,string>{{"Move","Di chuyển"},{"Attack","Đánh thường"},{"WeaponSkill","Chiêu vũ khí"},{"Interact","Tương tác"},{"Sprint","Chạy"},{"Dodge","Né"},{"Jump","Nhảy"},{"SwapWeapon","Đổi vũ khí"},{"Inventory","Túi đồ"},{"Character","Nhân vật"},{"Map","Bản đồ"},{"Pause","Tạm dừng"},{"Cancel","Hủy"},{"up","Lên"},{"down","Xuống"},{"left","Trái"},{"right","Phải"}};
+            var labels=new Dictionary<string,string>{{"Move","Di chuyển"},{"Attack","Đánh thường"},{"WeaponSkill","Chiêu vũ khí"},{"Interact","Tương tác"},{"Sprint","Chạy"},{"Dodge","Né"},{"Jump","Nhảy"},{"SwapWeapon","Đổi vũ khí"},{"ZoomIn","Phóng to"},{"ZoomOut","Thu nhỏ"},{"Inventory","Túi đồ"},{"Character","Nhân vật"},{"Map","Bản đồ"},{"Pause","Tạm dừng"},{"Cancel","Hủy"},{"up","Lên"},{"down","Xuống"},{"left","Trái"},{"right","Phải"}};
             if(labels.TryGetValue(name,out string value))return value;
             return name.StartsWith("Skill")?"Kỹ năng "+name.Substring(5):name.StartsWith("QuickItem")?"Vật phẩm nhanh "+name.Substring(9):name;
         }

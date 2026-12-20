@@ -19,7 +19,6 @@ namespace Cainos.PixelArtTopDown_Basic
         private Vector3 shakeOffset;
         private float shakeUntil, shakeDuration, shakePixels, nextShakeAt;
         private int lastPixelHeight;
-        private float nextZoomStepAt;
 
         public void RequestSkillShake(bool strong)
         {
@@ -72,14 +71,11 @@ namespace Cainos.PixelArtTopDown_Basic
 
             if (HubMenuHotkeys.WorldInputBlocked || Time.timeScale <= 0f) return;
 
-            float scroll = DungeonMerchant.Core.GameInputService.GameplayBlocked ? 0f : DungeonMerchant.Core.GameInputService.Scroll.y;
-            if (Mathf.Abs(scroll) > 0.001f && Time.unscaledTime >= nextZoomStepAt)
-            {
-                // One notch moves one whole pixel scale; the pause keeps trackpads from skipping levels.
-                nextZoomStepAt = Time.unscaledTime + 0.12f;
-                int scale = Mathf.RoundToInt(Screen.height / (2f * pixelArtPixelsPerUnit * controlledCamera.orthographicSize));
-                SetPixelScale(scale + (scroll > 0f ? 1 : -1));
-            }
+            // The mouse wheel swaps weapons, so zoom has its own keys. One press moves one whole pixel scale.
+            int step = (DungeonMerchant.Core.GameInputService.Pressed("ZoomIn") ? 1 : 0)
+                - (DungeonMerchant.Core.GameInputService.Pressed("ZoomOut") ? 1 : 0);
+            if (step != 0)
+                SetPixelScale(Mathf.RoundToInt(Screen.height / (2f * pixelArtPixelsPerUnit * controlledCamera.orthographicSize)) + step);
         }
 
         private void ApplyPixelAlignedZoom(float requestedSize)

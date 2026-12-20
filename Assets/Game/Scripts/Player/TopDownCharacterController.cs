@@ -2099,6 +2099,8 @@ namespace Cainos.PixelArtTopDown_Basic
 
         private static int GetDirectionIndex(Vector2 facing)
         {
+            // Aiming gives diagonals; use the dominant axis so the art matches the swing.
+            facing = GetCardinalFacing(facing);
             if (facing.y < 0f) return 0; // down
             if (facing.x < 0f) return 1; // left
             if (facing.x > 0f) return 2; // right
