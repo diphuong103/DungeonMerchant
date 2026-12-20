@@ -44,6 +44,11 @@ Level 2 mở khóa sau khi hoàn thành Level 1. Bốn scene trên nằm trong B
 - 25 vật phẩm cốt truyện cũ (`I038`, `I043`, `I047`-`I053`, `I055`-`I070`) có dữ liệu nhưng chưa dùng trong game. Các nhiệm vụ `Q001`-`Q019` trong Excel là thiết kế ban đầu.
 - Trong thư mục scene còn các bản sao lưu `Gameplay_Pre*`; chúng không được đưa vào bản build.
 
+## Bản phát hành Windows
+
+- Nằm ở `Builds/Release/DungeonMerchant.exe`. Khi nộp hoặc gửi đi phải kèm cả thư mục `Release`, trừ thư mục con có tên kết thúc bằng `DoNotShip`.
+- Tiến trình chơi lưu ở `%USERPROFILE%\AppData\LocalLow\DefaultCompany\DungeonMerchant`, dùng chung với khi chạy trong Unity Editor. Đổi `Company Name` hoặc `Product Name` sẽ làm game không thấy save cũ.
+
 ## Kiểm tra nhanh trước khi phát hành
 
 1. `Dungeon Merchant > Validate All Databases`
