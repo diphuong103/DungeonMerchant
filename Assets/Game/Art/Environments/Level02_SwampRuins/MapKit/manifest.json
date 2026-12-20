@@ -1,0 +1,752 @@
+{
+ "name": "TP Swamp 48px kit",
+ "tileSize": 48,
+ "sortingLayers": [
+  "Ground",
+  "Water",
+  "GroundDetail",
+  "Walls",
+  "Objects",
+  "Overlay"
+ ],
+ "rules": {
+  "tilemapLayers": "Ground, Water(collider), GroundDetail, Walls(collider), Overlay",
+  "objects": "Prefab rieng, pivot giua day, collider chi o chan",
+  "sorting": "Transparency Sort Mode = Custom Axis (0,1,0)",
+  "playerCollider": "box nho o chan 0.35 x 0.16 unit",
+  "import": "PPU 48, Filter Point, Compression None"
+ },
+ "sheets": [
+  {
+   "name": "Ground",
+   "path": "_sheets/Ground.png",
+   "w": 384,
+   "h": 96,
+   "cell": 48,
+   "sortingLayer": "Ground",
+   "pieces": [
+    {
+     "name": "ground_stone_cross",
+     "cx": 0,
+     "cy": 0,
+     "nx": 2,
+     "ny": 2,
+     "collider": "None",
+     "file": "Ground/ground_stone_cross.png"
+    },
+    {
+     "name": "ground_stone_a",
+     "cx": 2,
+     "cy": 0,
+     "nx": 1,
+     "ny": 1,
+     "collider": "None",
+     "file": "Ground/ground_stone_a.png"
+    },
+    {
+     "name": "ground_stone_rune",
+     "cx": 3,
+     "cy": 0,
+     "nx": 1,
+     "ny": 1,
+     "collider": "None",
+     "file": "Ground/ground_stone_rune.png"
+    },
+    {
+     "name": "ground_stone_c",
+     "cx": 4,
+     "cy": 0,
+     "nx": 1,
+     "ny": 1,
+     "collider": "None",
+     "file": "Ground/ground_stone_c.png"
+    },
+    {
+     "name": "ground_stone_corner",
+     "cx": 5,
+     "cy": 0,
+     "nx": 1,
+     "ny": 1,
+     "collider": "None",
+     "file": "Ground/ground_stone_corner.png"
+    },
+    {
+     "name": "ground_stone_glow",
+     "cx": 6,
+     "cy": 0,
+     "nx": 1,
+     "ny": 1,
+     "collider": "None",
+     "file": "Ground/ground_stone_glow.png"
+    }
+   ]
+  },
+  {
+   "name": "Water",
+   "path": "_sheets/Water.png",
+   "w": 384,
+   "h": 144,
+   "cell": 48,
+   "sortingLayer": "Water",
+   "pieces": [
+    {
+     "name": "water_rock_big",
+     "cx": 0,
+     "cy": 0,
+     "nx": 2,
+     "ny": 2,
+     "collider": "Grid",
+     "file": "Water/water_rock_big.png"
+    },
+    {
+     "name": "water_stepping_stones",
+     "cx": 2,
+     "cy": 0,
+     "nx": 1,
+     "ny": 2,
+     "collider": "None",
+     "file": "Water/water_stepping_stones.png"
+    },
+    {
+     "name": "water_shore_corner_a",
+     "cx": 3,
+     "cy": 0,
+     "nx": 2,
+     "ny": 1,
+     "collider": "Grid",
+     "file": "Water/water_shore_corner_a.png"
+    },
+    {
+     "name": "water_rock_a",
+     "cx": 5,
+     "cy": 0,
+     "nx": 1,
+     "ny": 1,
+     "collider": "Grid",
+     "file": "Water/water_rock_a.png"
+    },
+    {
+     "name": "water_rock_b",
+     "cx": 6,
+     "cy": 0,
+     "nx": 1,
+     "ny": 1,
+     "collider": "Grid",
+     "file": "Water/water_rock_b.png"
+    },
+    {
+     "name": "water_stones_small",
+     "cx": 7,
+     "cy": 0,
+     "nx": 1,
+     "ny": 1,
+     "collider": "Grid",
+     "file": "Water/water_stones_small.png"
+    },
+    {
+     "name": "water_lily_patch",
+     "cx": 0,
+     "cy": 2,
+     "nx": 1,
+     "ny": 1,
+     "collider": "Grid",
+     "file": "Water/water_lily_patch.png"
+    },
+    {
+     "name": "water_lotus",
+     "cx": 1,
+     "cy": 2,
+     "nx": 1,
+     "ny": 1,
+     "collider": "Grid",
+     "file": "Water/water_lotus.png"
+    },
+    {
+     "name": "water_shore_corner_b",
+     "cx": 2,
+     "cy": 2,
+     "nx": 1,
+     "ny": 1,
+     "collider": "Grid",
+     "file": "Water/water_shore_corner_b.png"
+    }
+   ]
+  },
+  {
+   "name": "Walls",
+   "path": "_sheets/Walls.png",
+   "w": 384,
+   "h": 192,
+   "cell": 48,
+   "sortingLayer": "Walls",
+   "pieces": [
+    {
+     "name": "wall_roots_tall",
+     "cx": 0,
+     "cy": 0,
+     "nx": 1,
+     "ny": 2,
+     "collider": "Grid",
+     "file": "Walls/wall_roots_tall.png"
+    },
+    {
+     "name": "wall_roots_wide",
+     "cx": 1,
+     "cy": 0,
+     "nx": 2,
+     "ny": 1,
+     "collider": "Grid",
+     "file": "Walls/wall_roots_wide.png"
+    },
+    {
+     "name": "wall_arch_tunnel",
+     "cx": 3,
+     "cy": 0,
+     "nx": 2,
+     "ny": 1,
+     "collider": "None",
+     "file": "Walls/wall_arch_tunnel.png"
+    },
+    {
+     "name": "wall_root_arch",
+     "cx": 5,
+     "cy": 0,
+     "nx": 2,
+     "ny": 1,
+     "collider": "Grid",
+     "file": "Walls/wall_root_arch.png"
+    },
+    {
+     "name": "wall_corner_a",
+     "cx": 0,
+     "cy": 2,
+     "nx": 2,
+     "ny": 1,
+     "collider": "Grid",
+     "file": "Walls/wall_corner_a.png"
+    },
+    {
+     "name": "wall_t_a",
+     "cx": 2,
+     "cy": 2,
+     "nx": 2,
+     "ny": 1,
+     "collider": "Grid",
+     "file": "Walls/wall_t_a.png"
+    },
+    {
+     "name": "wall_corner_b",
+     "cx": 4,
+     "cy": 2,
+     "nx": 2,
+     "ny": 1,
+     "collider": "Grid",
+     "file": "Walls/wall_corner_b.png"
+    },
+    {
+     "name": "wall_roots_narrow",
+     "cx": 6,
+     "cy": 2,
+     "nx": 1,
+     "ny": 1,
+     "collider": "Grid",
+     "file": "Walls/wall_roots_narrow.png"
+    },
+    {
+     "name": "wall_roots_b",
+     "cx": 7,
+     "cy": 2,
+     "nx": 1,
+     "ny": 1,
+     "collider": "Grid",
+     "file": "Walls/wall_roots_b.png"
+    },
+    {
+     "name": "wall_t_b",
+     "cx": 0,
+     "cy": 3,
+     "nx": 1,
+     "ny": 1,
+     "collider": "Grid",
+     "file": "Walls/wall_t_b.png"
+    },
+    {
+     "name": "wall_t_c",
+     "cx": 1,
+     "cy": 3,
+     "nx": 1,
+     "ny": 1,
+     "collider": "Grid",
+     "file": "Walls/wall_t_c.png"
+    }
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "name": "pillar_glow",
+   "layer": "Objects",
+   "path": "Objects/pillar_glow.png",
+   "w": 29,
+   "h": 41,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "colW": 23,
+   "colH": 12,
+   "sortingLayer": "Objects"
+  },
+  {
+   "name": "stump_big",
+   "layer": "Objects",
+   "path": "Objects/stump_big.png",
+   "w": 48,
+   "h": 47,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "colW": 29,
+   "colH": 9,
+   "sortingLayer": "Objects"
+  },
+  {
+   "name": "stump_small",
+   "layer": "Objects",
+   "path": "Objects/stump_small.png",
+   "w": 20,
+   "h": 28,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "colW": 14,
+   "colH": 7,
+   "sortingLayer": "Objects"
+  },
+  {
+   "name": "stump_hollow",
+   "layer": "Objects",
+   "path": "Objects/stump_hollow.png",
+   "w": 43,
+   "h": 41,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "colW": 26,
+   "colH": 9,
+   "sortingLayer": "Objects"
+  },
+  {
+   "name": "pillar_small",
+   "layer": "Objects",
+   "path": "Objects/pillar_small.png",
+   "w": 16,
+   "h": 35,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "colW": 13,
+   "colH": 10,
+   "sortingLayer": "Objects"
+  },
+  {
+   "name": "rock_pile",
+   "layer": "Objects",
+   "path": "Objects/rock_pile.png",
+   "w": 28,
+   "h": 30,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "colW": 24,
+   "colH": 15,
+   "sortingLayer": "Objects"
+  },
+  {
+   "name": "stump_short",
+   "layer": "Objects",
+   "path": "Objects/stump_short.png",
+   "w": 24,
+   "h": 22,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "colW": 17,
+   "colH": 7,
+   "sortingLayer": "Objects"
+  },
+  {
+   "name": "stump_fern",
+   "layer": "Objects",
+   "path": "Objects/stump_fern.png",
+   "w": 37,
+   "h": 28,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "colW": 22,
+   "colH": 7,
+   "sortingLayer": "Objects"
+  },
+  {
+   "name": "log_hollow",
+   "layer": "Objects",
+   "path": "Objects/log_hollow.png",
+   "w": 23,
+   "h": 20,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "colW": 20,
+   "colH": 9,
+   "sortingLayer": "Objects"
+  },
+  {
+   "name": "rock_small",
+   "layer": "Objects",
+   "path": "Objects/rock_small.png",
+   "w": 15,
+   "h": 17,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "colW": 13,
+   "colH": 8,
+   "sortingLayer": "Objects"
+  },
+  {
+   "name": "log_mossy",
+   "layer": "Objects",
+   "path": "Objects/log_mossy.png",
+   "w": 39,
+   "h": 26,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "colW": 33,
+   "colH": 10,
+   "sortingLayer": "Objects"
+  },
+  {
+   "name": "brazier_green",
+   "layer": "Objects",
+   "path": "Objects/brazier_green.png",
+   "w": 18,
+   "h": 34,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "colW": 14,
+   "colH": 10,
+   "sortingLayer": "Objects"
+  },
+  {
+   "name": "pillar_rune",
+   "layer": "Objects",
+   "path": "Objects/pillar_rune.png",
+   "w": 16,
+   "h": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "colW": 13,
+   "colH": 10,
+   "sortingLayer": "Objects"
+  },
+  {
+   "name": "gate_iron",
+   "layer": "Objects",
+   "path": "Objects/gate_iron.png",
+   "w": 37,
+   "h": 39,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "colW": 37,
+   "colH": 8,
+   "sortingLayer": "Objects"
+  },
+  {
+   "name": "banner_pole",
+   "layer": "Objects",
+   "path": "Objects/banner_pole.png",
+   "w": 24,
+   "h": 44,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "colW": 8,
+   "colH": 5,
+   "sortingLayer": "Objects"
+  },
+  {
+   "name": "chest_gold",
+   "layer": "Objects",
+   "path": "Objects/chest_gold.png",
+   "w": 41,
+   "h": 38,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "colW": 35,
+   "colH": 19,
+   "sortingLayer": "Objects"
+  },
+  {
+   "name": "rock_cubes",
+   "layer": "Objects",
+   "path": "Objects/rock_cubes.png",
+   "w": 24,
+   "h": 28,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "colW": 20,
+   "colH": 14,
+   "sortingLayer": "Objects"
+  },
+  {
+   "name": "rock_tiny",
+   "layer": "Objects",
+   "path": "Objects/rock_tiny.png",
+   "w": 11,
+   "h": 13,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "colW": 9,
+   "colH": 6,
+   "sortingLayer": "Objects"
+  },
+  {
+   "name": "ruin_pile",
+   "layer": "Objects",
+   "path": "Objects/ruin_pile.png",
+   "w": 29,
+   "h": 32,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "colW": 25,
+   "colH": 14,
+   "sortingLayer": "Objects"
+  },
+  {
+   "name": "rock_pair",
+   "layer": "Objects",
+   "path": "Objects/rock_pair.png",
+   "w": 22,
+   "h": 23,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "colW": 19,
+   "colH": 12,
+   "sortingLayer": "Objects"
+  },
+  {
+   "name": "mushroom_glow_a",
+   "layer": "GroundDetail",
+   "path": "GroundDetail/mushroom_glow_a.png",
+   "w": 26,
+   "h": 24,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "colW": 0,
+   "colH": 0,
+   "sortingLayer": "GroundDetail"
+  },
+  {
+   "name": "mushroom_glow_b",
+   "layer": "GroundDetail",
+   "path": "GroundDetail/mushroom_glow_b.png",
+   "w": 12,
+   "h": 20,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "colW": 0,
+   "colH": 0,
+   "sortingLayer": "GroundDetail"
+  },
+  {
+   "name": "mushroom_glow_c",
+   "layer": "GroundDetail",
+   "path": "GroundDetail/mushroom_glow_c.png",
+   "w": 26,
+   "h": 21,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "colW": 0,
+   "colH": 0,
+   "sortingLayer": "GroundDetail"
+  },
+  {
+   "name": "mushroom_purple",
+   "layer": "GroundDetail",
+   "path": "GroundDetail/mushroom_purple.png",
+   "w": 12,
+   "h": 20,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "colW": 0,
+   "colH": 0,
+   "sortingLayer": "GroundDetail"
+  },
+  {
+   "name": "fern_b",
+   "layer": "GroundDetail",
+   "path": "GroundDetail/fern_b.png",
+   "w": 14,
+   "h": 22,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "colW": 0,
+   "colH": 0,
+   "sortingLayer": "GroundDetail"
+  },
+  {
+   "name": "fern_a",
+   "layer": "GroundDetail",
+   "path": "GroundDetail/fern_a.png",
+   "w": 19,
+   "h": 20,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "colW": 0,
+   "colH": 0,
+   "sortingLayer": "GroundDetail"
+  },
+  {
+   "name": "lily_pad",
+   "layer": "GroundDetail",
+   "path": "GroundDetail/lily_pad.png",
+   "w": 19,
+   "h": 14,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "colW": 0,
+   "colH": 0,
+   "sortingLayer": "GroundDetail"
+  },
+  {
+   "name": "lotus_flower",
+   "layer": "GroundDetail",
+   "path": "GroundDetail/lotus_flower.png",
+   "w": 19,
+   "h": 15,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "colW": 0,
+   "colH": 0,
+   "sortingLayer": "GroundDetail"
+  },
+  {
+   "name": "lily_pad_small",
+   "layer": "GroundDetail",
+   "path": "GroundDetail/lily_pad_small.png",
+   "w": 12,
+   "h": 9,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "colW": 0,
+   "colH": 0,
+   "sortingLayer": "GroundDetail"
+  },
+  {
+   "name": "skull",
+   "layer": "GroundDetail",
+   "path": "GroundDetail/skull.png",
+   "w": 19,
+   "h": 12,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "colW": 0,
+   "colH": 0,
+   "sortingLayer": "GroundDetail"
+  },
+  {
+   "name": "hanging_moss",
+   "layer": "Overlay",
+   "path": "Overlay/hanging_moss.png",
+   "w": 11,
+   "h": 26,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "colW": 0,
+   "colH": 0,
+   "sortingLayer": "Overlay"
+  }
+ ],
+ "animations": [
+  {
+   "name": "campfire",
+   "path": "Animated/campfire_sheet.png",
+   "frames": 6,
+   "cellW": 57,
+   "cellH": 66,
+   "fps": 8,
+   "loop": true,
+   "sortingLayer": "Objects",
+   "colW": 30,
+   "colH": 12,
+   "note": "Lua trai: vong lap, dat o ngay chan (pivot day)"
+  },
+  {
+   "name": "chest_glow",
+   "path": "Animated/chest_glow_sheet.png",
+   "frames": 6,
+   "cellW": 51,
+   "cellH": 58,
+   "fps": 5,
+   "loop": true,
+   "sortingLayer": "Objects",
+   "colW": 34,
+   "colH": 16,
+   "note": "Ruong vang: nhap nhay tu vang -> ngoc sang. Dung ping-pong neu muon muot"
+  },
+  {
+   "name": "river_flow",
+   "path": "Animated/river_flow_sheet.png",
+   "frames": 6,
+   "cellW": 48,
+   "cellH": 144,
+   "fps": 6,
+   "loop": true,
+   "sortingLayer": "Water",
+   "colW": 0,
+   "colH": 0,
+   "note": "Doan song 1x3 o (48x144). Xep doc de noi dai; 6 khung loop"
+  },
+  {
+   "name": "pot_break",
+   "path": "Animated/pot_break_sheet.png",
+   "frames": 6,
+   "cellW": 44,
+   "cellH": 49,
+   "fps": 10,
+   "loop": false,
+   "sortingLayer": "Objects",
+   "colW": 24,
+   "colH": 10,
+   "note": "Binh vo + roi xu: chay 1 lan roi giu khung cuoi"
+  },
+  {
+   "name": "mushroom_pulse",
+   "path": "Animated/mushroom_pulse_sheet.png",
+   "frames": 6,
+   "cellW": 44,
+   "cellH": 66,
+   "fps": 6,
+   "loop": true,
+   "sortingLayer": "GroundDetail",
+   "colW": 0,
+   "colH": 0,
+   "note": "Nam phat sang + bao tu bay: loop"
+  },
+  {
+   "name": "portcullis_open",
+   "path": "Animated/portcullis_open_sheet.png",
+   "frames": 6,
+   "cellW": 48,
+   "cellH": 72,
+   "fps": 8,
+   "loop": false,
+   "sortingLayer": "Objects",
+   "colW": 48,
+   "colH": 8,
+   "note": "Cong sat nang len: 1 lan (dao nguoc de dong). Cao 1.5 o"
+  },
+  {
+   "name": "lantern_sway",
+   "path": "Animated/lantern_sway_sheet.png",
+   "frames": 5,
+   "cellW": 58,
+   "cellH": 68,
+   "fps": 6,
+   "loop": true,
+   "sortingLayer": "Overlay",
+   "colW": 0,
+   "colH": 0,
+   "note": "Den long treo: 5 khung (anh goc ghi 6 nhan nhung chi co 5 den). Pivot day -> doi len dinh khi dung"
+  }
+ ]
+}

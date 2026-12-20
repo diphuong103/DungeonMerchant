@@ -12,10 +12,14 @@ namespace Cainos.PixelArtTopDown_Basic
         [SerializeField, Min(0.1f)] private float minZoom = 5f;
         [SerializeField, Min(0.1f)] private float maxZoom = 15f;
         [SerializeField, Min(0.1f)] private float zoomSpeed = 4f;
+        [SerializeField] private Renderer boundsRenderer;
+        [SerializeField] private bool clampToMapBounds;
+        [SerializeField, Min(1f)] private float pixelArtPixelsPerUnit = 32f;
 
         private Camera controlledCamera;
         private Vector3 shakeOffset;
         private float shakeUntil, shakeDuration, shakePixels, nextShakeAt;
+        private int lastPixelHeight;
 
         public void RequestSkillShake(bool strong)
         {
@@ -30,7 +34,8 @@ namespace Cainos.PixelArtTopDown_Basic
         {
             controlledCamera = GetComponent<Camera>();
             controlledCamera.orthographic = true;
-            controlledCamera.orthographicSize = Mathf.Clamp(defaultZoom, minZoom, maxZoom);
+            lastPixelHeight = Screen.height;
+            ApplyPixelAlignedZoom(Mathf.Clamp(defaultZoom, minZoom, maxZoom));
 
             if (target == null)
             {
@@ -42,12 +47,18 @@ namespace Cainos.PixelArtTopDown_Basic
 
         private void LateUpdate()
         {
+            if (Screen.height > 0 && Screen.height != lastPixelHeight)
+            {
+                lastPixelHeight = Screen.height;
+                ApplyPixelAlignedZoom(controlledCamera.orthographicSize);
+            }
             transform.position -= shakeOffset;
             shakeOffset = Vector3.zero;
             if (target != null)
             {
                 Vector3 targetPosition = new Vector3(target.position.x, target.position.y, transform.position.z);
                 transform.position = Vector3.Lerp(transform.position, targetPosition, followSpeed * Time.deltaTime);
+                ClampCameraToMap();
             }
 
             if (DungeonMerchant.UI.SkillEffectsSettings.ShakeEnabled && Time.time < shakeUntil && Time.timeScale > 0f)
@@ -65,10 +76,38 @@ namespace Cainos.PixelArtTopDown_Basic
             if (Mathf.Abs(scroll) > 0.001f)
             {
                 float zoom = controlledCamera.orthographicSize - scroll * zoomSpeed;
-                controlledCamera.orthographicSize = Mathf.Clamp(zoom, minZoom, maxZoom);
+                ApplyPixelAlignedZoom(Mathf.Clamp(zoom, minZoom, maxZoom));
             }
         }
 
+        private void ApplyPixelAlignedZoom(float requestedSize)
+        {
+            if (controlledCamera == null || Screen.height <= 0)
+                return;
+            float pixelsPerUnit = Screen.height / (2f * Mathf.Max(0.1f, requestedSize));
+            int pixelScale = Mathf.Max(1, Mathf.RoundToInt(pixelsPerUnit / pixelArtPixelsPerUnit));
+            int maxPixelScale = Mathf.Max(1, Mathf.FloorToInt(Screen.height / (2f * minZoom * pixelArtPixelsPerUnit)));
+            pixelScale = Mathf.Min(pixelScale, maxPixelScale);
+            controlledCamera.orthographicSize = Screen.height / (2f * pixelArtPixelsPerUnit * pixelScale);
+        }
+
         private void OnDisable() { transform.position -= shakeOffset; shakeOffset = Vector3.zero; shakeUntil = 0f; }
+
+        private void ClampCameraToMap()
+        {
+            if (!clampToMapBounds || boundsRenderer == null || controlledCamera == null || !controlledCamera.orthographic) return;
+
+            Bounds bounds = boundsRenderer.bounds;
+            float halfHeight = controlledCamera.orthographicSize;
+            float halfWidth = halfHeight * controlledCamera.aspect;
+            float minX = bounds.min.x + halfWidth;
+            float maxX = bounds.max.x - halfWidth;
+            float minY = bounds.min.y + halfHeight;
+            float maxY = bounds.max.y - halfHeight;
+            Vector3 position = transform.position;
+            position.x = minX > maxX ? bounds.center.x : Mathf.Clamp(position.x, minX, maxX);
+            position.y = minY > maxY ? bounds.center.y : Mathf.Clamp(position.y, minY, maxY);
+            transform.position = position;
+        }
     }
 }

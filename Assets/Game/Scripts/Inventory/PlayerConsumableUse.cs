@@ -40,6 +40,10 @@ public sealed class PlayerConsumableUse : MonoBehaviour
         if (!applied)
             return false;
 
+        // Level 2 monster drops are upgraded into a short combat tonic as well as healing.
+        if (item.ItemId == "I127" && stats != null)
+            stats.AddTimedBuff(ItemEffectType.IncreaseAttack, 3f, 20f);
+
         if (!inventory.RemoveItem(itemId, 1))
             return false;
 

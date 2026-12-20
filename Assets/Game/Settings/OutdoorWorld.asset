@@ -28,6 +28,15 @@ MonoBehaviour:
     experience: 6
     gold: 4
     lootQuantity: 1
+    lootTable:
+    - itemId: I142
+      chance: 1
+      minQuantity: 1
+      maxQuantity: 1
+    - itemId: I143
+      chance: 0.2
+      minQuantity: 1
+      maxQuantity: 1
     speed: 1.8
     range: 1.35
     cooldown: 2.4
@@ -46,6 +55,15 @@ MonoBehaviour:
     experience: 6
     gold: 4
     lootQuantity: 1
+    lootTable:
+    - itemId: I143
+      chance: 1
+      minQuantity: 1
+      maxQuantity: 1
+    - itemId: I142
+      chance: 0.2
+      minQuantity: 1
+      maxQuantity: 1
     speed: 2.2
     range: 6
     cooldown: 2.4
@@ -64,6 +82,15 @@ MonoBehaviour:
     experience: 35
     gold: 18
     lootQuantity: 4
+    lootTable:
+    - itemId: I142
+      chance: 1
+      minQuantity: 1
+      maxQuantity: 4
+    - itemId: I143
+      chance: 0.2
+      minQuantity: 1
+      maxQuantity: 1
     speed: 1.8
     range: 6
     cooldown: 3
@@ -82,6 +109,15 @@ MonoBehaviour:
     experience: 6
     gold: 4
     lootQuantity: 1
+    lootTable:
+    - itemId: I144
+      chance: 1
+      minQuantity: 1
+      maxQuantity: 1
+    - itemId: I145
+      chance: 0.2
+      minQuantity: 1
+      maxQuantity: 1
     speed: 2.2
     range: 6
     cooldown: 2.4
@@ -100,6 +136,15 @@ MonoBehaviour:
     experience: 6
     gold: 4
     lootQuantity: 1
+    lootTable:
+    - itemId: I145
+      chance: 1
+      minQuantity: 1
+      maxQuantity: 1
+    - itemId: I144
+      chance: 0.2
+      minQuantity: 1
+      maxQuantity: 1
     speed: 1.8
     range: 1.35
     cooldown: 2.4
@@ -118,6 +163,15 @@ MonoBehaviour:
     experience: 35
     gold: 18
     lootQuantity: 4
+    lootTable:
+    - itemId: I145
+      chance: 1
+      minQuantity: 1
+      maxQuantity: 4
+    - itemId: I144
+      chance: 0.2
+      minQuantity: 1
+      maxQuantity: 1
     speed: 2.2
     range: 6
     cooldown: 3
@@ -136,6 +190,15 @@ MonoBehaviour:
     experience: 6
     gold: 4
     lootQuantity: 1
+    lootTable:
+    - itemId: I146
+      chance: 1
+      minQuantity: 1
+      maxQuantity: 1
+    - itemId: I147
+      chance: 0.2
+      minQuantity: 1
+      maxQuantity: 1
     speed: 1.8
     range: 7
     cooldown: 2.4
@@ -154,6 +217,15 @@ MonoBehaviour:
     experience: 6
     gold: 4
     lootQuantity: 1
+    lootTable:
+    - itemId: I147
+      chance: 1
+      minQuantity: 1
+      maxQuantity: 1
+    - itemId: I146
+      chance: 0.2
+      minQuantity: 1
+      maxQuantity: 1
     speed: 2.2
     range: 6
     cooldown: 2.4
@@ -172,6 +244,15 @@ MonoBehaviour:
     experience: 35
     gold: 18
     lootQuantity: 4
+    lootTable:
+    - itemId: I146
+      chance: 1
+      minQuantity: 1
+      maxQuantity: 4
+    - itemId: I147
+      chance: 0.2
+      minQuantity: 1
+      maxQuantity: 1
     speed: 1.8
     range: 6
     cooldown: 3
@@ -190,6 +271,15 @@ MonoBehaviour:
     experience: 6
     gold: 4
     lootQuantity: 1
+    lootTable:
+    - itemId: I148
+      chance: 1
+      minQuantity: 1
+      maxQuantity: 1
+    - itemId: I149
+      chance: 0.2
+      minQuantity: 1
+      maxQuantity: 1
     speed: 1.8
     range: 1.35
     cooldown: 2.4
@@ -208,6 +298,15 @@ MonoBehaviour:
     experience: 6
     gold: 4
     lootQuantity: 1
+    lootTable:
+    - itemId: I149
+      chance: 1
+      minQuantity: 1
+      maxQuantity: 1
+    - itemId: I148
+      chance: 0.2
+      minQuantity: 1
+      maxQuantity: 1
     speed: 1.8
     range: 7
     cooldown: 2.4
@@ -226,6 +325,15 @@ MonoBehaviour:
     experience: 35
     gold: 18
     lootQuantity: 4
+    lootTable:
+    - itemId: I149
+      chance: 1
+      minQuantity: 1
+      maxQuantity: 4
+    - itemId: I148
+      chance: 0.2
+      minQuantity: 1
+      maxQuantity: 1
     speed: 1.8
     range: 6
     cooldown: 3

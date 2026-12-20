@@ -1,0 +1,86 @@
+[
+ {
+  "id": "lantern",
+  "name": "Đèn lồng đầm lầy",
+  "n": 5,
+  "w": 177,
+  "h": 202,
+  "fps": 6,
+  "mode": "loop",
+  "fw": 2,
+  "fh": 3,
+  "al": "top"
+ },
+ {
+  "id": "pot",
+  "name": "Bình gốm cổ",
+  "n": 6,
+  "w": 149,
+  "h": 183,
+  "fps": 9,
+  "mode": "once",
+  "fw": 2,
+  "fh": 2,
+  "al": "bottom"
+ },
+ {
+  "id": "mushroom",
+  "name": "Nấm phát sáng",
+  "n": 6,
+  "w": 149,
+  "h": 197,
+  "fps": 5,
+  "mode": "loop",
+  "fw": 2,
+  "fh": 2,
+  "al": "bottom"
+ },
+ {
+  "id": "gate",
+  "name": "Cổng sắt",
+  "n": 6,
+  "w": 144,
+  "h": 214,
+  "fps": 8,
+  "mode": "toggle",
+  "fw": 2,
+  "fh": 3,
+  "al": "bottom"
+ },
+ {
+  "id": "fire",
+  "name": "Lửa trại",
+  "n": 6,
+  "w": 133,
+  "h": 179,
+  "fps": 8,
+  "mode": "loop",
+  "fw": 2,
+  "fh": 2,
+  "al": "bottom"
+ },
+ {
+  "id": "chest",
+  "name": "Rương kho báu",
+  "n": 6,
+  "w": 150,
+  "h": 166,
+  "fps": 5,
+  "mode": "loop",
+  "fw": 2,
+  "fh": 2,
+  "al": "bottom"
+ },
+ {
+  "id": "water",
+  "name": "Dòng nước",
+  "n": 6,
+  "w": 148,
+  "h": 421,
+  "fps": 4,
+  "mode": "loop",
+  "fw": 1,
+  "fh": 3,
+  "al": "ground"
+ }
+]

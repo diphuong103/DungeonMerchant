@@ -277,13 +277,13 @@ namespace Cainos.PixelArtTopDown_Basic
             if (statusText != null)
                 statusText.text = string.IsNullOrWhiteSpace(selectedNode.TargetSceneName)
                     ? "Scene hầm ngục chưa được gán cho node này."
-                    : "Scene '" + selectedNode.TargetSceneName + "' chưa nằm trong Build Settings.";
+                    : "Nội dung sắp có.";
 
             if (lockedMessage != null)
             {
                 lockedMessage.text = string.IsNullOrWhiteSpace(selectedNode.TargetSceneName)
                     ? "CHƯA GÁN SCENE HẦM NGỤC\nThiết lập Target Scene trong Inspector."
-                    : "SCENE CHƯA CÓ TRONG BUILD SETTINGS\n" + selectedNode.TargetSceneName;
+                    : "NỘI DUNG SẮP CÓ";
                 lockedMessage.color = PaleGold;
                 lockedMessage.gameObject.SetActive(true);
             }
@@ -440,7 +440,7 @@ namespace Cainos.PixelArtTopDown_Basic
             nodes = new List<WorldMapNode>
             {
                 CreateDungeonNode(mapContent, "crypt", "HẦM MỘ VONG HỒN", "Nơi linh hồn kẻ chết không được yên nghỉ.", crypt, 1, "dungeon1_crypt_node_unlocked.png"),
-                CreateDungeonNode(mapContent, "spider", "SÀO HUYỆT NHỆN U MINH", "Tơ độc giăng kín, vạn mắt dõi theo trong bóng tối.", spider, 8, "dungeon2_spider_node_unlocked.png"),
+                CreateDungeonNode(mapContent, "spider", "TÀN TÍCH ĐẦM LẦY", "Bào tử độc và rễ cổ che phủ phế tích chìm dưới đầm lầy.", spider, 8, "dungeon2_spider_node_unlocked.png"),
                 CreateDungeonNode(mapContent, "demon", "NGỤC HẮC VIÊM", "Ngọn lửa địa ngục thiêu rụi mọi hy vọng.", demon, 15, "dungeon3_demon_node_unlocked.png"),
                 CreateDungeonNode(mapContent, "moon", "ĐIỆN HUYẾT NGUYỆT", "Tòa lâu đài cổ chìm trong ánh trăng máu.", moon, 22, "dungeon4_moon_node_unlocked.png"),
                 CreateDungeonNode(mapContent, "eye", "VỰC MA NHÃN HƯ VÔ", "Con mắt của bóng tối vĩnh hằng đang thức tỉnh.", eye, 30, "dungeon5_eye_node_unlocked.png")
@@ -502,7 +502,7 @@ namespace Cainos.PixelArtTopDown_Basic
             }
 
             var node = nodeObject.AddComponent<WorldMapNode>();
-            string targetScene = id == "crypt" ? "Level01_Crypt" : string.Empty;
+            string targetScene = id == "crypt" ? "Level01_Crypt" : id == "spider" ? "level2_v2" : string.Empty;
             node.Configure(id, title, description, unlocked, targetScene, button, null, null, label, lockLabel, frame, null);
             node.SetFrameSprites(LoadMapSprite(unlockedSpriteName), LoadMapSprite("node_locked_with_lock.png"));
             return node;

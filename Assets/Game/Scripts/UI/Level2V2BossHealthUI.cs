@@ -1,0 +1,207 @@
+using DungeonMerchant.Enemies;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace DungeonMerchant.UI
+{
+    /// <summary>Ornate, fixed-screen boss health bar for the Level 2 V2 encounter.</summary>
+    [DisallowMultipleComponent]
+    public sealed class Level2V2BossHealthUI : MonoBehaviour
+    {
+        [SerializeField] private Sprite bossFrame;
+        [SerializeField] private Sprite bossFillSprite;
+        [SerializeField] private Sprite bossBarFull;
+        [SerializeField] private Sprite phaseDiamondEmpty;
+        [SerializeField] private Sprite phaseDiamondLit;
+
+        private const int PhaseCount = 5;
+        private EnemyBrain boss;
+        private GameObject panel;
+        private RectTransform panelRect;
+        private RectTransform canvasRect;
+        private Canvas canvas;
+        private Image fill;
+        private TMP_Text title;
+        private TMP_Text value;
+        private readonly Image[] phaseDiamonds = new Image[PhaseCount];
+        private int litPhaseCount = -1;
+
+        private void Awake()
+        {
+            Build();
+            FindBoss();
+        }
+
+        private void Update()
+        {
+            if (boss == null) FindBoss();
+            if (panel == null) return;
+            if (boss == null || !boss.gameObject.activeInHierarchy || !boss.IsInitialized || boss.IsDead)
+            {
+                panel.SetActive(false);
+                return;
+            }
+
+            panel.SetActive(true);
+            if (!PlaceAboveBoss())
+            {
+                panel.SetActive(false);
+                return;
+            }
+            float ratio = boss.MaxHealth > 0 ? Mathf.Clamp01((float)boss.CurrentHealth / boss.MaxHealth) : 0f;
+            fill.fillAmount = ratio;
+            fill.color = Color.Lerp(new Color(0.48f, 0.06f, 0.045f), new Color(1f, 0.24f, 0.11f), ratio);
+            title.text = GetBossTitle(boss.gameObject.name);
+            value.text = boss.CurrentHealth.ToString("N0") + " / " + boss.MaxHealth.ToString("N0");
+
+            int litCount = Mathf.Clamp(Mathf.CeilToInt(ratio * PhaseCount), 0, PhaseCount);
+            if (litPhaseCount != litCount)
+            {
+                litPhaseCount = litCount;
+                for (int i = 0; i < phaseDiamonds.Length; i++)
+                    phaseDiamonds[i].sprite = i < litCount ? phaseDiamondLit : phaseDiamondEmpty;
+            }
+        }
+
+        private void FindBoss()
+        {
+            foreach (EnemyBrain candidate in FindObjectsByType<EnemyBrain>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                if (candidate.IsBoss) { boss = candidate; return; }
+        }
+
+        private bool PlaceAboveBoss()
+        {
+            Camera camera = Camera.main;
+            SpriteRenderer bossRenderer = boss.GetComponent<SpriteRenderer>();
+            if (bossRenderer == null) bossRenderer = boss.GetComponentInChildren<SpriteRenderer>();
+            if (camera == null || canvasRect == null || panelRect == null || bossRenderer == null) return false;
+
+            Vector3 head = bossRenderer.bounds.max;
+            head.x = bossRenderer.bounds.center.x;
+            head.z = boss.transform.position.z;
+            Vector3 screen = camera.WorldToScreenPoint(head);
+            if (screen.z <= 0f || screen.x < 0f || screen.x > Screen.width || screen.y < 0f || screen.y > Screen.height)
+                return false;
+
+            float scale = canvas != null ? canvas.scaleFactor : 1f;
+            float width = panelRect.rect.width * panelRect.localScale.x * scale;
+            float height = panelRect.rect.height * panelRect.localScale.y * scale;
+            const float edgePadding = 8f;
+            screen.x = Mathf.Clamp(screen.x, width * .5f + edgePadding, Screen.width - width * .5f - edgePadding);
+            screen.y = Mathf.Clamp(screen.y + 8f * scale, edgePadding, Screen.height - height - edgePadding);
+
+            Camera uiCamera = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
+            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect,
+                    new Vector2(screen.x, screen.y), uiCamera, out Vector2 localPoint)) return false;
+            panelRect.anchoredPosition = localPoint;
+            return true;
+        }
+
+        private void Build()
+        {
+            var root = transform as RectTransform;
+            if (root == null) return;
+            canvas = GetComponent<Canvas>();
+            if (canvas == null) canvas = GetComponentInParent<Canvas>();
+            canvasRect = canvas != null ? canvas.transform as RectTransform : root;
+
+            panel = new GameObject("Boss Health Panel", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            var rect = panelRect = (RectTransform)panel.transform;
+            rect.SetParent(root, false);
+            rect.anchorMin = rect.anchorMax = new Vector2(.5f, .5f);
+            rect.pivot = new Vector2(.5f, 0f);
+            rect.anchoredPosition = Vector2.zero;
+            rect.sizeDelta = new Vector2(560f, 208f);
+            rect.localScale = new Vector3(.5f, .5f, 1f);
+
+            var art = panel.GetComponent<Image>();
+            art.sprite = bossBarFull != null ? bossBarFull : bossFrame;
+            art.type = Image.Type.Simple;
+            art.preserveAspect = true;
+            art.color = Color.white;
+            art.raycastTarget = false;
+
+            // Mask the baked-in sample title while preserving the ornate plaque around it.
+            CreateImage("Boss Name Backing", rect, null, new Vector2(150f, -86f),
+                new Vector2(260f, 20f), new Color(.16f, .075f, .035f, 1f));
+            title = MakeCenteredText("Boss Name", rect, new Vector2(0f, -85f), new Vector2(300f, 22f),
+                16f, new Color(1f, .79f, .34f));
+
+            // The bar art contains a sample fill; cover only its inner channel and draw live health there.
+            RectTransform healthBack = CreateImage("Boss HP Background", rect, null,
+                new Vector2(44f, -118f), new Vector2(472f, 32f), new Color(.075f, .018f, .024f, 1f)).rectTransform;
+            RectTransform fillRect = CreateImage("Boss HP Fill", healthBack, bossFillSprite,
+                new Vector2(3f, -3f), new Vector2(466f, 26f), Color.white).rectTransform;
+            fillRect.anchorMin = new Vector2(0f, 1f);
+            fillRect.anchorMax = new Vector2(0f, 1f);
+            fillRect.pivot = new Vector2(0f, 1f);
+            fill = fillRect.GetComponent<Image>();
+            fill.type = Image.Type.Filled;
+            fill.fillMethod = Image.FillMethod.Horizontal;
+            fill.fillOrigin = (int)Image.OriginHorizontal.Left;
+
+            value = MakeCenteredText("Boss HP Value", healthBack, new Vector2(0f, 0f),
+                new Vector2(472f, 32f), 12f, Color.white);
+
+            RectTransform phaseBack = CreateImage("Boss Phase Backing", rect, null,
+                new Vector2(186f, -151f), new Vector2(188f, 34f), new Color(.055f, .02f, .03f, .96f)).rectTransform;
+            for (int i = 0; i < PhaseCount; i++)
+            {
+                float x = 7f + i * 37f;
+                Image diamond = CreateImage("Boss Phase " + (i + 1), phaseBack, phaseDiamondLit,
+                    new Vector2(x, -4f), new Vector2(23f, 26f), Color.white);
+                phaseDiamonds[i] = diamond;
+            }
+
+            panel.SetActive(false);
+        }
+
+        private static string GetBossTitle(string objectName)
+        {
+            string normalized = objectName.ToLowerInvariant();
+            if (normalized.Contains("orc") || normalized.Contains("cự thần")) return "CỰ THẦN HẦM NGỤC";
+            return objectName.Replace('_', ' ').ToUpperInvariant();
+        }
+
+        private static Image CreateImage(string name, RectTransform parent, Sprite sprite, Vector2 topLeftPosition,
+            Vector2 size, Color color)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            var rect = (RectTransform)go.transform;
+            rect.SetParent(parent, false);
+            rect.anchorMin = rect.anchorMax = new Vector2(0f, 1f);
+            rect.pivot = new Vector2(0f, 1f);
+            rect.anchoredPosition = topLeftPosition;
+            rect.sizeDelta = size;
+            var image = go.GetComponent<Image>();
+            image.sprite = sprite;
+            image.type = Image.Type.Simple;
+            image.color = color;
+            image.raycastTarget = false;
+            image.preserveAspect = sprite != null;
+            return image;
+        }
+
+        private static TMP_Text MakeCenteredText(string name, RectTransform parent, Vector2 pos, Vector2 size,
+            float fontSize, Color color)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+            var rect = (RectTransform)go.transform;
+            rect.SetParent(parent, false);
+            rect.anchorMin = rect.anchorMax = new Vector2(.5f, 1f);
+            rect.pivot = new Vector2(.5f, 1f);
+            rect.anchoredPosition = pos;
+            rect.sizeDelta = size;
+            var text = go.GetComponent<TMP_Text>();
+            text.font = TMP_Settings.defaultFontAsset;
+            text.text = "CỰ THẦN HẦM NGỤC";
+            text.fontSize = fontSize;
+            text.color = color;
+            text.alignment = TextAlignmentOptions.Center;
+            text.textWrappingMode = TextWrappingModes.NoWrap;
+            text.raycastTarget = false;
+            return text;
+        }
+    }
+}

@@ -280,6 +280,8 @@ namespace Cainos.PixelArtTopDown_Basic
             bool foundGrass = false;
             Bounds floorBounds = default;
             bool foundFloor = false;
+            Bounds mapSpriteBounds = default;
+            bool foundMapSprite = false;
 
             for (int i = 0; i < tilemaps.Length; i++)
             {
@@ -320,6 +322,24 @@ namespace Cainos.PixelArtTopDown_Basic
                 }
             }
 
+            // Image-based maps (such as Level 2) have no floor Tilemap, so use the map
+            // background's world bounds as the playable rectangle.
+            var spriteRenderers = FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None);
+            for (int i = 0; i < spriteRenderers.Length; i++)
+            {
+                SpriteRenderer renderer = spriteRenderers[i];
+                if (renderer == null || !renderer.gameObject.activeInHierarchy || renderer.gameObject.scene != gameObject.scene || renderer.sprite == null)
+                    continue;
+
+                string objectName = renderer.gameObject.name;
+                if (objectName.IndexOf("Map", System.StringComparison.OrdinalIgnoreCase) < 0 ||
+                    renderer.bounds.size.x < 10f || renderer.bounds.size.y < 8f)
+                    continue;
+
+                if (!foundMapSprite) { mapSpriteBounds = renderer.bounds; foundMapSprite = true; }
+                else mapSpriteBounds.Encapsulate(renderer.bounds);
+            }
+
             if (foundGrass)
             {
                 mapBounds = grassBounds;
@@ -328,6 +348,11 @@ namespace Cainos.PixelArtTopDown_Basic
             else if (foundFloor)
             {
                 mapBounds = floorBounds;
+                hasMapBounds = true;
+            }
+            else if (foundMapSprite)
+            {
+                mapBounds = mapSpriteBounds;
                 hasMapBounds = true;
             }
         }
@@ -1185,6 +1210,27 @@ namespace Cainos.PixelArtTopDown_Basic
             StartActionCoroutine(PlayOneShotSequence(visualDatabase.baseDodge, dodgeFramesPerSecond, flipLeft, () => isDodging = true, () => isDodging = false));
         }
 
+        /// <summary>UI counterpart to the primary attack input; uses the same weapon, facing, and cooldown logic.</summary>
+        public bool TryPrimaryAttackFromHud()
+        {
+            if (!isActiveAndEnabled || IsBusy || isDead || Time.timeScale <= 0f || HubMenuHotkeys.WorldInputBlocked)
+                return false;
+            BeginAttack();
+            return IsBusy;
+        }
+
+        /// <summary>UI counterpart to the dodge input. The keyboard binding remains Left Shift by default.</summary>
+        public bool TryDodgeFromHud()
+        {
+            if (!UseVisualDatabase || !isActiveAndEnabled || IsBusy || isDead
+                || Time.timeScale <= 0f || HubMenuHotkeys.WorldInputBlocked
+                || Time.time < nextDodgeTime || visualDatabase == null
+                || visualDatabase.baseDodge == null || visualDatabase.baseDodge.Length == 0)
+                return false;
+            BeginDodge();
+            return IsBusy;
+        }
+
         private void BeginJump()
         {
             if (stats != null && !stats.TrySpendStamina(jumpStaminaCost))
@@ -1614,6 +1660,8 @@ namespace Cainos.PixelArtTopDown_Basic
                     if (wave != null)
                         wave.transform.localScale = new Vector3(1.35f, 1.35f, 1f);
 
+                    StartCoroutine(PlaySlashArcVfx(castDir, comboCastTint));
+
                     int meleeHits = ApplyAttackDamage(castDir, comboCastKnockback, comboCastDamageMultiplier);
                     if (meleeHits > 0 && activeProfile == null && punchManaRestoreOnHit > 0 && stats != null)
                         stats.RestoreMana(punchManaRestoreOnHit);
@@ -1798,6 +1846,22 @@ namespace Cainos.PixelArtTopDown_Basic
                 StartActionCoroutine(PlayOneShotSequence(fallFrames, fallFramesPerSecond, lastFacing.x < 0f, null, null, holdLastFrame: true));
         }
 
+        /// <summary>Resets the death animation and input lock after a checkpoint revive.</summary>
+        public void OnPlayerRevived()
+        {
+            if (!isDead) return;
+            StopAllCoroutines();
+            actionCoroutine = null;
+            actionRoutine = null;
+            RestoreSkillMaterial();
+            isDead = false;
+            isAttacking = isDodging = isJumping = isHurting = isCasting = isSprinting = false;
+            normalAttackComboCount = 0;
+            if (body != null) body.linearVelocity = Vector2.zero;
+            if (spriteRenderer != null) spriteRenderer.flipX = false;
+            ApplyLocomotionSprite(false, 1f);
+        }
+
         private void StartActionCoroutine(IEnumerator routine)
         {
             CancelCurrentAction();
@@ -1969,6 +2033,9 @@ namespace Cainos.PixelArtTopDown_Basic
                     break;
                 }
             }
+
+            if (damagedTargets.Count > 0)
+                StartCoroutine(PlaySlashArcVfx(facing, new Color(0.78f, 0.94f, 1f, 0.9f)));
 
             return damagedTargets.Count;
         }

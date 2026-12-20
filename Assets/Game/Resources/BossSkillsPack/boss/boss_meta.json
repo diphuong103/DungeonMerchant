@@ -1,0 +1,82 @@
+{
+ "ground_slam": {
+  "frames": 13,
+  "cell": [
+   104,
+   124
+  ],
+  "names": [
+   "prepare",
+   "raise1",
+   "raise2",
+   "raise3",
+   "slam",
+   "impact1",
+   "impact2",
+   "shockwave1",
+   "shockwave2",
+   "shockwave3",
+   "terrain1",
+   "terrain2",
+   "terrain3"
+  ]
+ },
+ "whirlwind_spin": {
+  "frames": 10,
+  "cell": [
+   128,
+   111
+  ],
+  "names": [
+   "start",
+   "spin1",
+   "spin2",
+   "spin3",
+   "spin4",
+   "spin5",
+   "spin6",
+   "spin8",
+   "end1",
+   "end2"
+  ]
+ },
+ "enraged_roar": {
+  "frames": 10,
+  "cell": [
+   166,
+   114
+  ],
+  "names": [
+   "idle",
+   "chestbeat1",
+   "chestbeat2",
+   "chestbeat3",
+   "aura1",
+   "aura2",
+   "aura3",
+   "shockwave1",
+   "shockwave2",
+   "roarend"
+  ]
+ },
+ "weapon_slash": {
+  "frames": 11,
+  "cell": [
+   127,
+   102
+  ],
+  "names": [
+   "windup",
+   "slash1",
+   "slash2",
+   "slash3",
+   "slash4",
+   "slash5",
+   "impact1",
+   "impact2",
+   "impact3",
+   "impact4",
+   "recover"
+  ]
+ }
+}

@@ -104,14 +104,18 @@ namespace FourSeasonsWorld
             var quests=player.GetComponent<PlayerQuestLog>();
             for(int i=0;i<markers.Count;i++)
             {
-                Position(markers[i],WorldToUV(points[i]),origin,span);
+                Vector2 markerUv=WorldToUV(points[i]);
+                Vector2 markerPosition=(markerUv-origin)/span;
+                bool visible=markerPosition.x>=0 && markerPosition.y>=0 && markerPosition.x<=1 && markerPosition.y<=1;
+                markers[i].anchoredPosition=(markerPosition-Vector2.one*.5f)*panel.rect.width;
                 if(campRegions.TryGetValue(i,out string region))
                 {
-                    if(discovery==null || !discovery.Contains(region))markers[i].gameObject.SetActive(false);
+                    visible=visible && discovery!=null && discovery.Contains(region);
                     bool tracked=quests!=null && quests.TrackedQuestId=="bounty_outdoor_"+region.ToLowerInvariant();
                     markers[i].sizeDelta=Vector2.one*(tracked?11:6);
                     markers[i].GetComponent<Image>().color=tracked?Color.yellow:new Color(1,.45f,.25f);
                 }
+                markers[i].gameObject.SetActive(visible);
             }
             heading.text=SeasonalDiscoveryProgress.RegionAt(player.position)+"  •  ["+DungeonMerchant.Core.GameInputService.Label("UI/Map")+"] "+(expanded?"Thu nhỏ":"Toàn cảnh");
         }

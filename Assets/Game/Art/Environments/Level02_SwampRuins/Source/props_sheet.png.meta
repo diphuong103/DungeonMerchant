@@ -1,0 +1,791 @@
+fileFormatVersion: 2
+guid: baaf37a542530f2479fafe262bda97db
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 711321984166224884
+    second: props_sheet_0
+  - first:
+      213: 675388231109327966
+    second: props_sheet_1
+  - first:
+      213: -8454932622433829620
+    second: props_sheet_2
+  - first:
+      213: 4839020414899005668
+    second: props_sheet_3
+  - first:
+      213: -3152462481142882754
+    second: props_sheet_4
+  - first:
+      213: 7367657147910456627
+    second: props_sheet_5
+  - first:
+      213: -5172622547421155800
+    second: props_sheet_6
+  - first:
+      213: -7826225550548462013
+    second: props_sheet_7
+  - first:
+      213: 6818985371855154740
+    second: props_sheet_8
+  - first:
+      213: -7332739257863733008
+    second: props_sheet_9
+  - first:
+      213: -4095128301943388177
+    second: props_sheet_10
+  - first:
+      213: -7920807258500777444
+    second: props_sheet_11
+  - first:
+      213: -5093144321648566244
+    second: props_sheet_12
+  - first:
+      213: 4897384358117875612
+    second: props_sheet_13
+  - first:
+      213: -3610170714120778686
+    second: props_sheet_14
+  - first:
+      213: 4869837160154416134
+    second: props_sheet_15
+  - first:
+      213: 1595476542935604675
+    second: props_sheet_16
+  - first:
+      213: 4645808500584918815
+    second: props_sheet_17
+  - first:
+      213: 7097664123421176839
+    second: props_sheet_18
+  - first:
+      213: 694199697006934851
+    second: props_sheet_19
+  - first:
+      213: 1971998135021333033
+    second: props_sheet_20
+  - first:
+      213: -4501684143234505823
+    second: props_sheet_21
+  - first:
+      213: 7473298382493440651
+    second: props_sheet_22
+  - first:
+      213: -7197785172000159708
+    second: props_sheet_23
+  - first:
+      213: 7779514426053875116
+    second: props_sheet_24
+  - first:
+      213: 3086025864233721460
+    second: props_sheet_25
+  - first:
+      213: -8029669050096765441
+    second: props_sheet_26
+  - first:
+      213: -2116455380242285939
+    second: props_sheet_27
+  - first:
+      213: 983077747798034684
+    second: props_sheet_28
+  - first:
+      213: -4101504105112528232
+    second: props_sheet_29
+  - first:
+      213: 6828773540732160463
+    second: props_sheet_30
+  - first:
+      213: 1886701987501791685
+    second: props_sheet_31
+  - first:
+      213: 5987101723580406617
+    second: props_sheet_32
+  - first:
+      213: 5196730280419032668
+    second: props_sheet_33
+  - first:
+      213: 994044460509165557
+    second: props_sheet_34
+  - first:
+      213: 7321478005881801033
+    second: props_sheet_35
+  - first:
+      213: -1800644650863612852
+    second: props_sheet_36
+  - first:
+      213: 6267820533479148685
+    second: props_sheet_37
+  - first:
+      213: -5008991090520790401
+    second: props_sheet_38
+  - first:
+      213: 1172550948567677002
+    second: props_sheet_39
+  - first:
+      213: -8584457969082715853
+    second: props_sheet_40
+  - first:
+      213: 4644339538997004977
+    second: props_sheet_41
+  - first:
+      213: 1858479539821142585
+    second: props_sheet_42
+  - first:
+      213: 6934647234024856107
+    second: props_sheet_43
+  - first:
+      213: 7347689152600540977
+    second: props_sheet_44
+  - first:
+      213: 5779261664789517175
+    second: rock_01
+  - first:
+      213: 5150254678740268156
+    second: rock_02
+  - first:
+      213: 827945225286206680
+    second: rock_03
+  - first:
+      213: 6665676103581548457
+    second: rock_04
+  - first:
+      213: 3573614668944415941
+    second: rock_05
+  - first:
+      213: -8434885683728725609
+    second: plant_01
+  - first:
+      213: 5625852827994045734
+    second: plant_02
+  - first:
+      213: 4304606017308014373
+    second: plant_03
+  - first:
+      213: -8685573668399856933
+    second: plant_04
+  - first:
+      213: 3658796607733978684
+    second: plant_05
+  - first:
+      213: 750194542747255013
+    second: plant_06
+  - first:
+      213: 6929380161843319554
+    second: mushroom_glow_01
+  - first:
+      213: -3190358449081844669
+    second: mushroom_glow_02
+  - first:
+      213: -7754827009940309302
+    second: mushroom_glow_03
+  - first:
+      213: -2437720207606928382
+    second: mushroom_glow_04
+  - first:
+      213: -6603546437009338576
+    second: mushroom_glow_05
+  - first:
+      213: 4347647026373504300
+    second: mushroom_glow_06
+  - first:
+      213: -8120013951494304172
+    second: chest_closed
+  - first:
+      213: 412613743517803815
+    second: chest_open
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rock_01
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 959
+        width: 132
+        height: 115
+      alignment: 9
+      pivot: {x: 0.5037879, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 773dfc14ddf043050800000000000000
+      internalID: 5779261664789517175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock_02
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 959
+        width: 311
+        height: 204
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c747b15d751697740800000000000000
+      internalID: 5150254678740268156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock_03
+      rect:
+        serializedVersion: 2
+        x: 712
+        y: 959
+        width: 151
+        height: 174
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d44aa6bbc37d7b00800000000000000
+      internalID: 827945225286206680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock_04
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 959
+        width: 156
+        height: 163
+      alignment: 9
+      pivot: {x: 0.5032051, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9afb9c5991d318c50800000000000000
+      internalID: 6665676103581548457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rock_05
+      rect:
+        serializedVersion: 2
+        x: 1326
+        y: 959
+        width: 182
+        height: 171
+      alignment: 9
+      pivot: {x: 0.50274724, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cc9e8a8b97089130800000000000000
+      internalID: 3573614668944415941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plant_01
+      rect:
+        serializedVersion: 2
+        x: 1648
+        y: 959
+        width: 169
+        height: 178
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 799425c192441fa80800000000000000
+      internalID: -8434885683728725609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plant_02
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 640
+        width: 238
+        height: 175
+      alignment: 9
+      pivot: {x: 0.5021008, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62d363b075b031e40800000000000000
+      internalID: 5625852827994045734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plant_03
+      rect:
+        serializedVersion: 2
+        x: 381
+        y: 640
+        width: 182
+        height: 185
+      alignment: 9
+      pivot: {x: 0.50274724, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52737afad580dbb30800000000000000
+      internalID: 4304606017308014373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plant_04
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 640
+        width: 183
+        height: 174
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd24a8844c4a67780800000000000000
+      internalID: -8685573668399856933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plant_05
+      rect:
+        serializedVersion: 2
+        x: 1025
+        y: 640
+        width: 154
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5032467, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c36536d2128a6c230800000000000000
+      internalID: 3658796607733978684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plant_06
+      rect:
+        serializedVersion: 2
+        x: 1285
+        y: 640
+        width: 265
+        height: 189
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e003e046f9396a00800000000000000
+      internalID: 750194542747255013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mushroom_glow_01
+      rect:
+        serializedVersion: 2
+        x: 1654
+        y: 640
+        width: 156
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5032051, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2035f443b8a1a2060800000000000000
+      internalID: 6929380161843319554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mushroom_glow_02
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 321
+        width: 156
+        height: 146
+      alignment: 9
+      pivot: {x: 0.5032051, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34c7f40d4e199b3d0800000000000000
+      internalID: -3190358449081844669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mushroom_glow_03
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 321
+        width: 203
+        height: 189
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aca37e9dbe1516490800000000000000
+      internalID: -7754827009940309302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mushroom_glow_04
+      rect:
+        serializedVersion: 2
+        x: 703
+        y: 321
+        width: 169
+        height: 174
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20c2cc3036a7b2ed0800000000000000
+      internalID: -2437720207606928382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mushroom_glow_05
+      rect:
+        serializedVersion: 2
+        x: 1031
+        y: 321
+        width: 142
+        height: 141
+      alignment: 9
+      pivot: {x: 0.50352114, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03f034ca08d7b54a0800000000000000
+      internalID: -6603546437009338576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mushroom_glow_06
+      rect:
+        serializedVersion: 2
+        x: 1345
+        y: 321
+        width: 144
+        height: 121
+      alignment: 9
+      pivot: {x: 0.5034722, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2da6c78fe1f55c30800000000000000
+      internalID: 4347647026373504300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chest_closed
+      rect:
+        serializedVersion: 2
+        x: 1592
+        y: 321
+        width: 281
+        height: 266
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45e47f1355aef4f80800000000000000
+      internalID: -8120013951494304172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chest_open
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 2
+        width: 251
+        height: 315
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 725a2db7306e9b500800000000000000
+      internalID: 412613743517803815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      chest_closed: -8120013951494304172
+      chest_open: 412613743517803815
+      mushroom_glow_01: 6929380161843319554
+      mushroom_glow_02: -3190358449081844669
+      mushroom_glow_03: -7754827009940309302
+      mushroom_glow_04: -2437720207606928382
+      mushroom_glow_05: -6603546437009338576
+      mushroom_glow_06: 4347647026373504300
+      plant_01: -8434885683728725609
+      plant_02: 5625852827994045734
+      plant_03: 4304606017308014373
+      plant_04: -8685573668399856933
+      plant_05: 3658796607733978684
+      plant_06: 750194542747255013
+      props_sheet_0: 711321984166224884
+      props_sheet_1: 675388231109327966
+      props_sheet_10: -4095128301943388177
+      props_sheet_11: -7920807258500777444
+      props_sheet_12: -5093144321648566244
+      props_sheet_13: 4897384358117875612
+      props_sheet_14: -3610170714120778686
+      props_sheet_15: 4869837160154416134
+      props_sheet_16: 1595476542935604675
+      props_sheet_17: 4645808500584918815
+      props_sheet_18: 7097664123421176839
+      props_sheet_19: 694199697006934851
+      props_sheet_2: -8454932622433829620
+      props_sheet_20: 1971998135021333033
+      props_sheet_21: -4501684143234505823
+      props_sheet_22: 7473298382493440651
+      props_sheet_23: -7197785172000159708
+      props_sheet_24: 7779514426053875116
+      props_sheet_25: 3086025864233721460
+      props_sheet_26: -8029669050096765441
+      props_sheet_27: -2116455380242285939
+      props_sheet_28: 983077747798034684
+      props_sheet_29: -4101504105112528232
+      props_sheet_3: 4839020414899005668
+      props_sheet_30: 6828773540732160463
+      props_sheet_31: 1886701987501791685
+      props_sheet_32: 5987101723580406617
+      props_sheet_33: 5196730280419032668
+      props_sheet_34: 994044460509165557
+      props_sheet_35: 7321478005881801033
+      props_sheet_36: -1800644650863612852
+      props_sheet_37: 6267820533479148685
+      props_sheet_38: -5008991090520790401
+      props_sheet_39: 1172550948567677002
+      props_sheet_4: -3152462481142882754
+      props_sheet_40: -8584457969082715853
+      props_sheet_41: 4644339538997004977
+      props_sheet_42: 1858479539821142585
+      props_sheet_43: 6934647234024856107
+      props_sheet_44: 7347689152600540977
+      props_sheet_5: 7367657147910456627
+      props_sheet_6: -5172622547421155800
+      props_sheet_7: -7826225550548462013
+      props_sheet_8: 6818985371855154740
+      props_sheet_9: -7332739257863733008
+      rock_01: 5779261664789517175
+      rock_02: 5150254678740268156
+      rock_03: 827945225286206680
+      rock_04: 6665676103581548457
+      rock_05: 3573614668944415941
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -5,6 +5,15 @@ using DungeonMerchant.UI;
 
 namespace DungeonMerchant.Enemies
 {
+    [System.Serializable]
+    public sealed class EnemyItemDrop
+    {
+        public string itemId;
+        [Range(0f, 1f)] public float chance = 1f;
+        [Min(1)] public int minAmount = 1;
+        [Min(1)] public int maxAmount = 1;
+    }
+
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D), typeof(EnemySpriteAnimator))]
     public sealed class EnemyBrain : MonoBehaviour, IDamageable
@@ -12,16 +21,24 @@ namespace DungeonMerchant.Enemies
         [Header("Identity and balance")]
         [SerializeField] private string enemyId;
         [SerializeField] private bool isBoss;
+        [SerializeField] private bool useBossSpecial = true;
         [SerializeField, Min(0)] private int experienceReward;
         [SerializeField, Min(0)] private int goldReward;
+        [SerializeField, Min(0)] private int goldRewardMax;
         [SerializeField, Min(1)] private int maxHealth = 40;
         [SerializeField, Min(0)] private int damage = 8;
+        [SerializeField, Min(0)] private int defense;
         [SerializeField, Min(0.1f)] private float moveSpeed = 2f;
         [SerializeField, Min(0.1f)] private float detectionRadius = 7f;
         [SerializeField, Min(0.1f)] private float attackRadius = 1.1f;
         [SerializeField, Min(0.1f)] private float attackCooldown = 1.4f;
         [SerializeField, Range(0f, 1f)] private float attackHitTime = 0.45f;
         [SerializeField, Min(0f)] private float patrolRadius = 2f;
+        [SerializeField, Min(0f)] private float leashRadius;
+        [SerializeField, Range(0f, 1f)] private float defenseThresholdHealthRatio;
+        [SerializeField, Range(0f, 1f)] private float defenseThresholdDamageReduction;
+        [SerializeField, Min(0f)] private float defenseThresholdMoveSpeedMultiplier = 1f;
+        [SerializeField] private EnemyItemDrop[] itemDrops = System.Array.Empty<EnemyItemDrop>();
         [SerializeField] private EnemyAttackType attackType;
         [SerializeField, Min(0.1f)] private float projectileSpeed = 5f;
         [SerializeField] private EnemyProjectile projectilePrefab;
@@ -36,6 +53,8 @@ namespace DungeonMerchant.Enemies
         private Rigidbody2D body;
         private Collider2D hitCollider;
         private EnemySpriteAnimator animationView;
+        private SpriteRenderer visual;
+        private Color baseVisualColor = Color.white;
         private Transform player;
         private PlayerHealth playerHealth;
         private EnemySpawner ownerPool;
@@ -52,6 +71,7 @@ namespace DungeonMerchant.Enemies
         public string EnemyId => enemyId;
         public int CurrentHealth => currentHealth;
         public int MaxHealth => maxHealth;
+        public bool IsInitialized => initialized;
         public bool IsBoss => isBoss;
         public bool ManagedCombat { get; private set; }
         public bool Invulnerable { get; set; }
@@ -72,6 +92,8 @@ namespace DungeonMerchant.Enemies
         private void Awake()
         {
             body = GetComponent<Rigidbody2D>(); hitCollider = GetComponent<Collider2D>(); animationView = GetComponent<EnemySpriteAnimator>();
+            visual = GetComponent<SpriteRenderer>();
+            if (visual != null) baseVisualColor = visual.color;
             body.gravityScale = 0f; body.freezeRotation = true; body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
         }
         private void OnEnable()
@@ -108,12 +130,18 @@ namespace DungeonMerchant.Enemies
                 return;
             }
             if (state == EnemyMotionState.Attack) { UpdateAttack(); return; }
+            if (leashRadius > 0f && Vector2.Distance(transform.position, home) > leashRadius)
+            {
+                lostSightTimer = 0f;
+                Move(home - (Vector2)transform.position, EnemyMotionState.Chase);
+                return;
+            }
             if (player != null && !playerHealthIsDead())
             {
                 float distance = Vector2.Distance(transform.position, player.position);
                 bool visible = distance <= detectionRadius && HasLineOfSight(player.position);
                 if (visible) lostSightTimer = 0.6f; else lostSightTimer -= Time.deltaTime;
-                if (visible && isBoss && Time.time >= specialReadyAt)
+                if (visible && isBoss && useBossSpecial && Time.time >= specialReadyAt)
                 {
                     BeginSpecial();
                     return;
@@ -160,7 +188,13 @@ namespace DungeonMerchant.Enemies
             specialApplied = false;
             specialReadyAt = Time.time + (currentHealth <= maxHealth * 0.3f ? 7f : specialCooldown);
             SetState(EnemyMotionState.Special);
-            if (telegraphEffectPrefab != null) Instantiate(telegraphEffectPrefab, transform.position, Quaternion.identity);
+            if (telegraphEffectPrefab != null)
+            {
+                AnimatedSpriteEffect warning = Instantiate(telegraphEffectPrefab, transform.position, Quaternion.identity);
+                // The level warning ring uses a 0.84-unit base radius; match its edge to the hit radius.
+                float warningRadius = Mathf.Max(0.1f, specialRadius / 0.84f);
+                warning.transform.localScale = Vector3.one * warningRadius;
+            }
         }
         private void UpdateSpecial()
         {
@@ -219,8 +253,10 @@ namespace DungeonMerchant.Enemies
         private void Move(Vector2 direction, EnemyMotionState motion)
         {
             if (direction.sqrMagnitude < 0.001f) { body.linearVelocity = Vector2.zero; SetState(EnemyMotionState.Idle); return; }
-            facing = direction.normalized; body.linearVelocity = facing * moveSpeed; animationView.SetFacing(facing); SetState(motion);
+            facing = direction.normalized; body.linearVelocity = facing * CurrentMoveSpeed; animationView.SetFacing(facing); SetState(motion);
         }
+        private float CurrentMoveSpeed => defenseThresholdHealthRatio > 0f && currentHealth <= maxHealth * defenseThresholdHealthRatio
+            ? moveSpeed * defenseThresholdMoveSpeedMultiplier : moveSpeed;
         private Vector2 ChooseSteering(Vector2 desired)
         {
             if (desired.sqrMagnitude < 0.001f) return Vector2.zero;
@@ -272,13 +308,31 @@ namespace DungeonMerchant.Enemies
         public void TakeDamage(int amount, Vector2 hitDirection, float knockback = 0f)
         {
             if (state == EnemyMotionState.Dead || Invulnerable || amount <= 0) return;
-            currentHealth = Mathf.Max(0, currentHealth - amount);
+            int reducedDamage = Mathf.Max(1, amount - defense);
+            if (defenseThresholdHealthRatio > 0f && currentHealth <= maxHealth * defenseThresholdHealthRatio)
+                reducedDamage = Mathf.Max(1, Mathf.CeilToInt(reducedDamage * (1f - defenseThresholdDamageReduction)));
+            currentHealth = Mathf.Max(0, currentHealth - reducedDamage);
+            FlashOnDamage();
             if (currentHealth == 0) { Die(); return; }
             if (hitEffectPrefab != null) Instantiate(hitEffectPrefab, transform.position, Quaternion.identity);
             if (ManagedCombat) return;
             if (hitDirection.sqrMagnitude > 0.001f) facing = hitDirection.normalized;
             if (body != null) body.AddForce(facing * (knockback > 0f ? knockback : knockbackForce), ForceMode2D.Impulse);
             hurtUntil = Time.time + 0.22f; SetState(EnemyMotionState.Hurt);
+        }
+
+        private void FlashOnDamage()
+        {
+            if (visual == null) visual = GetComponent<SpriteRenderer>();
+            if (visual == null) return;
+            CancelInvoke(nameof(ResetDamageFlash));
+            visual.color = new Color(1f, 0.62f, 0.62f, baseVisualColor.a);
+            Invoke(nameof(ResetDamageFlash), 0.12f);
+        }
+
+        private void ResetDamageFlash()
+        {
+            if (visual != null && state != EnemyMotionState.Dead) visual.color = baseVisualColor;
         }
         private void Die()
         {
@@ -292,12 +346,14 @@ namespace DungeonMerchant.Enemies
                 PlayerInventory inv = player.GetComponent<PlayerInventory>();
                 if (inv != null)
                 {
-                    if (goldReward > 0 && !inv.AddGold(goldReward))
+                    int goldAmount = goldRewardMax > goldReward ? Random.Range(goldReward, goldRewardMax + 1) : goldReward;
+                    if (goldAmount > 0 && !inv.AddGold(goldAmount))
                     {
                         var run = DungeonMerchant.Levels.CryptLevelController.Instance;
-                        if (run != null) run.DropGold(transform.position, goldReward);
-                        else Debug.LogWarning("Gold reward could not be delivered: " + goldReward, this);
+                        if (run != null) run.DropGold(transform.position, goldAmount);
+                        else Debug.LogWarning("Gold reward could not be delivered: " + goldAmount, this);
                     }
+                    GrantItemDrops(inv);
                 }
 
                 PlayerQuestLog quests = player.GetComponent<PlayerQuestLog>();
@@ -323,6 +379,20 @@ namespace DungeonMerchant.Enemies
             Died?.Invoke(this);
             CancelInvoke(nameof(ReturnToPool));
             Invoke(nameof(ReturnToPool), Mathf.Max(0.45f, (animationView.FrameCount / 8f) + 0.15f));
+        }
+
+        private void GrantItemDrops(PlayerInventory inventory)
+        {
+            if (itemDrops == null) return;
+            foreach (EnemyItemDrop drop in itemDrops)
+            {
+                if (drop == null || string.IsNullOrWhiteSpace(drop.itemId) || Random.value > Mathf.Clamp01(drop.chance)) continue;
+                int min = Mathf.Max(1, drop.minAmount);
+                int max = Mathf.Max(min, drop.maxAmount);
+                int amount = Random.Range(min, max + 1);
+                if (!inventory.AddItem(drop.itemId, amount))
+                    Debug.LogWarning($"Loot '{drop.itemId}' x{amount} could not be added to the full inventory.", this);
+            }
         }
 
         private void ReturnToPool()

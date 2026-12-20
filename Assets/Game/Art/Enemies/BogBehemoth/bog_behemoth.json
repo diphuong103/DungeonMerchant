@@ -1,0 +1,413 @@
+{
+ "version": 1,
+ "id": "bog_behemoth",
+ "name": "Corrupted Bog Behemoth",
+ "nameVi": "Cự Thần Đầm Lầy Nhiễm Độc",
+ "tier": "boss",
+ "dataSource": "Dungeon_Merchant_Items_Complete.xlsx (Enemies B002, EnemyLoot LT020, StatusEffects, Items)",
+ "units": {
+  "distance": "tile (1 tile = 32 px trong demo)",
+  "time": "giây",
+  "damageFormula": "dmg = power x multiplier x 100 / (100 + defense cua muc tieu); skill vat ly dung Attack, skill phep dung MagicPower"
+ },
+ "enemyRef": {
+  "enemyId": "B002",
+  "enemyName": "Nữ Hoàng Nhện U Minh",
+  "dungeonId": "D02",
+  "lootTableId": "LT020",
+  "note": "Boss D02 trong file la Nu Hoang Nhen U Minh; Behemoth dung so lieu va bang roi cua slot boss nay."
+ },
+ "stats": {
+  "level": 14,
+  "maxHP": 3429,
+  "attack": 68,
+  "magicPower": 60,
+  "defense": 26,
+  "magicDefense": 21,
+  "moveSpeed": 3.0,
+  "attackRange": 2.5,
+  "attackCooldown": 1.6,
+  "exp": 2200,
+  "hitRadius": 1.6
+ },
+ "sprites": {
+  "sheet": "boss_sheet.png",
+  "cell": {
+   "w": 446,
+   "h": 428
+  },
+  "pivot": "bottom-center",
+  "animations": {
+   "idle": {
+    "row": 0,
+    "frames": 8,
+    "fps": 8,
+    "loop": true
+   },
+   "cast": {
+    "row": 1,
+    "frames": 8,
+    "fps": 8,
+    "loop": false
+   },
+   "slam": {
+    "row": 2,
+    "frames": 8,
+    "fps": 10,
+    "loop": false
+   }
+  },
+  "note": "Animation tao thu tuc tu anh tinh (thở, sáng rune, lao/đập) nên la animation don gian, co the thay bang art ve tay cung ten khung."
+ },
+ "phases": [
+  {
+   "id": "P1",
+   "hpFromPct": 100,
+   "hpToPct": 65,
+   "skills": [
+    "root_slam",
+    "toxic_spore_shockwave",
+    "cursed_acid_geyser"
+   ],
+   "cooldownMultiplier": 1.0
+  },
+  {
+   "id": "P2",
+   "hpFromPct": 65,
+   "hpToPct": 30,
+   "skills": [
+    "root_slam",
+    "toxic_spore_shockwave",
+    "cursed_acid_geyser",
+    "thorn_bramble_wall"
+   ],
+   "cooldownMultiplier": 0.85,
+   "onEnter": {
+    "announce": "Rễ cổ thụ trỗi dậy!"
+   }
+  },
+  {
+   "id": "P3",
+   "hpFromPct": 30,
+   "hpToPct": 0,
+   "skills": [
+    "root_slam",
+    "toxic_spore_shockwave",
+    "cursed_acid_geyser",
+    "thorn_bramble_wall"
+   ],
+   "cooldownMultiplier": 0.7,
+   "onEnter": {
+    "announce": "Cự thần cuồng nộ!",
+    "selfBuff": {
+     "statusId": "SE008",
+     "statusName": "AttackUp",
+     "value": 0.2,
+     "duration": 15.0,
+     "stackLimit": 1
+    },
+    "modifiers": {
+     "geyserSpots": 5,
+     "shockwaveDouble": true
+    }
+   }
+  }
+ ],
+ "globalCooldown": 1.2,
+ "skills": {
+  "root_slam": {
+   "name": "Root Slam Impact Crater",
+   "nameVi": "Đập Rễ Tạo Hố",
+   "kind": "melee_ground",
+   "power": "attack",
+   "multiplier": 1.8,
+   "castRange": 5.0,
+   "cooldown": 5,
+   "windup": 0.9,
+   "anim": "slam",
+   "telegraph": {
+    "shape": "circle",
+    "radius": 3.5,
+    "offset": 2.5,
+    "duration": 0.9
+   },
+   "hit": {
+    "shape": "circle",
+    "radius": 3.5,
+    "offset": 2.5,
+    "at": 0.9
+   },
+   "effects": [
+    {
+     "statusId": "SE006",
+     "statusName": "Stun",
+     "value": 0.0,
+     "duration": 1.5,
+     "stackLimit": 1
+    }
+   ],
+   "vfx": {
+    "sheet": "root_crater_sheet.png",
+    "cell": {
+     "w": 400,
+     "h": 243
+    },
+    "frames": 10,
+    "fps": 14,
+    "blend": "normal",
+    "loop": false,
+    "anchor": "center",
+    "hold": {
+     "frame": 4,
+     "duration": 5.0
+    }
+   },
+   "zone": {
+    "id": "crater",
+    "radius": 3.5,
+    "duration": 6,
+    "effect": {
+     "statusId": "SE004",
+     "statusName": "Slow",
+     "value": -0.3,
+     "duration": 4.0,
+     "stackLimit": 1
+    },
+    "refreshEvery": 1.0
+   },
+   "cameraShake": {
+    "amp": 6,
+    "time": 0.35
+   }
+  },
+  "toxic_spore_shockwave": {
+   "name": "Toxic Spore Shockwave",
+   "nameVi": "Sóng Bào Tử Độc",
+   "kind": "expanding_ring",
+   "power": "magicPower",
+   "multiplier": 1.2,
+   "castRange": 9.0,
+   "cooldown": 9,
+   "windup": 1.2,
+   "anim": "cast",
+   "telegraph": {
+    "shape": "circle",
+    "radius": 7.0,
+    "offset": 0,
+    "duration": 1.2
+   },
+   "hit": {
+    "shape": "ring",
+    "fromRadius": 1.5,
+    "toRadius": 7.0,
+    "expandTime": 1.0,
+    "at": 1.2,
+    "hitOnce": true,
+    "ringThickness": 1.4
+   },
+   "effects": [
+    {
+     "statusId": "SE001",
+     "statusName": "Poison",
+     "value": 0.02,
+     "duration": 10.0,
+     "stackLimit": 3
+    }
+   ],
+   "vfx": {
+    "sheet": "spore_shockwave_sheet.png",
+    "cell": {
+     "w": 669,
+     "h": 450
+    },
+    "frames": 10,
+    "fps": 10,
+    "blend": "additive",
+    "loop": false,
+    "anchor": "center"
+   },
+   "doubleDelay": 1.1
+  },
+  "cursed_acid_geyser": {
+   "name": "Cursed Acid Geyser",
+   "nameVi": "Mạch Axit Nguyền Rủa",
+   "kind": "targeted_spots",
+   "power": "magicPower",
+   "multiplier": 1.5,
+   "castRange": 11.0,
+   "cooldown": 8,
+   "windup": 0.8,
+   "anim": "cast",
+   "spots": 3,
+   "spotSpread": 3.5,
+   "telegraph": {
+    "shape": "circle",
+    "radius": 1.6,
+    "duration": 1.2
+   },
+   "hit": {
+    "shape": "circle",
+    "radius": 1.6,
+    "at": 1.2
+   },
+   "effects": [
+    {
+     "statusId": "SE001",
+     "statusName": "Poison",
+     "value": 0.02,
+     "duration": 10.0,
+     "stackLimit": 3
+    }
+   ],
+   "vfx": {
+    "sheet": "acid_geyser_sheet.png",
+    "cell": {
+     "w": 345,
+     "h": 284
+    },
+    "frames": 12,
+    "fps": 14,
+    "blend": "normal",
+    "loop": false,
+    "anchor": "bottom-center",
+    "hold": {
+     "frame": 7,
+     "duration": 4.0
+    }
+   },
+   "zone": {
+    "id": "acid_pool",
+    "radius": 1.6,
+    "duration": 5,
+    "tickDamagePower": "magicPower",
+    "tickMultiplier": 0.15,
+    "tickEvery": 1.0,
+    "effect": {
+     "statusId": "SE001",
+     "statusName": "Poison",
+     "value": 0.02,
+     "duration": 10.0,
+     "stackLimit": 3
+    }
+   }
+  },
+  "thorn_bramble_wall": {
+   "name": "Thorn & Bramble Wall Eruption",
+   "nameVi": "Tường Gai Trồi Lên",
+   "kind": "line_wall",
+   "power": "attack",
+   "multiplier": 0.8,
+   "castRange": 10.0,
+   "cooldown": 12,
+   "windup": 1.0,
+   "anim": "cast",
+   "telegraph": {
+    "shape": "rect",
+    "length": 6.0,
+    "width": 3.0,
+    "offset": 4.0,
+    "duration": 1.0
+   },
+   "hit": {
+    "shape": "rect",
+    "length": 6.0,
+    "width": 3.0,
+    "offset": 4.0,
+    "at": 1.0
+   },
+   "effects": [
+    {
+     "statusId": "SE005",
+     "statusName": "Bleed",
+     "value": 0.015,
+     "duration": 8.0,
+     "stackLimit": 5
+    }
+   ],
+   "vfx": {
+    "sheet": "thorn_wall_sheet.png",
+    "cell": {
+     "w": 406,
+     "h": 244
+    },
+    "frames": 10,
+    "fps": 12,
+    "blend": "normal",
+    "loop": false,
+    "anchor": "bottom-center",
+    "hold": {
+     "frame": 5,
+     "duration": 6.0
+    }
+   },
+   "zone": {
+    "id": "thorn_wall",
+    "shape": "rect",
+    "length": 6.0,
+    "width": 3.0,
+    "duration": 6,
+    "blocksMovement": true,
+    "tickDamagePower": "attack",
+    "tickMultiplier": 0.3,
+    "tickEvery": 1.0,
+    "effect": {
+     "statusId": "SE004",
+     "statusName": "Slow",
+     "value": -0.3,
+     "duration": 4.0,
+     "stackLimit": 1
+    }
+   }
+  }
+ },
+ "drops": [
+  {
+   "itemId": "I053",
+   "itemName": "Huy hiệu thợ săn",
+   "chance": 1.0,
+   "min": 1,
+   "max": 1
+  },
+  {
+   "itemId": "I058",
+   "itemName": "Tinh thể Rừng",
+   "chance": 1.0,
+   "min": 1,
+   "max": 1
+  },
+  {
+   "itemId": "I069",
+   "itemName": "Cung của thủ lĩnh",
+   "chance": 1.0,
+   "min": 1,
+   "max": 1
+  },
+  {
+   "itemId": "I104",
+   "itemName": "Hắc Thiết",
+   "chance": 1.0,
+   "min": 3,
+   "max": 5
+  },
+  {
+   "itemId": "I108",
+   "itemName": "Nguyệt Lộ Thảo",
+   "chance": 0.8,
+   "min": 2,
+   "max": 3
+  },
+  {
+   "itemId": "I137",
+   "itemName": "Bùa Phong Diệp",
+   "chance": 0.35,
+   "min": 1,
+   "max": 1
+  }
+ ],
+ "gold": {
+  "itemId": "I017",
+  "itemName": "Vàng",
+  "min": 936,
+  "max": 1170
+ }
+}
