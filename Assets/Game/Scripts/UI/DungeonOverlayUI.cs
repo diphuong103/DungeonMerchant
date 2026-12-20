@@ -93,7 +93,11 @@ namespace DungeonMerchant.UI
 
         public void GiveUp() => ShowGameOver();
 
-        private void HandlePlayerDied() => ShowGameOver();
+        private void HandlePlayerDied()
+        {
+            // Levels with a checkpoint revive the player themselves.
+            if (FindFirstObjectByType<DungeonMerchant.Levels.Level2CheckpointRespawn>() == null) ShowGameOver();
+        }
 
         private void ShowGameOver()
         {
@@ -141,6 +145,8 @@ namespace DungeonMerchant.UI
 
         public static void NotifyBossDefeated(string rewardName = null)
         {
+            // Level 2 ends at its exit portal, so the player can still collect loot first.
+            if (FindFirstObjectByType<DungeonMerchant.Levels.Level2NorthDungeonEntrance>() != null) return;
             if (Instance == null)
             {
                 Debug.LogWarning("Boss was defeated, but no DungeonOverlayUI is present in the scene.");

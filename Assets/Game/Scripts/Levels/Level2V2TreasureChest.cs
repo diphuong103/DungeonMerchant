@@ -20,6 +20,7 @@ namespace DungeonMerchant.Levels
         [SerializeField, Min(0)] private int manaPotions = 3;
         [SerializeField, Min(0)] private int goldReward = 40;
         [SerializeField, Min(0)] private int manaRestored = 60;
+        [SerializeField, Tooltip("Item consumed to open the chest. Empty means unlocked.")] private string requiredItemId;
         private Transform player;
         private PlayerInventory inventory;
         private PlayerStats stats;
@@ -60,7 +61,6 @@ namespace DungeonMerchant.Levels
             prompt.color = new Color(1f, 0.83f, 0.34f);
             prompt.outlineWidth = 0.2f;
             prompt.outlineColor = Color.black;
-            prompt.text = GameplayInput.InteractionLabel + " / E MỞ RƯƠNG";
             prompt.gameObject.SetActive(false);
             var textRenderer = prompt.GetComponent<MeshRenderer>();
             if (textRenderer != null) textRenderer.sortingOrder = 100;
@@ -80,7 +80,11 @@ namespace DungeonMerchant.Levels
                 }
             }
             bool near = player != null && Vector2.Distance(player.position, transform.position) <= interactionRadius;
-            if (prompt != null) prompt.gameObject.SetActive(near);
+            if (prompt != null)
+            {
+                prompt.gameObject.SetActive(near);
+                if (near) prompt.text = HasKey ? GameplayInput.InteractionLabel + " / E MỞ RƯƠNG" : "CẦN CHÌA KHÓA ĐỂ MỞ";
+            }
             if (!near || HubMenuHotkeys.WorldInputBlocked) return;
             bool alternateE = Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
             if (GameplayInput.InteractionPressed || alternateE)
@@ -91,15 +95,18 @@ namespace DungeonMerchant.Levels
             }
         }
 
+        private bool HasKey => string.IsNullOrEmpty(requiredItemId) || (inventory != null && inventory.CountOf(requiredItemId) > 0);
+
         private void Open()
         {
-            if (inventory == null) return;
+            if (inventory == null || !HasKey) return;
             inventory.Initialize();
             // Reserve two slots first so the guaranteed boss supplies cannot be lost to a full bag.
             inventory.EnsureCapacity(inventory.UsedItemSlots + 2);
             bool healthPotionAdded = healthPotions == 0 || inventory.AddItem("I127", healthPotions);
             bool manaPotionAdded = manaPotions == 0 || inventory.AddItem("I130", manaPotions);
             if (!healthPotionAdded || !manaPotionAdded) return;
+            if (!string.IsNullOrEmpty(requiredItemId)) inventory.RemoveItem(requiredItemId, 1);
 
             if (goldReward > 0) inventory.AddGold(goldReward);
             if (stats != null && manaRestored > 0) stats.RestoreMana(manaRestored);
@@ -107,6 +114,7 @@ namespace DungeonMerchant.Levels
             if (openedSprite != null && chestRenderer != null) chestRenderer.sprite = openedSprite;
             if (prompt != null) prompt.gameObject.SetActive(false);
             PlayerSaveAgent.RecordLevel2Pickup(chestId);
+            DungeonMerchant.Core.AudioService.Cue("pickup");
             FSFloatingText.Spawn(transform.position + Vector3.up * 1.2f,
                 $"RƯƠNG MỞ: +{healthPotions} BÌNH MÁU • +{manaPotions} BÌNH MANA • +{goldReward} VÀNG" +
                 (manaRestored > 0 ? $" • HỒI {manaRestored} MANA" : ""),

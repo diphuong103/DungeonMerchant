@@ -21,6 +21,10 @@ public static class Level2V2MapBuilder
         var layout = Newtonsoft.Json.JsonConvert.DeserializeObject<MapLayout>(
             File.ReadAllText("Assets/Game/Art/Environments/Level02_CryptV2/map_layout.json"));
         var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+        // This build clears every tile, so it must never run over a map that is painted by hand.
+        if (System.Array.Exists(scene.GetRootGameObjects(), g => g.name == "MAP_CANVAS"))
+            throw new System.InvalidOperationException("This map is painted by hand under MAP_CANVAS. " +
+                "Use Tools/Improve Map/Tile Palette instead; rebuilding from JSON would erase the painted tiles.");
         var gridGO = System.Array.Find(scene.GetRootGameObjects(), g => g.name == "Dungeon Grid");
         if (gridGO == null) throw new System.InvalidOperationException("Active scene needs Dungeon Grid.");
         var sprites = new Dictionary<string, Sprite>();

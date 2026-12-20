@@ -123,12 +123,7 @@ namespace DungeonMerchant.UI
             caster = player.GetComponent<PlayerSkillCaster>();
             controller = player.GetComponent<TopDownCharacterController>();
 
-            if (inventory != null)
-            {
-                inventory.Initialize();
-                EnsurePotionStacks("I127");
-                EnsurePotionStacks("I130");
-            }
+            if (inventory != null) inventory.Initialize();
             if (spellbook != null)
             {
                 spellbook.Initialize();
@@ -146,18 +141,13 @@ namespace DungeonMerchant.UI
             }
         }
 
-        private void EnsurePotionStacks(string itemId)
-        {
-            if (inventory == null || inventory.CountOf(itemId) >= 2 || inventory.Database == null
-                || !inventory.Database.TryGet(itemId, out ItemData item)) return;
-            inventory.AddItem(item, 2 - inventory.CountOf(itemId));
-        }
-
         private void Build()
         {
             RectTransform root = transform as RectTransform;
             if (root == null) return;
             BuildPlayerPanel(root);
+            CreateText("Menu Keys", "B: Túi đồ  •  Tab: Nhân vật  •  P: Tạm dừng", root,
+                new Vector2(16f, -138f), new Vector2(420f, 22f), 14f, Gold, TextAlignmentOptions.Left);
             BuildBossFreeMapPanel(root);
             BuildHotbar(root);
         }

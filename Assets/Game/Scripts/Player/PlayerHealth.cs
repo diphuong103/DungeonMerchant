@@ -56,6 +56,7 @@ namespace DungeonMerchant.Player
             invulnerableUntil = Time.time + invulnerabilitySeconds;
             if (body != null && knockback > 0f)
                 body.AddForce(hitDirection.normalized * knockback, ForceMode2D.Impulse);
+            DungeonMerchant.Core.AudioService.Cue(IsDead ? "death" : "hurt");
             if (IsDead)
             {
                 Died?.Invoke();

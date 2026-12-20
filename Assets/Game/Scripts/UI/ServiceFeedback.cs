@@ -18,8 +18,16 @@ public sealed class ServiceFeedback : MonoBehaviour
         if (flash) feedback.StartCoroutine(feedback.Flash());
     }
 
+    private static string AuthoredCue(string cue)
+    {
+        if (cue.StartsWith("outdoor_")) return "attack";
+        SpellDefinition spell = SpellCatalog.Get(cue);
+        return spell == null ? "service" : spell.IsPhysical ? "weapon-skill" : "magic-skill";
+    }
+
     private void Emit(string cue)
     {
+        if (DungeonMerchant.Core.AudioService.Cue(AuthoredCue(cue))) return;
         if (source == null) { source = gameObject.AddComponent<AudioSource>(); source.playOnAwake = false; source.spatialBlend = 0; source.volume = .18f; }
         if (!clips.TryGetValue(cue, out var clip))
         {

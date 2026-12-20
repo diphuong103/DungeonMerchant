@@ -11,13 +11,21 @@ namespace DungeonMerchant.Levels
         {
             // Music and source ownership live in AudioService; retain original cues until replacement clips are authored.
         }
+        // Crypt events are named per enemy; the catalog only holds shared clips.
+        private static string AuthoredCue(string id)
+        {
+            if (id == "victory") return id;
+            if (id == "seal") return "pickup";
+            return id.Contains("warning") || id == "battle" || id == "ritual" ? "warning" : "attack";
+        }
         public void Cue(string id, bool strong)
         {
+            if (DungeonMerchant.Core.AudioService.Cue(AuthoredCue(id), strong ? 1f : .65f)) return;
             int key = 0; foreach (char c in id) key = (key * 31 + c) & 0x7fff;
             int pitch = 140 + key % 350;
             if (id == "victory") pitch = 660;
             var audio = DungeonMerchant.Core.AudioService.Instance;
-            if (audio == null || audio.PlayCue(id, strong ? 1f : .65f)) return;
+            if (audio == null) return;
             audio.PlayFallback(Tone(pitch, strong ? 0.65f : 0.3f), strong ? .2f : .13f, id);
         }
         private AudioClip Tone(int pitch, float length)

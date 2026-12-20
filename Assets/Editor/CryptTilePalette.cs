@@ -102,12 +102,28 @@ public static class CryptTilePalette
     }
 
     [MenuItem("Tools/Improve Map/Tile Palette/Paint Ground")]
-    public static void PaintGround() => OpenFor("Ground");
+    public static void PaintGround() => OpenFor("Ground", "Floor_Stone_A");
+
+    [MenuItem("Tools/Improve Map/Tile Palette/Paint Ground Details")]
+    public static void PaintGroundDetails() => OpenFor("Ground Details", "Detail_Moss_1");
 
     [MenuItem("Tools/Improve Map/Tile Palette/Paint Walls")]
-    public static void PaintWalls() => OpenFor("Walls");
+    public static void PaintWalls() => OpenFor("Walls", "Wall_Fill_A");
 
-    static void OpenFor(string layer)
+    /// <summary>Level 1 keeps the grid at the scene root; Level 2 keeps it under MAP_CANVAS.</summary>
+    static Transform FindGrid(Scene scene)
+    {
+        foreach (var root in scene.GetRootGameObjects())
+        {
+            if (root.name == "Dungeon Grid") return root.transform;
+            if (root.name != "MAP_CANVAS") continue;
+            var nested = root.transform.Find("Dungeon Grid");
+            if (nested != null) return nested;
+        }
+        return null;
+    }
+
+    static void OpenFor(string layer, string startTile)
     {
         var palette = AssetDatabase.LoadAssetAtPath<GameObject>(PalettePath);
         if (palette == null) throw new InvalidOperationException("Create TP Crypt first.");
@@ -115,8 +131,8 @@ public static class CryptTilePalette
         window.Show();
         GridPaintingState.palette = palette;
         var scene = SceneManager.GetActiveScene();
-        var grid = Array.Find(scene.GetRootGameObjects(), go => go.name == "Dungeon Grid");
-        var target = grid == null ? null : grid.transform.Find(layer);
+        var grid = FindGrid(scene);
+        var target = grid == null ? null : grid.Find(layer);
         if (target != null && target.GetComponent<Tilemap>() != null)
         {
             Selection.activeGameObject = target.gameObject;
@@ -131,14 +147,20 @@ public static class CryptTilePalette
                 if (brush != null)
                 {
                     var source = palette.GetComponentInChildren<Tilemap>();
-                    int column = layer == "Walls" ? 10 : 0;
-                    brush.Pick(palette.GetComponent<Grid>(), source.gameObject,
-                        new BoundsInt(column, 0, 0, 1, 1, 1), Vector3Int.zero);
+                    foreach (var cell in source.cellBounds.allPositionsWithin)
+                    {
+                        var tile = source.GetTile(cell);
+                        if (tile == null || tile.name != startTile) continue;
+                        brush.Pick(palette.GetComponent<Grid>(), source.gameObject,
+                            new BoundsInt(cell, Vector3Int.one), Vector3Int.zero);
+                        break;
+                    }
                     UnityEditor.EditorTools.ToolManager.SetActiveTool<PaintTool>();
                 }
                 if (window != null) window.Repaint();
             };
         }
+        else Debug.LogWarning($"Scene '{scene.name}' has no Dungeon Grid/{layer} tilemap to paint on.");
         window.Repaint();
     }
 }

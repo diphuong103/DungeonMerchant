@@ -43,6 +43,7 @@ namespace Cainos.PixelArtTopDown_Basic
             upgraded = false;
             RefreshExample();
             popupRoot.SetActive(true);
+            DungeonMerchant.Core.AudioService.Cue("npc");
         }
 
         public void Close()

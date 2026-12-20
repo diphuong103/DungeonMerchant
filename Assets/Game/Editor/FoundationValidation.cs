@@ -83,7 +83,7 @@ public static class FoundationValidation
             while(property.NextVisible(true))if(property.propertyType==SerializedPropertyType.ObjectReference&&property.name!="m_Script")
                 Check(report,property.objectReferenceValue!=null,"Settings reference: "+property.propertyPath);
             var audio=Resources.Load<AudioCatalog>("GameAudioCatalog");
-            Check(report,audio!=null&&audio.tracks.Length==7&&audio.tracks.All(t=>t.clip!=null),"Seven supplied region/Crypt tracks are wired");
+            Check(report,audio!=null&&audio.tracks.Length==9&&audio.tracks.All(t=>t.clip!=null),"Nine region/Crypt/Level 2 tracks are wired");
             Check(report,audio.music!=null&&audio.sfx!=null&&audio.ui!=null,"All audio groups assigned");
             foreach(string parameter in new[]{"MasterVolume","MusicVolume","SfxVolume","UiVolume"})
                 Check(report,audio.mixer.GetFloat(parameter,out float volume),"Exposed mixer parameter: "+parameter);

@@ -70,6 +70,7 @@ namespace DungeonMerchant.Levels
             stats.RestoreHealth(healthRestored);
             stats.RestoreMana(manaRestored);
             readyAt = Time.time + cooldownSeconds;
+            DungeonMerchant.Core.AudioService.Cue("service");
             var spriteRenderer = GetComponent<SpriteRenderer>();
             FSFloatingText.Spawn(transform.position + Vector3.up * 1.35f,
                 $"HỒI PHỤC +{healthRestored} MÁU · +{manaRestored} MANA",

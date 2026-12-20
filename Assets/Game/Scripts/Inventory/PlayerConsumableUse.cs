@@ -50,6 +50,7 @@ public sealed class PlayerConsumableUse : MonoBehaviour
         if (item.Cooldown > 0f)
             effectCooldownUntil[item.EffectType] = Time.time + item.Cooldown;
 
+        DungeonMerchant.Core.AudioService.Cue("potion");
         ItemUsed?.Invoke(item);
         PlayerQuestLog quests = GetComponent<PlayerQuestLog>();
         if (quests != null)

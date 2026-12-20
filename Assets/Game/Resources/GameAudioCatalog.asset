@@ -31,62 +31,81 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: aa75bcae603550e44b525cf4df2c993b, type: 3}
   - id: CryptBoss
     clip: {fileID: 8300000, guid: 37b4c374aafe0ab4b8443c8c09d270e3, type: 3}
+  - id: Level2
+    clip: {fileID: 8300000, guid: aa75bcae603550e44b525cf4df2c993b, type: 3}
+  - id: Level2Boss
+    clip: {fileID: 8300000, guid: 37b4c374aafe0ab4b8443c8c09d270e3, type: 3}
   cues:
   - id: attack
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 61a9ddf3479f1044db73b6ee34cd2203, type: 3}
     ui: 0
-    volume: 0.7
+    volume: 0.35
     cooldown: 0.08
   - id: weapon-skill
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: ea149a316a526994f9d4c1b4ecc34689, type: 3}
     ui: 0
-    volume: 0.7
+    volume: 0.6
+    cooldown: 0.08
+  - id: magic-skill
+    clip: {fileID: 8300000, guid: f20a1f377d4500d4682703a22ac9fb4f, type: 3}
+    ui: 0
+    volume: 0.5
     cooldown: 0.08
   - id: hurt
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 74b82aca2e2da8a45a79f3ddd4bb5ad2, type: 3}
     ui: 0
-    volume: 0.7
-    cooldown: 0.08
+    volume: 0.6
+    cooldown: 0.2
   - id: death
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: da5044b07c6ac634eb69e9e36f4f43f5, type: 3}
     ui: 0
-    volume: 0.7
+    volume: 0.75
+    cooldown: 0.5
+  - id: enemy-death
+    clip: {fileID: 8300000, guid: 76c7d316de79e014482cd5c23ab790f8, type: 3}
+    ui: 0
+    volume: 0.55
     cooldown: 0.08
   - id: pickup
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 2d2469e0ba1ad8947b6c250d4cb68ecd, type: 3}
     ui: 0
-    volume: 0.7
+    volume: 0.45
     cooldown: 0.08
   - id: service
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 037510de58548bf49bb442ff8b9280d8, type: 3}
     ui: 0
-    volume: 0.7
-    cooldown: 0.08
+    volume: 0.5
+    cooldown: 0.1
   - id: npc
-    clip: {fileID: 0}
-    ui: 0
-    volume: 0.7
-    cooldown: 0.08
-  - id: ui
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 78ea9af882152de47895436477c478c3, type: 3}
     ui: 1
-    volume: 0.7
-    cooldown: 0.08
+    volume: 0.4
+    cooldown: 0.15
+  - id: ui
+    clip: {fileID: 8300000, guid: eb14db294aee2bf4f8cb1c50458d8cb2, type: 3}
+    ui: 1
+    volume: 0.35
+    cooldown: 0.05
   - id: warning
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 781dbc582979a3d4a9d43d66025dfc53, type: 3}
     ui: 0
-    volume: 0.7
-    cooldown: 0.08
+    volume: 0.28
+    cooldown: 0.25
   - id: impact
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 31f7800ac5275964faaf28f3008b8212, type: 3}
     ui: 0
-    volume: 0.7
+    volume: 0.45
     cooldown: 0.08
   - id: victory
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 37167ad2f78ae8b4da7d1f74a746297a, type: 3}
     ui: 0
-    volume: 0.7
-    cooldown: 0.08
+    volume: 0.85
+    cooldown: 2
+  - id: potion
+    clip: {fileID: 8300000, guid: 562cde54be5a36f4e8835fbdfd221603, type: 3}
+    ui: 0
+    volume: 0.4
+    cooldown: 0.1
   maxVoices: 12
   crossfade: 1.5
   regionDebounce: 0.6

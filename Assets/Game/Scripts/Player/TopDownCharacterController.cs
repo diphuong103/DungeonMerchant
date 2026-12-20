@@ -1348,6 +1348,7 @@ namespace Cainos.PixelArtTopDown_Basic
 
         private IEnumerator PlayWeaponAttack(IEnumerator action, ItemData weapon)
         {
+            DungeonMerchant.Core.AudioService.Cue("attack");
             // A last-durability hit still resolves with its weapon before it breaks.
             try { while (action.MoveNext()) yield return action.Current; }
             finally
@@ -1387,6 +1388,7 @@ namespace Cainos.PixelArtTopDown_Basic
         {
             if (punchFrames == null || punchFrames.Length == 0 || spriteRenderer == null)
                 yield break;
+            DungeonMerchant.Core.AudioService.Cue("attack");
 
             isAttacking = true;
             Vector2 attackFacing = lastFacing;
@@ -1617,6 +1619,7 @@ namespace Cainos.PixelArtTopDown_Basic
             if (castFrames == null || castFrames.Length == 0 || spriteRenderer == null)
                 yield break;
 
+            DungeonMerchant.Core.AudioService.Cue("magic-skill");
             isAttacking = true;
             isCasting = true;
             isSprinting = false;

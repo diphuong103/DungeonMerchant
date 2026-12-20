@@ -1,8 +1,12 @@
 using System.Collections.Generic;
+using DungeonMerchant.Enemies;
 using DungeonMerchant.Levels;
 using FourSeasonsWorld;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace DungeonMerchant.Core
 {
@@ -19,6 +23,8 @@ namespace DungeonMerchant.Core
         private string currentTrack, candidate;
         private float candidateSince;
         private Transform player;
+        private EnemyBrain level2Boss;
+        private bool level2BossSearched;
         private bool focused = true;
         public int VoiceCount => voices != null ? voices.Length : 0;
         public string CurrentTrack => currentTrack;
@@ -63,6 +69,8 @@ namespace DungeonMerchant.Core
         {
             player = null;
             candidate = null;
+            level2Boss = null;
+            level2BossSearched = false;
             // Keep an existing fade across scene changes; do not restart identical music.
         }
 
@@ -86,6 +94,7 @@ namespace DungeonMerchant.Core
         {
             GameSettingsService.Tick();
             if (catalog == null || music == null) return;
+            PlayButtonClick();
             string desired = DesiredTrack();
             if (desired != candidate) { candidate = desired; candidateSince = Time.unscaledTime; }
             if (currentTrack != desired && Time.unscaledTime - candidateSince >= catalog.regionDebounce) PlayMusic(desired);
@@ -109,9 +118,24 @@ namespace DungeonMerchant.Core
                 var go = GameObject.FindGameObjectWithTag("Player");
                 if (go != null) player = go.transform;
             }
+            if (SceneManager.GetActiveScene().name == "level2_v2") return Level2Track();
             if (player == null || SeasonalDiscoveryProgress.InSafeHub(player.position)) return "Hub";
             string region = SeasonalDiscoveryProgress.RegionAt(player.position);
             return catalog.Track(region) != null ? region : "Hub";
+        }
+
+        private string Level2Track()
+        {
+            if (!level2BossSearched)
+            {
+                level2BossSearched = true;
+                foreach (var enemy in FindObjectsByType<EnemyBrain>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                    if (enemy.IsBoss) { level2Boss = enemy; break; }
+            }
+            if (player == null || level2Boss == null || level2Boss.IsDead) return "Level2";
+            // Leave the fight at a longer distance than it starts, so the music does not flip at the edge.
+            float range = currentTrack == "Level2Boss" ? 20f : 14f;
+            return Vector2.Distance(player.position, level2Boss.transform.position) <= range ? "Level2Boss" : "Level2";
         }
 
         public void PlayMusic(string id)
@@ -125,6 +149,29 @@ namespace DungeonMerchant.Core
             music[destination].Play();
             currentTrack = id;
             fadeStarted = Time.unscaledTime;
+        }
+
+        /// <summary>Plays an authored cue. False only when no clip exists, so callers can use a fallback.</summary>
+        public static bool Cue(string id, float strength = 1f)
+        {
+            if (Instance == null || Instance.catalog == null) return false;
+            var cue = Instance.catalog.Cue(id);
+            if (cue == null || cue.clip == null) return false;
+            Instance.PlayCue(id, strength); // May stay silent while the cue is cooling down.
+            return true;
+        }
+
+        // Most buttons are built at runtime, so clicks are detected here instead of on every button.
+        private readonly List<RaycastResult> clickHits = new List<RaycastResult>();
+        private void PlayButtonClick()
+        {
+            var mouse = Mouse.current;
+            if (mouse == null || !mouse.leftButton.wasPressedThisFrame || EventSystem.current == null) return;
+            var pointer = new PointerEventData(EventSystem.current) { position = mouse.position.ReadValue() };
+            EventSystem.current.RaycastAll(pointer, clickHits);
+            if (clickHits.Count == 0) return;
+            var button = clickHits[0].gameObject.GetComponentInParent<Button>();
+            if (button != null && button.IsInteractable()) Cue("ui");
         }
 
         public bool PlayCue(string id, float strength = 1f)

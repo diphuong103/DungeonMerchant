@@ -110,6 +110,7 @@ namespace Cainos.PixelArtTopDown_Basic
         public void OpenFor(string value)
         {
             serviceTitle = string.IsNullOrEmpty(value) ? "BIA TƯƠNG TÁC" : value;
+            DungeonMerchant.Core.AudioService.Cue("npc");
             string text = serviceTitle.ToUpperInvariant();
             service = text.Contains("LÒ RÈN") ? Service.Forge :
                 text.Contains("GIAO THƯƠNG") ? Service.Trade :

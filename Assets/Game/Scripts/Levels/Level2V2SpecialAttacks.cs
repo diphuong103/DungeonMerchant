@@ -16,6 +16,8 @@ namespace DungeonMerchant.Levels
         private PlayerHealth playerHealth;
         private Coroutine attack;
         private CryptTelegraph acidPool;
+        private CryptTelegraph activeTell;
+        private GameObject activeFx;
         private float nextAttackAt;
         private float acidExpiresAt;
         private float nextAcidTickAt;
@@ -37,8 +39,7 @@ namespace DungeonMerchant.Levels
         private void OnDisable()
         {
             if (brain != null) brain.Died -= OnOwnerDied;
-            StopAllCoroutines();
-            attack = null;
+            CancelAttack();
             ClearAcidPool();
         }
 
@@ -56,11 +57,19 @@ namespace DungeonMerchant.Levels
             {
                 case "goblin_spearman":
                     if (distance <= 4.2f && distance >= 1.25f)
-                        Begin(SpearThrust(), 6.5f);
+                        Begin(SpearThrust(new Color(1f, 0.66f, 0.16f, 0.95f), 11), 6.5f);
+                    break;
+                case "shadow_bat":
+                    if (distance <= 4.2f && distance >= 1.25f)
+                        Begin(SpearThrust(new Color(0.62f, 0.3f, 1f, 0.95f), 9), 5.5f);
                     break;
                 case "skeleton_warrior":
                     if (distance <= 7f && distance >= 2f)
-                        Begin(BoneLine(), 7.5f);
+                        Begin(BoneLine(new Color(0.58f, 0.86f, 1f, 0.95f), "PixelFX/arrow_cream", 10), 7.5f);
+                    break;
+                case "dark_cultist_mage":
+                    if (distance <= 7f && distance >= 2f)
+                        Begin(BoneLine(new Color(0.75f, 0.28f, 1f, 0.95f), "PixelFX/shadow_bolt", 13), 6.5f);
                     break;
                 case "slime":
                     if (distance <= 5.5f && distance >= 1.8f && acidPool == null)
@@ -80,40 +89,41 @@ namespace DungeonMerchant.Levels
         private void Begin(IEnumerator routine, float cooldown)
         {
             nextAttackAt = Time.time + cooldown;
+            DungeonMerchant.Core.AudioService.Cue("warning");
             attack = StartCoroutine(routine);
         }
 
-        private IEnumerator SpearThrust()
+        private IEnumerator SpearThrust(Color tint, int damage)
         {
             Vector2 direction = DirectionToPlayer();
             const float range = 3.4f;
-            CryptTelegraph tell = CryptTelegraph.Create(null, transform.position, direction,
-                CryptThreatShape.Arc, range, 62f, 0f, new Color(1f, 0.66f, 0.16f, 0.95f));
+            CryptTelegraph tell = activeTell = CryptTelegraph.Create(null, transform.position, direction,
+                CryptThreatShape.Arc, range, 62f, 0f, tint);
             yield return new WaitForSeconds(0.72f);
             if (!brain.IsDead && tell != null)
             {
                 tell.SetActiveColor(new Color(1f, 0.18f, 0.12f));
                 SpawnFx("PixelFX/dash_streak", transform.position + (Vector3)(direction * 0.8f), 18f, 1.5f, direction);
                 if (player != null && playerHealth != null && tell.Contains(player.position) && HasSight(player.position))
-                    playerHealth.TakeDamage(11, direction, 2f);
+                    playerHealth.TakeDamage(damage, direction, 2f);
             }
             DestroyTell(tell);
             attack = null;
         }
 
-        private IEnumerator BoneLine()
+        private IEnumerator BoneLine(Color tint, string effect, int damage)
         {
             Vector2 direction = DirectionToPlayer();
             const float range = 6.2f;
-            CryptTelegraph tell = CryptTelegraph.Create(null, transform.position, direction,
-                CryptThreatShape.Line, range, 0f, 0.8f, new Color(0.58f, 0.86f, 1f, 0.95f));
+            CryptTelegraph tell = activeTell = CryptTelegraph.Create(null, transform.position, direction,
+                CryptThreatShape.Line, range, 0f, 0.8f, tint);
             yield return new WaitForSeconds(0.8f);
             if (!brain.IsDead && tell != null)
             {
                 tell.SetActiveColor(new Color(0.88f, 0.96f, 1f));
-                SpawnFx("PixelFX/arrow_cream", transform.position + (Vector3)(direction * 1.2f), 20f, 0.8f, direction);
+                SpawnFx(effect, transform.position + (Vector3)(direction * 1.2f), 20f, 0.8f, direction);
                 if (player != null && playerHealth != null && tell.Contains(player.position) && HasSight(player.position))
-                    playerHealth.TakeDamage(10, direction, 1.25f);
+                    playerHealth.TakeDamage(damage, direction, 1.25f);
             }
             DestroyTell(tell);
             attack = null;
@@ -122,7 +132,7 @@ namespace DungeonMerchant.Levels
         private IEnumerator AcidPoolAttack()
         {
             Vector2 point = player != null ? (Vector2)player.position : (Vector2)transform.position;
-            CryptTelegraph tell = CryptTelegraph.Create(null, point, Vector2.up,
+            CryptTelegraph tell = activeTell = CryptTelegraph.Create(null, point, Vector2.up,
                 CryptThreatShape.Circle, 1.45f, 360f, 0f, new Color(0.25f, 1f, 0.34f, 0.95f));
             yield return new WaitForSeconds(0.72f);
             if (brain.IsDead || tell == null)
@@ -134,6 +144,7 @@ namespace DungeonMerchant.Levels
 
             tell.SetActiveColor(new Color(0.38f, 1f, 0.22f));
             acidPool = tell;
+            activeTell = null;
             acidExpiresAt = Time.time + 3.2f;
             nextAcidTickAt = Time.time + 0.2f;
             SpawnFx("PixelFX/soul_impact", point, 16f, 1.6f, Vector2.up);
@@ -145,7 +156,7 @@ namespace DungeonMerchant.Levels
             bool enraged = brain.CurrentHealth <= brain.MaxHealth * 0.3f;
             float radius = enraged ? 4.35f : 3.5f;
             Vector2 center = transform.position;
-            CryptTelegraph tell = CryptTelegraph.Create(null, center, Vector2.up,
+            CryptTelegraph tell = activeTell = CryptTelegraph.Create(null, center, Vector2.up,
                 CryptThreatShape.Circle, radius, 360f, 0f,
                 enraged ? new Color(1f, 0.2f, 0.1f, 1f) : new Color(1f, 0.58f, 0.14f, 0.95f));
             yield return new WaitForSeconds(enraged ? 0.82f : 1.12f);
@@ -165,7 +176,7 @@ namespace DungeonMerchant.Levels
         {
             Vector2 center = transform.position;
             const float radius = 2.7f;
-            CryptTelegraph tell = CryptTelegraph.Create(null, center, Vector2.up,
+            CryptTelegraph tell = activeTell = CryptTelegraph.Create(null, center, Vector2.up,
                 CryptThreatShape.Circle, radius, 360f, 0f, new Color(0.78f, 0.26f, 1f, 0.92f));
             yield return new WaitForSeconds(0.72f);
             if (brain.IsDead || tell == null) { DestroyTell(tell); attack = null; yield break; }
@@ -173,7 +184,7 @@ namespace DungeonMerchant.Levels
             tell.SetActiveColor(new Color(1f, 0.32f, 0.82f));
             Sprite[] frames = Resources.LoadAll<Sprite>("BossSkillsPack/boss/whirlwind_spin");
             System.Array.Sort(frames, (a, b) => string.CompareOrdinal(a.name, b.name));
-            GameObject fx = new GameObject("Orc Warlord Whirlwind");
+            GameObject fx = activeFx = new GameObject("Orc Warlord Whirlwind");
             fx.transform.position = transform.position + Vector3.up * 0.45f;
             fx.transform.localScale = Vector3.one * 1.05f;
             SpriteRenderer fxRenderer = fx.AddComponent<SpriteRenderer>();
@@ -256,10 +267,20 @@ namespace DungeonMerchant.Levels
 
         private void OnOwnerDied(EnemyBrain owner)
         {
-            StopAllCoroutines();
-            attack = null;
+            CancelAttack();
             ClearAcidPool();
             SkillVfxLibrary.ReleaseOwned(transform);
+        }
+
+        /// <summary>Stopping the coroutine skips its own cleanup, so remove its warning and effect here.</summary>
+        private void CancelAttack()
+        {
+            StopAllCoroutines();
+            attack = null;
+            DestroyTell(activeTell);
+            activeTell = null;
+            if (activeFx != null) Destroy(activeFx);
+            activeFx = null;
         }
 
         private void ClearAcidPool()

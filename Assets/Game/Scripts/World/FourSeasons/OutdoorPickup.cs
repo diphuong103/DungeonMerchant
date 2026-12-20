@@ -21,7 +21,7 @@ namespace FourSeasonsWorld
         public bool TryCollect(PlayerInventory inventory)
         {
             if(claimed || inventory==null || !inventory.AddItem(itemId,quantity))return false;
-            claimed=true;Destroy(gameObject);return true;
+            claimed=true;DungeonMerchant.Core.AudioService.Cue("pickup");Destroy(gameObject);return true;
         }
         void Update()
         {

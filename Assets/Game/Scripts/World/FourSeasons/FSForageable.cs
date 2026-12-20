@@ -86,6 +86,7 @@ namespace FourSeasonsWorld
             string resolvedId = ResolveItemId(itemId);
             if (!inventory.AddItem(resolvedId, amount)) return false;
             ready = false;
+            DungeonMerchant.Core.AudioService.Cue("pickup");
             respawnAt = Time.time + respawnSeconds;
             if (sr != null)
             {

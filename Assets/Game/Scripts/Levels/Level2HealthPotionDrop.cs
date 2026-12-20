@@ -47,7 +47,9 @@ namespace DungeonMerchant.Levels
         {
             if (!other.CompareTag("Player")) return;
             var inventory = other.GetComponent<PlayerInventory>();
-            if (inventory != null && inventory.AddItem("I127", 1)) Destroy(gameObject);
+            if (inventory == null || !inventory.AddItem("I127", 1)) return;
+            DungeonMerchant.Core.AudioService.Cue("pickup");
+            Destroy(gameObject);
         }
         public void Initialize() { Destroy(gameObject, 20f); }
     }

@@ -40,6 +40,7 @@ namespace DungeonMerchant.Levels
             PlayerInventory inventory = player.GetComponent<PlayerInventory>();
             if (inventory == null || !inventory.AddItem(SealKeyId, 1)) return;
             PlayerSaveAgent.RecordLevel2Pickup(pickupId);
+            DungeonMerchant.Core.AudioService.Cue("pickup");
             if (director != null) director.NotifySealKeyCollected();
             Destroy(gameObject);
         }

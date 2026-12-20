@@ -55,6 +55,7 @@ namespace DungeonMerchant.Enemies
         private EnemySpriteAnimator animationView;
         private SpriteRenderer visual;
         private Color baseVisualColor = Color.white;
+        private bool flashing;
         private Transform player;
         private PlayerHealth playerHealth;
         private EnemySpawner ownerPool;
@@ -93,7 +94,6 @@ namespace DungeonMerchant.Enemies
         {
             body = GetComponent<Rigidbody2D>(); hitCollider = GetComponent<Collider2D>(); animationView = GetComponent<EnemySpriteAnimator>();
             visual = GetComponent<SpriteRenderer>();
-            if (visual != null) baseVisualColor = visual.color;
             body.gravityScale = 0f; body.freezeRotation = true; body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
         }
         private void OnEnable()
@@ -113,6 +113,13 @@ namespace DungeonMerchant.Enemies
             if (animationView == null) animationView = GetComponent<EnemySpriteAnimator>();
             if (body != null) { body.simulated = true; body.linearVelocity = Vector2.zero; }
             if (hitCollider != null) hitCollider.enabled = true;
+            // A pooled enemy can die mid-flash; do not let it respawn with the hit tint.
+            if (flashing)
+            {
+                CancelInvoke(nameof(ResetDamageFlash));
+                flashing = false;
+                if (visual != null) visual.color = baseVisualColor;
+            }
         }
         private void Update()
         {
@@ -314,6 +321,7 @@ namespace DungeonMerchant.Enemies
             currentHealth = Mathf.Max(0, currentHealth - reducedDamage);
             FlashOnDamage();
             if (currentHealth == 0) { Die(); return; }
+            DungeonMerchant.Core.AudioService.Cue("impact");
             if (hitEffectPrefab != null) Instantiate(hitEffectPrefab, transform.position, Quaternion.identity);
             if (ManagedCombat) return;
             if (hitDirection.sqrMagnitude > 0.001f) facing = hitDirection.normalized;
@@ -326,18 +334,24 @@ namespace DungeonMerchant.Enemies
             if (visual == null) visual = GetComponent<SpriteRenderer>();
             if (visual == null) return;
             CancelInvoke(nameof(ResetDamageFlash));
+            // Spawners tint enemies after Awake, so read the colour when a flash starts.
+            if (!flashing) baseVisualColor = visual.color;
+            flashing = true;
             visual.color = new Color(1f, 0.62f, 0.62f, baseVisualColor.a);
             Invoke(nameof(ResetDamageFlash), 0.12f);
         }
 
         private void ResetDamageFlash()
         {
-            if (visual != null && state != EnemyMotionState.Dead) visual.color = baseVisualColor;
+            if (state == EnemyMotionState.Dead) return;
+            flashing = false;
+            if (visual != null) visual.color = baseVisualColor;
         }
         private void Die()
         {
             if (state == EnemyMotionState.Dead) return;
             SetState(EnemyMotionState.Dead);
+            DungeonMerchant.Core.AudioService.Cue(isBoss && !ManagedCombat ? "victory" : "enemy-death");
             if (player != null)
             {
                 PlayerStats stats = player.GetComponent<PlayerStats>();

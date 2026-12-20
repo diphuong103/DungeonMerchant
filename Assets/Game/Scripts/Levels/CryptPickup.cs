@@ -53,6 +53,7 @@ namespace DungeonMerchant.Levels
             }
             if (!success) return;
             taken = true;
+            DungeonMerchant.Core.AudioService.Cue(kind == CryptPickupKind.Rest ? "service" : "pickup");
             if (kind == CryptPickupKind.Rest || kind == CryptPickupKind.Chest)
                 GetComponent<SpriteRenderer>().color *= 0.5f;
             else Destroy(gameObject);

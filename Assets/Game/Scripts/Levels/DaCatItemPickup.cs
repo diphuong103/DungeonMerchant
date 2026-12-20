@@ -75,6 +75,7 @@ namespace DungeonMerchant.Levels
             ShowPopup("+" + quantity + " " + itemName, itemId == PlayerInventory.GoldItemId
                 ? new Color(1f, 0.82f, 0.32f) : new Color(0.72f, 1f, 0.82f));
             PlayerSaveAgent.RecordLevel2Pickup(pickupId);
+            DungeonMerchant.Core.AudioService.Cue("pickup");
             collected = true;
             Destroy(gameObject);
         }

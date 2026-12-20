@@ -11,7 +11,6 @@ namespace Cainos.PixelArtTopDown_Basic
         [SerializeField, Min(0.1f)] private float defaultZoom = 9f;
         [SerializeField, Min(0.1f)] private float minZoom = 5f;
         [SerializeField, Min(0.1f)] private float maxZoom = 15f;
-        [SerializeField, Min(0.1f)] private float zoomSpeed = 4f;
         [SerializeField] private Renderer boundsRenderer;
         [SerializeField] private bool clampToMapBounds;
         [SerializeField, Min(1f)] private float pixelArtPixelsPerUnit = 32f;
@@ -20,6 +19,7 @@ namespace Cainos.PixelArtTopDown_Basic
         private Vector3 shakeOffset;
         private float shakeUntil, shakeDuration, shakePixels, nextShakeAt;
         private int lastPixelHeight;
+        private float nextZoomStepAt;
 
         public void RequestSkillShake(bool strong)
         {
@@ -72,11 +72,13 @@ namespace Cainos.PixelArtTopDown_Basic
 
             if (HubMenuHotkeys.WorldInputBlocked || Time.timeScale <= 0f) return;
 
-            float scroll = DungeonMerchant.Core.GameInputService.GameplayBlocked ? 0f : DungeonMerchant.Core.GameInputService.Scroll.y / 1200f;
-            if (Mathf.Abs(scroll) > 0.001f)
+            float scroll = DungeonMerchant.Core.GameInputService.GameplayBlocked ? 0f : DungeonMerchant.Core.GameInputService.Scroll.y;
+            if (Mathf.Abs(scroll) > 0.001f && Time.unscaledTime >= nextZoomStepAt)
             {
-                float zoom = controlledCamera.orthographicSize - scroll * zoomSpeed;
-                ApplyPixelAlignedZoom(Mathf.Clamp(zoom, minZoom, maxZoom));
+                // One notch moves one whole pixel scale; the pause keeps trackpads from skipping levels.
+                nextZoomStepAt = Time.unscaledTime + 0.12f;
+                int scale = Mathf.RoundToInt(Screen.height / (2f * pixelArtPixelsPerUnit * controlledCamera.orthographicSize));
+                SetPixelScale(scale + (scroll > 0f ? 1 : -1));
             }
         }
 
@@ -86,9 +88,15 @@ namespace Cainos.PixelArtTopDown_Basic
                 return;
             float pixelsPerUnit = Screen.height / (2f * Mathf.Max(0.1f, requestedSize));
             int pixelScale = Mathf.Max(1, Mathf.RoundToInt(pixelsPerUnit / pixelArtPixelsPerUnit));
-            int maxPixelScale = Mathf.Max(1, Mathf.FloorToInt(Screen.height / (2f * minZoom * pixelArtPixelsPerUnit)));
-            pixelScale = Mathf.Min(pixelScale, maxPixelScale);
-            controlledCamera.orthographicSize = Screen.height / (2f * pixelArtPixelsPerUnit * pixelScale);
+            SetPixelScale(pixelScale);
+        }
+
+        private void SetPixelScale(int pixelScale)
+        {
+            float largestScale = Screen.height / (2f * pixelArtPixelsPerUnit);
+            int closest = Mathf.Max(1, Mathf.FloorToInt(largestScale / minZoom));
+            int farthest = Mathf.Clamp(Mathf.CeilToInt(largestScale / maxZoom), 1, closest);
+            controlledCamera.orthographicSize = largestScale / Mathf.Clamp(pixelScale, farthest, closest);
         }
 
         private void OnDisable() { transform.position -= shakeOffset; shakeOffset = Vector3.zero; shakeUntil = 0f; }
