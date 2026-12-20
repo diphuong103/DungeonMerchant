@@ -25,6 +25,8 @@ namespace DungeonMerchant.UI
         public Button applyDisplay, keepDisplay, revertDisplay, close, resetAll, cancelRebind;
         public TMP_Text status, confirmationText, rebindText;
         public GameObject confirmation, rebindOverlay;
+        public Button quitGame, confirmQuit, cancelQuit;
+        public GameObject quitConfirmation;
         public BindingRow[] bindingRows = Array.Empty<BindingRow>();
         private readonly List<Vector2Int> modes = new List<Vector2Int>();
         private bool ownsRebind;
@@ -48,7 +50,32 @@ namespace DungeonMerchant.UI
                 row.change.onClick.AddListener(() => Rebind(captured));
                 row.reset.onClick.AddListener(() => { GameInputService.ResetBindings(captured.action, out string error); SetStatus(error ?? "Đã reset action."); });
             }
+            if (quitGame != null)
+            {
+                quitGame.onClick.AddListener(() => quitConfirmation.SetActive(true));
+                cancelQuit.onClick.AddListener(() => quitConfirmation.SetActive(false));
+                confirmQuit.onClick.AddListener(Quit);
+            }
             ShowPage(0);
+        }
+
+        private bool saveFailed;
+        private void Quit()
+        {
+            // A second press still leaves when the save cannot be written, so the player is never trapped.
+            var save = FindFirstObjectByType<PlayerSaveAgent>();
+            if (save != null && !saveFailed && !save.Save())
+            {
+                saveFailed = true;
+                quitConfirmation.SetActive(false);
+                SetStatus("Chưa lưu được nhân vật. Bấm Thoát game lần nữa để thoát mà không lưu.");
+                return;
+            }
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
         }
 
         private void OnEnable()
@@ -58,6 +85,7 @@ namespace DungeonMerchant.UI
             FillResolutions();
             Refresh(); RefreshBindings();
             rebindOverlay.SetActive(false);
+            if (quitConfirmation != null) quitConfirmation.SetActive(false);
             SetStatus(GameSettingsService.LastError ?? GameInputService.LastBindingError ?? "Thiết lập dùng chung cho mọi nhân vật.");
         }
 

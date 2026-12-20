@@ -27,6 +27,8 @@ namespace DungeonMerchant.Enemies
         private Sprite[] frames;
         private int lastFrame = -1;
         public int FrameIndex { get; private set; }
+        public EnemyMotionState State => state;
+        public Vector2 Facing => facing;
         public int FrameCount => frames == null ? 0 : frames.Length;
         public float NormalizedTime => frames == null || frames.Length <= 1 ? 1f : FrameIndex / (float)(frames.Length - 1);
 

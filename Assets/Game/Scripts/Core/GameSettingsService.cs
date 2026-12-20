@@ -92,6 +92,9 @@ namespace DungeonMerchant.Core
             current = Load(SettingsPath, out string error);
             LastError = error;
             if (error != null) Debug.LogWarning(error);
+            // First launch: describe the window the game really opened with.
+            if (!File.Exists(SettingsPath) && !Application.isEditor && Screen.width >= 640 && Screen.height >= 360)
+            { current.width = Screen.width; current.height = Screen.height; current.fullscreen = Screen.fullScreen; }
             if (!File.Exists(SettingsPath))
                 current.screenShake = PlayerPrefs.GetInt("DungeonMerchant.ScreenShake", 1) != 0;
         }
