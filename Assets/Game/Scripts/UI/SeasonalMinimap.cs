@@ -18,19 +18,27 @@ namespace FourSeasonsWorld
         [SerializeField] private Sprite playerIcon;
         [SerializeField] private Sprite portalIcon;
         [SerializeField] private Sprite questIcon;
-        private RectTransform panel, playerMarker;
-        private RawImage map;
-        private Image panelImage, frameImage;
-        private Mask circularMask;
-        private Text heading;
+        [Header("Canvas objects, saved in the scene. Missing ones are rebuilt at startup.")]
+        [SerializeField] private Canvas canvas;
+        [SerializeField] private RectTransform panel, playerMarker;
+        [SerializeField] private RawImage map;
+        [SerializeField] private Image panelImage, frameImage;
+        [SerializeField] private Mask circularMask;
+        [SerializeField] private Text heading;
         private Transform player;
-        private Canvas canvas;
         private bool expanded;
         private readonly System.Collections.Generic.List<RectTransform> markers = new System.Collections.Generic.List<RectTransform>();
         private readonly System.Collections.Generic.List<Vector2> points = new System.Collections.Generic.List<Vector2>();
         private readonly System.Collections.Generic.Dictionary<int,string> campRegions = new System.Collections.Generic.Dictionary<int,string>();
         public Vector2 WorldToUV(Vector2 p) => new Vector2((p.x-worldMin.x)/worldSize.x,(p.y-worldMin.y)/worldSize.y);
         void Start()
+        {
+            if(canvas==null)Build();
+            AddMarkers();
+            Layout();
+        }
+        [ContextMenu("Create Editable Minimap")]
+        void Build()
         {
             var go=new GameObject("Seasonal Minimap Canvas",typeof(RectTransform),typeof(Canvas),typeof(CanvasScaler));
             go.transform.SetParent(transform,false);canvas=go.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=10;
@@ -43,15 +51,20 @@ namespace FourSeasonsWorld
             map=mapRect.gameObject.AddComponent<RawImage>();map.texture=terrain;map.raycastTarget=false;
             heading=Label("Heading",go.transform); heading.rectTransform.anchorMin=heading.rectTransform.anchorMax=new Vector2(1,1);heading.rectTransform.pivot=new Vector2(1,1);
             heading.rectTransform.sizeDelta=new Vector2(310,30);heading.rectTransform.anchoredPosition=new Vector2(-24,-18);
+            playerMarker=Rect("Player",panel,new Vector2(14,14));var image=playerMarker.gameObject.AddComponent<Image>();image.sprite=playerIcon;image.color=Color.white;image.raycastTarget=false;
+            var frameRect=Rect("Map Frame",go.transform,new Vector2(264,264));
+            frameImage=frameRect.gameObject.AddComponent<Image>();frameImage.sprite=minimapFrame;frameImage.raycastTarget=false;
+            Layout();
+        }
+        // Landmarks follow the steles and camps found in the scene, so they stay generated.
+        void AddMarkers()
+        {
             foreach(var stele in Object.FindObjectsByType<Cainos.PixelArtTopDown_Basic.SteleInteractable>(FindObjectsSortMode.None)) Marker(stele.transform.position,new Color(1,.8f,.3f),null);
             foreach(var p in new[]{new Vector2(-76.1f,90.6f),new Vector2(75,84),new Vector2(75.5f,-67),new Vector2(-58,-58)})Marker(p,Color.white,portalIcon);
             var world=Object.FindFirstObjectByType<OutdoorCampController>();
             if(world!=null && world.definition!=null)foreach(var camp in world.definition.camps)
             {campRegions[markers.Count]=camp.region;Marker(camp.center,camp.enemies.Length==1?new Color(1,.4f,.2f):new Color(1,.7f,.4f),questIcon);}
-            playerMarker=Rect("Player",panel,new Vector2(14,14));var image=playerMarker.gameObject.AddComponent<Image>();image.sprite=playerIcon;image.color=Color.white;image.raycastTarget=false;
-            var frameRect=Rect("Map Frame",go.transform,new Vector2(264,264));
-            frameImage=frameRect.gameObject.AddComponent<Image>();frameImage.sprite=minimapFrame;frameImage.raycastTarget=false;
-            Layout();
+            playerMarker.SetAsLastSibling();
         }
         static RectTransform Rect(string name,Transform parent,Vector2 size)
         {

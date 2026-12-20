@@ -17,19 +17,20 @@ namespace DungeonMerchant.UI
 
         private const int PhaseCount = 5;
         private EnemyBrain boss;
-        private GameObject panel;
-        private RectTransform panelRect;
-        private RectTransform canvasRect;
-        private Canvas canvas;
-        private Image fill;
-        private TMP_Text title;
-        private TMP_Text value;
-        private readonly Image[] phaseDiamonds = new Image[PhaseCount];
+        [Header("Canvas objects, saved in the scene. Missing ones are rebuilt at startup.")]
+        [SerializeField] private GameObject panel;
+        [SerializeField] private RectTransform panelRect;
+        [SerializeField] private RectTransform canvasRect;
+        [SerializeField] private Canvas canvas;
+        [SerializeField] private Image fill;
+        [SerializeField] private TMP_Text title;
+        [SerializeField] private TMP_Text value;
+        [SerializeField] private Image[] phaseDiamonds = new Image[PhaseCount];
         private int litPhaseCount = -1;
 
         private void Awake()
         {
-            Build();
+            if (panel == null) Build();
             FindBoss();
         }
 
@@ -98,6 +99,7 @@ namespace DungeonMerchant.UI
             return true;
         }
 
+        [ContextMenu("Create Editable Boss Bar")]
         private void Build()
         {
             var root = transform as RectTransform;

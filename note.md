@@ -10,17 +10,19 @@ Hãy kết nối UnityMcp trước khi thực hiện.
 ## 0. Bối cảnh kỹ thuật nhanh cho AI Agent (Project Context)
 
 - **Engine & Render:** Unity `6.3 LTS (6000.3.25f1)`, Universal Render Pipeline (`com.unity.render-pipelines.universal` `17.3.0`), Input System (`1.20.0`), UnityMCP (`com.coplaydev.unity-mcp`).
-- **Build Settings hiện tại (2 scene):**
-  - `[0]` `Assets/Game/Scenes/Gameplay/Gameplay.unity` — Hub trung tâm + thế giới mở 4 mùa (Xuân, Hạ, Thu, Đông).
-  - `[1]` `Assets/Game/Scenes/Gameplay/Level01_Crypt.unity` — Hầm Mộ Vong Hồn (Dungeon 1).
+- **Build Settings hiện tại (4 scene, trong `Assets/Game/Scenes/Gameplay/`):**
+  - `[0]` `Intro.unity`: màn mở đầu.
+  - `[1]` `Gameplay.unity`: Hub trung tâm + thế giới mở 4 mùa.
+  - `[2]` `Level01_Crypt.unity`: Hầm Mộ Vong Hồn (Dungeon 1).
+  - `[3]` `level2_v2.unity`: Tàn Tích Đầm Lầy (Dungeon 2).
 - **Nguồn dữ liệu runtime chính (`Assets/Game/Resources/`):**
-  - `CraftingRecipes.json` (`31` công thức) — nạp bởi `Assets/Game/Scripts/Inventory/CraftingRecipeCatalog.cs`.
+  - `CraftingRecipes.json` (`38` công thức) — nạp bởi `Assets/Game/Scripts/Inventory/CraftingRecipeCatalog.cs`.
   - `TradeExchanges.json` (`16` gói đổi, gồm `seasonal_1`–`seasonal_8`) — nạp bởi `Assets/Game/Scripts/Inventory/TradeExchangeCatalog.cs`.
-  - `QuestDefinitions.json` (`25` nhiệm vụ) — nạp bởi `Assets/Game/Scripts/Quests/PlayerQuestLog.cs`.
+  - `QuestDefinitions.json` (`27` nhiệm vụ) — nạp bởi `Assets/Game/Scripts/Quests/PlayerQuestLog.cs`.
   - `SeasonalMaterials.json` (`8` nguyên liệu `I142`–`I149`).
   - `PlayerProgression.json`, `SpellDefinitions.json`, `GameInput.inputactions`, `GameAudioCatalog.asset`, `PlayerWeaponVisualDatabase.asset`.
 - **Database & Settings Assets:**
-  - `Assets/Game/Data/Items/ItemDatabase.asset` — **Database duy nhất** (`77` items, được `PlayerInventory` và `PlayerSaveSettings` tham chiếu; đã xóa các asset rỗng dư thừa ở `Assets/Game/Scripts/Inventory/`).
+  - `Assets/Game/Data/Items/ItemDatabase.asset` — **Database duy nhất** (`85` items, được `PlayerInventory` và `PlayerSaveSettings` tham chiếu; đã xóa các asset rỗng dư thừa ở `Assets/Game/Scripts/Inventory/`).
   - `Assets/Game/Settings/OutdoorWorld.asset` — cấu hình quái (`12` profiles, hỗ trợ `lootTable` rơi đất có thời gian hiển thị `lootDisplaySeconds`) và bãi quái (`12` camps) ngoài trời 4 mùa.
   - `Assets/Game/Settings/SeasonalLayout.asset` — cấu hình bố cục vùng mùa.
 - **Công cụ kiểm định & Importer Excel (`Assets/Editor/`):**
@@ -46,6 +48,8 @@ Hãy kết nối UnityMcp trước khi thực hiện.
   - Đã đồng bộ các dữ liệu trên vào `Assets/Game/Data/Items/Dungeon_Merchant_Items_Complete.xlsx` (`Items`, `Recipes`, `RecipeIngredients`, `Quests`).
 
 ---
+
+> **Cập nhật 20/12/2026:** danh sách dưới đây là lộ trình cũ. P0-1 (hướng chém), P1-2 (SFX) và phần lớn P2-1 (UI sang Canvas) đã xong. Hiện trạng mới nhất nằm ở `PROJECT_STATUS.md`.
 
 ## 2. Danh sách công việc cần làm tiếp (Ưu tiên P0 → P3)
 

@@ -312,6 +312,21 @@ namespace Cainos.PixelArtTopDown_Basic
 #endif
         }
 
+        [ContextMenu("Create Editable Gateway Popup Canvas")]
+        public void CreateEditableGatewayCanvas()
+        {
+            SelectPopupCanvas(Service.Memorial);
+            service = Service.Memorial;
+            serviceTitle = "CỔNG DỊCH CHUYỂN";
+            if (title != null) title.text = serviceTitle;
+            selected = 0; tab = 0;
+            Rebuild();
+#if UNITY_EDITOR
+            UnityEditor.EditorUtility.SetDirty(this);
+            UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(gameObject.scene);
+#endif
+        }
+
         [ContextMenu("Create Editable Combat Popup Canvas")]
         public void CreateEditableCombatLayout()
         {
@@ -3530,10 +3545,11 @@ namespace Cainos.PixelArtTopDown_Basic
             Close();
         }
 
-        void BuildShell()
+        void BuildShell(string canvasName = "Popup Canvas - Combat")
         {
             if (root != null && frame != null && body != null && title != null) return;
-            Transform existing = transform.Find("Popup Canvas - Combat");
+            // Only reuse the canvas that was asked for; taking another service's canvas would rename it away.
+            Transform existing = transform.Find(canvasName);
             if (existing == null) existing = transform.Find("Stele Service Popup Canvas");
             if (existing != null)
             {
@@ -3576,7 +3592,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 frame = null;
                 body = null;
                 title = null;
-                BuildShell();
+                BuildShell(canvasName);
                 if (root != null)
                     root.name = canvasName;
                 return;

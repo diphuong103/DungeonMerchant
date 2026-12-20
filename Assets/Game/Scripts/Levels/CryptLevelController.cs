@@ -104,7 +104,7 @@ namespace DungeonMerchant.Levels
                 foreach (Vector2Int cell in zone.z.floorCells) zoneCells[new Vector3Int(cell.x, cell.y)] = zone.i + 1;
             BuildGates(); BuildProps();
             PrepareFirstWaveGuards();
-            ui = gameObject.AddComponent<CryptRunUI>(); ui.Initialize(this);
+            ui = GetComponent<CryptRunUI>(); if (ui == null) ui = gameObject.AddComponent<CryptRunUI>(); ui.Initialize(this);
             sound = gameObject.AddComponent<CryptSound>();
             gameObject.AddComponent<CryptMenuPause>();
             Objective = "Thu thập bốn Ấn và phá bỏ ngai vàng.\nTiến xuống chân cầu thang.";

@@ -16,6 +16,9 @@ namespace DungeonMerchant.Levels
         [SerializeField] private EnemyBrain guardedBoss;
         [SerializeField, Min(0.5f)] private float interactionRadius = 1.7f;
 
+        [SerializeField, Tooltip("Screen prompt saved in the Level 2 HUD canvas.")] private GameObject promptRoot;
+        [SerializeField] private TMPro.TMP_Text promptText;
+
         private Transform player;
         private SpriteRenderer portalGlow;
         private float pulsePhase;
@@ -23,6 +26,7 @@ namespace DungeonMerchant.Levels
         private float statusUntil;
         private static Sprite glowSprite;
         private bool bossDefeated;
+        private bool clearNotified;
 
         public void ConfigureBossExit(EnemyBrain boss, string returnToScene, string progressDungeonId)
         {
@@ -59,6 +63,7 @@ namespace DungeonMerchant.Levels
             if (player != null && Vector2.Distance(player.position, transform.position) <= interactionRadius
                 && GameplayInput.InteractionPressed)
                 LeaveLevel();
+            RefreshPrompt();
         }
 
         private void LeaveLevel()
@@ -82,20 +87,21 @@ namespace DungeonMerchant.Levels
             }
             WorldMapProgress.SetCurrentDungeonId(dungeonId);
             WorldMapProgress.SetReturnScene(returnScene);
+            // Record the quest first: the scene unloads right after, so a later save could be missed.
+            PlayerQuestLog quests = player != null ? player.GetComponent<PlayerQuestLog>() : null;
+            if (!clearNotified && quests != null)
+            {
+                clearNotified = true;
+                quests.NotifyEvent("dungeon:clear:any");
+                quests.NotifyEvent("dungeon:clear:spider");
+            }
             if (!PlayerSaveAgent.SaveBeforeTransition())
             {
                 ShowStatus("Không thể lưu nhân vật để rời khu vực.");
                 return;
             }
-
-            if (bossDefeated)
-            {
-                PlayerQuestLog quests = player != null ? player.GetComponent<PlayerQuestLog>() : null;
-                quests?.NotifyEvent("dungeon:clear:any");
-                quests?.NotifyEvent("dungeon:clear:spider");
-                WorldMapProgress.MarkDungeonCleared(dungeonId);
-                FindFirstObjectByType<Level2DungeonDirector>()?.NotifyDungeonExit();
-            }
+            WorldMapProgress.MarkDungeonCleared(dungeonId);
+            FindFirstObjectByType<Level2DungeonDirector>()?.NotifyDungeonExit();
 
             Time.timeScale = 1f;
             SceneManager.LoadScene(returnScene);
@@ -142,14 +148,27 @@ namespace DungeonMerchant.Levels
             portalGlow.color = new Color(0.45f, 0.95f, 0.78f, 0.5f);
         }
 
+        private string PromptMessage()
+        {
+            if (Time.timeScale <= 0f || HubMenuHotkeys.WorldInputBlocked) return null;
+            if (Time.unscaledTime <= statusUntil) return statusMessage;
+            if (player == null || Vector2.Distance(player.position, transform.position) > interactionRadius) return null;
+            return bossDefeated ? GameplayInput.InteractionLabel + "  TRỞ VỀ LÀNG" : "HẠ CỰ THẦN ĐẦM LẦY ĐỂ MỞ CỔNG";
+        }
+
+        private void RefreshPrompt()
+        {
+            if (promptRoot == null || promptText == null) return;
+            string message = PromptMessage();
+            promptRoot.SetActive(message != null);
+            if (message != null) promptText.text = message;
+        }
+
         private void OnGUI()
         {
-            bool nearby = player != null && Vector2.Distance(player.position, transform.position) <= interactionRadius;
-            if (!nearby && Time.unscaledTime > statusUntil) return;
-
-            string message = nearby
-                ? bossDefeated ? "F  QUAY VỀ GAMEPLAY" : "HẠ CỰ THẦN ĐẦM LẦY ĐỂ MỞ CỔNG"
-                : statusMessage;
+            if (promptRoot != null) return;
+            string message = PromptMessage();
+            if (message == null) return;
             const float width = 360f;
             const float height = 42f;
             GUIStyle style = new GUIStyle(GUI.skin.box)

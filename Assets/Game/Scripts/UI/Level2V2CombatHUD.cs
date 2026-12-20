@@ -32,14 +32,17 @@ namespace DungeonMerchant.UI
         private PlayerSpellbook spellbook;
         private PlayerSkillCaster caster;
         private TopDownCharacterController controller;
-        private TMP_Text identityText, hpText, mpText, currencyText;
-        private Image hpFill, mpFill;
-        private readonly Image[] slotIcons = new Image[6];
-        private readonly TMP_Text[] slotCounts = new TMP_Text[6];
-        private readonly TMP_Text[] slotNames = new TMP_Text[6];
-        private readonly TMP_Text[] slotKeys = new TMP_Text[6];
-        private RawImage minimapImage;
-        private Image minimapPlayer;
+        [Header("Canvas objects, saved in the scene. Missing ones are rebuilt at startup.")]
+        [SerializeField] private TMP_Text identityText;
+        [SerializeField] private TMP_Text hpText, mpText, currencyText;
+        [SerializeField] private Image hpFill, mpFill;
+        [SerializeField] private Button[] slotButtons = new Button[6];
+        [SerializeField] private Image[] slotIcons = new Image[6];
+        [SerializeField] private TMP_Text[] slotCounts = new TMP_Text[6];
+        [SerializeField] private TMP_Text[] slotNames = new TMP_Text[6];
+        [SerializeField] private TMP_Text[] slotKeys = new TMP_Text[6];
+        [SerializeField] private RawImage minimapImage;
+        [SerializeField] private Image minimapPlayer;
         private Texture2D minimapTexture;
         private Tilemap mapGround;
         private BoundsInt mapCells;
@@ -53,7 +56,14 @@ namespace DungeonMerchant.UI
         private void Awake()
         {
             ResolvePlayer();
-            Build();
+            if (hpFill == null) Build();
+            for (int i = 0; i < slotButtons.Length; i++)
+            {
+                int index = i;
+                if (slotButtons[i] != null) slotButtons[i].onClick.AddListener(() => ActivateSlot(index));
+            }
+            BuildMinimapTexture();
+            RefreshIcons();
         }
 
         private void OnEnable()
@@ -141,6 +151,7 @@ namespace DungeonMerchant.UI
             }
         }
 
+        [ContextMenu("Create Editable HUD")]
         private void Build()
         {
             RectTransform root = transform as RectTransform;
@@ -184,7 +195,6 @@ namespace DungeonMerchant.UI
             var marker = new GameObject("Player Map Marker", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
             var markerRect = (RectTransform)marker.transform; markerRect.SetParent(map, false); markerRect.sizeDelta = new Vector2(14f, 14f);
             minimapPlayer = marker.GetComponent<Image>(); minimapPlayer.sprite = playerMapIcon; minimapPlayer.raycastTarget = false;
-            BuildMinimapTexture();
         }
 
         private void BuildHotbar(RectTransform root)
@@ -194,7 +204,6 @@ namespace DungeonMerchant.UI
             string[] labels = { "HỎA CẦU", "BĂNG", "KHIÊN", "SÓNG XUNG KÍCH", "BÌNH MÁU", "BÌNH MANA" };
             for (int i = 0; i < 6; i++)
             {
-                int index = i;
                 RectTransform slot = CreatePanel("Action Slot " + (i + 1), bar,
                     new Vector2(0f, 0.5f), new Vector2(0f, 0.5f),
                     new Vector2(12f + 78f * i, 0f), new Vector2(66f, 72f),
@@ -226,9 +235,8 @@ namespace DungeonMerchant.UI
 
                 Button button = slot.gameObject.AddComponent<Button>();
                 button.targetGraphic = slot.GetComponent<Image>();
-                button.onClick.AddListener(() => ActivateSlot(index));
+                slotButtons[i] = button;
             }
-            RefreshIcons();
         }
 
         private void Update()
@@ -370,7 +378,7 @@ namespace DungeonMerchant.UI
         private void BuildMinimapTexture()
         {
             var grid = GameObject.Find("Dungeon Grid");
-            if (grid == null) return;
+            if (grid == null || minimapImage == null) return;
             mapGround = grid.transform.Find("Ground") != null ? grid.transform.Find("Ground").GetComponent<Tilemap>() : null;
             var walls = grid.transform.Find("Walls") != null ? grid.transform.Find("Walls").GetComponent<Tilemap>() : null;
             if (mapGround == null) return;

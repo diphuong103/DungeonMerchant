@@ -8,18 +8,25 @@ namespace DungeonMerchant.Levels
     public sealed class CryptRunUI : MonoBehaviour
     {
         private CryptLevelController run;
-        private TMP_Text objective, seals, wave, message, prompt, boss;
-        private Image bossFill;
-        private GameObject bossRoot;
-        private Canvas canvas;
-        private TMP_Text rewardFeedback;
-        private TMP_Text ritualMarker;
+        [Header("Canvas objects, saved in the scene. Missing ones are rebuilt at startup.")]
+        [SerializeField] private Canvas canvas;
+        [SerializeField] private TMP_Text objective, seals, wave, message, prompt, boss;
+        [SerializeField] private Image bossFill;
+        [SerializeField] private GameObject bossRoot;
+        [SerializeField] private TMP_Text rewardFeedback;
+        [SerializeField] private TMP_Text ritualMarker;
         private float rewardFeedbackUntil;
         public void Initialize(CryptLevelController owner)
         {
             run = owner;
             run.Stats.ExperienceGained += ExperienceGained;
             run.Stats.LevelChanged += LevelChanged;
+            if (canvas == null) Build();
+        }
+
+        [ContextMenu("Create Editable HUD")]
+        private void Build()
+        {
             var root = new GameObject("Crypt objectives", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             root.transform.SetParent(transform, false);
             root.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;

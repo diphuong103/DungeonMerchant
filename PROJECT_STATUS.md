@@ -1,71 +1,52 @@
-﻿# Done Note — Dungeon Merchant
+﻿# Trạng thái dự án: Dungeon Merchant
 
-**Đối chiếu lần gần nhất:** 20/12/2026  
-**Unity:** 6.3 LTS (`6000.3.25f1`)  
-**Project:** `C:/Users/ADMIN/UnityProjects/Final_1/DungeonMerchant`
+**Cập nhật:** 20/12/2026 · **Unity:** 6.3 LTS (`6000.3.25f1`) · **Phiên bản:** 1.0
 
-> Đây là báo cáo tiến độ, không phải xác nhận toàn bộ game đã hoàn thiện. Các mục “đã hoàn thành” bên dưới chỉ ghi nhận việc đã làm hoặc đã kiểm tra; mục chưa chạy Play Mode/build được ghi rõ.
+## Nội dung chơi được
 
-## Hiện trạng được kiểm tra ngày 20/12/2026
+| Khu vực | Scene | Nội dung |
+|---|---|---|
+| Màn mở đầu | `Intro` | Tên game, tải ngầm, nhấn phím để vào |
+| Làng và 4 miền mùa | `Gameplay` | 6 bia dịch vụ và Cổng Dịch Chuyển, 12 loại quái, 12 bãi quái, thu thập nguyên liệu |
+| Level 1: Hầm Mộ Vong Hồn | `Level01_Crypt` | 4 khu, 4 Ấn, nghi thức, boss 2 giai đoạn |
+| Level 2: Tàn Tích Đầm Lầy | `level2_v2` | 12 quái, rương khóa, tế đàn hồi phục, boss, cổng thoát |
 
-- Unity MCP kết nối tới project `DungeonMerchant`; editor không ở Play Mode, không biên dịch và đang mở scene `Assets/Game/Scenes/Gameplay/level2_v2.unity`.
-- Build Settings hiện có **3 scene đang bật**:
-  1. `Assets/Game/Scenes/Gameplay/Gameplay.unity`
-  2. `Assets/Game/Scenes/Gameplay/Level01_Crypt.unity`
-  3. `Assets/Game/Scenes/Gameplay/level2_v2.unity`
-- `ProjectSettings/ProjectSettings.asset` hiện là `activeInputHandler: 2` (**Both**), không phải `1` (New Input System). Play Mode chưa được kiểm tra để xác nhận toàn bộ điều khiển.
-- Unity báo scene `level2_v2` không có missing script hoặc broken prefab. Đây chỉ là kiểm tra cấu trúc scene, không thay thế kiểm thử gameplay.
-- Tìm trong YAML của `Gameplay.unity` không thấy 7 tên object thử nghiệm animation được liệt kê ở phần lịch sử bên dưới.
-- `OutdoorWorld.asset` có 12 mục loot table. Số lượng này khớp cấu hình 12 quái hiện có; chưa có 8 loại quái bổ sung để đạt mục tiêu 20.
-- `GameAudioCatalog.asset` còn **11 cue** có `clip: {fileID: 0}`, tức chưa gán clip SFX.
-- Còn các scene backup `Gameplay_Pre*` trong thư mục Gameplay. Chưa dọn backup.
-- Khi đọc Console qua MCP, kết quả trả về một cảnh báo kết nối WebSocket của MCP: “WebSocket is not initialised”. Chưa thực hiện build Windows hoặc QA file EXE trong lần đối chiếu này.
+Level 2 mở khóa sau khi hoàn thành Level 1. Bốn scene trên nằm trong Build Settings theo đúng thứ tự này.
 
-## Công việc đã ghi nhận từ lượt trước (16/12/2026)
+**Dữ liệu:** 85 vật phẩm, 38 công thức, 16 gói trao đổi, 27 nhiệm vụ (7 nhiệm vụ chính nối từ làng tới hết Level 2), 16 kỹ năng, 30 cấp.
 
-### P0-1 — Kiểm tra hướng animation chém
+## Điều khiển mặc định
 
-- Đã đối chiếu sprite sheet `player_attack_kiem_linh_moc.png` và các sprite trong `PlayerWeaponVisualDatabase.asset`.
-- Thứ tự hàng được ghi nhận là **Down, Left, Right, Up**, khớp với `GetDirectionIndex`; không đổi mapping.
-- Đã xóa 7 object thử nghiệm khỏi `Gameplay.unity`: `player_attack_slash_8dir_256x512_0`, `_8`, `_9`, `_24`, `hooded_walk_dilen`, `hooded_walk_sangtrai`, `hooded_walk_sangphai`.
-- Chưa hoàn tất Play Mode test đánh thường và sword skill đủ bốn hướng.
+| Phím | Chức năng | Phím | Chức năng |
+|---|---|---|---|
+| WASD / mũi tên | Di chuyển | Q E R T | Kỹ năng |
+| Chuột trái / phải | Đánh / chiêu vũ khí | 1 2 3 4 | Vật phẩm nhanh |
+| Ctrl / Shift / Space | Chạy / né / nhảy | F | Tương tác |
+| X hoặc lăn chuột | Đổi vũ khí | + / - | Phóng to / thu nhỏ |
+| B / Tab / N | Túi đồ / nhân vật / bản đồ | P, Esc | Tạm dừng / cài đặt |
 
-### P1-3 — Loot ngoài trời
+Đổi phím, âm lượng, màn hình và thoát game nằm trong bảng Thiết lập.
 
-- Đã thêm loot table cho 12 quái hiện có trong `Assets/Game/Settings/OutdoorWorld.asset`; ghi nhận cấu hình nguyên liệu mùa chính chắc chắn rơi và nguyên liệu phụ có xác suất 20%.
-- Đã cập nhật `OutdoorValidationRunner.cs` để chấp nhận nhiều pickup khi loot table rơi nhiều món.
-- Chưa bổ sung 8 loại quái mới, prefab/art, camp và đòn đặc biệt.
+## Chỉnh sửa ở đâu
 
-### P0-3 — Hiện trạng Hub
+- **Bản đồ Level 2:** `MAP_CANVAS/Dungeon Grid`, vẽ bằng `Tools > Improve Map > Tile Palette`. Không đổi tên `Dungeon Grid`, `Ground`, `Walls` vì minimap tìm theo tên.
+- **Giao diện:** các bảng và HUD đều là Canvas trong scene. Nếu xóa nhầm, dùng menu chuột phải trên component (`Create Editable ...`) để dựng lại.
+- **Còn sinh bằng code:** mốc trên minimap, chữ bay, tooltip, huy hiệu ô đồ, vì số lượng thay đổi khi chơi.
+- **Âm thanh:** `Assets/Game/Resources/GameAudioCatalog.asset`. Nhạc Level 2 đang dùng tạm nhạc Level 1; thay ở mục `Level2` và `Level2Boss`.
+- **Vật phẩm:** `Assets/Game/Data/Items/Dungeon_Merchant_Items_Complete.xlsx` khớp với dữ liệu trong game. Không chạy `Import Complete Workbook` khi file chưa được mở và lưu bằng Microsoft Excel, vì các ô công thức chưa có giá trị.
 
-- Đã ghi nhận `Central Hub V2` nằm dưới `MAP_CANVAS/01_HUB`.
-- Thử tắt `99_LEGACY_DECOR` làm mất ảnh nền bản đồ; đã bật lại và giữ nhóm này.
-- Báo cáo lượt trước ghi kiểm tra đường đi đạt 34.154 ô và cả 12 camp có đường tiếp cận.
-- Chưa xác nhận đầy đủ collider, 7 bia/cổng và vùng hồi phục.
+## Giới hạn đã biết
 
-### Kết quả validator của lượt trước
+- Chạy theo chiều dọc dùng hình đi bộ phát nhanh; bắn cung chỉ có hình ngang.
+- Goblin, skeleton, slime và orc ở Level 2 chỉ có một hình; chuyển động do `SingleFrameMotion` tạo.
+- Chết ở Level 2 quay về đầu màn, quái giữ nguyên trạng thái.
+- Ngoài trời có 12 loại quái, chưa đạt mục tiêu 20 ban đầu. Hầm ngục 3, 4, 5 chưa làm.
+- 25 vật phẩm cốt truyện cũ (`I038`, `I043`, `I047`-`I053`, `I055`-`I070`) có dữ liệu nhưng chưa dùng trong game. Các nhiệm vụ `Q001`-`Q019` trong Excel là thiết kế ban đầu.
+- Trong thư mục scene còn các bản sao lưu `Gameplay_Pre*`; chúng không được đưa vào bản build.
 
-Báo cáo ngày 16/12 ghi **Dungeon Merchant > Validate All Databases** đạt 0 errors với 77 items, 31 recipes, 16 trades, 25 quests, 16 spells, 30 progression levels và 12 outdoor enemies; đồng thời còn 11 cảnh báo SFX chưa có AudioClip. Kết quả này là lịch sử từ lượt trước, không được chạy lại trong lần đối chiếu ngày 20/12.
+## Kiểm tra nhanh trước khi phát hành
 
-## Các mục còn lại
-
-- **P0-1:** Playtest đánh thường và sword skill đủ bốn hướng ở Hub và Crypt.
-- **P0-2:** Hoàn thiện minimap dùng chung Hub/Crypt, marker và kiểm tra nhiều độ phân giải.
-- **P0-3:** Tiếp tục hoàn thiện Hub, collider, tương tác bia/cổng và vùng hồi phục; chỉ dọn `99_LEGACY_DECOR` khi đã thay thế phần phụ thuộc.
-- **P1-1:** Nếu mục tiêu là New Input System thuần, đổi cấu hình từ Both (`2`) sang New (`1`) rồi Play Mode test input, skill, bình, popup, World Map và rebind.
-- **P1-2:** Gán AudioClip cho 11 SFX cue đang null và kiểm tra âm lượng/Settings.
-- **P1-3:** Mở rộng 12 lên 20 loại quái và kiểm chứng loot/camp/hitbox.
-- **P2-1:** Chuyển dần UI dựng bằng `new GameObject` sang Prefab/Canvas chỉnh được trong Editor.
-- **P2-2:** Playtest trọn vòng Crypt và save/load; hoàn thiện icon I142–I149 khi có art; rà soát kinh tế và chi phí lò rèn.
-- **P3-1:** Rà soát scene backup trước khi dọn; build Windows và test độc lập chưa thực hiện.
-- Cập nhật `note.md`: phần Build Settings của tài liệu đó vẫn ghi 2 scene, trong khi hiện có 3 scene.
-
-## Checklist bàn giao
-
-- [ ] Playtest Hub → 4 miền mùa → Crypt → boss → save/load → quay lại Hub.
-- [ ] Kiểm tra hướng animation, đánh, skill và collider trong Play Mode.
-- [ ] Minimap khớp địa hình ở Hub và Crypt, thử nhiều độ phân giải.
-- [ ] Chốt cấu hình Input System và kiểm thử input/rebind.
-- [ ] Hoàn thiện 11 SFX cue; đạt mục tiêu 20 quái và kiểm tra loot.
-- [ ] Rà soát backup, build Windows, chạy QA file EXE độc lập.
-
+1. `Dungeon Merchant > Validate All Databases`
+2. `Dungeon Merchant > Levels > Validate Level 01 Flow` và `Validate Level 01 Combat And Persistence` (mở scene Level 1 trước)
+3. `Dungeon Merchant > Validation > Validate Outdoor Gameplay`
+4. `Dungeon Merchant > Foundation > Validate Input Settings Audio`
