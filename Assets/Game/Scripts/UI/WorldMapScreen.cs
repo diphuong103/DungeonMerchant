@@ -96,8 +96,9 @@ namespace Cainos.PixelArtTopDown_Basic
             RefreshProgress();
             if (mapContent != null)
             {
-                mapZoom = 1f;
-                mapContent.localScale = Vector3.one;
+                // Open zoomed out so the first gateway is not cut off at the screen edge.
+                mapZoom = minZoom;
+                mapContent.localScale = Vector3.one * mapZoom;
                 mapContent.anchoredPosition = Vector2.zero;
             }
             if (detailPopup != null)

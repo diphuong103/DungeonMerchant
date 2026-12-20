@@ -21,7 +21,10 @@ namespace DungeonMerchant.UI
 
         private Vector2 fogNearHome, fogFarHome, heroHome;
         private bool ready;
+        private bool continueRequested;
         public bool Ready => ready;
+        /// <summary>Same as pressing a key; used by automated checks.</summary>
+        public void Continue() => continueRequested = true;
 
         private void Awake()
         {
@@ -52,7 +55,7 @@ namespace DungeonMerchant.UI
 
             ready = true;
             if (prompt != null) prompt.text = "NHẤN PHÍM BẤT KỲ ĐỂ BẮT ĐẦU";
-            while (!StartPressed()) yield return null;
+            while (!StartPressed() && !continueRequested) yield return null;
 
             AudioService.Cue("service");
             yield return Fade(0f, 1f);

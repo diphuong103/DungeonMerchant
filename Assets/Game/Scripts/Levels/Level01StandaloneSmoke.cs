@@ -5,7 +5,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Cainos.PixelArtTopDown_Basic;
+using DungeonMerchant.Enemies;
 using DungeonMerchant.Player;
+using DungeonMerchant.UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -78,6 +80,15 @@ namespace DungeonMerchant.Levels
         }
         private IEnumerator Run()
         {
+            var intro = FindFirstObjectByType<IntroScreen>();
+            Check(intro != null, "Game opens on the title screen");
+            if (intro != null)
+            {
+                while (!intro.Ready) yield return null;
+                yield return Shot("intro");
+                intro.Continue();
+                while (SceneManager.GetActiveScene().name == "Intro") yield return null;
+            }
             yield return null;
             yield return null;
             var agent = FindFirstObjectByType<PlayerSaveAgent>();
@@ -90,6 +101,11 @@ namespace DungeonMerchant.Levels
             if (report.phase == "reopen")
             {
                 VerifyRestored(agent);
+                yield break;
+            }
+            if (report.phase == "level2")
+            {
+                yield return Level2Flow();
                 yield break;
             }
             Check(stats.Level == 1 && stats.TotalExperience == 0, "New character starts at level 1");
@@ -109,6 +125,7 @@ namespace DungeonMerchant.Levels
             yield return null;
             var run = CryptLevelController.Instance;
             while (run == null || run.Player == null) { yield return null; run = CryptLevelController.Instance; }
+            yield return Shot("level1");
             agent = run.Player.GetComponent<PlayerSaveAgent>();
             Check(run.CurrentZone <= 1 && !run.Seals.Any(s => s), "Crypt begins at entry/zone 1 without seals");
             run.PlayerHealth.TakeDamage(20, Vector2.zero);
@@ -123,6 +140,34 @@ namespace DungeonMerchant.Levels
             agent = FindFirstObjectByType<PlayerSaveAgent>();
             while (agent == null) { yield return null; agent = FindFirstObjectByType<PlayerSaveAgent>(); }
             VerifyRestored(agent);
+        }
+        private IEnumerator Shot(string name)
+        {
+            yield return new WaitForSecondsRealtime(1f);
+            ScreenCapture.CaptureScreenshot(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(output)), report.phase + "-" + name + ".png"));
+            yield return new WaitForSecondsRealtime(0.5f);
+        }
+        // Runs after "reopen": Level 1 is already cleared, so the map must offer Level 2.
+        private IEnumerator Level2Flow()
+        {
+            yield return Shot("hub");
+            var map = FindFirstObjectByType<WorldMapScreen>(FindObjectsInactive.Include);
+            map.Open();
+            yield return Shot("map");
+            var node = FindObjectsByType<WorldMapNode>(FindObjectsInactive.Include, FindObjectsSortMode.None).First(n => n.NodeID == "spider");
+            Check(node.IsUnlocked, "Level 2 unlocked on the map after Level 1");
+            map.SelectNode(node);
+            map.SendMessage("StartSelectedDungeon");
+            while (SceneManager.GetActiveScene().name != "level2_v2") yield return null;
+            yield return Shot("level2");
+            Check(FindFirstObjectByType<Level2V2CombatHUD>() != null && DungeonOverlayUI.Instance != null, "Level 2 HUD and menus present");
+            var boss = FindObjectsByType<EnemyBrain>(FindObjectsSortMode.None).First(e => e.IsBoss);
+            boss.TakeDamage(100000, Vector2.zero);
+            yield return new WaitForSecondsRealtime(0.5f);
+            FindFirstObjectByType<Level2NorthDungeonEntrance>().SendMessage("LeaveLevel");
+            while (SceneManager.GetActiveScene().name != "Gameplay") yield return null;
+            yield return null;
+            Check(WorldMapProgress.IsCleared("spider"), "Level 2 clear persisted");
         }
         private void VerifyRestored(PlayerSaveAgent agent)
         {

@@ -173,7 +173,7 @@ namespace DungeonMerchant.UI
             RectTransform plaque = CreatePanel("Hero Name Plate", panel, new Vector2(0f, 1f), new Vector2(0f, 1f),
                 new Vector2(102f, -8f), new Vector2(278f, 24f), namePlate);
             identityText = CreateText("Player Title", "CHIẾN BINH HẦM NGỤC     LV.1", plaque,
-                new Vector2(8f, -1f), new Vector2(262f, 22f), 13f, Gold, TextAlignmentOptions.Left);
+                new Vector2(24f, -1f), new Vector2(240f, 22f), 13f, Gold, TextAlignmentOptions.Left);
             hpFill = CreateArtBar("HP", panel, new Vector2(104f, -39f), new Vector2(270f, 18f), hpBarSprite, out hpText);
             mpFill = CreateArtBar("MP", panel, new Vector2(104f, -63f), new Vector2(270f, 16f), mpBarSprite, out mpText);
             currencyText = CreateText("Currency", "VÀNG: 0    CHÌA KHÓA: 0", panel,
