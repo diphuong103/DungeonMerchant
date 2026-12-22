@@ -233,6 +233,7 @@ namespace Cainos.PixelArtTopDown_Basic
 
             body.gravityScale = 0f;
             body.freezeRotation = true;
+            body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
             body.interpolation = RigidbodyInterpolation2D.Interpolate;
             if (animator != null)
                 animator.applyRootMotion = false;
