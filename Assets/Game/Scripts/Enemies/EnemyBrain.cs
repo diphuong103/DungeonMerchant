@@ -404,8 +404,20 @@ namespace DungeonMerchant.Enemies
                 int min = Mathf.Max(1, drop.minAmount);
                 int max = Mathf.Max(min, drop.maxAmount);
                 int amount = Random.Range(min, max + 1);
-                if (!inventory.AddItem(drop.itemId, amount))
-                    Debug.LogWarning($"Loot '{drop.itemId}' x{amount} could not be added to the full inventory.", this);
+                if (inventory.AddItem(drop.itemId, amount)) continue;
+
+                // Full bag: leave the loot on the ground instead of destroying it.
+                ItemData item = inventory.Database != null ? inventory.Database.Get(drop.itemId) : null;
+                if (item == null)
+                {
+                    Debug.LogWarning($"Loot '{drop.itemId}' is not in the item database.", this);
+                    continue;
+                }
+                var view = GetComponent<SpriteRenderer>();
+                Vector2 scatter = Random.insideUnitCircle * 0.35f;
+                DungeonMerchant.Levels.DaCatItemPickup.SpawnRuntimeDrop(item, amount,
+                    transform.position + new Vector3(scatter.x, scatter.y, 0f), view != null ? view.sortingLayerID : 0);
+                DungeonMerchant.Core.GameNotifications.Raise("Túi đồ đầy — vật phẩm rơi xuống đất.");
             }
         }
 

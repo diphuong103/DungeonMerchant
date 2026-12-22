@@ -15,6 +15,8 @@ namespace DungeonMerchant.Levels
 
         private Transform player;
         private float nextFullBagMessage;
+        // Runtime loot (e.g. dropped because the bag was full) is not a one-time map pickup.
+        private bool persistent = true;
         private Vector3 basePosition;
         private bool collected;
 
@@ -23,6 +25,31 @@ namespace DungeonMerchant.Levels
             itemId = id;
             quantity = Mathf.Max(1, amount);
             pickupRadius = Mathf.Max(0.2f, radius);
+        }
+
+        /// <summary>
+        /// Spawns a temporary ground drop that is not recorded in the save. Used when loot
+        /// cannot go into a full bag so the player can come back for it.
+        /// </summary>
+        public static DaCatItemPickup SpawnRuntimeDrop(ItemData item, int amount, Vector3 position, int sortingLayerId)
+        {
+            if (item == null || amount <= 0) return null;
+            var go = new GameObject("Loot - " + item.ItemName);
+            go.transform.position = position;
+            var view = go.AddComponent<SpriteRenderer>();
+            view.sprite = item.Icon;
+            view.sortingLayerID = sortingLayerId;
+            view.sortingOrder = 50;
+            if (item.Icon != null)
+            {
+                // Show icons at roughly half a tile whatever their import size.
+                float size = Mathf.Max(item.Icon.bounds.size.x, item.Icon.bounds.size.y);
+                if (size > 0f) go.transform.localScale = Vector3.one * (0.5f / size);
+            }
+            var pickup = go.AddComponent<DaCatItemPickup>();
+            pickup.persistent = false;
+            pickup.Configure(item.ItemId, amount);
+            return pickup;
         }
 
         private void Awake()
@@ -34,7 +61,7 @@ namespace DungeonMerchant.Levels
 
         private void Start()
         {
-            if (PlayerSaveAgent.HasCollectedLevel2Pickup(pickupId))
+            if (persistent && PlayerSaveAgent.HasCollectedLevel2Pickup(pickupId))
             {
                 collected = true;
                 Destroy(gameObject);
@@ -66,6 +93,7 @@ namespace DungeonMerchant.Levels
                 {
                     nextFullBagMessage = Time.time + 2f;
                     ShowPopup("Túi đồ đầy", new Color(1f, 0.84f, 0.35f));
+                    DungeonMerchant.Core.GameNotifications.Raise("Túi đồ đầy — hãy dọn bớt để nhặt vật phẩm.");
                 }
                 return;
             }
@@ -74,7 +102,7 @@ namespace DungeonMerchant.Levels
                 ? item.ItemName : itemId;
             ShowPopup("+" + quantity + " " + itemName, itemId == PlayerInventory.GoldItemId
                 ? new Color(1f, 0.82f, 0.32f) : new Color(0.72f, 1f, 0.82f));
-            PlayerSaveAgent.RecordLevel2Pickup(pickupId);
+            if (persistent) PlayerSaveAgent.RecordLevel2Pickup(pickupId);
             DungeonMerchant.Core.AudioService.Cue("pickup");
             collected = true;
             Destroy(gameObject);

@@ -291,7 +291,7 @@ namespace DungeonMerchant.Levels
             finally { PlayerSaveAgent.EditorSavePathOverride = originalSavePath; }
             Check(save.SaveCryptVictory(),"Victory commits character save before map clear");
             var data=JsonUtility.FromJson<PlayerSaveData>(File.ReadAllText(PlayerSaveAgent.SavePath));
-            Check(data.version==1 && data.cryptCleared && WorldMapProgress.IsCleared("crypt"),"Save v1 persists clear flag with character");
+            Check(data.version==2 && data.cryptCleared && data.clearedDungeons!=null && data.clearedDungeons.Contains("crypt") && WorldMapProgress.IsCleared("crypt"),"Save v2 persists clear flag and map state with character");
             ClearFixtures();
             var remaining=Target(origin+Vector2.right*3f);
             PlayerArrowProjectile.Spawn(origin,Vector2.right,2f,20,0f,controller.transform,null,Color.white,0,0);

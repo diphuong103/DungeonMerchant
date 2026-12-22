@@ -19,8 +19,8 @@ public sealed class SavedItemDurability
 
 public sealed class PlayerEquipment : MonoBehaviour
 {
-    private const string DurabilityKeyPrefix = "DungeonMerchant.Durability.";
-    private const string MaxDurabilityKeyPrefix = "DungeonMerchant.MaxDurability.";
+    // Durability is persisted only in the player save file (CaptureDurabilities /
+    // RestoreDurabilities); legacy PlayerPrefs keys are migrated by LegacySaveMigration.
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private ItemData[] equippedItems = new ItemData[5];
     private readonly Dictionary<string, int> durabilityMap = new Dictionary<string, int>();
@@ -29,6 +29,8 @@ public sealed class PlayerEquipment : MonoBehaviour
 
     public event Action Changed;
     public event Action<ItemData> ItemDestroyed;
+    /// <summary>Raised on every durability change, including silent per-hit wear.</summary>
+    public event Action DurabilityChanged;
     public PlayerInventory Inventory => inventory;
 
     public int GetEnhancementLevel(ItemData item) => item != null ? GetEnhancementLevel(item.ItemId) : 0;
@@ -100,9 +102,7 @@ public sealed class PlayerEquipment : MonoBehaviour
 
         maxDurabilityMap[item.ItemId] = clampedMax;
         durabilityMap[item.ItemId] = clampedMax;
-        PlayerPrefs.SetInt(MaxDurabilityKeyPrefix + item.ItemId, clampedMax);
-        PlayerPrefs.SetInt(DurabilityKeyPrefix + item.ItemId, clampedMax);
-        PlayerPrefs.Save();
+        DurabilityChanged?.Invoke();
         Changed?.Invoke();
         return true;
     }
@@ -112,9 +112,7 @@ public sealed class PlayerEquipment : MonoBehaviour
         if (item == null || item.Durability <= 0) return;
         maxDurabilityMap[item.ItemId] = item.Durability;
         durabilityMap[item.ItemId] = item.Durability;
-        PlayerPrefs.SetInt(MaxDurabilityKeyPrefix + item.ItemId, item.Durability);
-        PlayerPrefs.SetInt(DurabilityKeyPrefix + item.ItemId, item.Durability);
-        PlayerPrefs.Save();
+        DurabilityChanged?.Invoke();
         Changed?.Invoke();
     }
 
@@ -157,8 +155,6 @@ public sealed class PlayerEquipment : MonoBehaviour
             }
             maxDurabilityMap[item.ItemId] = max;
             durabilityMap[item.ItemId] = cur;
-            PlayerPrefs.SetInt(MaxDurabilityKeyPrefix + item.ItemId, max);
-            PlayerPrefs.SetInt(DurabilityKeyPrefix + item.ItemId, cur);
         }
         Changed?.Invoke();
     }
@@ -171,10 +167,8 @@ public sealed class PlayerEquipment : MonoBehaviour
         int minFloor = ForgeEnhancementCatalog.GetMinEffectiveMaxDurability(item);
         if (maxDurabilityMap.TryGetValue(item.ItemId, out int val))
             return Mathf.Clamp(val, minFloor, item.Durability);
-        int saved = PlayerPrefs.GetInt(MaxDurabilityKeyPrefix + item.ItemId, item.Durability);
-        saved = Mathf.Clamp(saved, minFloor, item.Durability);
-        maxDurabilityMap[item.ItemId] = saved;
-        return saved;
+        // Never worn or repaired: a fresh item is at its full base durability.
+        return item.Durability;
     }
 
     public int GetDurability(ItemData item)
@@ -183,10 +177,7 @@ public sealed class PlayerEquipment : MonoBehaviour
         int max = GetMaxDurability(item);
         if (durabilityMap.TryGetValue(item.ItemId, out int val))
             return Mathf.Clamp(val, 0, max);
-        int saved = PlayerPrefs.GetInt(DurabilityKeyPrefix + item.ItemId, max);
-        saved = Mathf.Clamp(saved, 0, max);
-        durabilityMap[item.ItemId] = saved;
-        return saved;
+        return max;
     }
 
     public bool IsWeaponBroken(ItemData item)
@@ -216,7 +207,7 @@ public sealed class PlayerEquipment : MonoBehaviour
             return true;
         }
         durabilityMap[item.ItemId] = next;
-        PlayerPrefs.SetInt(DurabilityKeyPrefix + item.ItemId, next);
+        DurabilityChanged?.Invoke();
         if (next == 0 || next % 10 == 0)
             Changed?.Invoke();
         return true;
@@ -245,9 +236,7 @@ public sealed class PlayerEquipment : MonoBehaviour
         durabilityMap.Remove(item.ItemId);
         maxDurabilityMap.Remove(item.ItemId);
         enhancementMap.Remove(item.ItemId);
-        PlayerPrefs.DeleteKey(DurabilityKeyPrefix + item.ItemId);
-        PlayerPrefs.DeleteKey(MaxDurabilityKeyPrefix + item.ItemId);
-        PlayerPrefs.Save();
+        DurabilityChanged?.Invoke();
 
         if (notify)
         {
@@ -278,13 +267,12 @@ public sealed class PlayerEquipment : MonoBehaviour
             if (cur >= 1 && cur < max)
             {
                 durabilityMap[item.ItemId] = max;
-                PlayerPrefs.SetInt(DurabilityKeyPrefix + item.ItemId, max);
                 repaired = true;
             }
         }
         if (repaired)
         {
-            PlayerPrefs.Save();
+            DurabilityChanged?.Invoke();
             Changed?.Invoke();
         }
     }

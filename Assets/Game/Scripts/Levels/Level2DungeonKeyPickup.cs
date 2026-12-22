@@ -38,7 +38,12 @@ namespace DungeonMerchant.Levels
             }
             if (player == null || Vector2.Distance(player.position, transform.position) > radius) return;
             PlayerInventory inventory = player.GetComponent<PlayerInventory>();
-            if (inventory == null || !inventory.AddItem(SealKeyId, 1)) return;
+            if (inventory == null) return;
+            if (!inventory.AddItem(SealKeyId, 1))
+            {
+                DungeonMerchant.Core.GameNotifications.Raise("Không thể nhặt chìa khóa ấn phong ấn.");
+                return;
+            }
             PlayerSaveAgent.RecordLevel2Pickup(pickupId);
             DungeonMerchant.Core.AudioService.Cue("pickup");
             if (director != null) director.NotifySealKeyCollected();

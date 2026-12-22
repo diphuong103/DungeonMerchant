@@ -66,10 +66,22 @@ public sealed class PlayerInventory : MonoBehaviour
         {
             int count = 0;
             for (int i = 0; i < stacks.Count; i++)
-                if (stacks[i] != null && stacks[i].Item != null && stacks[i].Item.Category != ItemCategory.Currency)
+                if (stacks[i] != null && CountsTowardCapacity(stacks[i].Item))
                     count++;
             return count;
         }
+    }
+
+    /// <summary>
+    /// Currency, quest and key items never occupy a bag slot, so a full bag can
+    /// neither lose gold nor block story progression (seal keys, quest tokens).
+    /// </summary>
+    public static bool CountsTowardCapacity(ItemData item)
+    {
+        return item != null
+            && item.Category != ItemCategory.Currency
+            && item.Category != ItemCategory.QuestItem
+            && item.Category != ItemCategory.KeyItem;
     }
 
     public bool AddGold(int amount)
@@ -151,11 +163,15 @@ public sealed class PlayerInventory : MonoBehaviour
             return false;
         }
 
-        long available = (long)Mathf.Max(0, capacity - UsedItemSlots) * item.MaxStack;
-        foreach (InventoryStack stack in stacks)
-            if (stack.Item == item)
-                available += Mathf.Max(0, item.MaxStack - stack.Quantity);
-        if (available < amount) return false;
+        bool usesBagSlots = CountsTowardCapacity(item);
+        if (usesBagSlots)
+        {
+            long available = (long)Mathf.Max(0, capacity - UsedItemSlots) * item.MaxStack;
+            foreach (InventoryStack stack in stacks)
+                if (stack.Item == item)
+                    available += Mathf.Max(0, item.MaxStack - stack.Quantity);
+            if (available < amount) return false;
+        }
 
         int remaining = amount;
         foreach (InventoryStack stack in stacks)
@@ -171,7 +187,7 @@ public sealed class PlayerInventory : MonoBehaviour
             }
         }
 
-        while (remaining > 0 && UsedItemSlots < capacity)
+        while (remaining > 0 && (!usesBagSlots || UsedItemSlots < capacity))
         {
             int stackAmount = Mathf.Min(item.MaxStack, remaining);
             stacks.Add(new InventoryStack(item, stackAmount));

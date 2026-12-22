@@ -669,7 +669,7 @@ public sealed class PlayerQuestLog : MonoBehaviour
             QuestRewardItem rw = rewards[i];
             if (rw == null || string.IsNullOrEmpty(rw.itemId) || rw.quantity <= 0) continue;
             ItemData item = inv.Database.Get(rw.itemId);
-            if (item == null || item.Category == ItemCategory.Currency) continue;
+            if (!PlayerInventory.CountsTowardCapacity(item)) continue;
 
             int remaining = rw.quantity;
             int maxStack = Mathf.Max(1, item.MaxStack);

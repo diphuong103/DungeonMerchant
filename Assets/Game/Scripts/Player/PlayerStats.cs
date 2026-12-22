@@ -21,9 +21,8 @@ namespace DungeonMerchant.Player
     [DisallowMultipleComponent]
     public sealed class PlayerStats : MonoBehaviour
     {
-        private const string ExperienceKey = "DungeonMerchant.Player.TotalExperience.v1";
-        private const string SpentSkillPointsKey = "DungeonMerchant.Player.SpentSkillPoints.v1";
-        private const string StatAllocationsKey = "DungeonMerchant.Player.StatAllocations.v1";
+        // Progression is persisted only in the player save file (PlayerSaveAgent);
+        // legacy keys are migrated once by LegacySaveMigration.
         public const int StatAxisCount = 6;
         public const int MaxRadarDisplayPoints = 20;
         public const int StatResetGoldCost = 50;
@@ -133,11 +132,11 @@ namespace DungeonMerchant.Player
             inventory.Initialize();
             equipment = GetComponent<PlayerEquipment>();
             if (equipment == null) equipment = gameObject.AddComponent<PlayerEquipment>();
-            totalExperience = Mathf.Clamp(PlayerPrefs.GetInt(ExperienceKey, 0), 0, progression[progression.Length - 1].TotalEXP);
-            while (levelIndex + 1 < progression.Length && totalExperience >= progression[levelIndex + 1].TotalEXP)
-                levelIndex++;
-            spentSkillPoints = Mathf.Clamp(PlayerPrefs.GetInt(SpentSkillPointsKey, 0), 0, EarnedSkillPoints);
-            LoadStatAllocationsFromPrefs();
+            // A fresh character; PlayerSaveAgent restores saved progression right after.
+            totalExperience = 0;
+            levelIndex = 0;
+            spentSkillPoints = 0;
+            Array.Clear(statAllocations, 0, StatAxisCount);
             currentHealth = MaxHealth;
             currentMana = MaxMana;
             currentStamina = MaxStamina > 0 ? MaxStamina : 100f;
@@ -180,7 +179,6 @@ namespace DungeonMerchant.Player
                     runningTotal += val;
                 }
             }
-            SaveStatAllocationsToPrefs();
             currentHealth = Mathf.Min(currentHealth, MaxHealth);
             currentMana = Mathf.Min(currentMana, MaxMana);
             PublishChanges();
@@ -224,9 +222,6 @@ namespace DungeonMerchant.Player
                 statAllocations[i] += deltaPoints[i];
 
             spentSkillPoints += totalDelta;
-            PlayerPrefs.SetInt(SpentSkillPointsKey, spentSkillPoints);
-            SaveStatAllocationsToPrefs();
-            PlayerPrefs.Save();
 
             int hpGain = Mathf.Max(0, MaxHealth - prevMaxHp);
             int mpGain = Mathf.Max(0, MaxMana - prevMaxMp);
@@ -266,9 +261,6 @@ namespace DungeonMerchant.Player
 
             Array.Clear(statAllocations, 0, StatAxisCount);
             spentSkillPoints = Mathf.Max(0, spentSkillPoints - allocated);
-            PlayerPrefs.SetInt(SpentSkillPointsKey, spentSkillPoints);
-            SaveStatAllocationsToPrefs();
-            PlayerPrefs.Save();
 
             currentHealth = Mathf.Min(currentHealth, MaxHealth);
             currentMana = Mathf.Min(currentMana, MaxMana);
@@ -279,30 +271,6 @@ namespace DungeonMerchant.Player
                 ? $"Đã hoàn trả {allocated} điểm kỹ năng (-{goldCost:N0} Vàng)."
                 : $"Đã hoàn trả {allocated} điểm kỹ năng.";
             return true;
-        }
-
-        private void SaveStatAllocationsToPrefs()
-        {
-            PlayerPrefs.SetString(StatAllocationsKey, string.Join(",", statAllocations));
-        }
-
-        private void LoadStatAllocationsFromPrefs()
-        {
-            Array.Clear(statAllocations, 0, StatAxisCount);
-            string raw = PlayerPrefs.GetString(StatAllocationsKey, string.Empty);
-            if (string.IsNullOrEmpty(raw)) return;
-            string[] parts = raw.Split(',');
-            int runningTotal = 0;
-            for (int i = 0; i < Mathf.Min(parts.Length, StatAxisCount); i++)
-            {
-                if (int.TryParse(parts[i], out int val) && val > 0)
-                {
-                    if (runningTotal + val > spentSkillPoints)
-                        val = Mathf.Max(0, spentSkillPoints - runningTotal);
-                    statAllocations[i] = val;
-                    runningTotal += val;
-                }
-            }
         }
 
         public bool CanRestoreProgress(int experience, int spent)
@@ -442,8 +410,6 @@ namespace DungeonMerchant.Player
             totalExperience = (int)Math.Min(next, progression[progression.Length - 1].TotalEXP);
             while (levelIndex + 1 < progression.Length && totalExperience >= progression[levelIndex + 1].TotalEXP)
                 levelIndex++;
-            PlayerPrefs.SetInt(ExperienceKey, totalExperience);
-            PlayerPrefs.Save();
             ExperienceGained?.Invoke(totalExperience - previousExperience);
             if (Level != previousLevel) LevelChanged?.Invoke(Level);
             PublishChanges();
@@ -454,8 +420,6 @@ namespace DungeonMerchant.Player
         {
             if (SkillPoints <= 0) return false;
             spentSkillPoints++;
-            PlayerPrefs.SetInt(SpentSkillPointsKey, spentSkillPoints);
-            PlayerPrefs.Save();
             Changed?.Invoke();
             return true;
         }

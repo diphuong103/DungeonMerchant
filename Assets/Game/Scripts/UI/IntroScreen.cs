@@ -8,7 +8,11 @@ using UnityEngine.UI;
 
 namespace DungeonMerchant.UI
 {
-    /// <summary>Title screen shown at launch. Loads the hub in the background, then waits for any key.</summary>
+    /// <summary>
+    /// Title screen shown at launch. Loads the hub in the background, then waits for the
+    /// player: any key starts (or continues) the game; with an existing save, N starts a new
+    /// profile after a confirmation. The profile is reset before the hub scene activates.
+    /// </summary>
     [DisallowMultipleComponent]
     public sealed class IntroScreen : MonoBehaviour
     {
@@ -54,8 +58,7 @@ namespace DungeonMerchant.UI
             while (loading.progress < 0.9f || Time.unscaledTime - startedAt < minimumSeconds) yield return null;
 
             ready = true;
-            if (prompt != null) prompt.text = "NHẤN PHÍM BẤT KỲ ĐỂ BẮT ĐẦU";
-            while (!StartPressed() && !continueRequested) yield return null;
+            yield return WaitForChoice();
 
             AudioService.Cue("service");
             yield return Fade(0f, 1f);
@@ -71,10 +74,70 @@ namespace DungeonMerchant.UI
             if (prompt != null) prompt.alpha = ready ? 0.55f + 0.45f * Mathf.Sin(t * 3.2f) : 0.7f;
         }
 
+        private const string StartPrompt = "NHẤN PHÍM BẤT KỲ ĐỂ BẮT ĐẦU";
+        private const string ContinuePrompt = "NHẤN PHÍM BẤT KỲ ĐỂ TIẾP TỤC   •   [N] CHƠI MỚI";
+        private const string ConfirmPrompt = "XÓA TIẾN TRÌNH HIỆN TẠI ĐỂ CHƠI MỚI?   [N] XÁC NHẬN   •   [ESC] HỦY";
+
+        private IEnumerator WaitForChoice()
+        {
+            bool hasSave = PlayerSaveAgent.SaveExists;
+            bool confirming = false;
+            SetPrompt(hasSave ? ContinuePrompt : StartPrompt);
+            while (!continueRequested)
+            {
+                if (!hasSave)
+                {
+                    if (StartPressed()) yield break;
+                }
+                else if (confirming)
+                {
+                    if (NewGamePressed())
+                    {
+                        if (PlayerSaveAgent.ResetProfile()) yield break;
+                        SetPrompt("KHÔNG THỂ TẠO HỒ SƠ MỚI — NHẤN PHÍM BẤT KỲ ĐỂ TIẾP TỤC");
+                        confirming = false;
+                    }
+                    else if (CancelPressed())
+                    {
+                        confirming = false;
+                        SetPrompt(ContinuePrompt);
+                    }
+                }
+                else if (NewGamePressed())
+                {
+                    confirming = true;
+                    SetPrompt(ConfirmPrompt);
+                }
+                else if (StartPressed() && !CancelPressed())
+                {
+                    yield break;
+                }
+                yield return null;
+            }
+        }
+
+        private void SetPrompt(string text)
+        {
+            if (prompt != null) prompt.text = text;
+        }
+
         private static bool StartPressed()
         {
             return (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame)
-                || (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame);
+                || (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+                || (Gamepad.current != null && Gamepad.current.buttonSouth.wasPressedThisFrame);
+        }
+
+        private static bool NewGamePressed()
+        {
+            return (Keyboard.current != null && Keyboard.current.nKey.wasPressedThisFrame)
+                || (Gamepad.current != null && Gamepad.current.buttonNorth.wasPressedThisFrame);
+        }
+
+        private static bool CancelPressed()
+        {
+            return (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+                || (Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame);
         }
 
         private IEnumerator Fade(float from, float to)
