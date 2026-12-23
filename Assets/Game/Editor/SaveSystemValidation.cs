@@ -2,6 +2,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
+// [BC-EDITOR][BC-SAVE] Công cụ kiểm thử tự động hệ thống save (menu Dungeon Merchant > Validation > Validate Save System).
 /// <summary>Runs <see cref="SaveSystemValidationRunner"/> in an empty Play Mode scene.</summary>
 [InitializeOnLoad]
 public static class SaveSystemValidation

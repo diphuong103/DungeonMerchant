@@ -27,8 +27,8 @@ public static class LegacySaveMigration
             int spent = Mathf.Max(0, PlayerPrefs.GetInt(SpentSkillPointsKey, 0));
             if (stats.CanRestoreProgress(experience, spent))
             {
-                stats.RestoreSavedState(experience, spent, 0, 0); // 0 HP => full health and mana
-                stats.RestoreStatAllocations(ParseAllocations(PlayerPrefs.GetString(StatAllocationsKey, string.Empty)));
+                // 0 HP => full health and mana, measured after the allocations raise the maximums.
+                stats.RestoreSavedState(experience, spent, 0, 0, ParseAllocations(PlayerPrefs.GetString(StatAllocationsKey, string.Empty)));
                 found = true;
             }
             else

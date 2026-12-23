@@ -14,9 +14,10 @@ namespace FourSeasonsWorld
         public Color color = new Color(0.86f, 1f, 0.47f, 1f);
         public int sortingOrder = 4;
 
+        // Module structs (EmissionModule, ShapeModule...) are NOT cached as fields: after a
+        // domain reload they come back default (no ParticleSystem bound) and every setter throws
+        // "Do not create your own module instances". Always fetch them from ps when used.
         ParticleSystem ps;
-        ParticleSystem.ShapeModule shape;
-        ParticleSystem.EmissionModule emission;
 
         void Start()
         {
@@ -33,8 +34,8 @@ namespace FourSeasonsWorld
             main.simulationSpace = ParticleSystemSimulationSpace.World;
             main.maxParticles = 160;
 
-            emission = ps.emission; emission.rateOverTime = 0f;
-            shape = ps.shape; shape.enabled = true; shape.shapeType = ParticleSystemShapeType.Box;
+            var emission = ps.emission; emission.rateOverTime = 0f;
+            var shape = ps.shape; shape.enabled = true; shape.shapeType = ParticleSystemShapeType.Box;
 
             var noise = ps.noise; noise.enabled = true; noise.strength = 0.5f; noise.frequency = 0.35f; noise.scrollSpeed = 0.2f;
 
@@ -60,9 +61,11 @@ namespace FourSeasonsWorld
             if (cam == null) { cam = Camera.main; if (cam == null) return; }
             Vector2 c = cam.transform.position;
             float s = Mathf.Max(FSZone.StrengthAt("Swamp", c), FSZone.StrengthAt("DarkForest", c) * 0.7f);
+            var emission = ps.emission;
             emission.rateOverTime = s * maxRatePerSecond;
             float hh = cam.orthographic ? cam.orthographicSize : 8f, hw = hh * cam.aspect;
             ps.transform.position = new Vector3(c.x, c.y, 0f);
+            var shape = ps.shape;
             shape.scale = new Vector3(hw * 2f, hh * 2f, 0.1f);
         }
     }

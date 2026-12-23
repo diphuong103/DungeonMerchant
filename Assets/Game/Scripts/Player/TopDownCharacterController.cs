@@ -18,6 +18,8 @@ namespace Cainos.PixelArtTopDown_Basic
         [SerializeField, Min(1f)] private float sprintSpeedMultiplier = 1.55f;
         [SerializeField, Min(0f)] private float sprintStaminaPerSecond = 14f;
         [SerializeField, Min(0f)] private float sprintMinStaminaToStart = 6f;
+        [Tooltip("Max seconds between two presses of the same move direction to start sprinting. 0 disables double-tap sprint.")]
+        [SerializeField, Range(0f, 0.6f)] private float doubleTapSprintWindow = 0.3f;
         [SerializeField] private float dodgeSpeedMultiplier = 2.15f;
         [SerializeField, Min(0.1f)] private float dodgeCooldown = 0.8f;
         [SerializeField, Min(0f)] private float dodgeStaminaCost = 20f;
@@ -45,6 +47,8 @@ namespace Cainos.PixelArtTopDown_Basic
         [Header("Combat")]
         [SerializeField, Min(0)] private int attackDamage = 20;
         [SerializeField, Range(0, 7)] private int attackHitFrame = 4;
+        [Tooltip("Frame of the 8-frame sword slash sheet that deals damage (the blade crosses the body on 2-3).")]
+        [SerializeField, Range(0, 7)] private int slashHitFrame = 3;
         [SerializeField, Range(0, 7)] private int bowReleaseFrame = 4;
         [SerializeField, Min(0)] private int bowManaCost;
         [SerializeField, Min(1f)] private float punchFramesPerSecond = 18f;
@@ -79,6 +83,7 @@ namespace Cainos.PixelArtTopDown_Basic
         private Rigidbody2D body;
         private PlayerStats stats;
         private PlayerHealth health;
+        private PlayerSkillCaster skillCaster;
         private Animator animator;
         private SpriteRenderer spriteRenderer;
         private Sprite idleSprite;
@@ -89,7 +94,9 @@ namespace Cainos.PixelArtTopDown_Basic
         private IEnumerator actionRoutine;
         private bool isSkillMotion;
         private readonly RaycastHit2D[] skillMotionHits = new RaycastHit2D[16];
+        // Mô tả: Dãy khung hình thi triển phép của nhân vật gốc.
         public Sprite[] CastFrames => visualDatabase != null ? visualDatabase.baseCast : null;
+        // Mô tả: Tốc độ khung hình hoạt ảnh thi triển phép.
         public float CastFps => castFramesPerSecond;
         private bool isAttacking;
         private bool isDodging;
@@ -97,7 +104,18 @@ namespace Cainos.PixelArtTopDown_Basic
         private bool isHurting;
         private bool isCasting;
         private bool isSprinting;
+        // Double-tap sprint: held directions last frame, last tapped direction and when.
+        private MoveTapDirection heldMoveDirections;
+        private MoveTapDirection lastTapDirection;
+        private float lastTapTime = float.NegativeInfinity;
+        private bool tapSprintLatched;
         private bool isDead;
+        private Vector2 knockbackVelocity;
+        private float knockbackUntil;
+        private float knockbackDuration;
+        [Header("Knockback")]
+        [SerializeField, Min(0f)] private float knockbackVelocityPerForce = 2.5f;
+        [SerializeField, Min(0.01f)] private float knockbackSeconds = 0.16f;
         private Vector2 dodgeDirection;
         private Vector2 jumpDirection;
         private float nextDodgeTime;
@@ -122,12 +140,39 @@ namespace Cainos.PixelArtTopDown_Basic
         public bool EditorAttackHeld;
 #endif
 
+        // Mô tả: Hướng nhân vật đang nhìn (dùng để ra đòn, bắn tên).
         public Vector2 Facing => lastFacing;
+        // Mô tả: Nhân vật đã chết.
         public bool IsDead => isDead;
+        // Mô tả: Đang chạy nhanh (giữ Shift hoặc nhấn đúp phím hướng).
         public bool IsSprinting => isSprinting;
+        // Mô tả: Đang lăn né.
+        /// <summary>True while the dodge roll runs; PlayerHealth ignores damage during it (dodge i-frames).</summary>
+        public bool IsDodging => isDodging;
+        // Mô tả: Hệ số tầm đánh theo kích thước nhân vật (scale 2 = 1).
+        /// <summary>
+        /// Melee reach is authored for the player at scale 2 (Hub and Crypt). Scenes that draw the
+        /// player larger (level2_v2 uses scale 4) scale offsets and radii by the same ratio.
+        /// </summary>
+        public float ReachScale => Mathf.Max(0.25f, Mathf.Abs(transform.lossyScale.x) / 2f);
+
+        // Mô tả: Đẩy lùi người chơi khi bị đánh: vận tốc theo lực/khối lượng (tối đa 9), giảm dần trong knockbackSeconds.
+        /// <summary>Pushes the player away from a hit. Movement input is ignored while the push lasts.</summary>
+        public void ApplyKnockback(Vector2 direction, float force)
+        {
+            if (isDead || force <= 0f || direction.sqrMagnitude < 0.0001f || isSkillMotion) return;
+            float mass = body != null ? Mathf.Max(0.1f, body.mass) : 1f;
+            float speedValue = Mathf.Min(9f, force * knockbackVelocityPerForce * ReachScale / mass);
+            knockbackVelocity = direction.normalized * speedValue;
+            knockbackDuration = knockbackSeconds;
+            knockbackUntil = Time.time + knockbackSeconds;
+        }
+        // Mô tả: Đang bận hành động (đánh, lăn, nhảy, bị đau, thi triển hoặc đã chết) nên không nhận lệnh mới.
         public bool IsBusy => isAttacking || isDodging || isJumping || isHurting || isCasting || isDead;
+        // Mô tả: Có dùng bộ sprite PlayerVisualDatabase (thay cho Animator kiểu cũ) không.
         private bool UseVisualDatabase => visualDatabase != null;
 
+        // Mô tả: Vũ khí đang cầm: ô chính, nếu trống thì lấy vũ khí ở ô phụ.
         public ItemData EquippedWeaponItem
         {
             get
@@ -144,6 +189,7 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Vũ khí đang cầm đã hết độ bền.
         public bool IsEquippedWeaponBroken
         {
             get
@@ -153,6 +199,7 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Loại vũ khí hiện tại (Kiếm/Cung/Tay không); vũ khí hỏng coi như tay không.
         public PlayerWeaponKind CurrentWeaponKind
         {
             get
@@ -163,6 +210,7 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Bậc độ hiếm của vũ khí đang cầm (-1 nếu không có hoặc đã hỏng).
         public int CurrentWeaponRarity
         {
             get
@@ -173,6 +221,8 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Kiểm tra kỹ năng dùng được với vũ khí hiện tại không: đủ cấp nhân vật, đúng loại vũ khí (kiếm/cung)
+        //   và đủ bậc vũ khí. Trả lý do tiếng Việt nếu không dùng được.
         public bool CanUseSkillWithCurrentWeapon(SpellDefinition def, out string reason)
         {
             reason = string.Empty;
@@ -215,8 +265,13 @@ namespace Cainos.PixelArtTopDown_Basic
             return true;
         }
 
+        // Mô tả: Lấy Rigidbody2D, Animator, SpriteRenderer, chỉ số, trang bị, máu; cấu hình Rigidbody2D top-down
+        //   (không trọng lực, khóa xoay) và chuẩn bị sprite ban đầu.
         private void Awake()
         {
+            // [TÌM] lấy component người chơi | getcomponent
+            // [TIM] lay component nguoi choi | getcomponent
+            // [BC-COMPONENT] Lấy tham chiếu các component trên cùng GameObject (GetComponent) một lần trong Awake rồi dùng lại.
             body = GetComponent<Rigidbody2D>();
             animator = GetComponent<Animator>();
             spriteRenderer = GetComponent<SpriteRenderer>();
@@ -231,6 +286,9 @@ namespace Cainos.PixelArtTopDown_Basic
             if (visualDatabase == null)
                 visualDatabase = Resources.Load<PlayerWeaponVisualDatabase>("PlayerWeaponVisualDatabase");
 
+            // [TÌM] rigidbody người chơi | trọng lực bằng 0
+            // [TIM] rigidbody nguoi choi | trong luc bang 0
+            // [BC-PHYSICS] Game top-down: Rigidbody2D không trọng lực (gravityScale = 0) và khóa xoay trục Z.
             body.gravityScale = 0f;
             body.freezeRotation = true;
             body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
@@ -255,9 +313,11 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Gắn PlayerSkillCaster và đăng ký sự kiện: đổi trang bị → đổi bộ sprite vũ khí, bị đánh → hoạt ảnh đau, chết.
         private void OnEnable()
         {
-            if (GetComponent<PlayerSkillCaster>() == null) gameObject.AddComponent<PlayerSkillCaster>();
+            skillCaster = GetComponent<PlayerSkillCaster>();
+            if (skillCaster == null) skillCaster = gameObject.AddComponent<PlayerSkillCaster>();
             if (equipment != null)
                 equipment.Changed += RefreshActiveWeaponProfile;
             if (health != null)
@@ -267,12 +327,14 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Áp dụng bộ sprite theo vũ khí đang cầm và tính giới hạn bản đồ.
         private void Start()
         {
             RefreshActiveWeaponProfile();
             CacheSceneMapBounds();
         }
 
+        // Mô tả: Tính khung giới hạn bản đồ từ các Tilemap cỏ/sàn (hoặc sprite bản đồ) để người chơi không đi ra ngoài.
         private void CacheSceneMapBounds()
         {
             hasMapBounds = false;
@@ -358,6 +420,7 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Hủy hành động đang làm, dừng coroutine, xóa hiệu ứng và hủy đăng ký sự kiện.
         private void OnDisable()
         {
             CancelCurrentAction();
@@ -372,6 +435,7 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Chọn bộ sprite (WeaponVisualProfile) theo vũ khí đang cầm để nhân vật hiện đúng kiếm/cung khi đi, đánh.
         public void RefreshActiveWeaponProfile()
         {
             if (!UseVisualDatabase)
@@ -397,6 +461,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 ApplyLocomotionSprite(false, 1f);
         }
 
+        // Mô tả: Phát hoạt ảnh thi triển phép một lần (khi không bận).
         public void PlayCastAnimation()
         {
             if (!UseVisualDatabase || IsBusy || visualDatabase.baseCast == null || visualDatabase.baseCast.Length == 0)
@@ -405,6 +470,7 @@ namespace Cainos.PixelArtTopDown_Basic
             StartActionCoroutine(PlayOneShotSequence(visualDatabase.baseCast, castFramesPerSecond, lastFacing.x < 0f, () => isCasting = true, () => isCasting = false));
         }
 
+        // Mô tả: Hướng ngắm từ nhân vật tới con trỏ chuột trong thế giới (không có camera thì dùng hướng đang nhìn).
         public Vector2 GetAimDirection()
         {
 #if UNITY_EDITOR
@@ -423,11 +489,13 @@ namespace Cainos.PixelArtTopDown_Basic
             return lastFacing.sqrMagnitude > 0.0001f ? lastFacing.normalized : Vector2.down;
         }
 
+        // Mô tả: Bắn đạn kỹ năng đơn giản (gọi SpawnAnimatedSkillProjectile không có hoạt ảnh riêng).
         public void SpawnSkillProjectile(Vector2 direction, float projectileSpeed, int damage, Color tint, int maxHits = 1)
         {
             SpawnAnimatedSkillProjectile(direction, projectileSpeed, damage, attackKnockback, tint, maxHits, null, 12f, null, 14f);
         }
 
+        // Mô tả: Bắn đạn kỹ năng kiểu cũ có hoạt ảnh và hiệu ứng trúng (PlayerArrowProjectile).
         public void SpawnAnimatedSkillProjectile(
             Vector2 direction,
             float projectileSpeed,
@@ -464,6 +532,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 proj.ConfigureAnimation(frames, animFps, impactResourcePath, impactFps);
         }
 
+        // Mô tả: Tạo hiệu ứng một lần tại vị trí nhân vật (có thể bám theo).
         public void SpawnVfxAtPlayer(string resourcePath, float fps, int orderOffset = 2, bool follow = false)
         {
             int layerId = spriteRenderer != null ? spriteRenderer.sortingLayerID : 0;
@@ -471,6 +540,7 @@ namespace Cainos.PixelArtTopDown_Basic
             SkillVfxLibrary.SpawnOneShot(resourcePath, transform.position, fps, layerId, order, 0f, false, follow ? transform : null);
         }
 
+        // Mô tả: Tạo hiệu ứng hào quang 3 pha (bắt đầu/lặp/kết thúc) quanh nhân vật.
         public void SpawnPhasedAuraAtPlayer(string startPath, float startFps, string loopPath, float loopFps, string endPath, float endFps, float duration, int orderOffset = 2, bool follow = true)
         {
             int layerId = spriteRenderer != null ? spriteRenderer.sortingLayerID : 0;
@@ -478,6 +548,7 @@ namespace Cainos.PixelArtTopDown_Basic
             SkillVfxLibrary.SpawnPhasedAura(startPath, startFps, loopPath, loopFps, endPath, endFps, duration, follow ? transform : null, follow ? Vector3.zero : transform.position, layerId, order);
         }
 
+        // Mô tả: Phát hoạt ảnh nhân vật khi dùng kỹ năng (SkillFX/Character/<id>_char); chém kiếm dùng hoạt ảnh kiếm theo hướng.
         public void PlaySkillCharacterAnimation(string skillId, Vector2 aimDir, float fps = 12f)
         {
             if (skillId == "sword_cleave")
@@ -497,11 +568,13 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Gây sát thương vùng quanh nhân vật.
         public int DealAreaSkillDamage(float radius, int damage, float knockback)
         {
             return DealAreaSkillDamageAt(transform.position, radius, damage, knockback);
         }
 
+        // Mô tả: Kiểm tra đòn có trúng mục tiêu không bị tường chắn ở giữa (bỏ qua trigger, quái, bậc thang).
         private bool CanHitThroughWorld(Vector2 from, Vector2 to, Collider2D target)
         {
             foreach (var hit in Physics2D.LinecastAll(from, to))
@@ -516,6 +589,11 @@ namespace Cainos.PixelArtTopDown_Basic
             return true;
         }
 
+        // [TÌM] kỹ năng gây sát thương vùng
+        // [TIM] ky nang gay sat thuong vung
+        // [BC-SKILL][BC-COMBAT] Sát thương diện rộng của kỹ năng quanh một điểm.
+        // Mô tả: Gây sát thương vùng tròn tại một điểm cho mọi đối tượng IDamageable (mỗi mục tiêu một lần),
+        //   không xuyên tường; tạo hiệu ứng trúng theo profile. Trả về số mục tiêu trúng.
         public int DealAreaSkillDamageAt(Vector2 center, float radius, int damage, float knockback, SkillPresentationProfile presentation = null)
         {
             if (isDead || !isActiveAndEnabled) return 0;
@@ -546,6 +624,7 @@ namespace Cainos.PixelArtTopDown_Basic
             return damagedTargets.Count;
         }
 
+        // Mô tả: Điểm ngắm trên mặt đất theo chuột, giới hạn trong tầm maxRange quanh nhân vật.
         public Vector2 GetAimWorldPoint(float maxRange = 6.5f)
         {
 #if UNITY_EDITOR
@@ -567,6 +646,7 @@ namespace Cainos.PixelArtTopDown_Basic
             return (Vector2)transform.position + dir * Mathf.Min(3.5f, maxRange);
         }
 
+        // Mô tả: Bắn mũi tên vũ khí theo hướng với sprite tên của cung đang cầm.
         public void SpawnWeaponArrowProjectile(Vector2 direction, float projectileSpeed, int damage, float knockback, Color tint, int maxHits = 1)
         {
             Vector2 dir = direction.sqrMagnitude > 0.0001f ? direction.normalized : lastFacing;
@@ -589,6 +669,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 Mathf.Max(1, maxHits));
         }
 
+        // Mô tả: Chém vòng cung bằng kiếm: gây sát thương vùng phía trước và phát hoạt ảnh chém.
         public void ExecuteSwordArcSlash(Vector2 direction, float radius, int damage, float knockback)
         {
             Vector2 dir = direction.sqrMagnitude > 0.0001f ? direction.normalized : lastFacing;
@@ -598,6 +679,7 @@ namespace Cainos.PixelArtTopDown_Basic
             PlaySkillCharacterAnimation("sword_cleave", dir, 13f);
         }
 
+        // Mô tả: Kỹ năng lướt chém kiếm: bắt đầu coroutine lướt tới trước và chém.
         public void ExecuteSwordDashStrike(Vector2 direction, float dashDistance, float hitRadius, int damage, float knockback, SkillPresentationProfile presentation = null)
         {
             Vector2 dir = direction.sqrMagnitude > 0.0001f ? direction.normalized : lastFacing;
@@ -605,6 +687,8 @@ namespace Cainos.PixelArtTopDown_Basic
             StartActionCoroutine(PlaySwordDashCoroutine(dir, dashDistance, hitRadius, damage, knockback, presentation));
         }
 
+        // Mô tả: Lướt chém: nhân vật lao theo hướng một đoạn (dừng khi chạm tường), để lại bóng mờ,
+        //   gây sát thương các mục tiêu dọc đường lướt (mỗi mục tiêu một lần).
         private IEnumerator PlaySwordDashCoroutine(Vector2 dir, float dashDistance, float hitRadius, int damage, float knockback, SkillPresentationProfile presentation)
         {
             isAttacking = true;
@@ -682,11 +766,13 @@ namespace Cainos.PixelArtTopDown_Basic
             ApplyLocomotionSprite(false, 1f);
         }
 
+        // Mô tả: Kỹ năng xoáy kiếm: bắt đầu coroutine xoay nhiều nhịp.
         public void ExecuteSwordWhirlwind(int hitsCount, float radius, int damagePerHit, float knockback, SkillPresentationProfile presentation = null)
         {
             StartActionCoroutine(PlaySwordWhirlwindCoroutine(Mathf.Max(1, hitsCount), radius, damagePerHit, knockback, presentation));
         }
 
+        // Mô tả: Xoáy kiếm: xoay tại chỗ hitsCount nhịp (0.16s/nhịp), mỗi nhịp gây sát thương vùng tròn quanh nhân vật, kèm hiệu ứng lốc.
         private IEnumerator PlaySwordWhirlwindCoroutine(int hitsCount, float radius, int damagePerHit, float knockback, SkillPresentationProfile presentation)
         {
             isAttacking = true;
@@ -705,15 +791,15 @@ namespace Cainos.PixelArtTopDown_Basic
             if (presentation != null) SkillVfxLibrary.SpawnClip(presentation.ground, transform.position, spriteRenderer, transform, transform, width: radius * 2f, duration: totalDuration);
             while (elapsed < totalDuration || ticksDone < hitsCount)
             {
-                if (spriteRenderer != null && charFrames != null && charFrames.Length >= 32)
+                if (spriteRenderer != null && charFrames != null && charFrames.Length > 0)
                 {
-                    spriteRenderer.flipX = false;
+                    // Spin: the slash plays once per turn and the body turns to face each side.
                     float angle = -elapsed / SwordSkillVfx.RotationDuration * Mathf.PI * 2f;
                     Vector2 facing = new Vector2(castFacing.x * Mathf.Cos(angle) - castFacing.y * Mathf.Sin(angle),
                         castFacing.x * Mathf.Sin(angle) + castFacing.y * Mathf.Cos(angle));
-                    int row = GetDirectionIndex(GetCardinalFacing(facing));
-                    int frame = Mathf.FloorToInt(elapsed / SwordSkillVfx.RotationDuration * 8f) % 8;
-                    spriteRenderer.sprite = charFrames[row * 8 + frame];
+                    spriteRenderer.flipX = SlashFacesLeft(facing);
+                    int frame = Mathf.FloorToInt(elapsed / SwordSkillVfx.RotationDuration * charFrames.Length) % charFrames.Length;
+                    spriteRenderer.sprite = charFrames[frame];
                 }
                 while (elapsed >= ticksDone * tickInterval && ticksDone < hitsCount && Time.deltaTime > 0f)
                 {
@@ -732,6 +818,7 @@ namespace Cainos.PixelArtTopDown_Basic
             ApplyLocomotionSprite(false, 1f);
         }
 
+        // Mô tả: Chiêu chuột phải của cung: lùi nhanh về sau (có bóng mờ) và bắn một mũi tên về hướng ngắm.
         public void ExecuteBowBackstepShot(Vector2 aimDir, float projectileSpeed, int damage, float knockback, Color tint, SkillPresentationProfile presentation = null)
         {
             Vector2 dir = aimDir.sqrMagnitude > 0.0001f ? aimDir.normalized : lastFacing;
@@ -753,6 +840,7 @@ namespace Cainos.PixelArtTopDown_Basic
             StartActionCoroutine(PlayBackstepCoroutine(-dir, 1.85f, flipLeft));
         }
 
+        // Mô tả: Di chuyển lùi trong 0.26 giây với hoạt ảnh lùi bắn (không xuyên tường).
         private IEnumerator PlayBackstepCoroutine(Vector2 backDir, float distance, bool flipLeft)
         {
             isDodging = true;
@@ -787,6 +875,7 @@ namespace Cainos.PixelArtTopDown_Basic
             ApplyLocomotionSprite(false, 1f);
         }
 
+        // Mô tả: Kỹ năng mưa tên: phát hoạt ảnh bắn lên trời rồi cho tên rơi nhiều đợt xuống vùng mục tiêu.
         public void ExecuteBowArrowRain(Vector2 targetCenter, int waves, float radius, int damagePerWave, float knockback, Color tint, SkillPresentationProfile presentation = null, bool playAnimation = true)
         {
             Vector2 aimDir = targetCenter - (Vector2)transform.position;
@@ -794,6 +883,7 @@ namespace Cainos.PixelArtTopDown_Basic
             StartCoroutine(PlayBowArrowRainCoroutine(targetCenter, Mathf.Max(1, waves), radius, damagePerWave, knockback, tint, presentation));
         }
 
+        // Mô tả: Di chuyển nhân vật trong kỹ năng bằng Rigidbody2D.Cast để dừng trước vật cản.
         private void MoveSkillPosition(Vector2 next)
         {
             if (body == null) { transform.position = new Vector3(next.x,next.y,transform.position.z); return; }
@@ -812,6 +902,8 @@ namespace Cainos.PixelArtTopDown_Basic
             body.position=next;
         }
 
+        // Mô tả: Mưa tên: bắn một mũi tên trang trí bay lên, hiện vòng vùng rơi,
+        //   sau đó từng đợt tên rơi gây sát thương vùng (cách nhau 0.26 giây).
         private IEnumerator PlayBowArrowRainCoroutine(Vector2 targetCenter, int waves, float radius, int damagePerWave, float knockback, Color tint, SkillPresentationProfile presentation)
         {
             int layerId = spriteRenderer != null ? spriteRenderer.sortingLayerID : 0;
@@ -859,6 +951,12 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // [TÌM] đọc input người chơi | xử lý phím bấm
+        // [TIM] doc input nguoi choi | xu ly phim bam
+        // [BC-INPUT][BC-MOVE] Update: ĐỌC input mỗi frame (di chuyển, đổi vũ khí, né, nhảy, đánh). Không di chuyển ở đây - phần vật lý chạy trong FixedUpdate.
+        // Mô tả: Đọc input mỗi khung hình (Input System qua GameInputService): bị khóa khi chết, mất focus hoặc đang mở UI.
+        //   Cập nhật hướng nhìn, chạy nhanh, hoạt ảnh đi; xử lý đổi vũ khí, lăn né, nhảy,
+        //   chiêu chuột phải (TryUseWeaponAction) và đánh thường chuột trái (không khi chuột trên UI/đang ngắm kỹ năng).
         private void Update()
         {
             bool acceptsInput = Application.isFocused;
@@ -869,13 +967,15 @@ namespace Cainos.PixelArtTopDown_Basic
             {
                 movement = Vector2.zero;
                 isSprinting = false;
+                TrackDoubleTapSprint(Vector2.zero);
                 return;
             }
 
-            if (HubMenuHotkeys.WorldInputBlocked)
+            if (DungeonMerchant.Core.WorldInputGate.Blocked)
             {
                 movement = Vector2.zero;
                 isSprinting = false;
+                TrackDoubleTapSprint(Vector2.zero);
                 if (!UseVisualDatabase && !isAttacking && animator != null)
                     animator.speed = 0f;
                 else if (UseVisualDatabase && !IsBusy)
@@ -888,6 +988,8 @@ namespace Cainos.PixelArtTopDown_Basic
             if (EditorInputEnabled) movement = EditorMovement;
 #endif
             movement = Vector2.ClampMagnitude(movement, 1f);
+            // Track taps every frame, even while busy, so a tap during an attack still counts.
+            TrackDoubleTapSprint(movement);
 
             if (!IsBusy)
             {
@@ -942,7 +1044,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 }
 
                 // Right click uses the held weapon's innate action; targeting consumes cancellation first.
-                if (RightMousePressedThisFrame() && GetComponent<PlayerSkillCaster>().TryUseWeaponAction())
+                if (RightMousePressedThisFrame() && skillCaster != null && skillCaster.TryUseWeaponAction())
                     return;
 
                 // Left Click = Attack (Sword slash / Bow shoot / Unarmed punch)
@@ -963,10 +1065,15 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // [TÌM] chạy nhanh người chơi
+        // [TIM] chay nhanh nguoi choi
+        // [BC-MOVE][BC-STATS] Chạy nhanh (giữ Ctrl hoặc nhấn đúp hướng) tiêu hao Thể lực theo thời gian.
+        // Mô tả: Bật/tắt chạy nhanh: cần giữ phím chạy (hoặc nhấn đúp) và đủ thể lực; trừ thể lực theo thời gian khi chạy.
         private void UpdateSprintState(bool isMoving)
         {
-            // Active sprint requires holding Ctrl while moving; passive speed buffs from potions never trigger sprint.
-            if (!isMoving || !SprintHeld())
+            // Active sprint: hold the Sprint key (Ctrl) while moving, or double-tap a move direction
+            // and keep holding it. Passive speed buffs from potions never trigger sprint.
+            if (!isMoving || !(SprintHeld() || tapSprintLatched))
             {
                 isSprinting = false;
                 return;
@@ -981,16 +1088,65 @@ namespace Cainos.PixelArtTopDown_Basic
             if (!isSprinting && !stats.HasStamina(sprintMinStaminaToStart))
             {
                 isSprinting = false;
+                // Out of stamina ends a double-tap sprint; the player taps again once recovered.
+                tapSprintLatched = false;
                 return;
             }
 
             float cost = sprintStaminaPerSecond * Time.deltaTime;
             isSprinting = stats.TrySpendStamina(cost, 0.55f);
+            if (!isSprinting) tapSprintLatched = false;
         }
 
+        [System.Flags]
+        private enum MoveTapDirection { None = 0, Up = 1, Down = 2, Left = 4, Right = 8 }
+
+        // Mô tả: Phát hiện nhấn đúp phím hướng để bật chạy nhanh không cần giữ Shift.
+        /// <summary>
+        /// Latches sprint when the same move direction is pressed twice within
+        /// <see cref="doubleTapSprintWindow"/>. The latch lasts until all movement is released.
+        /// Reads the Move vector, so rebinds and gamepad sticks work too.
+        /// </summary>
+        private void TrackDoubleTapSprint(Vector2 move)
+        {
+            const float pressThreshold = 0.5f;
+            MoveTapDirection held = MoveTapDirection.None;
+            if (move.y > pressThreshold) held |= MoveTapDirection.Up;
+            if (move.y < -pressThreshold) held |= MoveTapDirection.Down;
+            if (move.x < -pressThreshold) held |= MoveTapDirection.Left;
+            if (move.x > pressThreshold) held |= MoveTapDirection.Right;
+
+            if (held == MoveTapDirection.None)
+                tapSprintLatched = false;
+
+            MoveTapDirection pressedNow = held & ~heldMoveDirections;
+            if (pressedNow != MoveTapDirection.None && doubleTapSprintWindow > 0f)
+            {
+                float now = Time.unscaledTime;
+                if ((pressedNow & lastTapDirection) != 0 && now - lastTapTime <= doubleTapSprintWindow)
+                {
+                    tapSprintLatched = true;
+                    lastTapDirection = MoveTapDirection.None; // a third tap must not chain from this one
+                }
+                else
+                {
+                    lastTapDirection = pressedNow;
+                    lastTapTime = now;
+                }
+            }
+
+            heldMoveDirections = held;
+        }
+
+        // [TÌM] di chuyển nhân vật | di chuyển người chơi
+        // [TIM] di chuyen nhan vat | di chuyen nguoi choi
+        // [BC-MOVE][BC-PHYSICS] FixedUpdate: DI CHUYỂN bằng Rigidbody2D.linearVelocity. Thứ tự ưu tiên: bị đẩy lùi > lướt né > nhảy > đứng yên khi đánh > đi/chạy.
+        // Mô tả: Di chuyển vật lý trong FixedUpdate bằng Rigidbody2D.linearVelocity:
+        //   ưu tiên đẩy lùi → lăn né → nhảy → đứng yên khi đánh/thi triển → đi/chạy (nhân hệ số bậc thang).
+        //   Luôn kẹp trong giới hạn bản đồ.
         private void FixedUpdate()
         {
-            if (isDead || HubMenuHotkeys.WorldInputBlocked)
+            if (isDead || DungeonMerchant.Core.WorldInputGate.Blocked)
             {
                 movement = Vector2.zero;
                 body.linearVelocity = Vector2.zero;
@@ -999,6 +1155,13 @@ namespace Cainos.PixelArtTopDown_Basic
 
             float moveSpeed = GetMovementSpeed();
             if (isSkillMotion) { body.linearVelocity = Vector2.zero; return; }
+            if (!isDodging && Time.time < knockbackUntil)
+            {
+                float remaining = Mathf.Clamp01((knockbackUntil - Time.time) / Mathf.Max(0.01f, knockbackDuration));
+                body.linearVelocity = knockbackVelocity * remaining;
+                ClampInsideMapBounds();
+                return;
+            }
             if (isDodging)
             {
                 body.linearVelocity = dodgeDirection * (moveSpeed * dodgeSpeedMultiplier);
@@ -1024,6 +1187,7 @@ namespace Cainos.PixelArtTopDown_Basic
             ClampInsideMapBounds();
         }
 
+        // Mô tả: Tốc độ đi = tốc độ gốc + phần tốc chạy cộng thêm từ chỉ số + thưởng khi tay không.
         private float GetMovementSpeed()
         {
             float bonusSpeed = stats != null ? Mathf.Max(0f, stats.MoveSpeed - stats.BaseMoveSpeed) : 0f;
@@ -1031,6 +1195,10 @@ namespace Cainos.PixelArtTopDown_Basic
             return Mathf.Max(0.1f, speed + bonusSpeed + unarmedBonus);
         }
 
+        // [TÌM] tốc độ di chuyển | tính vận tốc nhân vật
+        // [TIM] toc do di chuyen | tinh van toc nhan vat
+        // [BC-MOVE] Vận tốc = hướng input (giới hạn độ dài 1 để đi chéo không nhanh hơn) x tốc độ x hệ số chạy nhanh x hệ số bề mặt (cầu thang).
+        // Mô tả: Vận tốc di chuyển từ input (đã chuẩn hóa) × tốc độ (× hệ số chạy nhanh) × hệ số mặt đường.
         private Vector2 GetLocomotionVelocity(float surfaceMultiplier)
         {
             // Enforce Euclidean speed at the physics boundary, regardless of input source:
@@ -1041,6 +1209,10 @@ namespace Cainos.PixelArtTopDown_Basic
             return input * (gaitSpeed * Mathf.Max(0f, surfaceMultiplier));
         }
 
+        // [TÌM] giới hạn biên bản đồ
+        // [TIM] gioi han bien ban do
+        // [BC-PHYSICS] Giữ nhân vật luôn nằm trong biên bản đồ.
+        // Mô tả: Giữ nhân vật trong khung giới hạn bản đồ (có lề).
         private void ClampInsideMapBounds()
         {
             if (!hasMapBounds || body == null)
@@ -1066,11 +1238,16 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Cập nhật sprite đi/đứng theo thời gian khung hình.
         private void ApplyLocomotionSprite(bool isMoving, float speedMultiplier)
         {
             UpdateLocomotionSprite(isMoving, speedMultiplier, Time.deltaTime);
         }
 
+        // [TÌM] animation người chơi | hoạt ảnh nhân vật
+        // [TIM] animation nguoi choi | hoat anh nhan vat
+        // [BC-ANIMATION] Animation đi/chạy 4 hướng bằng sprite sheet của vũ khí đang cầm (PlayerWeaponVisualDatabase), tự đổi frame theo thời gian.
+        // Mô tả: Chọn khung hình đi/chạy/đứng 4 hướng theo vũ khí và tốc độ; đứng yên thì phát hoạt ảnh nghỉ.
         private void UpdateLocomotionSprite(bool isMoving, float speedMultiplier, float deltaTime)
         {
             if (spriteRenderer == null || visualDatabase == null)
@@ -1148,6 +1325,7 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Bảng sprite đi 4 hướng của vũ khí hiện tại (không có thì dùng của nhân vật gốc).
         private Sprite[] GetActiveWalk4Dir()
         {
             if (activeProfile != null && HasDirectionalStride(activeProfile.walk4Dir))
@@ -1155,11 +1333,13 @@ namespace Cainos.PixelArtTopDown_Basic
             return visualDatabase != null ? visualDatabase.baseWalk4Dir : null;
         }
 
+        // Mô tả: Bảng sprite đi có đủ 4 hướng (≥16 khung, chia hết cho 4) không.
         private static bool HasDirectionalStride(Sprite[] sheet)
         {
             return sheet != null && sheet.Length >= 16 && sheet.Length % 4 == 0;
         }
 
+        // Mô tả: Đổi input di chuyển thành 1 trong 4 hướng, có độ trễ chuyển trục để không giật khi đi chéo.
         private static Vector2 ResolveLocomotionFacing(Vector2 input, Vector2 previous)
         {
             if (input.sqrMagnitude < 0.0001f) return GetCardinalFacing(previous);
@@ -1172,6 +1352,7 @@ namespace Cainos.PixelArtTopDown_Basic
             return horizontal ? new Vector2(Mathf.Sign(input.x), 0f) : new Vector2(0f, Mathf.Sign(input.y));
         }
 
+        // Mô tả: Bảng sprite chạy nhanh 4 hướng (nếu có).
         private Sprite[] GetActiveRun4Dir()
         {
             if (activeProfile != null && activeProfile.run4Dir != null && activeProfile.run4Dir.Length >= 8)
@@ -1181,6 +1362,7 @@ namespace Cainos.PixelArtTopDown_Basic
             return null;
         }
 
+        // Mô tả: Dãy sprite chạy (kiểu cũ) của vũ khí hoặc nhân vật gốc.
         private Sprite[] GetActiveRunSprites()
         {
             if (activeProfile != null && activeProfile.runSprites != null && activeProfile.runSprites.Length > 0)
@@ -1188,6 +1370,7 @@ namespace Cainos.PixelArtTopDown_Basic
             return visualDatabase != null ? visualDatabase.baseRun : null;
         }
 
+        // Mô tả: Ẩn sprite vũ khí rời (kiểu cũ) vì vũ khí đã vẽ sẵn trong sprite nhân vật.
         private void HideDetachedWeaponVisual()
         {
             Transform pivot = transform.Find("WeaponPivot_I111");
@@ -1197,6 +1380,10 @@ namespace Cainos.PixelArtTopDown_Basic
                 weaponSprite.gameObject.SetActive(false);
         }
 
+        // [TÌM] lướt né người chơi
+        // [TIM] luot ne nguoi choi
+        // [BC-MOVE] Lướt né (Shift): tốn Thể lực, có thời gian hồi, lướt theo hướng đang di chuyển.
+        // Mô tả: Bắt đầu lăn né: trừ thể lực, lăn theo hướng đang đi (hoặc hướng nhìn), đặt hồi chiêu và phát hoạt ảnh lăn.
         private void BeginDodge()
         {
             if (stats != null && !stats.TrySpendStamina(dodgeStaminaCost))
@@ -1211,20 +1398,22 @@ namespace Cainos.PixelArtTopDown_Basic
             StartActionCoroutine(PlayOneShotSequence(visualDatabase.baseDodge, dodgeFramesPerSecond, flipLeft, () => isDodging = true, () => isDodging = false));
         }
 
+        // Mô tả: Đánh thường khi bấm nút trên HUD (cảm ứng).
         /// <summary>UI counterpart to the primary attack input; uses the same weapon, facing, and cooldown logic.</summary>
         public bool TryPrimaryAttackFromHud()
         {
-            if (!isActiveAndEnabled || IsBusy || isDead || Time.timeScale <= 0f || HubMenuHotkeys.WorldInputBlocked)
+            if (!isActiveAndEnabled || IsBusy || isDead || Time.timeScale <= 0f || DungeonMerchant.Core.WorldInputGate.Blocked)
                 return false;
             BeginAttack();
             return IsBusy;
         }
 
+        // Mô tả: Lăn né khi bấm nút trên HUD.
         /// <summary>UI counterpart to the dodge input. The keyboard binding remains Left Shift by default.</summary>
         public bool TryDodgeFromHud()
         {
             if (!UseVisualDatabase || !isActiveAndEnabled || IsBusy || isDead
-                || Time.timeScale <= 0f || HubMenuHotkeys.WorldInputBlocked
+                || Time.timeScale <= 0f || DungeonMerchant.Core.WorldInputGate.Blocked
                 || Time.time < nextDodgeTime || visualDatabase == null
                 || visualDatabase.baseDodge == null || visualDatabase.baseDodge.Length == 0)
                 return false;
@@ -1232,6 +1421,9 @@ namespace Cainos.PixelArtTopDown_Basic
             return IsBusy;
         }
 
+        // [TÌM] nhảy người chơi
+        // [TIM] nhay nguoi choi
+        // Mô tả: Bắt đầu nhảy: trừ thể lực, nhảy theo hướng đang đi, phát hoạt ảnh nhảy (không có thì nhảy giả lập).
         private void BeginJump()
         {
             if (stats != null && !stats.TrySpendStamina(jumpStaminaCost))
@@ -1254,6 +1446,7 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Nhảy giả lập khi thiếu sprite: nâng/hạ sprite theo đường cong trong 0.36 giây.
         private IEnumerator PlayFallbackHop()
         {
             isJumping = true;
@@ -1291,9 +1484,17 @@ namespace Cainos.PixelArtTopDown_Basic
             ApplyLocomotionSprite(false, 1f);
         }
 
+        // [TÌM] đánh thường người chơi | người chơi tấn công
+        // [TIM] danh thuong nguoi choi | nguoi choi tan cong
+        // [BC-COMBAT] Bắt đầu đòn đánh thường theo vũ khí: Cung (tốn mana, bắn tên), Kiếm (chém, có combo), tay không (đấm).
+        // Mô tả: Đánh thường (chuột trái) theo vũ khí:
+        //   - Cung: tốn mana (nếu có) và bắn tên.
+        //   - Kiếm: chém, đòn thứ N trong chuỗi combo là đòn mạnh.
+        //   - Tay không: đấm, combo đủ thì tung phép thường.
+        //   Sau đòn trừ 1 độ bền vũ khí.
         private void BeginAttack()
         {
-            if (IsBusy || isDead || Time.timeScale <= 0f || HubMenuHotkeys.WorldInputBlocked) return;
+            if (IsBusy || isDead || Time.timeScale <= 0f || DungeonMerchant.Core.WorldInputGate.Blocked) return;
             if (UseVisualDatabase)
             {
                 lastFacing = GetAimDirection();
@@ -1304,21 +1505,26 @@ namespace Cainos.PixelArtTopDown_Basic
                 {
                     if (bowManaCost > 0 && stats != null && !stats.TrySpendMana(bowManaCost))
                         return;
-                    StartActionCoroutine(PlayWeaponAttack(PlayBowAttack(), equippedWeapon));
+                    StartActionCoroutine(PlayWeaponAttack(PlayBowAttack(), equippedWeapon, null)); // "bow" plays at release.
                     return;
                 }
 
                 if (!weaponBroken && activeProfile != null && activeProfile.weaponKind == PlayerWeaponKind.Sword)
                 {
-                    if (activeProfile.specialAttackSprites != null && activeProfile.specialAttackSprites.Length > 0 && TryAdvanceCombo())
+                    // Every sword swing uses the slash sheet drawn with the walk/run art, so the
+                    // character keeps its size and proportions; the 3rd combo hit is the empowered one.
+                    Sprite[] slashFrames = GetSwordSlashFrames(activeProfile);
+                    if (slashFrames != null)
                     {
-                        StartActionCoroutine(PlayWeaponAttack(PlaySwordSpecialAttack(activeProfile.specialAttackSprites), equippedWeapon));
+                        bool empowered = TryAdvanceCombo();
+                        StartActionCoroutine(PlayWeaponAttack(PlaySwordSlash(slashFrames, empowered), equippedWeapon,
+                            empowered ? "attack-heavy" : "attack"));
                         return;
                     }
                     Sprite[] swordFrames = (activeProfile.attackSprites != null && activeProfile.attackSprites.Length >= 32)
                         ? activeProfile.attackSprites
                         : attackSprites;
-                    StartActionCoroutine(PlayWeaponAttack(PlayMelee4DirAttack(swordFrames), equippedWeapon));
+                    StartActionCoroutine(PlayWeaponAttack(PlayMelee4DirAttack(swordFrames), equippedWeapon, "attack"));
                     return;
                 }
 
@@ -1347,9 +1553,10 @@ namespace Cainos.PixelArtTopDown_Basic
             StartActionCoroutine(PlayLegacyAttack());
         }
 
-        private IEnumerator PlayWeaponAttack(IEnumerator action, ItemData weapon)
+        // Mô tả: Bọc hoạt ảnh đòn đánh: phát âm thanh, chạy hết hoạt ảnh rồi trừ 1 độ bền vũ khí.
+        private IEnumerator PlayWeaponAttack(IEnumerator action, ItemData weapon, string cue)
         {
-            DungeonMerchant.Core.AudioService.Cue("attack");
+            if (!string.IsNullOrEmpty(cue)) DungeonMerchant.Core.AudioService.Cue(cue);
             // A last-durability hit still resolves with its weapon before it breaks.
             try { while (action.MoveNext()) yield return action.Current; }
             finally
@@ -1359,6 +1566,7 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Hoạt ảnh đánh cận chiến 4 hướng (8 khung mỗi hướng) theo tốc đánh, gây sát thương ở khung ra đòn (attackHitFrame).
         private IEnumerator PlayMelee4DirAttack(Sprite[] frames32)
         {
             if (frames32 == null || frames32.Length < 32 || spriteRenderer == null)
@@ -1374,7 +1582,7 @@ namespace Cainos.PixelArtTopDown_Basic
             for (int frame = 0; frame < 8; frame++)
             {
                 SetAttackFrame(frames32[frameOffset + frame]);
-                if (frame == attackHitFrame && !HubMenuHotkeys.WorldInputBlocked)
+                if (frame == attackHitFrame && !DungeonMerchant.Core.WorldInputGate.Blocked)
                     ApplyAttackDamage(attackFacing);
 
                 yield return new WaitForSeconds(frameDuration);
@@ -1385,24 +1593,28 @@ namespace Cainos.PixelArtTopDown_Basic
             ApplyLocomotionSprite(false, 1f);
         }
 
+        // Mô tả: Đấm tay không: phát hoạt ảnh đấm theo tốc đánh, gây sát thương ở khung ra đòn và hiện hiệu ứng va chạm.
         private IEnumerator PlayUnarmedPunch(Sprite[] punchFrames)
         {
             if (punchFrames == null || punchFrames.Length == 0 || spriteRenderer == null)
                 yield break;
-            DungeonMerchant.Core.AudioService.Cue("attack");
+            DungeonMerchant.Core.AudioService.Cue("punch");
 
             isAttacking = true;
             Vector2 attackFacing = lastFacing;
             float speedMul = stats != null ? Mathf.Max(0.2f, stats.AttackSpeed) : 1f;
             float frameDuration = 1f / (punchFramesPerSecond * speedMul);
             int hitIdx = Mathf.Clamp(attackHitFrame, 0, punchFrames.Length - 1);
-            spriteRenderer.flipX = attackFacing.x < 0f;
+            bool verticalPose = IsVerticalAim(attackFacing) && HasVerticalPoseFrames;
+            spriteRenderer.flipX = !verticalPose && attackFacing.x < 0f;
 
             for (int frame = 0; frame < punchFrames.Length; frame++)
             {
-                SetAttackFrame(punchFrames[frame]);
-                if (frame == hitIdx && !HubMenuHotkeys.WorldInputBlocked)
+                if (verticalPose) PoseVerticalAttack(attackFacing, (frame + 0.5f) / punchFrames.Length, 1.3f, null, true);
+                else SetAttackFrame(punchFrames[frame]);
+                if (frame == hitIdx && !DungeonMerchant.Core.WorldInputGate.Blocked)
                 {
+                    if (verticalPose) StartCoroutine(PlayPunchImpactVfx(attackFacing));
                     int hits = ApplyAttackDamage(attackFacing, punchKnockback);
                     if (hits > 0 && punchManaRestoreOnHit > 0 && stats != null)
                         stats.RestoreMana(punchManaRestoreOnHit);
@@ -1411,12 +1623,14 @@ namespace Cainos.PixelArtTopDown_Basic
                 yield return new WaitForSeconds(frameDuration);
             }
 
+            HideSwingWeapon();
             spriteRenderer.flipX = false;
             isAttacking = false;
             isSkillMotion = false;
             ApplyLocomotionSprite(false, 1f);
         }
 
+        // Mô tả: Đếm chuỗi đòn thường: quá thời gian thì reset; đủ số đòn yêu cầu thì trả true (đòn mạnh) và reset.
         private bool TryAdvanceCombo()
         {
             if (Time.time - lastNormalAttackTime > comboResetWindow)
@@ -1435,10 +1649,18 @@ namespace Cainos.PixelArtTopDown_Basic
         }
 
         private static Sprite slashArcVfxSprite;
+        private readonly Dictionary<WeaponVisualProfile, Sprite[]> groundedSlashCache = new Dictionary<WeaponVisualProfile, Sprite[]>();
+        private bool slashFacingLeft;
 
-        private IEnumerator PlaySwordSpecialAttack(Sprite[] specialFrames)
+        // Mô tả: Chém kiếm: phát hoạt ảnh chém (hướng lên/xuống có tư thế riêng), gây sát thương ở khung chém;
+        //   đòn mạnh có tầm rộng hơn, sát thương cao hơn và vệt chém màu theo loại kiếm.
+        /// <summary>
+        /// One sword swing from the side-view slash sheet. Left/right flip the sheet; for up/down
+        /// aims the body keeps its last side and a slash arc shows the real direction of the cut.
+        /// </summary>
+        private IEnumerator PlaySwordSlash(Sprite[] slashFrames, bool special)
         {
-            if (spriteRenderer == null)
+            if (spriteRenderer == null || slashFrames == null || slashFrames.Length == 0)
                 yield break;
 
             isAttacking = true;
@@ -1447,68 +1669,55 @@ namespace Cainos.PixelArtTopDown_Basic
             Vector2 attackFacing = lastFacing;
             float speedMul = stats != null ? Mathf.Max(0.2f, stats.AttackSpeed) : 1f;
             float frameDuration = 1f / (attackFramesPerSecond * speedMul);
+            bool vertical = IsVerticalAim(attackFacing);
+            // Up/down: front/back body pose + the equipped sword swinging around the aim (see VerticalPoseSprite).
+            bool verticalPose = vertical && HasVerticalPoseFrames;
+            Sprite swordIcon = verticalPose ? EquippedWeaponItem?.Icon : null;
+            spriteRenderer.flipX = !verticalPose && SlashFacesLeft(attackFacing);
 
-            bool has4DirSpecial = specialFrames != null && specialFrames.Length >= 32;
-            bool facingVertical = Mathf.Abs(attackFacing.y) > Mathf.Abs(attackFacing.x);
-            Sprite[] sword4Dir = (activeProfile != null && activeProfile.attackSprites != null && activeProfile.attackSprites.Length >= 32)
-                ? activeProfile.attackSprites
-                : attackSprites;
-
-            bool use4DirVerticalWithVfx = !has4DirSpecial && facingVertical && sword4Dir != null && sword4Dir.Length >= 32;
-
-            Sprite[] framesToPlay;
-            int frameOffset;
-            int frameCount;
-            if (has4DirSpecial)
-            {
-                framesToPlay = specialFrames;
-                frameOffset = GetDirectionIndex(attackFacing) * 8;
-                frameCount = 8;
-                spriteRenderer.flipX = false;
-            }
-            else if (use4DirVerticalWithVfx)
-            {
-                framesToPlay = sword4Dir;
-                frameOffset = GetDirectionIndex(attackFacing) * 8;
-                frameCount = 8;
-                spriteRenderer.flipX = false;
-            }
-            else
-            {
-                if (specialFrames == null || specialFrames.Length == 0)
-                {
-                    isAttacking = false;
-                    yield break;
-                }
-                framesToPlay = specialFrames;
-                frameOffset = 0;
-                frameCount = specialFrames.Length;
-                spriteRenderer.flipX = attackFacing.x < -0.01f;
-            }
-
-            int hitIdx = Mathf.Clamp(attackHitFrame, 0, frameCount - 1);
+            int frameCount = slashFrames.Length;
+            int hitIdx = Mathf.Clamp(slashHitFrame, 0, frameCount - 1);
             int vfxIdx = Mathf.Max(0, hitIdx - 1);
+            float total = frameCount * frameDuration;
+            float elapsed = 0f;
 
+            try
+            {
             for (int frame = 0; frame < frameCount; frame++)
             {
-                SetAttackFrame(framesToPlay[frameOffset + frame]);
-                if (use4DirVerticalWithVfx && frame == vfxIdx && !HubMenuHotkeys.WorldInputBlocked)
+                if (verticalPose) PoseVerticalAttack(attackFacing, elapsed / total, 1f, swordIcon);
+                else SetAttackFrame(slashFrames[frame]);
+                bool blocked = DungeonMerchant.Core.WorldInputGate.Blocked;
+                if (frame == vfxIdx && !blocked && (special || vertical))
                 {
-                    StartCoroutine(PlaySlashArcVfx(attackFacing, GetSwordSpecialColor()));
+                    Color tint = GetSwordSpecialColor();
+                    if (!special) tint.a *= 0.6f;
+                    StartCoroutine(PlaySlashArcVfx(attackFacing, tint));
+                }
+                if (frame == hitIdx && !blocked)
+                {
+                    if (special)
+                        ApplyAttackDamage(
+                            attackFacing,
+                            swordSpecialKnockback,
+                            swordSpecialDamageMultiplier,
+                            attackHitDistance * swordSpecialHitDistanceMultiplier,
+                            attackHitRadius * swordSpecialHitRadiusMultiplier);
+                    else
+                        ApplyAttackDamage(attackFacing);
                 }
 
-                if (frame == hitIdx && !HubMenuHotkeys.WorldInputBlocked)
+                // Per-frame wait so the vertical sword swing rotates smoothly between sheet frames.
+                float frameEnd = (frame + 1) * frameDuration;
+                while (elapsed < frameEnd)
                 {
-                    ApplyAttackDamage(
-                        attackFacing,
-                        swordSpecialKnockback,
-                        swordSpecialDamageMultiplier,
-                        attackHitDistance * swordSpecialHitDistanceMultiplier,
-                        attackHitRadius * swordSpecialHitRadiusMultiplier);
+                    if (verticalPose) PoseVerticalAttack(attackFacing, elapsed / total, 1f, swordIcon);
+                    yield return null;
+                    elapsed += Time.deltaTime;
                 }
-
-                yield return new WaitForSeconds(frameDuration);
             }
+            }
+            finally { HideSwingWeapon(); }
 
             spriteRenderer.flipX = false;
             isAttacking = false;
@@ -1516,6 +1725,319 @@ namespace Cainos.PixelArtTopDown_Basic
             ApplyLocomotionSprite(false, 1f);
         }
 
+        // Mô tả: Nhớ hướng trái/phải của đòn chém (giữ hướng cũ khi chém thẳng lên/xuống).
+        /// <summary>The slash sheet faces right. Up/down keeps whichever side the player last faced.</summary>
+        private bool SlashFacesLeft(Vector2 facing)
+        {
+            if (Mathf.Abs(facing.x) > 0.01f)
+                slashFacingLeft = facing.x < 0f;
+            return slashFacingLeft;
+        }
+
+        // ---- Vertical (up/down) melee presentation ---------------------------------------------
+        // The punch, slash and cast sheets are side views only. For up/down aims the body uses the
+        // base front/back walk frames (no sword on the back) with a wind-up and a lunge toward the
+        // aim, and a sword attack swings the equipped sword's own sprite across the aim direction.
+
+        [Header("Vertical Melee (up/down)")]
+        [Tooltip("Lunge toward an up/down target, in local units (scaled with the player).")]
+        [SerializeField, Min(0f)] private float verticalLungeDistance = 0.045f;
+        [Tooltip("Grip-to-tip length of the swung sword, in local units (the body is ~0.55 tall).")]
+        [SerializeField, Min(0.05f)] private float verticalSwordLength = 0.27f;
+        [Tooltip("Half of the swing arc around the aim direction, in degrees.")]
+        [SerializeField, Range(30f, 140f)] private float verticalSwingHalfArc = 100f;
+
+        // Grip (hand) and tip of the 32x32 sword item icons: hilt bottom-left, blade toward top-right.
+        private static readonly Vector2 SwordIconGrip = new Vector2(0.22f, 0.22f);
+        private static readonly Vector2 SwordIconTip = new Vector2(0.92f, 0.95f);
+        private const float SwordIconBladeAngle = 45f;
+
+        private SpriteRenderer verticalSwingWeapon;
+        private readonly Dictionary<(Sprite, int), Sprite> lungeSpriteCache = new Dictionary<(Sprite, int), Sprite>();
+        private readonly Dictionary<Sprite, Sprite> gripSpriteCache = new Dictionary<Sprite, Sprite>();
+
+        // Mô tả: Hướng ngắm thiên về dọc (lên/xuống) hơn ngang.
+        private static bool IsVerticalAim(Vector2 aim) => Mathf.Abs(aim.y) > Mathf.Abs(aim.x);
+
+        // Mô tả: Có đủ sprite đi hướng lên/xuống để dựng tư thế chém dọc không.
+        private bool HasVerticalPoseFrames =>
+            visualDatabase != null && visualDatabase.baseWalk4Dir != null && visualDatabase.baseWalk4Dir.Length >= 16
+            && visualDatabase.baseWalk4Dir[0] != null && visualDatabase.baseWalk4Dir[12] != null;
+
+        // Mô tả: Đường cong lao người khi chém dọc: lùi nhẹ, lao tới, giữ, rồi về chỗ.
+        /// <summary>Wind-up (lean back), strike (lunge), hold, settle; 1 = full lunge.</summary>
+        private static float LungeCurve(float t)
+        {
+            if (t < 0.25f) return -0.45f * (t / 0.25f);
+            if (t < 0.42f) return Mathf.Lerp(-0.45f, 1f, (t - 0.25f) / 0.17f);
+            if (t < 0.65f) return 1f;
+            return Mathf.Lerp(1f, 0f, (t - 0.65f) / 0.35f);
+        }
+
+        // Mô tả: Dựng tư thế chém/đấm hướng lên hoặc xuống bằng sprite đi + dịch người theo LungeCurve + vung kiếm/tay.
+        /// <summary>Sets the up/down attack body frame for normalized time t and poses the sword or jab arm.</summary>
+        private void PoseVerticalAttack(Vector2 aim, float t, float lungeScale, Sprite swordIcon, bool jabArm = false)
+        {
+            t = Mathf.Clamp01(t);
+            Sprite[] walk = visualDatabase.baseWalk4Dir;
+            bool up = aim.y > 0f;
+            bool striking = t >= 0.25f && t < 0.65f;
+            // Planted stance for wind-up/recovery, the stride frame while stepping into the strike.
+            Sprite source = walk[(up ? 12 : 0) + (striking && walk[(up ? 12 : 0) + 1] != null ? 1 : 0)];
+            float lunge = LungeCurve(t) * verticalLungeDistance * lungeScale * (up ? 1f : -1f);
+            spriteRenderer.flipX = false;
+            SetAttackFrame(OffsetSprite(source, lunge));
+            if (swordIcon != null) PoseSwingWeapon(swordIcon, up, t);
+            else if (jabArm) PoseJabArm(up, t);
+        }
+
+        private Sprite jabArmSprite;
+        private bool jabArmSpriteResolved;
+
+        // Mô tả: Cắt (một lần) phần cánh tay đang đấm từ sprite đấm để ghép vào tư thế đấm dọc.
+        /// <summary>
+        /// Forearm + fist cut from the fully extended side punch frame (punch-05), pointing +X,
+        /// pivot at the elbow end. Same sheet and pixels-per-unit as the body, so it matches exactly.
+        /// </summary>
+        private Sprite JabArmSprite()
+        {
+            if (jabArmSpriteResolved) return jabArmSprite;
+            jabArmSpriteResolved = true;
+            Sprite[] punch = visualDatabase != null ? visualDatabase.basePunch : null;
+            Sprite extended = punch != null && punch.Length > 4 ? punch[4] : null;
+            if (extended == null || extended.texture == null) return null;
+            Rect frame = extended.rect;
+            // Frame-local pixels (origin bottom-left) of the forearm in the 288x277 punch-05 frame.
+            const float armX = 200f, armY = 101f, armW = 66f, armH = 30f;
+            if (frame.width < armX + armW || frame.height < armY + armH) return null;
+            jabArmSprite = Sprite.Create(extended.texture, new Rect(frame.x + armX, frame.y + armY, armW, armH),
+                new Vector2(0f, 0.5f), extended.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+            jabArmSprite.name = "punch-05 (jab arm)";
+            return jabArmSprite;
+        }
+
+        // Mô tả: Hiện cánh tay đấm vươn ra/thu về theo thời gian khi đấm hướng lên/xuống.
+        private void PoseJabArm(bool up, float t)
+        {
+            Sprite arm = JabArmSprite();
+            if (arm == null) return;
+            // 0 = tucked, 1 = fully extended: snaps out on the strike, holds, pulls back.
+            float extend = t < 0.25f ? 0f
+                : t < 0.4f ? (t - 0.25f) / 0.15f
+                : t < 0.6f ? 1f
+                : Mathf.Clamp01(1f - (t - 0.6f) / 0.12f);
+            if (extend <= 0.01f) { HideSwingWeapon(); return; }
+
+            SpriteRenderer sr = EnsureSwingRenderer();
+            sr.sprite = arm;
+            sr.sortingOrder = spriteRenderer.sortingOrder + (up ? -1 : 1);
+            // Down: angled out from the chest so sleeve and fist leave the dark cloak's silhouette.
+            // Up (from behind): straight up from the shoulder, beside the head.
+            float armAngle = up ? 90f : -115f;
+            sr.transform.localRotation = Quaternion.Euler(0f, 0f, armAngle);
+            sr.transform.localScale = Vector3.one;
+            Bounds body = spriteRenderer.sprite.bounds;
+            Vector2 shoulder = new Vector2(body.center.x + (up ? 0.27f : -0.14f) * body.size.x,
+                body.center.y + (up ? 0.12f : -0.02f) * body.size.y);
+            Vector2 armDir = new Vector2(Mathf.Cos(armAngle * Mathf.Deg2Rad), Mathf.Sin(armAngle * Mathf.Deg2Rad));
+            Vector2 at = shoulder + armDir * Mathf.Lerp(-0.07f, 0.06f, extend);
+            sr.transform.localPosition = new Vector3(at.x, at.y, 0f);
+            sr.color = new Color(1f, 1f, 1f, Mathf.Clamp01(extend * 3f));
+            sr.enabled = true;
+        }
+
+        // Mô tả: Tạo (một lần) SpriteRenderer con để vẽ kiếm/tay khi vung theo hướng dọc.
+        private SpriteRenderer EnsureSwingRenderer()
+        {
+            if (verticalSwingWeapon == null)
+            {
+                var go = new GameObject("Vertical Swing Weapon");
+                go.transform.SetParent(transform, false);
+                verticalSwingWeapon = go.AddComponent<SpriteRenderer>();
+            }
+            verticalSwingWeapon.sharedMaterial = spriteRenderer.sharedMaterial;
+            verticalSwingWeapon.sortingLayerID = spriteRenderer.sortingLayerID;
+            return verticalSwingWeapon;
+        }
+
+        // Mô tả: Tạo bản sao sprite dịch pivot theo trục Y (có cache) để làm hiệu ứng lao người.
+        /// <summary>The same frame drawn shifted along Y, without moving the physics body.</summary>
+        private Sprite OffsetSprite(Sprite source, float yOffsetLocal)
+        {
+            int step = Mathf.RoundToInt(yOffsetLocal * 400f); // 2.5 mm buckets keep the cache small
+            if (step == 0 || source == null) return source;
+            if (lungeSpriteCache.TryGetValue((source, step), out Sprite cached) && cached != null) return cached;
+            Rect rect = source.rect;
+            Vector2 pivot = source.pivot;
+            pivot.y -= step / 400f * source.pixelsPerUnit;
+            Sprite shifted = Sprite.Create(source.texture, rect, new Vector2(pivot.x / rect.width, pivot.y / rect.height),
+                source.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+            shifted.name = source.name + " (lunge)";
+            lungeSpriteCache[(source, step)] = shifted;
+            return shifted;
+        }
+
+        // Mô tả: Tạo sprite kiếm có pivot ở chuôi (có cache) để xoay quanh tay khi vung.
+        private Sprite GripSprite(Sprite icon)
+        {
+            if (gripSpriteCache.TryGetValue(icon, out Sprite cached) && cached != null) return cached;
+            Sprite grip = Sprite.Create(icon.texture, icon.rect, SwordIconGrip, icon.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+            grip.name = icon.name + " (swing)";
+            gripSpriteCache[icon] = grip;
+            return grip;
+        }
+
+        // Mô tả: Xoay kiếm theo cung vung (giơ lên, chém xuống, thu về) khi chém hướng lên/xuống.
+        private void PoseSwingWeapon(Sprite icon, bool up, float t)
+        {
+            SpriteRenderer sr = EnsureSwingRenderer();
+            sr.sprite = GripSprite(icon);
+            // Up: the blade is beyond the character (drawn behind); down: in front of the body.
+            sr.sortingOrder = spriteRenderer.sortingOrder + (up ? -1 : 1);
+
+            // Swing from the character's screen-right side, across the aim, to its left side.
+            float aimAngle = up ? 90f : -90f;
+            float start = up ? -verticalSwingHalfArc : verticalSwingHalfArc;
+            float rel;
+            if (t < 0.25f) rel = Mathf.Lerp(start, start * 1.3f, t / 0.25f);              // raise
+            else if (t < 0.5f)
+            {
+                float k = (t - 0.25f) / 0.25f;
+                rel = Mathf.Lerp(start * 1.3f, -start, 1f - (1f - k) * (1f - k));          // fast cut, ease-out
+            }
+            else rel = Mathf.Lerp(-start, -start * 0.85f, (t - 0.5f) / 0.5f);             // follow-through
+            sr.transform.localRotation = Quaternion.Euler(0f, 0f, aimAngle + rel - SwordIconBladeAngle);
+
+            float reach = (SwordIconTip - SwordIconGrip).magnitude * icon.rect.width / icon.pixelsPerUnit;
+            float scale = verticalSwordLength / Mathf.Max(0.01f, reach);
+            sr.transform.localScale = new Vector3(scale, scale, 1f);
+
+            // Down: hands in front of the waist. Up (seen from behind): arms raised to the shoulders,
+            // so the blade sweeps over the head instead of hiding behind the back.
+            Bounds body = spriteRenderer.sprite.bounds;
+            float gripY = body.center.y + (up ? 0.26f : -0.18f) * body.size.y;
+            sr.transform.localPosition = new Vector3(body.center.x, gripY, 0f);
+
+            Color c = Color.white;
+            c.a = t > 0.8f ? Mathf.Clamp01((1f - t) / 0.2f) : 1f;
+            sr.color = c;
+            sr.enabled = true;
+        }
+
+        // Mô tả: Ẩn kiếm/tay vung dọc.
+        private void HideSwingWeapon()
+        {
+            if (verticalSwingWeapon != null) verticalSwingWeapon.enabled = false;
+        }
+
+        private static Sprite punchImpactSprite;
+
+        // Mô tả: Hiệu ứng va chạm khi đấm: vòng sáng nở ra rồi mờ dần phía trước nhân vật.
+        /// <summary>Short white burst where an up/down punch lands.</summary>
+        private IEnumerator PlayPunchImpactVfx(Vector2 direction)
+        {
+            Vector2 dir = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector2.down;
+            float reachScale = ReachScale;
+            GameObject go = new GameObject("PunchImpact");
+            go.transform.position = transform.position + (Vector3)(dir * (attackHitDistance * reachScale));
+            SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = GetOrCreatePunchImpactSprite();
+            if (spriteRenderer != null)
+            {
+                sr.sortingLayerID = spriteRenderer.sortingLayerID;
+                sr.sortingOrder = SkillVfxLibrary.SortingOrder(spriteRenderer) + (dir.y > 0f ? -1 : 2);
+            }
+            const float duration = 0.16f;
+            float elapsed = 0f;
+            while (elapsed < duration && go != null)
+            {
+                elapsed += Time.deltaTime;
+                float t = Mathf.Clamp01(elapsed / duration);
+                float s = Mathf.Lerp(0.45f, 1.1f, t) * reachScale;
+                go.transform.localScale = new Vector3(s, s, 1f);
+                sr.color = new Color(1f, 0.97f, 0.88f, 0.95f * (1f - t));
+                yield return null;
+            }
+            if (go != null) Destroy(go);
+        }
+
+        // Mô tả: Vẽ (một lần) sprite vòng sáng 24x24 cho hiệu ứng đấm.
+        private static Sprite GetOrCreatePunchImpactSprite()
+        {
+            if (punchImpactSprite != null) return punchImpactSprite;
+            const int size = 24;
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+            var pixels = new Color[size * size];
+            Vector2 center = new Vector2(size * 0.5f, size * 0.5f);
+            for (int y = 0; y < size; y++)
+                for (int x = 0; x < size; x++)
+                {
+                    Vector2 p = new Vector2(x + 0.5f, y + 0.5f) - center;
+                    float d = p.magnitude;
+                    float ang = Mathf.Repeat(Mathf.Atan2(p.y, p.x) * Mathf.Rad2Deg, 45f);
+                    bool ring = d >= 6.5f && d <= 8.5f;
+                    bool spike = d > 8.5f && d <= 11.5f && (ang < 6f || ang > 39f);
+                    pixels[y * size + x] = ring || spike ? Color.white : Color.clear;
+                }
+            tex.SetPixels(pixels);
+            tex.Apply();
+            punchImpactSprite = Sprite.Create(tex, new Rect(0f, 0f, size, size), new Vector2(0.5f, 0.5f), 48f);
+            punchImpactSprite.name = "PunchImpactSprite";
+            return punchImpactSprite;
+        }
+
+        // Mô tả: Lấy dãy khung chém của kiếm, căn chân cho khớp với sprite đứng (có cache).
+        /// <summary>
+        /// Slash frames for a sword profile, re-pivoted so the feet sit on the same line as the
+        /// walk frames (the slash sheet is taller, so a centred pivot drops the character).
+        /// </summary>
+        private Sprite[] GetSwordSlashFrames(WeaponVisualProfile profile)
+        {
+            if (profile == null || profile.weaponKind != PlayerWeaponKind.Sword
+                || profile.specialAttackSprites == null || profile.specialAttackSprites.Length == 0)
+                return null;
+            foreach (Sprite frame in profile.specialAttackSprites)
+                if (frame == null) return null;
+
+            if (groundedSlashCache.TryGetValue(profile, out Sprite[] cached))
+                return cached;
+
+            Sprite[] walk = profile.walk4Dir != null && profile.walk4Dir.Length >= 12 ? profile.walk4Dir
+                : visualDatabase != null ? visualDatabase.baseWalk4Dir : null;
+            // Right-facing walk row (8..11) matches the right-facing slash sheet.
+            Sprite reference = walk != null && walk.Length >= 12 ? walk[8] : null;
+            var grounded = new Sprite[profile.specialAttackSprites.Length];
+            for (int i = 0; i < grounded.Length; i++)
+                grounded[i] = reference != null ? AlignFeet(profile.specialAttackSprites[i], reference) : profile.specialAttackSprites[i];
+            groundedSlashCache[profile] = grounded;
+            return grounded;
+        }
+
+        // Mô tả: Tọa độ Y thấp nhất của sprite (đường chân).
+        private static float FeetLine(Sprite sprite)
+        {
+            // The tight sprite mesh hugs the opaque pixels, so its lowest vertex is the feet.
+            float min = float.MaxValue;
+            foreach (Vector2 v in sprite.vertices) min = Mathf.Min(min, v.y);
+            return min == float.MaxValue ? sprite.bounds.min.y : min;
+        }
+
+        // Mô tả: Tạo sprite mới dịch pivot để đường chân trùng với sprite tham chiếu (không bị nhảy khi đổi khung).
+        private static Sprite AlignFeet(Sprite source, Sprite reference)
+        {
+            float offset = FeetLine(source) - FeetLine(reference);
+            if (Mathf.Abs(offset) < 0.002f) return source;
+            Rect rect = source.rect;
+            Vector2 pivotPixels = source.pivot;
+            pivotPixels.y += offset * source.pixelsPerUnit;
+            var aligned = Sprite.Create(source.texture, rect,
+                new Vector2(pivotPixels.x / rect.width, pivotPixels.y / rect.height),
+                source.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+            aligned.name = source.name + " (grounded)";
+            return aligned;
+        }
+
+        // Mô tả: Màu vệt chém đòn mạnh theo loại kiếm: Linh Mộc xanh lam, Huyền Thạch tím, Hắc Thiết bạc, Hồn Tinh xanh ngọc.
         private Color GetSwordSpecialColor()
         {
             string id = activeProfile != null ? activeProfile.itemId : string.Empty;
@@ -1530,11 +2052,14 @@ namespace Cainos.PixelArtTopDown_Basic
             return new Color(0.45f, 0.9f, 1f, 0.95f);
         }
 
+        // Mô tả: Hiệu ứng vệt chém hình vòng cung phía trước nhân vật, phóng to và mờ dần.
         private IEnumerator PlaySlashArcVfx(Vector2 direction, Color tint)
         {
             Vector2 dir = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector2.down;
             GameObject go = new GameObject("SwordSpecialSlashArc");
-            go.transform.position = transform.position + (Vector3)(dir * (attackHitDistance * 0.95f));
+            // Same scaling as the hit circle (ApplyAttackDamage), so the arc sits on what it hits.
+            float reachScale = ReachScale;
+            go.transform.position = transform.position + (Vector3)(dir * (attackHitDistance * 0.95f * reachScale));
             float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
             go.transform.rotation = Quaternion.Euler(0f, 0f, angle);
 
@@ -1555,9 +2080,9 @@ namespace Cainos.PixelArtTopDown_Basic
             {
                 elapsed += Time.deltaTime;
                 float t = Mathf.Clamp01(elapsed / duration);
-                float scale = Mathf.Lerp(0.85f, 1.35f, t);
+                float scale = Mathf.Lerp(0.85f, 1.35f, t) * reachScale;
                 go.transform.localScale = new Vector3(scale, scale, 1f);
-                go.transform.position = startPos + (Vector3)(dir * (0.24f * t));
+                go.transform.position = startPos + (Vector3)(dir * (0.24f * t * reachScale));
                 Color c = tint;
                 c.a = tint.a * (1f - t * t);
                 sr.color = c;
@@ -1567,6 +2092,7 @@ namespace Cainos.PixelArtTopDown_Basic
             Destroy(go);
         }
 
+        // Mô tả: Vẽ (một lần) sprite vệt chém vòng cung 32x32.
         private static Sprite GetOrCreateSlashArcSprite()
         {
             if (slashArcVfxSprite != null)
@@ -1614,6 +2140,7 @@ namespace Cainos.PixelArtTopDown_Basic
             return slashArcVfxSprite;
         }
 
+        // Mô tả: Đòn combo khi tay không: phát hoạt ảnh thi triển, tới khung nhả thì bắn sóng phép (sát thương = đòn thường × hệ số combo + bonus phép) về hướng ngắm.
         private IEnumerator PlayComboCastAttack()
         {
             Sprite[] castFrames = visualDatabase != null ? visualDatabase.baseCast : null;
@@ -1634,12 +2161,14 @@ namespace Cainos.PixelArtTopDown_Basic
             float speedMul = stats != null ? Mathf.Max(0.2f, stats.AttackSpeed) : 1f;
             float frameDuration = 1f / (castFramesPerSecond * speedMul);
             int releaseIdx = Mathf.Clamp(comboCastReleaseFrame, 0, castFrames.Length - 1);
-            spriteRenderer.flipX = castDir.x < -0.01f || (Mathf.Abs(castDir.x) <= 0.01f && lastFacing.x < 0f);
+            bool verticalPose = IsVerticalAim(castDir) && HasVerticalPoseFrames;
+            spriteRenderer.flipX = !verticalPose && (castDir.x < -0.01f || (Mathf.Abs(castDir.x) <= 0.01f && lastFacing.x < 0f));
 
             for (int frame = 0; frame < castFrames.Length; frame++)
             {
-                SetAttackFrame(castFrames[frame]);
-                if (frame == releaseIdx && !HubMenuHotkeys.WorldInputBlocked)
+                if (verticalPose) PoseVerticalAttack(castDir, (frame + 0.5f) / castFrames.Length, 0.8f, null, true);
+                else SetAttackFrame(castFrames[frame]);
+                if (frame == releaseIdx && !DungeonMerchant.Core.WorldInputGate.Blocked)
                 {
                     int magicBonus = stats != null ? stats.MagicPower : 0;
                     int blastDamage = Mathf.Max(1, Mathf.RoundToInt(ComputeAttackDamage() * comboCastDamageMultiplier) + magicBonus);
@@ -1674,12 +2203,14 @@ namespace Cainos.PixelArtTopDown_Basic
                 yield return new WaitForSeconds(frameDuration);
             }
 
+            HideSwingWeapon();
             spriteRenderer.flipX = false;
             isAttacking = false;
             isCasting = false;
             ApplyLocomotionSprite(false, 1f);
         }
 
+        // Mô tả: Bắn cung: phát hoạt ảnh kéo cung theo hướng ngắm, tới khung nhả dây thì bắn tên (SpawnBowArrow).
         private IEnumerator PlayBowAttack()
         {
             if (activeProfile == null || spriteRenderer == null)
@@ -1708,8 +2239,12 @@ namespace Cainos.PixelArtTopDown_Basic
             for (int frame = 0; frame < frameCount; frame++)
             {
                 SetAttackFrame(frames[frameOffset + frame]);
-                if (frame == releaseIdx && !HubMenuHotkeys.WorldInputBlocked)
-                    SpawnBowArrow(aimDir);
+                if (frame == releaseIdx && !DungeonMerchant.Core.WorldInputGate.Blocked)
+                {
+                    // Fire toward the pointer at release time, not where it was when the button went down.
+                    Vector2 releaseAim = GetAimDirection();
+                    SpawnBowArrow(releaseAim.sqrMagnitude > 0.0001f ? releaseAim : aimDir);
+                }
 
                 yield return new WaitForSeconds(frameDuration);
             }
@@ -1720,8 +2255,10 @@ namespace Cainos.PixelArtTopDown_Basic
             ApplyLocomotionSprite(false, 1f);
         }
 
+        // Mô tả: Bắn một mũi tên: sát thương theo Tấn công (có chí mạng), màu/sprite và số mục tiêu xuyên theo cung đang cầm.
         private void SpawnBowArrow(Vector2 aimDirection)
         {
+            DungeonMerchant.Core.AudioService.Cue("bow");
             int damage = ComputeAttackDamage();
             Vector2 dir = aimDirection.sqrMagnitude > 0.0001f ? aimDirection.normalized : lastFacing;
             Vector3 spawnPos = transform.position + (Vector3)(dir * 0.35f);
@@ -1745,6 +2282,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 pierce);
         }
 
+        // Mô tả: Hoạt ảnh đánh kiểu cũ (32 sprite 4 hướng) khi không có PlayerVisualDatabase.
         private IEnumerator PlayLegacyAttack()
         {
             isAttacking = true;
@@ -1758,7 +2296,7 @@ namespace Cainos.PixelArtTopDown_Basic
             for (int frame = 0; frame < 8; frame++)
             {
                 SetAttackFrame(attackSprites[frameOffset + frame]);
-                if (frame == attackHitFrame && !HubMenuHotkeys.WorldInputBlocked)
+                if (frame == attackHitFrame && !DungeonMerchant.Core.WorldInputGate.Blocked)
                     ApplyAttackDamage(attackFacing);
 
                 yield return new WaitForSeconds(frameDuration);
@@ -1775,6 +2313,7 @@ namespace Cainos.PixelArtTopDown_Basic
             isAttacking = false;
         }
 
+        // Mô tả: Phát một dãy khung hình một lần (có lật trái/phải), gọi onStart/onEnd; tùy chọn giữ khung cuối.
         private IEnumerator PlayOneShotSequence(
             Sprite[] frames,
             float fps,
@@ -1810,6 +2349,7 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Bị đánh: phát hoạt ảnh đau nếu không đang lăn/đánh/nhảy.
         private void OnPlayerDamaged(Vector2 hitDirection)
         {
             if (!UseVisualDatabase || isDead || isDodging || isAttacking || isJumping)
@@ -1822,6 +2362,7 @@ namespace Cainos.PixelArtTopDown_Basic
             StartActionCoroutine(PlayOneShotSequence(visualDatabase.baseHurt, hurtFramesPerSecond, flipLeft, () => isHurting = true, () => isHurting = false));
         }
 
+        // Mô tả: Chết: hủy mọi hành động, xóa hiệu ứng và đạn, dừng di chuyển và phát hoạt ảnh chết.
         private void OnPlayerDied()
         {
             if (!UseVisualDatabase || isDead)
@@ -1850,6 +2391,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 StartActionCoroutine(PlayOneShotSequence(fallFrames, fallFramesPerSecond, lastFacing.x < 0f, null, null, holdLastFrame: true));
         }
 
+        // Mô tả: Hồi sinh: dừng hoạt ảnh chết, khôi phục vật liệu, cho phép điều khiển lại và về tư thế đứng.
         /// <summary>Resets the death animation and input lock after a checkpoint revive.</summary>
         public void OnPlayerRevived()
         {
@@ -1858,6 +2400,7 @@ namespace Cainos.PixelArtTopDown_Basic
             actionCoroutine = null;
             actionRoutine = null;
             RestoreSkillMaterial();
+            HideSwingWeapon();
             isDead = false;
             isAttacking = isDodging = isJumping = isHurting = isCasting = isSprinting = false;
             normalAttackComboCount = 0;
@@ -1866,6 +2409,7 @@ namespace Cainos.PixelArtTopDown_Basic
             ApplyLocomotionSprite(false, 1f);
         }
 
+        // Mô tả: Hủy hành động đang chạy rồi bắt đầu coroutine hành động mới (đánh, lăn, nhảy...).
         private void StartActionCoroutine(IEnumerator routine)
         {
             CancelCurrentAction();
@@ -1878,6 +2422,7 @@ namespace Cainos.PixelArtTopDown_Basic
         private SpriteEffectRunner whirlwindBack, whirlwindFront;
         private uint whirlwindBackLease, whirlwindFrontLease;
 
+        // Mô tả: Dừng hiệu ứng lốc của kỹ năng xoáy kiếm (có thể mờ dần).
         private void StopWhirlwindVfx(bool fade)
         {
             if (whirlwindBack != null && whirlwindBack.Lease == whirlwindBackLease) whirlwindBack.Stop(fade);
@@ -1885,20 +2430,21 @@ namespace Cainos.PixelArtTopDown_Basic
             whirlwindBack = whirlwindFront = null;
         }
 
+        // Mô tả: Dãy khung chém dùng cho kỹ năng kiếm (lấy từ kiếm đang cầm hoặc kiếm bất kỳ trong dữ liệu).
+        /// <summary>Grounded slash frames (right-facing) for sword skills; same art as the basic swing.</summary>
         private Sprite[] GetSwordSkillFrames()
         {
-            if (activeProfile != null && activeProfile.weaponKind == PlayerWeaponKind.Sword
-                && activeProfile.attackSprites != null && activeProfile.attackSprites.Length >= 32)
-                return activeProfile.attackSprites;
+            Sprite[] frames = GetSwordSlashFrames(activeProfile);
+            if (frames != null) return frames;
             // Skill testing can bypass equipment requirements; use a complete sword sheet in that case.
             if (visualDatabase != null && visualDatabase.weaponProfiles != null)
                 foreach (var profile in visualDatabase.weaponProfiles)
-                    if (profile != null && profile.weaponKind == PlayerWeaponKind.Sword
-                        && profile.attackSprites != null && profile.attackSprites.Length >= 32)
-                        return profile.attackSprites;
+                    if ((frames = GetSwordSlashFrames(profile)) != null)
+                        return frames;
             return null;
         }
 
+        // Mô tả: Làm tròn hướng về 1 trong 4 hướng chính (mặc định xuống).
         private static Vector2 GetCardinalFacing(Vector2 direction)
         {
             if (direction.sqrMagnitude < 0.0001f) return Vector2.down;
@@ -1906,11 +2452,13 @@ namespace Cainos.PixelArtTopDown_Basic
                 ? new Vector2(Mathf.Sign(direction.x), 0f) : new Vector2(0f, Mathf.Sign(direction.y));
         }
 
+        // Mô tả: Hiện vệt chém màu theo loại kiếm cho kỹ năng chém.
         public void PlaySwordSkillSlash(Vector2 direction)
         {
             StartCoroutine(PlaySlashArcVfx(direction, GetSwordSpecialColor()));
         }
 
+        // Mô tả: Trả lại vật liệu gốc của sprite sau khi kỹ năng đổi vật liệu.
         private void RestoreSkillMaterial()
         {
             if (skillMaterialApplied && spriteRenderer != null) spriteRenderer.sharedMaterial = skillOriginalMaterial;
@@ -1918,6 +2466,7 @@ namespace Cainos.PixelArtTopDown_Basic
             skillOriginalMaterial = null;
         }
 
+        // Mô tả: Hủy hành động đang chạy: dừng coroutine, tắt hiệu ứng lốc, ẩn kiếm vung, reset cờ bận và tư thế.
         public void CancelCurrentAction()
         {
             var stoppedRoutine = actionRoutine;
@@ -1930,30 +2479,35 @@ namespace Cainos.PixelArtTopDown_Basic
             (stoppedRoutine as System.IDisposable)?.Dispose();
             StopWhirlwindVfx(false);
             RestoreSkillMaterial();
+            HideSwingWeapon();
             isAttacking = isCasting = isDodging = isJumping = isHurting = isSkillMotion = false;
             if (spriteRenderer != null) spriteRenderer.flipX = false;
             if (body != null) body.linearVelocity = Vector2.zero;
         }
 
-        public void PlaySkillPresentation(Sprite[] frames, float fps, int releaseFrame, bool magic, Vector2 aim, System.Action release, Material characterMaterial = null, bool directionalSword = false)
+        // Mô tả: Phát hoạt ảnh nhân vật cho kỹ năng (theo hướng ngắm) và gọi 'release' ở khung ra chiêu.
+        public void PlaySkillPresentation(Sprite[] frames, float fps, int releaseFrame, bool magic, Vector2 aim, System.Action release, Material characterMaterial = null, bool directionalSword = false, bool trackAim = false)
         {
             lastFacing = aim.sqrMagnitude > 0.0001f ? aim.normalized : lastFacing;
             int offset = 0, count = frames != null ? frames.Length : 0;
+            bool flip = aim.x < -0.01f;
             if (directionalSword)
             {
                 var swordFrames = GetSwordSkillFrames();
                 if (swordFrames != null)
                 {
                     frames = swordFrames;
-                    offset = GetDirectionIndex(GetCardinalFacing(lastFacing)) * 8;
-                    count = 8;
+                    count = swordFrames.Length;
                 }
+                flip = SlashFacesLeft(lastFacing);
             }
             StartActionCoroutine(PlaySkillTimeline(frames, Mathf.Max(1f, fps), releaseFrame, magic,
-                !directionalSword && aim.x < -0.01f, release, characterMaterial, offset, count));
+                flip, release, characterMaterial, offset, count, trackAim && !directionalSword));
         }
 
-        private IEnumerator PlaySkillTimeline(Sprite[] frames, float fps, int releaseFrame, bool magic, bool flip, System.Action release, Material characterMaterial, int offset, int count)
+        // Mô tả: Dòng thời gian kỹ năng: đổi vật liệu (nếu có), chạy khung hình, tới khung releaseFrame thì tung chiêu
+        //   (có thể bám hướng chuột), xong thì trả trạng thái bình thường.
+        private IEnumerator PlaySkillTimeline(Sprite[] frames, float fps, int releaseFrame, bool magic, bool flip, System.Action release, Material characterMaterial, int offset, int count, bool trackAim = false)
         {
             if (characterMaterial != null && spriteRenderer != null)
             {
@@ -1971,6 +2525,16 @@ namespace Cainos.PixelArtTopDown_Basic
             {
                 if (Time.deltaTime > 0f)
                 {
+                    if (trackAim && !fired)
+                    {
+                        // Keep facing the pointer while winding up; the release re-reads the aim too.
+                        Vector2 liveAim = GetAimDirection();
+                        if (liveAim.sqrMagnitude > 0.0001f)
+                        {
+                            lastFacing = liveAim.normalized;
+                            if (Mathf.Abs(liveAim.x) > 0.01f) flip = liveAim.x < 0f;
+                        }
+                    }
                     if (length > 0 && spriteRenderer != null)
                     {
                         spriteRenderer.flipX = flip;
@@ -1987,6 +2551,7 @@ namespace Cainos.PixelArtTopDown_Basic
             if (!isDead) ApplyLocomotionSprite(false, 1f);
         }
 
+        // Mô tả: Đặt sprite khung đánh hiện tại.
         private void SetAttackFrame(Sprite attackSprite)
         {
             if (attackSprite == null || spriteRenderer == null)
@@ -1995,14 +2560,26 @@ namespace Cainos.PixelArtTopDown_Basic
             spriteRenderer.sprite = attackSprite;
         }
 
+        private bool lastAttackWasCrit;
+
+        // [TÌM] tính sát thương người chơi | tính chí mạng
+        // [TIM] tinh sat thuong nguoi choi | tinh chi mang
+        // Mô tả: Tính sát thương đòn đánh: Tấn công của nhân vật, ngẫu nhiên chí mạng theo CritRate thì nhân CritDamage.
         private int ComputeAttackDamage()
         {
             int damage = stats != null ? stats.Attack : attackDamage;
-            if (stats != null && Random.value < stats.CritRate)
+            lastAttackWasCrit = stats != null && Random.value < stats.CritRate;
+            if (lastAttackWasCrit)
                 damage = Mathf.RoundToInt(damage * stats.CritDamage);
             return damage;
         }
 
+        // [TÌM] người chơi gây sát thương quái màn 1 / màn 2 / ngoài trời | kiểm tra trúng đòn cận chiến
+        // [TIM] nguoi choi gay sat thuong quai man 1 / man 2 / ngoai troi | kiem tra trung don can chien
+        // [BC-COMBAT][BC-PHYSICS] Xác định trúng đòn cận chiến: Physics2D.OverlapCircleAll tại điểm trước mặt -> bỏ mục tiêu bị tường che (Linecast) -> IDamageable.TakeDamage; có chí mạng, hit-stop, rung camera.
+        // Mô tả: Gây sát thương đòn đánh thường: quét vùng tròn phía trước theo tầm vũ khí, mỗi đối tượng IDamageable
+        //   (quái màn 1, màn 2, thùng...) nhận sát thương một lần (không xuyên tường).
+        //   Trúng thì hiện vệt chém, khựng hình (hit-stop) và rung camera. Trả về số mục tiêu trúng.
         private int ApplyAttackDamage(
             Vector2 facing,
             float knockbackOverride = -1f,
@@ -2010,8 +2587,9 @@ namespace Cainos.PixelArtTopDown_Basic
             float hitDistanceOverride = -1f,
             float hitRadiusOverride = -1f)
         {
-            float dist = hitDistanceOverride >= 0f ? hitDistanceOverride : attackHitDistance;
-            float radius = hitRadiusOverride > 0f ? hitRadiusOverride : attackHitRadius;
+            float reach = ReachScale;
+            float dist = (hitDistanceOverride >= 0f ? hitDistanceOverride : attackHitDistance) * reach;
+            float radius = (hitRadiusOverride > 0f ? hitRadiusOverride : attackHitRadius) * reach;
             Vector2 hitCenter = (Vector2)transform.position + facing * dist;
             Collider2D[] hits = Physics2D.OverlapCircleAll(hitCenter, radius);
             HashSet<int> damagedTargets = new HashSet<int>();
@@ -2032,53 +2610,67 @@ namespace Cainos.PixelArtTopDown_Basic
                     if (damagedTargets.Add(behaviour.GetInstanceID()))
                     {
                         int dmg = Mathf.Max(1, Mathf.RoundToInt(ComputeAttackDamage() * Mathf.Max(0.1f, damageMultiplier)));
+                        DungeonMerchant.Combat.CombatFeedback.PendingCrit = lastAttackWasCrit;
                         damageable.TakeDamage(dmg, facing, kb);
+                        DungeonMerchant.Combat.CombatFeedback.PendingCrit = false;
                     }
                     break;
                 }
             }
 
             if (damagedTargets.Count > 0)
+            {
                 StartCoroutine(PlaySlashArcVfx(facing, new Color(0.78f, 0.94f, 1f, 0.9f)));
+                DungeonMerchant.Combat.CombatFeedback.HitStop(0.045f);
+                DungeonMerchant.Combat.CombatFeedback.Shake(1.2f, 0.07f);
+            }
 
             return damagedTargets.Count;
         }
 
+        // Mô tả: Vị trí chuột trên màn hình (Input System).
         private static Vector3 GetMouseScreenPosition()
         {
             return DungeonMerchant.Core.GameInputService.Pointer;
         }
 
+        // Mô tả: Phím Tấn công (mặc định chuột trái) vừa được bấm.
         private static bool LeftMousePressedThisFrame()
         {
             return DungeonMerchant.Core.GameInputService.Pressed("Attack");
         }
 
+        // Mô tả: Phím chiêu vũ khí (mặc định chuột phải) vừa được bấm.
         private static bool RightMousePressedThisFrame()
         {
             return DungeonMerchant.Core.GameInputService.Pressed("WeaponSkill");
         }
 
+        // Mô tả: Đang giữ phím chạy nhanh.
         private static bool SprintHeld()
         {
             return DungeonMerchant.Core.GameInputService.Held("Sprint");
         }
 
+        // Mô tả: Phím lăn né vừa được bấm.
         private static bool DodgePressedThisFrame()
         {
             return DungeonMerchant.Core.GameInputService.Pressed("Dodge");
         }
 
+        // Mô tả: Phím nhảy vừa được bấm.
         private static bool JumpPressedThisFrame()
         {
             return DungeonMerchant.Core.GameInputService.Pressed("Jump");
         }
 
+        // Mô tả: Phím đổi vũ khí vừa được bấm.
         private static bool WeaponSwapPressedThisFrame()
         {
             return DungeonMerchant.Core.GameInputService.Pressed("SwapWeapon");
         }
 
+        // Mô tả: Đổi hướng nhìn thành trạng thái Animator đi trái/phải/lên/xuống (kiểu cũ).
         private static int GetFacingState(Vector2 facing)
         {
             if (facing.x < 0f) return WalkLeft;
@@ -2086,6 +2678,7 @@ namespace Cainos.PixelArtTopDown_Basic
             return facing.y > 0f ? WalkUp : WalkDown;
         }
 
+        // Mô tả: Xoay sprite vũ khí rời theo hướng nhìn (kiểu cũ).
         private void UpdateWeaponFacing(Vector2 facing)
         {
             if (weaponSprite == null) return;
@@ -2098,6 +2691,7 @@ namespace Cainos.PixelArtTopDown_Basic
             weaponSprite.localRotation = Quaternion.Euler(0f, 0f, angle);
         }
 
+        // Mô tả: Chỉ số hướng trong bảng sprite: 0 xuống, 1 trái, 2 phải, 3 lên.
         private static int GetDirectionIndex(Vector2 facing)
         {
             // Aiming gives diagonals; use the dominant axis so the art matches the swing.

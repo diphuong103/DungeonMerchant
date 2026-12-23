@@ -120,7 +120,7 @@ namespace DungeonMerchant.UI
             }
             modal.SetActive(false);
             Time.timeScale = timeScaleBeforeModal;
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            DungeonMerchant.Core.SceneLoader.Load(SceneManager.GetActiveScene().buildIndex);
         }
 
         private void Quit()

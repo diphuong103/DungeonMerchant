@@ -32,7 +32,13 @@ namespace DungeonMerchant.Player
         private bool finished;
         private SkillPresentationProfile presentation;
         private SkillLightEmitter skillLight;
+        private Transform waveVisual;
+        private float waveScale, waveHitRadius, waveFadeOut, waveGhostInterval, waveGhostTimer;
+        private Color waveGhostColor;
+        private const float WaveGrowTime = 0.1f;
 
+        // Mô tả: Dùng bộ hiển thị kỹ năng mới (SkillPresentationProfile) cho đạn: tạo sprite con chạy hoạt ảnh,
+        //   chỉnh kích thước/độ lệch theo clip và gắn ánh sáng kỹ năng (sáng trong hầm tối).
         public void ConfigurePresentation(SkillPresentationProfile profile, bool alternate = false)
         {
             presentation = profile;
@@ -53,6 +59,59 @@ namespace DungeonMerchant.Player
             skillLight = SkillLightEmitter.Attach(sr, true);
         }
 
+        // Mô tả: Cấu hình đạn thành sóng kiếm: sprite con phóng to dần, bán kính trúng rộng,
+        //   mờ dần cuối đời và để lại bóng mờ (afterimage) theo nhịp.
+        /// <summary>
+        /// Large travelling wave (e.g. a sword crescent). The art lives on a child so its size never changes the
+        /// wall-stop radius; enemies are hit with <paramref name="hitRadius"/>, walls with the narrow collider.
+        /// </summary>
+        public void ConfigureWave(Sprite[] frames, float fps, float visualScale, float hitRadius, float fadeOutSeconds,
+            float ghostInterval, Color ghostColor)
+        {
+            if (frames == null || frames.Length == 0) return;
+            var root = GetComponent<SpriteRenderer>();
+            root.sprite = null;
+            var visual = new GameObject("Wave Visual", typeof(SpriteRenderer));
+            visual.transform.SetParent(transform, false);
+            sr = visual.GetComponent<SpriteRenderer>();
+            sr.sortingLayerID = root.sortingLayerID; sr.sortingOrder = root.sortingOrder;
+            animFrames = frames; animFps = Mathf.Max(1f, fps);
+            sr.sprite = frames[0]; sr.color = Color.white;
+            waveVisual = visual.transform;
+            waveScale = Mathf.Max(0.05f, visualScale);
+            waveVisual.localScale = Vector3.one * waveScale * 0.55f;
+            waveHitRadius = Mathf.Max(0f, hitRadius);
+            waveFadeOut = Mathf.Max(0f, fadeOutSeconds);
+            waveGhostInterval = Mathf.Max(0f, ghostInterval); waveGhostColor = ghostColor;
+            skillLight = SkillLightEmitter.Attach(sr, true);
+        }
+
+        // Mô tả: Cập nhật sóng kiếm mỗi khung hình: phóng to trong 0.1s đầu, mờ dần cuối đời, sinh bóng mờ theo nhịp.
+        private void UpdateWaveVisual()
+        {
+            if (waveVisual == null) return;
+            float grow = Mathf.Clamp01(age / WaveGrowTime);
+            waveVisual.localScale = Vector3.one * waveScale * Mathf.Lerp(0.55f, 1f, 1f - (1f - grow) * (1f - grow));
+            float alpha = waveFadeOut > 0f ? Mathf.Clamp01((lifetime - age) / waveFadeOut) : 1f;
+            sr.color = new Color(1f, 1f, 1f, alpha);
+            if (waveGhostInterval <= 0f) return;
+            waveGhostTimer += Time.deltaTime;
+            if (waveGhostTimer < waveGhostInterval) return;
+            waveGhostTimer = 0f;
+            var ghost = waveGhostColor; ghost.a *= alpha;
+            SkillVfxLibrary.SpawnAfterimage(sr.sprite, waveVisual.position, transform.eulerAngles.z, waveVisual.lossyScale.x,
+                0.18f, ghost, sr.sortingLayerID, sr.sortingOrder - 1);
+        }
+
+        // Mô tả: Khi sóng kiếm biến mất thì để lại một bóng mờ cuối cho mượt.
+        private void DissolveWave()
+        {
+            if (waveVisual == null || sr == null || sr.color.a <= 0.05f) return;
+            SkillVfxLibrary.SpawnAfterimage(sr.sprite, waveVisual.position, transform.eulerAngles.z, waveVisual.lossyScale.x,
+                0.15f, sr.color, sr.sortingLayerID, sr.sortingOrder);
+        }
+
+        // Mô tả: Biến đạn thành chỉ để trang trí: tắt collider và vật lý, không gây sát thương.
         public void MakeDecorative(bool impactOnExpire = false)
         {
             decorative = true;
@@ -61,12 +120,14 @@ namespace DungeonMerchant.Player
             GetComponent<Rigidbody2D>().simulated = false;
         }
 
+        // Mô tả: Xóa các đạn trang trí thuộc một chủ.
         public static void ClearDecorativeOwned(Transform target)
         {
             foreach (var projectile in FindObjectsByType<PlayerArrowProjectile>(FindObjectsSortMode.None))
                 if (projectile.decorative && projectile.owner == target) Destroy(projectile.gameObject);
         }
 
+        // Mô tả: Xóa mọi đạn thuộc một chủ (vd khi người chơi chết hoặc đổi scene).
         public static void ClearOwned(Transform target)
         {
             foreach (var projectile in FindObjectsByType<PlayerArrowProjectile>(FindObjectsSortMode.None))
@@ -78,6 +139,8 @@ namespace DungeonMerchant.Player
                 }
         }
 
+        // Mô tả: Cấu hình hoạt ảnh đạn kiểu cũ: dãy khung hình, tốc độ, hiệu ứng khi trúng,
+        //   giữ thẳng đứng (không xoay theo hướng) và có nổ khi hết tầm hay không.
         public void ConfigureAnimation(Sprite[] frames, float fps, string impactPath = null, float impactFps = 14f, bool keepUpright = false, bool impactOnExpire = false)
         {
             sr = GetComponent<SpriteRenderer>();
@@ -96,6 +159,7 @@ namespace DungeonMerchant.Player
             skillLight = SkillLightEmitter.Attach(sr, true);
         }
 
+        // Mô tả: Tạo hiệu ứng va chạm tại vị trí đạn (theo profile mới hoặc đường dẫn hiệu ứng cũ).
         private void SpawnImpactEffect()
         {
             if (presentation != null)
@@ -111,6 +175,11 @@ namespace DungeonMerchant.Player
             SkillVfxLibrary.SpawnOneShot(impactVfxPath, transform.position, impactVfxFps, layerId, order);
         }
 
+        // [TÌM] bắn tên | đạn của người chơi | sóng kiếm
+        // [TIM] ban ten | dan cua nguoi choi | song kiem
+        // [BC-SKILL][BC-PHYSICS] Tạo đạn/mũi tên/sóng kiếm của người chơi: bay thẳng, CircleCast để không xuyên tường, trúng IDamageable thì gây sát thương.
+        // Mô tả: Tạo một viên đạn của người chơi (mũi tên/phép): sprite (hoặc mũi tên vẽ sẵn), Rigidbody2D Kinematic,
+        //   CircleCollider2D trigger; lưu hướng, tốc độ, sát thương, đẩy lùi, số mục tiêu xuyên, thời gian sống và chủ bắn.
         public static PlayerArrowProjectile Spawn(
             Vector3 origin,
             Vector2 heading,
@@ -159,6 +228,9 @@ namespace DungeonMerchant.Player
             return proj;
         }
 
+        // Mô tả: Mỗi khung hình: chủ chết/mất thì xóa đạn. Dùng CircleCast theo quãng bay để không xuyên qua mục tiêu
+        //   khi bay nhanh (sóng kiếm quét bán kính rộng), xử lý va chạm theo thứ tự gần nhất.
+        //   Di chuyển, chạy hoạt ảnh, hết thời gian sống thì tắt sáng, nổ (nếu bật) và tự hủy.
         private void Update()
         {
             if (finished) return;
@@ -167,6 +239,16 @@ namespace DungeonMerchant.Player
             age += Time.deltaTime;
             Vector2 origin = transform.position;
             float distance = speed * Time.deltaTime;
+            if (!decorative && distance > 0f && waveHitRadius > 0f)
+            {
+                // Wide sweep for enemies only; walls are still resolved by the narrow cast below.
+                foreach (var hit in Physics2D.CircleCastAll(origin, waveHitRadius, direction, distance))
+                {
+                    if (hit.collider == null || hit.collider.gameObject == gameObject) continue;
+                    TryDamage(hit.collider);
+                    if (finished) return;
+                }
+            }
             if (!decorative && distance > 0f)
             {
                 var hits = Physics2D.CircleCastAll(origin, GetComponent<CircleCollider2D>().radius, direction, distance);
@@ -185,6 +267,7 @@ namespace DungeonMerchant.Player
                 int idx = Mathf.FloorToInt(age * animFps) % animFrames.Length;
                 sr.sprite = animFrames[idx];
             }
+            UpdateWaveVisual();
             if (age >= lifetime)
             {
                 finished = true;
@@ -194,13 +277,34 @@ namespace DungeonMerchant.Player
             }
         }
 
+        // Mô tả: Va chạm: trúng mục tiêu nhận sát thương thì xử lý trong TryDamage; trúng vật rắn (tường) thì nổ và hủy đạn.
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (other == null || decorative || finished)
                 return;
 
-            if (owner != null && (other.transform == owner || other.transform.IsChildOf(owner)))
+            if (TryDamage(other))
                 return;
+
+            if (!other.isTrigger)
+            {
+                finished = true;
+                if (skillLight != null) skillLight.enabled = false;
+                SpawnImpactEffect();
+                DissolveWave();
+                Destroy(gameObject);
+            }
+        }
+
+        // Mô tả: Gây sát thương lên đối tượng có IDamageable (quái, boss, thùng...): bỏ qua chính người bắn,
+        //   mỗi mục tiêu chỉ trúng một lần, tạo hiệu ứng trúng, giảm số lần xuyên; hết lượt xuyên thì hủy đạn.
+        /// <summary>Damages <paramref name="other"/> if it is a target; returns true when it was one.</summary>
+        private bool TryDamage(Collider2D other)
+        {
+            if (other == null || decorative || finished)
+                return false;
+            if (owner != null && (other.transform == owner || other.transform.IsChildOf(owner)))
+                return true;
 
             MonoBehaviour[] behaviours = other.GetComponentsInParent<MonoBehaviour>();
             for (int i = 0; i < behaviours.Length; i++)
@@ -208,7 +312,7 @@ namespace DungeonMerchant.Player
                 if (behaviours[i] is IDamageable damageable)
                 {
                     if (!hitTargetIds.Add(behaviours[i].GetInstanceID()))
-                        return;
+                        return true;
 
                     damageable.TakeDamage(damage, direction, knockback);
                     SpawnImpactEffect();
@@ -217,21 +321,16 @@ namespace DungeonMerchant.Player
                     {
                         finished = true;
                         if (skillLight != null) skillLight.enabled = false;
+                        DissolveWave();
                         Destroy(gameObject);
                     }
-                    return;
+                    return true;
                 }
             }
-
-            if (!other.isTrigger)
-            {
-                finished = true;
-                if (skillLight != null) skillLight.enabled = false;
-                SpawnImpactEffect();
-                Destroy(gameObject);
-            }
+            return false;
         }
 
+        // Mô tả: Vẽ (một lần) sprite mũi tên 16x5 pixel bằng code để dùng khi không có sprite riêng.
         private static Sprite GetOrCreateFallbackArrowSprite()
         {
             if (fallbackArrowSprite != null)

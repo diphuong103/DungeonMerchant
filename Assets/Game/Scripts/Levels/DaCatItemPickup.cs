@@ -19,6 +19,7 @@ namespace DungeonMerchant.Levels
         private bool persistent = true;
         private Vector3 basePosition;
         private bool collected;
+        private bool bob = true;
 
         public void Configure(string id, int amount, float radius = 0.9f)
         {
@@ -40,14 +41,10 @@ namespace DungeonMerchant.Levels
             view.sprite = item.Icon;
             view.sortingLayerID = sortingLayerId;
             view.sortingOrder = 50;
-            if (item.Icon != null)
-            {
-                // Show icons at roughly half a tile whatever their import size.
-                float size = Mathf.Max(item.Icon.bounds.size.x, item.Icon.bounds.size.y);
-                if (size > 0f) go.transform.localScale = Vector3.one * (0.5f / size);
-            }
             var pickup = go.AddComponent<DaCatItemPickup>();
             pickup.persistent = false;
+            // The shared loot look bobs its own icon; the root stays put so the shadow stays grounded.
+            pickup.bob = DungeonMerchant.World.GroundLootVisual.Apply(go, item, amount) == null;
             pickup.Configure(item.ItemId, amount);
             return pickup;
         }
@@ -71,7 +68,8 @@ namespace DungeonMerchant.Levels
         private void Update()
         {
             if (collected || Time.timeScale <= 0f) return;
-            transform.position = basePosition + Vector3.up * (Mathf.Sin(Time.time * 2.4f + GetInstanceID() * 0.01f) * 0.035f);
+            if (bob)
+                transform.position = basePosition + Vector3.up * (Mathf.Sin(Time.time * 2.4f + GetInstanceID() * 0.01f) * 0.035f);
 
             if (player == null)
             {
@@ -104,6 +102,7 @@ namespace DungeonMerchant.Levels
                 ? new Color(1f, 0.82f, 0.32f) : new Color(0.72f, 1f, 0.82f));
             if (persistent) PlayerSaveAgent.RecordLevel2Pickup(pickupId);
             DungeonMerchant.Core.AudioService.Cue("pickup");
+            DungeonMerchant.UI.FirstTimeHints.Show(itemId == PlayerInventory.GoldItemId ? "pickup-gold" : "pickup-item");
             collected = true;
             Destroy(gameObject);
         }

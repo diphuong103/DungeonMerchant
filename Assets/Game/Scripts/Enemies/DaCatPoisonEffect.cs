@@ -21,7 +21,7 @@ public sealed class DaCatPoisonEffect : MonoBehaviour
 
     public void Apply(int damagePerTick, float duration, int stackLimit)
     {
-        if (damagePerTick <= 0 || duration <= 0f || health == null) return;
+        if (damagePerTick <= 0 || duration <= 0f || health == null || health.IsPoisonWarded) return;
         maxStacks = Mathf.Max(1, stackLimit);
         if (stacks.Count >= maxStacks) return;
         stacks.Add(new PoisonStack { damagePerTick = damagePerTick, secondsLeft = duration, secondsToNextTick = 1f });
@@ -38,7 +38,7 @@ public sealed class DaCatPoisonEffect : MonoBehaviour
             if (stack.secondsLeft <= 0f) { stacks.RemoveAt(i); continue; }
             if (stack.secondsToNextTick <= 0f)
             {
-                health.TakeDamage(stack.damagePerTick, Vector2.zero);
+                health.TakePoisonDamage(stack.damagePerTick);
                 stack.secondsToNextTick += 1f;
             }
             stacks[i] = stack;

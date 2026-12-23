@@ -9,15 +9,19 @@ public class InventoryStack
     [Min(1)]
     [SerializeField] private int quantity = 1;
 
+    // Mô tả: Dữ liệu vật phẩm của ô chồng (stack).
     public ItemData Item => item;
+    // Mô tả: Số lượng vật phẩm trong ô chồng.
     public int Quantity => quantity;
 
+    // Mô tả: Tạo một ô chồng vật phẩm với số lượng ban đầu.
     public InventoryStack(ItemData item, int quantity)
     {
         this.item = item;
         this.quantity = quantity;
     }
 
+    // Mô tả: Cộng thêm vào ô chồng tới giới hạn MaxStack; trả về phần còn thừa chưa cộng được.
     public int Add(int amount)
     {
         if (item == null || amount <= 0)
@@ -31,6 +35,7 @@ public class InventoryStack
         return amount - added;
     }
 
+    // Mô tả: Bớt số lượng khỏi ô chồng; trả false nếu không đủ.
     public bool Remove(int amount)
     {
         if (amount <= 0 || amount > quantity)
@@ -43,6 +48,9 @@ public class InventoryStack
     }
 }
 
+// [TÌM] túi đồ
+// [TIM] tui do
+// [BC-INVENTORY] Túi đồ: danh sách ô (stack) + vàng, giới hạn sức chứa; event Changed để UI túi đồ vẽ lại.
 public sealed class PlayerInventory : MonoBehaviour
 {
     public const string GoldItemId = "I017";
@@ -56,10 +64,15 @@ public sealed class PlayerInventory : MonoBehaviour
     private bool initialized;
 
     public event Action Changed;
+    // Mô tả: Cơ sở dữ liệu vật phẩm (ItemDatabase) dùng để tra id.
     public ItemDatabase Database => database;
+    // Mô tả: Số ô túi đồ tối đa.
     public int Capacity => capacity;
+    // Mô tả: Danh sách các ô chồng vật phẩm (chỉ đọc).
     public IReadOnlyList<InventoryStack> Stacks => stacks;
+    // Mô tả: Số vàng hiện có (vàng là vật phẩm I017 trong túi).
     public int Gold => CountOf(GoldItemId);
+    // Mô tả: Số ô túi đã dùng, không tính vàng, vật phẩm nhiệm vụ và chìa khóa.
     public int UsedItemSlots
     {
         get
@@ -72,6 +85,7 @@ public sealed class PlayerInventory : MonoBehaviour
         }
     }
 
+    // Mô tả: Vật phẩm có chiếm ô túi không: tiền tệ, vật phẩm nhiệm vụ và chìa khóa thì không.
     /// <summary>
     /// Currency, quest and key items never occupy a bag slot, so a full bag can
     /// neither lose gold nor block story progression (seal keys, quest tokens).
@@ -84,6 +98,8 @@ public sealed class PlayerInventory : MonoBehaviour
             && item.Category != ItemCategory.KeyItem;
     }
 
+    // Mô tả: Cộng vàng: dồn vào các ô vàng có sẵn rồi tạo ô mới nếu cần (vàng không chiếm ô túi).
+    //   Chặn tràn int; báo sự kiện Changed để UI cập nhật.
     public bool AddGold(int amount)
     {
         if (amount <= 0 || database == null || !database.TryGet(GoldItemId, out ItemData goldItem))
@@ -104,6 +120,7 @@ public sealed class PlayerInventory : MonoBehaviour
         return true;
     }
 
+    // Mô tả: Tiêu vàng: không đủ thì trả false, đủ thì trừ khỏi túi.
     public bool TrySpendGold(int amount)
     {
         if (amount <= 0) return true;
@@ -111,6 +128,7 @@ public sealed class PlayerInventory : MonoBehaviour
         return RemoveItem(GoldItemId, amount);
     }
 
+    // Mô tả: Nâng sức chứa túi lên ít nhất 'minimum' ô (dùng khi nạp save có nhiều đồ hơn sức chứa).
     public void EnsureCapacity(int minimum)
     {
         if (minimum <= capacity) return;
@@ -118,8 +136,10 @@ public sealed class PlayerInventory : MonoBehaviour
         Changed?.Invoke();
     }
 
+    // Mô tả: Khởi tạo túi đồ khi component được tạo.
     private void Awake() => Initialize();
 
+    // Mô tả: Khởi tạo một lần: lấy ItemDatabase từ PlayerSaveSettings nếu chưa gán; túi trống thì cấp đồ khởi đầu.
     public void Initialize()
     {
         if (initialized) return;
@@ -135,17 +155,20 @@ public sealed class PlayerInventory : MonoBehaviour
         }
     }
 
+    // Mô tả: Thay toàn bộ túi đồ bằng danh sách đọc từ file save và báo Changed.
     public void RestoreStacks(List<InventoryStack> savedStacks)
     {
         stacks = new List<InventoryStack>(savedStacks);
         Changed?.Invoke();
     }
 
+    // Mô tả: Lấy ô chồng theo chỉ số (ngoài phạm vi thì trả null).
     public InventoryStack GetSlot(int index)
     {
         return index >= 0 && index < stacks.Count ? stacks[index] : null;
     }
 
+    // Mô tả: Thêm vật phẩm theo id (tra trong ItemDatabase rồi gọi overload ItemData).
     public bool AddItem(string itemId, int amount = 1)
     {
         if (database == null || amount <= 0 || !database.TryGet(itemId, out ItemData item))
@@ -156,6 +179,12 @@ public sealed class PlayerInventory : MonoBehaviour
         return AddItem(item, amount);
     }
 
+    // [TÌM] thêm vật phẩm vào túi | nhặt vật phẩm
+    // [TIM] them vat pham vao tui | nhat vat pham
+    // [BC-INVENTORY] Thêm vật phẩm: cộng dồn vào ô cũ (tới maxStack) rồi mới mở ô mới; túi đầy -> trả false.
+    // Mô tả: Thêm vật phẩm vào túi: kiểm tra trước đủ chỗ cho toàn bộ số lượng (không thêm dở dang),
+    //   dồn vào ô cùng loại trước rồi mở ô mới. Vật phẩm không chiếm ô (vàng, nhiệm vụ) luôn thêm được.
+    //   Thành công thì báo Changed.
     public bool AddItem(ItemData item, int amount = 1)
     {
         if (item == null || item.MaxStack < 1 || amount <= 0)
@@ -202,6 +231,7 @@ public sealed class PlayerInventory : MonoBehaviour
         return success;
     }
 
+    // Mô tả: Bớt vật phẩm theo id (tra ItemDatabase rồi gọi overload ItemData).
     public bool RemoveItem(string itemId, int amount = 1)
     {
         if (database == null || amount <= 0 || !database.TryGet(itemId, out ItemData item))
@@ -212,6 +242,7 @@ public sealed class PlayerInventory : MonoBehaviour
         return RemoveItem(item, amount);
     }
 
+    // Mô tả: Bớt vật phẩm: kiểm tra đủ tổng số lượng, trừ từ các ô cuối về đầu, ô hết thì xóa; báo Changed.
     public bool RemoveItem(ItemData item, int amount = 1)
     {
         if (item == null || amount <= 0)
@@ -243,6 +274,7 @@ public sealed class PlayerInventory : MonoBehaviour
         return true;
     }
 
+    // Mô tả: Đếm tổng số lượng của một vật phẩm (theo id) trong toàn bộ túi.
     public int CountOf(string itemId)
     {
         if (database == null || !database.TryGet(itemId, out ItemData item))
@@ -261,6 +293,7 @@ public sealed class PlayerInventory : MonoBehaviour
         return total;
     }
 
+    // Mô tả: Cấp đồ khởi đầu cho nhân vật mới: các vật phẩm trong startingItemIds và vàng khởi đầu.
     private void SeedStartingItems()
     {
         foreach (string itemId in startingItemIds)
@@ -273,6 +306,7 @@ public sealed class PlayerInventory : MonoBehaviour
         }
     }
 
+    // Mô tả: Trong Inspector: giữ sức chứa ít nhất 1 và không nhỏ hơn số ô đang dùng.
     private void OnValidate()
     {
         // Inspector validation must never discard authored items (currency uses no item slot).

@@ -24,6 +24,7 @@ public static class TradeExchangeCatalog
 {
     private static TradeExchangeOffer[] cached;
 
+    // Mô tả: Danh sách gói trao đổi (lazy load: lần đầu truy cập mới đọc file JSON).
     public static IReadOnlyList<TradeExchangeOffer> Offers
     {
         get
@@ -34,6 +35,7 @@ public static class TradeExchangeCatalog
         }
     }
 
+    // Mô tả: Đọc Resources/TradeExchanges.json bằng JsonUtility; file thiếu hoặc lỗi thì dùng danh sách rỗng.
     private static void Load()
     {
         TextAsset asset = Resources.Load<TextAsset>("TradeExchanges");
@@ -41,6 +43,7 @@ public static class TradeExchangeCatalog
         cached = table != null && table.exchanges != null ? table.exchanges : Array.Empty<TradeExchangeOffer>();
     }
 
+    // Mô tả: Tính số lần tối đa có thể đổi một gói: min(số nguyên liệu / số cần mỗi lần, vàng / phí mỗi lần).
     public static int GetMaxExchangeCount(TradeExchangeOffer offer, PlayerInventory inventory)
     {
         if (offer == null || inventory == null || offer.inputQuantity <= 0)
@@ -56,6 +59,8 @@ public static class TradeExchangeCatalog
         return Mathf.Max(0, byItem);
     }
 
+    // Mô tả: Kiểm tra đổi được 'times' lần không: gói và vật phẩm hợp lệ, đủ nguyên liệu, đủ vàng phí.
+    //   Trả về false kèm lý do (tiếng Việt) để hiện cho người chơi.
     public static bool CanExchange(TradeExchangeOffer offer, PlayerInventory inventory, int times, out string reason)
     {
         reason = string.Empty;
@@ -92,6 +97,12 @@ public static class TradeExchangeCatalog
         return true;
     }
 
+    // [TÌM] trao đổi vật phẩm
+    // [TIM] trao doi vat pham
+    // [BC-CRAFT] Trao đổi nguyên liệu lấy vật phẩm (Bia Giao Thương); dữ liệu Resources/TradeExchanges.json.
+    // Mô tả: Thực hiện trao đổi ở Bia Giao Thương: kiểm tra -> trừ vàng phí -> trừ nguyên liệu -> thêm vật phẩm nhận được (hoặc vàng).
+    //   Bước nào thất bại thì hoàn lại những gì đã trừ (giống giao dịch: hoặc thành công hết, hoặc không mất gì).
+    //   Trả về thông báo kết quả cho UI.
     public static bool TryExchange(TradeExchangeOffer offer, PlayerInventory inventory, int times, out string message)
     {
         times = Mathf.Max(1, times);

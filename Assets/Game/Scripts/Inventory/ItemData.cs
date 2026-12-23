@@ -47,6 +47,9 @@ public enum ItemEffectType
     Teleport
 }
 
+// [TÌM] dữ liệu vật phẩm | scriptableobject vật phẩm
+// [TIM] du lieu vat pham | scriptableobject vat pham
+// [BC-DATA] Mỗi vật phẩm là một ScriptableObject (Assets/Game/Data/Items/Generated, 84 asset): dữ liệu tách khỏi code, sửa trong Inspector.
 [CreateAssetMenu(fileName = "ItemData", menuName = "Dungeon Merchant/Items/Item Data")]
 public class ItemData : ScriptableObject
 {
@@ -145,11 +148,13 @@ public class ItemData : ScriptableObject
     public string StatusEffectId => statusEffectId;
     public bool RemoveEffectOnDeath => removeEffectOnDeath;
 
+    // Mô tả: Vật phẩm là trang bị (vũ khí, giáp, mũ, phụ kiện) - được mặc vào ô trang bị.
     public bool IsEquipment =>
         category == ItemCategory.Weapon ||
         category == ItemCategory.Armor ||
         category == ItemCategory.Helmet ||
         category == ItemCategory.Accessory;
 
+    // Mô tả: Vật phẩm là đồ tiêu hao (thuốc, cuộn giấy...) - dùng được và bị trừ khi dùng.
     public bool IsConsumable => category == ItemCategory.Consumable;
 }

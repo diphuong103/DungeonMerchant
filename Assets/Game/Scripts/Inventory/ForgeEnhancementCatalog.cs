@@ -7,6 +7,7 @@ public readonly struct ForgeEnhancementCost
     public readonly int MaterialQuantity;
     public readonly int GoldCost;
 
+    // Mô tả: Chi phí cường hóa một cấp: id nguyên liệu, số lượng nguyên liệu và vàng.
     public ForgeEnhancementCost(string materialItemId, int materialQuantity, int goldCost)
     {
         MaterialItemId = materialItemId;
@@ -25,6 +26,8 @@ public readonly struct ForgeRepairPreview
     public readonly int GoldCost;
     public readonly bool AtMinimumCap;
 
+    // Mô tả: Thông tin xem trước khi sửa: độ bền hiện tại/tối đa, độ bền gốc, độ bền tối đa bị mất,
+    //   độ bền tối đa mới, giá vàng và đã chạm mức tối thiểu chưa.
     public ForgeRepairPreview(int cur, int curMax, int baseMax, int loss, int newMax, int goldCost, bool atMin)
     {
         CurrentDurability = cur;
@@ -44,6 +47,7 @@ public static class ForgeEnhancementCatalog
     // Bonus multipliers per enhancement level (+0 .. +5)
     private static readonly float[] StatBonusRatios = { 0f, 0.12f, 0.25f, 0.40f, 0.60f, 0.85f };
 
+    // Mô tả: Chỉ số sau cường hóa: cộng thêm 12/25/40/60/85% chỉ số gốc theo cấp +1..+5 (ít nhất +cấp).
     public static int GetEnhancedIntStat(int baseValue, int enhancementLevel)
     {
         if (baseValue <= 0 || enhancementLevel <= 0)
@@ -54,11 +58,14 @@ public static class ForgeEnhancementCatalog
         return baseValue + bonus;
     }
 
+    // Mô tả: Lượng chỉ số được cộng thêm nhờ cường hóa (sau trừ trước).
     public static int GetEnhancementIntDelta(int baseValue, int enhancementLevel)
     {
         return GetEnhancedIntStat(baseValue, enhancementLevel) - baseValue;
     }
 
+    // Mô tả: Chi phí lên cấp kế tiếp: nguyên liệu theo độ hiếm/loại, số lượng = 1 + cấp mới,
+    //   vàng = (20 + trọng số độ hiếm × 15) × cấp mới.
     public static ForgeEnhancementCost GetEnhancementCost(ItemData item, int currentLevel)
     {
         int nextLevel = Mathf.Clamp(currentLevel + 1, 1, MaxEnhancementLevel);
@@ -69,6 +76,7 @@ public static class ForgeEnhancementCatalog
         return new ForgeEnhancementCost(materialId, materialQty, goldCost);
     }
 
+    // Mô tả: Chọn nguyên liệu cường hóa theo độ hiếm, loại (giáp/mũ hay vũ khí) và cấp (từ +4 dùng nguyên liệu cao hơn).
     private static string ResolveEnhancementMaterialId(ItemData item, int nextLevel)
     {
         if (item == null) return "I101";
@@ -88,6 +96,7 @@ public static class ForgeEnhancementCatalog
         }
     }
 
+    // Mô tả: Trọng số độ hiếm dùng tính giá: Thường 1, Khá 2, Hiếm 4, Sử thi 6, Huyền thoại 9, Thần thoại 12.
     private static int GetRarityWeight(ItemRarity rarity)
     {
         switch (rarity)
@@ -102,6 +111,7 @@ public static class ForgeEnhancementCatalog
         }
     }
 
+    // Mô tả: Kiểm tra cường hóa được không: là trang bị, chưa đạt +5, đủ nguyên liệu và vàng; trả lý do tiếng Việt.
     public static bool CanEnhance(ItemData item, int currentLevel, PlayerInventory inventory, out string reason)
     {
         reason = string.Empty;
@@ -139,6 +149,11 @@ public static class ForgeEnhancementCatalog
         return true;
     }
 
+    // [TÌM] cường hóa trang bị
+    // [TIM] cuong hoa trang bi
+    // [BC-CRAFT] Cường hóa trang bị: tốn vàng/nguyên liệu, tăng cấp cường hóa (có giới hạn tối đa).
+    // Mô tả: Cường hóa trang bị tại lò rèn: trừ vàng, trừ nguyên liệu (lỗi thì hoàn vàng), tăng cấp cường hóa,
+    //   hồi phục đầy độ bền tối đa và báo nhiệm vụ 'enhance:any'.
     public static bool TryEnhance(ItemData item, PlayerInventory inventory, PlayerEquipment equipment, PlayerQuestLog quests, out string message)
     {
         if (equipment == null)
@@ -179,6 +194,7 @@ public static class ForgeEnhancementCatalog
         return true;
     }
 
+    // Mô tả: Độ bền tối đa thấp nhất sau nhiều lần sửa: 25% độ bền gốc (ít nhất 10).
     public static int GetMinEffectiveMaxDurability(ItemData item)
     {
         if (item == null || item.Durability <= 0) return 0;
@@ -186,6 +202,7 @@ public static class ForgeEnhancementCatalog
         return Mathf.Clamp(Mathf.Max(10, floor), 1, item.Durability);
     }
 
+    // Mô tả: Tỉ lệ độ bền tối đa có thể mất mỗi lần sửa theo độ hiếm (Thường 12.5% → cao cấp 4%).
     private static float GetRepairMaxLossRate(ItemRarity rarity)
     {
         switch (rarity)
@@ -198,6 +215,8 @@ public static class ForgeEnhancementCatalog
         }
     }
 
+    // Mô tả: Tính trước kết quả sửa: độ bền tối đa giảm theo nửa lượng hao hụt (giới hạn theo độ hiếm),
+    //   cường hóa mỗi cấp giảm 10% lượng mất, không thấp hơn mức tối thiểu; giá vàng theo điểm cần sửa và độ hiếm.
     public static ForgeRepairPreview GetRepairPreview(ItemData item, PlayerEquipment equipment)
     {
         if (item == null || item.Durability <= 0 || equipment == null)
@@ -225,6 +244,7 @@ public static class ForgeEnhancementCatalog
         return new ForgeRepairPreview(cur, curMax, baseMax, actualLoss, newMax, goldCost, newMax <= minFloor);
     }
 
+    // Mô tả: Giá vàng sửa theo độ bền gốc (cách tính cũ): số điểm thiếu × (0.35 + trọng số hiếm × 0.15), ít nhất 5.
     public static int GetRepairCost(ItemData item, int currentDurability)
     {
         if (item == null || item.Durability <= 0)
@@ -238,6 +258,7 @@ public static class ForgeEnhancementCatalog
         return Mathf.Max(5, Mathf.CeilToInt(missing * perPointRate));
     }
 
+    // Mô tả: Kiểm tra sửa được không: trang bị có độ bền, vũ khí chưa về 0, chưa đầy và đủ vàng; trả giá và lý do.
     public static bool CanRepair(ItemData item, PlayerEquipment equipment, PlayerInventory inventory, out int goldCost, out string reason)
     {
         goldCost = 0;
@@ -270,6 +291,10 @@ public static class ForgeEnhancementCatalog
         return true;
     }
 
+    // [TÌM] sửa vũ khí
+    // [TIM] sua vu khi
+    // Mô tả: Sửa trang bị: trừ vàng, hồi đầy độ bền nhưng giảm độ bền tối đa theo bản xem trước,
+    //   báo nhiệm vụ 'repair:any' và trả thông báo kết quả.
     public static bool TryRepair(ItemData item, PlayerInventory inventory, PlayerEquipment equipment, out string message, PlayerQuestLog quests = null)
     {
         if (!CanRepair(item, equipment, inventory, out int goldCost, out message))

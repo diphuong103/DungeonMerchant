@@ -100,5 +100,14 @@ namespace DungeonMerchant.Player
             var runner = Rent(position, sortingLayerId, sortingOrder, 0f, flipX);
             runner.SetSprite(frames[Mathf.Clamp(frameIndex, 0, frames.Length - 1)]); runner.InitializeFade(lifetime); return runner;
         }
+        /// <summary>Unlit fading afterimage of a sprite, e.g. the trail behind a travelling sword wave.</summary>
+        public static SpriteEffectRunner SpawnAfterimage(Sprite sprite, Vector3 position, float angleDeg, float scale,
+            float lifetime, Color color, int sortingLayerId, int sortingOrder)
+        {
+            if (sprite == null) return null;
+            var runner = Rent(position, sortingLayerId, sortingOrder, angleDeg);
+            runner.SetSprite(sprite); runner.transform.localScale = Vector3.one * scale;
+            runner.InitializeFade(lifetime, color, false); return runner;
+        }
     }
 }

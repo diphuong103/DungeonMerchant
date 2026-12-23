@@ -14,6 +14,9 @@ public sealed class SavedItemStack
     public int quantity;
 }
 
+// [TÌM] dữ liệu lưu game
+// [TIM] du lieu luu game
+// [BC-SAVE] Cấu trúc dữ liệu được lưu (JsonUtility): EXP, máu/mana, túi đồ, trang bị, độ bền, nhiệm vụ, kỹ năng, chỉ số, bản đồ, gợi ý đã xem...
 [Serializable]
 public sealed class PlayerSaveData
 {
@@ -39,8 +42,13 @@ public sealed class PlayerSaveData
     // v2: world map progression moved here from PlayerPrefs. Null in v1 files.
     public List<string> clearedDungeons;
     public List<string> unlockedDungeons;
+    // First-time hints already shown to this profile. Null in older files: every hint shows once.
+    public List<string> seenHints;
 }
 
+// [TÌM] lưu game | hệ thống save
+// [TIM] luu game | he thong save
+// [BC-SAVE] Lưu/tải game: file JSON player-save-v1.json trong Application.persistentDataPath (%USERPROFILE%/AppData/LocalLow/DefaultCompany/DungeonMerchant).
 /// <summary>
 /// Owns the character save across scene changes and application restarts.
 /// The JSON file is the single source of truth (v2). Writes are debounced during play
@@ -77,14 +85,18 @@ public sealed class PlayerSaveAgent : MonoBehaviour
     private bool legacyKeysPending;
     private readonly HashSet<string> level2CollectedPickupIds = new HashSet<string>();
 
+    // Mô tả: Lý do lỗi khi đọc file save (null nếu đọc được); dùng để hiện cảnh báo cho người chơi.
     /// <summary>Message of the last unrecoverable load failure in this session, or null.</summary>
     public static string LoadFailureMessage { get; private set; }
     /// <summary>Raised when neither the save nor its backup can be loaded.</summary>
     public static event Action<string> LoadFailed;
 
+    // Mô tả: Đã có dữ liệu ô dùng nhanh (từ save hoặc thiết lập mặc định).
     public bool HasSavedQuickSlots { get; private set; }
+    // Mô tả: Bản sao mảng id vật phẩm ở các ô dùng nhanh.
     public string[] QuickSlots => (string[])quickSlots.Clone();
 
+    // Mô tả: Reset trạng thái tĩnh khi vào Play.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetSession()
     {
@@ -92,6 +104,7 @@ public sealed class PlayerSaveAgent : MonoBehaviour
         LoadFailed = null;
     }
 
+    // Mô tả: Hồ sơ mới mà chưa cầm vũ khí thì tự trang bị kiếm khởi đầu (I111).
     private void Start()
     {
         // All dependencies have completed Awake. Never replace equipment on an existing save.
@@ -99,6 +112,7 @@ public sealed class PlayerSaveAgent : MonoBehaviour
             equipment.TryEquipToSlot("I111", EquipmentSlot.MainHand);
     }
 
+    // Mô tả: Ghi nhận đã phá đảo Hầm Mộ (màn 1), lưu ngay và đánh dấu hầm 'crypt' đã hoàn thành trên bản đồ.
     public bool SaveCryptVictory()
     {
         cryptCleared = true;
@@ -111,6 +125,7 @@ public sealed class PlayerSaveAgent : MonoBehaviour
     // Editor smoke tests use an isolated profile; never redirect a shipped player's save.
     public static string EditorSavePathOverride;
     #endif
+    // Mô tả: Đường dẫn file save: persistentDataPath/player-save-v1.json (Editor có thể chuyển sang thư mục test).
     public static string SavePath
     {
         get
@@ -124,9 +139,15 @@ public sealed class PlayerSaveAgent : MonoBehaviour
         }
     }
 
+    // Mô tả: Có file save chính hoặc bản sao lưu .bak không (để hiện nút TIẾP TỤC).
     /// <summary>True when a save (or its backup) exists, i.e. "Continue" makes sense.</summary>
     public static bool SaveExists => File.Exists(SavePath) || File.Exists(SavePath + ".bak");
 
+    // [TÌM] chơi mới xóa save
+    // [TIM] choi moi xoa save
+    // [BC-SAVE] Chơi mới: giữ save cũ thành .old rồi xóa save hiện tại.
+    // Mô tả: Bắt đầu hồ sơ mới: giữ một bản .old (hoặc .corrupt) của save cũ, xóa save/.bak/.tmp,
+    //   xóa khóa PlayerPrefs kiểu cũ và tiến độ bản đồ. Lỗi thì giữ nguyên save cũ.
     /// <summary>
     /// Starts a new profile: the current save is kept as .old (or .corrupt), its backup and
     /// temp files are removed, and legacy PlayerPrefs progression and map state are wiped.
@@ -153,6 +174,8 @@ public sealed class PlayerSaveAgent : MonoBehaviour
         return true;
     }
 
+    // Mô tả: Lấy túi đồ, trang bị, chỉ số, nhiệm vụ, khám phá vùng, sách phép; đọc file save (Load).
+    //   Đăng ký sự kiện Changed của các hệ thống để đánh dấu cần lưu (dirty) — lưu tự động theo sự kiện.
     private void Awake()
     {
         inventory = GetComponent<PlayerInventory>();
@@ -178,9 +201,11 @@ public sealed class PlayerSaveAgent : MonoBehaviour
         spellbook.Changed += MarkDirty;
         discovery.Changed += MarkDirty;
         WorldMapProgress.Changed += SaveWorldMapNow;
+        DungeonMerchant.UI.FirstTimeHints.Changed += MarkDirty;
         if (!loadFailed) dirty = true;
     }
 
+    // Mô tả: Hủy đăng ký mọi sự kiện đã đăng ký.
     private void OnDestroy()
     {
         if (inventory != null) inventory.Changed -= MarkDirty;
@@ -191,8 +216,13 @@ public sealed class PlayerSaveAgent : MonoBehaviour
         if (discovery != null) discovery.Changed -= MarkDirty;
         if (quickBar != null) quickBar.Changed -= CaptureQuickBar;
         WorldMapProgress.Changed -= SaveWorldMapNow;
+        DungeonMerchant.UI.FirstTimeHints.Changed -= MarkDirty;
     }
 
+    // [TÌM] tự động lưu
+    // [TIM] tu dong luu
+    // [BC-SAVE] Tự động lưu (autosave) khi dữ liệu thay đổi (cờ dirty), cách nhau tối thiểu 3 giây.
+    // Mô tả: Lưu tự động: có thay đổi thì lưu, tối đa mỗi 3 giây một lần; lưu lỗi thì thử lại sau 5 giây.
     private void LateUpdate()
     {
         // Debounced autosave: health/mana/durability change many times per second in combat.
@@ -202,10 +232,14 @@ public sealed class PlayerSaveAgent : MonoBehaviour
         if (!Save()) retryAfter = now + RetryDelaySeconds;
     }
 
+    // Mô tả: Lưu khi game bị tạm dừng (chuyển cửa sổ trên thiết bị di động).
     private void OnApplicationPause(bool paused) { if (paused && !loadFailed) Save(); }
+    // Mô tả: Lưu khi thoát game.
     private void OnApplicationQuit() { if (!loadFailed) Save(); }
+    // Mô tả: Đánh dấu dữ liệu đã thay đổi, chờ lần lưu tự động kế tiếp.
     private void MarkDirty() { dirty = true; }
 
+    // Mô tả: Tiến độ bản đồ thay đổi (mở/phá hầm) thì lưu ngay.
     /// <summary>Map clears happen right before a scene change, so they are written at once.</summary>
     private void SaveWorldMapNow()
     {
@@ -213,6 +247,7 @@ public sealed class PlayerSaveAgent : MonoBehaviour
         if (!loadFailed) Save();
     }
 
+    // Mô tả: Gắn thanh dùng nhanh để theo dõi thay đổi gán vật phẩm và ghi vào save.
     public void RegisterQuickBar(ConsumableQuickBarUI bar)
     {
         if (quickBar != null) quickBar.Changed -= CaptureQuickBar;
@@ -222,6 +257,7 @@ public sealed class PlayerSaveAgent : MonoBehaviour
         CaptureQuickBar();
     }
 
+    // Mô tả: Chép các vật phẩm đang gán trên thanh dùng nhanh và đánh dấu cần lưu.
     private void CaptureQuickBar()
     {
         if (quickBar == null) return;
@@ -230,6 +266,7 @@ public sealed class PlayerSaveAgent : MonoBehaviour
         MarkDirty();
     }
 
+    // Mô tả: Lưu ngay trước khi chuyển scene; không tìm thấy hệ thống lưu thì chặn chuyển scene.
     public static bool SaveBeforeTransition()
     {
         PlayerSaveAgent agent = FindFirstObjectByType<PlayerSaveAgent>();
@@ -238,6 +275,7 @@ public sealed class PlayerSaveAgent : MonoBehaviour
         return false;
     }
 
+    // Mô tả: Vật phẩm/rương có id này ở màn 2 đã được nhặt chưa (để không sinh lại).
     public static bool HasCollectedLevel2Pickup(string pickupId)
     {
         if (string.IsNullOrWhiteSpace(pickupId)) return false;
@@ -245,6 +283,7 @@ public sealed class PlayerSaveAgent : MonoBehaviour
         return agent != null && agent.level2CollectedPickupIds.Contains(pickupId);
     }
 
+    // Mô tả: Ghi nhận đã nhặt vật phẩm/rương ở màn 2 và lưu ngay.
     /// <summary>One-time pickups (keys, chests) are written immediately so a crash cannot duplicate them.</summary>
     public static void RecordLevel2Pickup(string pickupId)
     {
@@ -257,6 +296,11 @@ public sealed class PlayerSaveAgent : MonoBehaviour
 
     // ---------------------------------------------------------------- Load
 
+    // [TÌM] tải game | đọc file save
+    // [TIM] tai game | doc file save
+    // [BC-SAVE] Tải save: đọc file (hỏng thì thử .bak), kiểm tra hợp lệ (Sanitize), nâng cấp phiên bản cũ, rồi Apply vào nhân vật.
+    // Mô tả: Đọc save: không có file → hồ sơ mới; đọc file chính, lỗi thì thử bản .bak
+    //   (thành công thì chép .bak đè lên file chính, giữ file lỗi thành .corrupt). Cả hai lỗi → FailLoad.
     private void Load()
     {
         string path = SavePath;
@@ -294,6 +338,7 @@ public sealed class PlayerSaveAgent : MonoBehaviour
         FailLoad(primaryError + "; backup: " + backupError);
     }
 
+    // Mô tả: Đọc và kiểm tra một file save (Sanitize) rồi áp dụng vào game; vật phẩm không còn tồn tại thì bỏ qua và báo.
     private bool TryLoadFile(string file, out string error)
     {
         try
@@ -318,9 +363,11 @@ public sealed class PlayerSaveAgent : MonoBehaviour
         }
     }
 
+    // Mô tả: Thiết lập hồ sơ mới: ô dùng nhanh mặc định (I127, I130), chuyển dữ liệu từ PlayerPrefs kiểu cũ nếu có.
     private void StartFreshProfile()
     {
         newProfile = true;
+        DungeonMerchant.UI.FirstTimeHints.Restore(null);
         quickSlots[0] = "I127";
         quickSlots[1] = "I130";
         HasSavedQuickSlots = true;
@@ -330,6 +377,9 @@ public sealed class PlayerSaveAgent : MonoBehaviour
         legacyKeysPending |= WorldMapProgress.CaptureCleared().Count > 0 || WorldMapProgress.CaptureUnlocked().Count > 0;
     }
 
+    // Mô tả: Áp dữ liệu save vào game: túi đồ, trang bị, cường hóa, độ bền, chỉ số, vùng đã khám phá, nhiệm vụ,
+    //   sách phép, ô dùng nhanh, vật phẩm màn 2 đã nhặt, tiến độ bản đồ và gợi ý đã xem.
+    //   Save phiên bản 1 thì chuyển độ bền từ PlayerPrefs cũ.
     private void Apply(PlayerSaveData data, List<InventoryStack> restored, ItemData[] equipped, string[] slots)
     {
         inventory.EnsureCapacity(data.inventoryCapacity);
@@ -337,8 +387,8 @@ public sealed class PlayerSaveAgent : MonoBehaviour
         equipment.RestoreEquipment(equipped);
         equipment.RestoreEnhancements(data.enhancements);
         equipment.RestoreDurabilities(data.durabilities);
-        stats.RestoreSavedState(data.totalExperience, data.spentSkillPoints, data.health, data.mana);
-        stats.RestoreStatAllocations(data.statAllocations);
+        // One step: allocations raise Max HP/mana, so they must be in place before HP/mana are clamped.
+        stats.RestoreSavedState(data.totalExperience, data.spentSkillPoints, data.health, data.mana, data.statAllocations);
         discovery.Restore(data.discoveredRegions);
         quests.Restore(data.quests, data.trackedQuestId);
         if (spellbook != null && (data.spells != null || data.equippedSpells != null))
@@ -362,10 +412,12 @@ public sealed class PlayerSaveAgent : MonoBehaviour
             legacyKeysPending = true;
         }
         WorldMapProgress.Restore(data.clearedDungeons, data.unlockedDungeons);
+        DungeonMerchant.UI.FirstTimeHints.Restore(data.seenHints);
         cryptCleared = data.cryptCleared || WorldMapProgress.IsCleared("crypt");
         if (cryptCleared) WorldMapProgress.MarkDungeonCleared("crypt");
     }
 
+    // Mô tả: Không đọc được save: tắt lưu và chuyển scene để bảo vệ file cũ, ghi lỗi và báo sự kiện LoadFailed.
     private void FailLoad(string reason)
     {
         loadFailed = true;
@@ -376,6 +428,12 @@ public sealed class PlayerSaveAgent : MonoBehaviour
 
     // ---------------------------------------------------------------- Validation
 
+    // [TÌM] kiểm tra file save
+    // [TIM] kiem tra file save
+    // [BC-SAVE] Kiểm tra dữ liệu save (id vật phẩm tồn tại, số âm, sức chứa...) để file bị sửa tay/hỏng không làm crash game.
+    // Mô tả: Kiểm tra và làm sạch dữ liệu save: đúng phiên bản, EXP/điểm hợp lệ, nhiệm vụ hợp lệ;
+    //   bỏ vật phẩm không tồn tại, kẹp số lượng theo MaxStack, gỡ trang bị sai ô về túi,
+    //   nới sức chứa túi nếu cần, xóa ô dùng nhanh không hợp lệ. strict = true thì có cảnh báo là lỗi (khi ghi).
     /// <summary>
     /// Checks a save and builds the runtime objects to restore. Structural problems are
     /// always fatal. Content problems (removed items, wrong slots, oversize stacks) are
@@ -457,6 +515,11 @@ public sealed class PlayerSaveAgent : MonoBehaviour
 
     // ---------------------------------------------------------------- Save
 
+    // [TÌM] ghi file save | sao lưu file save
+    // [TIM] ghi file save | sao luu file save
+    // [BC-SAVE] Ghi save an toàn: ghi ra .tmp -> File.Replace thay file chính, bản cũ thành .bak (tắt máy giữa chừng không làm hỏng save).
+    // Mô tả: Lưu game ra JSON (JsonUtility) an toàn: gom dữ liệu mọi hệ thống, tự kiểm tra (Sanitize strict),
+    //   ghi file .tmp rồi File.Replace thành file chính và giữ bản cũ làm .bak. Lỗi thì giữ nguyên save cũ.
     public bool Save()
     {
         if (loadFailed) return false;
@@ -486,7 +549,8 @@ public sealed class PlayerSaveAgent : MonoBehaviour
                 cryptCleared = cryptCleared,
                 level2CollectedPickupIds = new List<string>(level2CollectedPickupIds),
                 clearedDungeons = clearedDungeons,
-                unlockedDungeons = unlockedDungeons
+                unlockedDungeons = unlockedDungeons,
+                seenHints = DungeonMerchant.UI.FirstTimeHints.Capture()
             };
             foreach (InventoryStack stack in inventory.Stacks)
                 data.inventory.Add(new SavedItemStack { itemId = stack.Item != null ? stack.Item.ItemId : null, quantity = stack.Quantity });

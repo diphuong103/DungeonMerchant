@@ -20,7 +20,7 @@ MonoBehaviour:
       type: 3}
     health: 32
     damage: 8
-    experience: 3
+    experience: 15
     gold: 2
     speed: 2.8
     cooldown: 1.4
@@ -34,7 +34,7 @@ MonoBehaviour:
       type: 3}
     health: 45
     damage: 10
-    experience: 3
+    experience: 15
     gold: 2
     speed: 2.2
     cooldown: 1.6
@@ -48,7 +48,7 @@ MonoBehaviour:
       type: 3}
     health: 38
     damage: 9
-    experience: 3
+    experience: 15
     gold: 2
     speed: 2
     cooldown: 1.8
@@ -62,7 +62,7 @@ MonoBehaviour:
       type: 3}
     health: 34
     damage: 10
-    experience: 3
+    experience: 15
     gold: 2
     speed: 2.4
     cooldown: 2
@@ -76,7 +76,7 @@ MonoBehaviour:
       type: 3}
     health: 42
     damage: 10
-    experience: 3
+    experience: 15
     gold: 2
     speed: 2.3
     cooldown: 1.6
@@ -90,7 +90,7 @@ MonoBehaviour:
       type: 3}
     health: 50
     damage: 11
-    experience: 3
+    experience: 15
     gold: 2
     speed: 1.6
     cooldown: 2
@@ -104,7 +104,7 @@ MonoBehaviour:
       type: 3}
     health: 110
     damage: 14
-    experience: 8
+    experience: 35
     gold: 8
     speed: 2.6
     cooldown: 1.7
@@ -118,7 +118,7 @@ MonoBehaviour:
       type: 3}
     health: 110
     damage: 15
-    experience: 8
+    experience: 35
     gold: 8
     speed: 3.1
     cooldown: 1.6
@@ -132,7 +132,7 @@ MonoBehaviour:
       type: 3}
     health: 45
     damage: 12
-    experience: 3
+    experience: 15
     gold: 2
     speed: 1.8
     cooldown: 2
@@ -144,9 +144,9 @@ MonoBehaviour:
     tier: 2
     prefab: {fileID: 5901505789225358110, guid: 4ab0a9f4a0879d24e86f263436444c72,
       type: 3}
-    health: 180
+    health: 320
     damage: 14
-    experience: 15
+    experience: 70
     gold: 15
     speed: 2
     cooldown: 1.8
@@ -158,9 +158,9 @@ MonoBehaviour:
     tier: 2
     prefab: {fileID: 5053360441915465375, guid: 742d6d17f777da04c9eb83c52b93e005,
       type: 3}
-    health: 200
+    health: 360
     damage: 12
-    experience: 15
+    experience: 70
     gold: 15
     speed: 1.8
     cooldown: 1.9
@@ -172,9 +172,9 @@ MonoBehaviour:
     tier: 2
     prefab: {fileID: 2848019827305146707, guid: 6710b143490083344865204115269fe9,
       type: 3}
-    health: 220
+    health: 400
     damage: 14
-    experience: 15
+    experience: 70
     gold: 15
     speed: 2.1
     cooldown: 1.8
@@ -185,9 +185,9 @@ MonoBehaviour:
     displayName: "Ma V\u01B0\u01A1ng B\u1ED1n Tay"
     tier: 2
     prefab: {fileID: 852540589687812852, guid: f396e6c02043b244b8615647b808cc27, type: 3}
-    health: 240
+    health: 440
     damage: 16
-    experience: 15
+    experience: 70
     gold: 15
     speed: 1.8
     cooldown: 2
@@ -199,9 +199,9 @@ MonoBehaviour:
     tier: 3
     prefab: {fileID: 1940451831455721652, guid: 369781e1a338a9147a43939dd550c604,
       type: 3}
-    health: 650
+    health: 1200
     damage: 18
-    experience: 40
+    experience: 200
     gold: 60
     speed: 2.2
     cooldown: 1.8
@@ -1075,3 +1075,13 @@ MonoBehaviour:
   bossPillarCells:
   - {x: 46, y: -10}
   - {x: 48, y: -14}
+  bossHealthPerLevel: 0.12
+  eliteHealthPerLevel: 0.05
+  enemyDamageMultiplier: 1.5
+  damagePerLevel: 0.06
+  bossSummonInterval: 16
+  bossSummonCap: 4
+  bossSummonIds:
+  - crypt_acolyte
+  - bone_rat
+  - bat_mage

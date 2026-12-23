@@ -26,8 +26,15 @@ namespace DungeonMerchant.UI
         public TMP_Text status, confirmationText, rebindText;
         public GameObject confirmation, rebindOverlay;
         public Button quitGame, confirmQuit, cancelQuit;
+        [Tooltip("Optional: 'Về màn hình chính' inside Quit Confirmation (saves, then loads the title screen).")]
+        public Button confirmTitle;
         public GameObject quitConfirmation;
         public BindingRow[] bindingRows = Array.Empty<BindingRow>();
+        [Tooltip("Frame shown on the selected tab; the tab's own Image sprite is used for the others.")]
+        [SerializeField] private Sprite tabActiveSprite;
+        [SerializeField] private Color tabActiveLabel = new Color32(0xF2, 0xC4, 0x66, 0xFF);
+        [SerializeField] private Color tabIdleLabel = new Color32(0xF0, 0xE6, 0xD2, 0xFF);
+        private Sprite[] tabIdleSprites;
         private readonly List<Vector2Int> modes = new List<Vector2Int>();
         private bool ownsRebind;
 
@@ -54,28 +61,31 @@ namespace DungeonMerchant.UI
             {
                 quitGame.onClick.AddListener(() => quitConfirmation.SetActive(true));
                 cancelQuit.onClick.AddListener(() => quitConfirmation.SetActive(false));
-                confirmQuit.onClick.AddListener(Quit);
+                confirmQuit.onClick.AddListener(() => Leave(false));
+                if (confirmTitle != null) confirmTitle.onClick.AddListener(() => Leave(true));
             }
             ShowPage(0);
         }
 
         private bool saveFailed;
-        private void Quit()
+        private void Leave(bool toTitle)
         {
+            if (toTitle && !GameSessionFlow.CanLoadTitle)
+            {
+                quitConfirmation.SetActive(false);
+                SetStatus("Không tìm thấy màn hình chính trong Build Settings.");
+                return;
+            }
             // A second press still leaves when the save cannot be written, so the player is never trapped.
-            var save = FindFirstObjectByType<PlayerSaveAgent>();
-            if (save != null && !saveFailed && !save.Save())
+            if (!saveFailed && !GameSessionFlow.SaveBeforeLeaving())
             {
                 saveFailed = true;
                 quitConfirmation.SetActive(false);
-                SetStatus("Chưa lưu được nhân vật. Bấm Thoát game lần nữa để thoát mà không lưu.");
+                SetStatus("Chưa lưu được nhân vật. Bấm lại lần nữa để rời đi mà không lưu.");
                 return;
             }
-#if UNITY_EDITOR
-            UnityEditor.EditorApplication.isPlaying = false;
-#else
-            Application.Quit();
-#endif
+            if (toTitle) GameSessionFlow.LoadTitle();
+            else GameSessionFlow.QuitApplication();
         }
 
         private void OnEnable()
@@ -107,6 +117,18 @@ namespace DungeonMerchant.UI
         public void ShowPage(int index)
         {
             for (int i = 0; i < pages.Length; i++) pages[i].SetActive(i == index);
+            if (tabIdleSprites == null)
+            {
+                tabIdleSprites = new Sprite[tabs.Length];
+                for (int i = 0; i < tabs.Length; i++) tabIdleSprites[i] = tabs[i].image != null ? tabs[i].image.sprite : null;
+            }
+            for (int i = 0; i < tabs.Length; i++)
+            {
+                bool active = i == index;
+                if (tabActiveSprite != null && tabs[i].image != null) tabs[i].image.sprite = active ? tabActiveSprite : tabIdleSprites[i];
+                var label = tabs[i].GetComponentInChildren<TMP_Text>(true);
+                if (label != null) label.color = active ? tabActiveLabel : tabIdleLabel;
+            }
         }
 
         private void FillResolutions()
@@ -178,8 +200,14 @@ namespace DungeonMerchant.UI
             var dungeon = GetComponentInParent<DungeonOverlayUI>();
             if (dungeon != null) { dungeon.ReturnToPause(); return; }
             var hub = GetComponentInParent<Cainos.PixelArtTopDown_Basic.HubMenuHotkeys>();
-            if (hub != null) hub.CloseSettings();
+            if (hub != null) { hub.CloseSettings(); return; }
+            // Title screen and any other host that just listens for the close request.
+            if (Closed != null) Closed.Invoke();
+            else gameObject.SetActive(false);
         }
+
+        /// <summary>Raised when the panel asks to close and no pause/hub menu owns it (title screen).</summary>
+        public event System.Action Closed;
         public static string DisplayAction(string id)
         {
             string name=id.Substring(id.LastIndexOf('/')+1);

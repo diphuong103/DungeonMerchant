@@ -16,7 +16,13 @@ namespace DungeonMerchant.Enemies
         private void Awake()
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
-            if (frames != null && frames.Length > 0) spriteRenderer.sprite = frames[0];
+        }
+
+        // Runs on every reuse from PrefabPool as well as on first spawn.
+        private void OnEnable()
+        {
+            elapsed = 0f;
+            if (spriteRenderer != null && frames != null && frames.Length > 0) spriteRenderer.sprite = frames[0];
         }
 
         private void Update()
@@ -27,7 +33,7 @@ namespace DungeonMerchant.Enemies
                 int frame = Mathf.FloorToInt(elapsed * framesPerSecond);
                 spriteRenderer.sprite = frames[loop ? frame % frames.Length : Mathf.Min(frame, frames.Length - 1)];
             }
-            if (elapsed >= lifetime) Destroy(gameObject);
+            if (elapsed >= lifetime) DungeonMerchant.Core.PrefabPool.Release(gameObject);
         }
     }
 }

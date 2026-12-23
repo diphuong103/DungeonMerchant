@@ -24,10 +24,11 @@ namespace FourSeasonsWorld
         }
         void Update()
         {
-            if(gameObject.scene.name!="Gameplay" || Time.timeScale<=0 || Cainos.PixelArtTopDown_Basic.HubMenuHotkeys.WorldInputBlocked)return;
+            if(gameObject.scene.name!="Gameplay" || Time.timeScale<=0 || DungeonMerchant.Core.WorldInputGate.Blocked)return;
             CurrentRegion=RegionAt(transform.position);
             if(CurrentRegion=="Hub" || !discovered.Add(CurrentRegion))return;
             GetComponent<PlayerQuestLog>()?.NotifyEvent("discover:"+CurrentRegion);
+            DungeonMerchant.UI.FirstTimeHints.Show("outdoor");
             Changed?.Invoke();
         }
     }

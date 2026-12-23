@@ -157,24 +157,36 @@ namespace Cainos.PixelArtTopDown_Basic
         {
             // The Input System reports about 1 per wheel notch.
             float scroll = Mathf.Clamp(DungeonMerchant.Core.GameInputService.Scroll.y, -1f, 1f) * 0.1f;
-            if (Mathf.Abs(scroll) < 0.001f || !PointerIsOverMapContent(Input.mousePosition))
+            Vector2 pointer = DungeonMerchant.Core.GameInputService.Pointer;
+            if (Mathf.Abs(scroll) < 0.001f || !PointerIsOverMapContent(pointer))
                 return;
 
-            ZoomAt(scroll, Input.mousePosition);
+            ZoomAt(scroll, pointer);
         }
 
         private void HandleTouchPinch()
         {
-            if (Input.touchCount != 2)
+            var screen = UnityEngine.InputSystem.Touchscreen.current;
+            int active = 0;
+            Vector2 first = Vector2.zero, second = Vector2.zero;
+            if (screen != null)
+            {
+                foreach (var touch in screen.touches)
+                {
+                    if (!touch.isInProgress) continue;
+                    if (active == 0) first = touch.position.ReadValue();
+                    else if (active == 1) second = touch.position.ReadValue();
+                    active++;
+                }
+            }
+            if (active != 2)
             {
                 previousPinchDistance = 0f;
                 return;
             }
 
-            Touch first = Input.GetTouch(0);
-            Touch second = Input.GetTouch(1);
-            float distance = Vector2.Distance(first.position, second.position);
-            Vector2 midpoint = (first.position + second.position) * 0.5f;
+            float distance = Vector2.Distance(first, second);
+            Vector2 midpoint = (first + second) * 0.5f;
 
             if (previousPinchDistance > 0f)
             {
@@ -241,15 +253,27 @@ namespace Cainos.PixelArtTopDown_Basic
                 detailDescription.text = node.Description;
             PlayerStats stats = FindFirstObjectByType<PlayerStats>();
             bool meetsLevel = stats != null && stats.Level >= node.RequiredLevel;
+            bool comingSoon = node.IsComingSoon;
             if (lockedMessage != null)
             {
-                lockedMessage.text = !node.IsUnlocked ? "KHU VỰC NÀY ĐANG BỊ PHONG ẤN\nHãy hoàn thành hầm ngục trước đó."
+                lockedMessage.text = comingSoon ? "SẮP RA MẮT\nVùng đất này sẽ mở trong bản cập nhật sau."
+                    : !node.IsUnlocked ? "KHU VỰC NÀY ĐANG BỊ PHONG ẤN\nHãy hoàn thành hầm ngục trước đó."
                     : "YÊU CẦU CẤP " + node.RequiredLevel;
-                lockedMessage.color = new Color(0.91f, 0.46f, 0.43f, 1f);
-                lockedMessage.gameObject.SetActive(!node.IsUnlocked || !meetsLevel);
+                lockedMessage.color = comingSoon ? PaleGold : new Color(0.91f, 0.46f, 0.43f, 1f);
+                lockedMessage.gameObject.SetActive(comingSoon || !node.IsUnlocked || !meetsLevel);
             }
             if (fightButton != null)
-                fightButton.interactable = node.IsUnlocked && meetsLevel;
+            {
+                bool canFight = !comingSoon && node.IsUnlocked && meetsLevel;
+                fightButton.interactable = canFight;
+                // ColorTint only dims the background graphic; dim the label too so a locked button never reads as clickable.
+                foreach (Graphic label in fightButton.GetComponentsInChildren<TMP_Text>(true))
+                {
+                    Color c = label.color;
+                    c.a = canFight ? 1f : 0.4f;
+                    label.color = c;
+                }
+            }
 
             detailPopup.SetActive(true);
             detailPopup.transform.SetAsLastSibling();
@@ -257,7 +281,7 @@ namespace Cainos.PixelArtTopDown_Basic
 
         private void StartSelectedDungeon()
         {
-            if (selectedNode == null || !selectedNode.IsUnlocked)
+            if (selectedNode == null || !selectedNode.IsUnlocked || selectedNode.IsComingSoon)
                 return;
             PlayerStats stats = FindFirstObjectByType<PlayerStats>();
             if (stats == null || stats.Level < selectedNode.RequiredLevel)
@@ -272,7 +296,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 }
                 WorldMapProgress.SetReturnScene(SceneManager.GetActiveScene().name);
                 WorldMapProgress.SetCurrentDungeonId(selectedNode.NodeID);
-                SceneManager.LoadScene(selectedNode.TargetSceneName);
+                DungeonMerchant.Core.SceneLoader.Load(selectedNode.TargetSceneName);
                 return;
             }
 
@@ -309,6 +333,9 @@ namespace Cainos.PixelArtTopDown_Basic
                 bool unlocked = node.IsUnlocked || WorldMapProgress.IsUnlocked(node.NodeID) || i == 0;
                 if (i > 0 && nodes[i - 1] != null && WorldMapProgress.IsCleared(nodes[i - 1].NodeID))
                     unlocked = true;
+                // Dungeons without a scene in this build stay sealed with a "Sắp ra mắt" label.
+                if (node.IsComingSoon)
+                    unlocked = false;
 
                 node.SetUnlocked(unlocked);
                 if (unlocked)
@@ -369,9 +396,9 @@ namespace Cainos.PixelArtTopDown_Basic
         {
             var eventSystem = FindFirstObjectByType<EventSystem>();
             if (eventSystem == null)
-                eventSystem = new GameObject("World Map EventSystem", typeof(EventSystem), typeof(StandaloneInputModule)).GetComponent<EventSystem>();
-            else if (eventSystem.GetComponent<StandaloneInputModule>() == null && eventSystem.GetComponent<BaseInputModule>() == null)
-                eventSystem.gameObject.AddComponent<StandaloneInputModule>();
+                eventSystem = new GameObject("World Map EventSystem", typeof(EventSystem), typeof(UnityEngine.InputSystem.UI.InputSystemUIInputModule)).GetComponent<EventSystem>();
+            else if (eventSystem.GetComponent<BaseInputModule>() == null)
+                eventSystem.gameObject.AddComponent<UnityEngine.InputSystem.UI.InputSystemUIInputModule>();
         }
 
         /// <summary>

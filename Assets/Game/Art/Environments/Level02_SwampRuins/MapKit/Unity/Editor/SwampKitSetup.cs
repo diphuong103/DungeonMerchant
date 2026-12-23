@@ -230,7 +230,7 @@ public static class SwampKitSetup
             if (d.col)
             {
                 var rb = go.AddComponent<Rigidbody2D>(); rb.bodyType = RigidbodyType2D.Static;
-                var tc = go.AddComponent<TilemapCollider2D>(); tc.usedByComposite = true;
+                var tc = go.AddComponent<TilemapCollider2D>(); tc.compositeOperation = Collider2D.CompositeOperation.Merge;
                 go.AddComponent<CompositeCollider2D>();
             }
         }

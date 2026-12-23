@@ -54,17 +54,17 @@ namespace FourSeasonsWorld
                 Enemy("winter_spirit_king","Linh Vương Sương Giá","Winter","I149","night_witch",OutdoorAttack.Area,true)
             };
             world.camps=new[]{
-                Camp("spring_near","Spring",-58,44,0,1,0),Camp("spring_deep","Spring",-48,78,1,0,1),Camp("spring_elite","Spring",-87,81,2),
-                Camp("summer_near","Summer",42,64,3,4,3),Camp("summer_deep","Summer",82,64,4,3,4),Camp("summer_elite","Summer",84,93,5),
-                Camp("autumn_near","Autumn",44,-30,6,7,6),Camp("autumn_deep","Autumn",56,-61,7,6,7),Camp("autumn_elite","Autumn",84,-86,8),
-                Camp("winter_near","Winter",-47,-31,9,10,9),Camp("winter_deep","Winter",-76,-49,10,9,10),Camp("winter_elite","Winter",-72,-81,11)};
+                Camp("spring_near","Spring",-58,44,0,1,0,0,1),Camp("spring_deep","Spring",-48,78,1,0,1,1,0),Camp("spring_grove","Spring",-75,56,0,1,0,1,0),Camp("spring_elite","Spring",-87,81,2),
+                Camp("summer_near","Summer",42,64,3,4,3,3,4),Camp("summer_deep","Summer",82,64,4,3,4,4,3),Camp("summer_oasis","Summer",59,42,3,4,3,4,3),Camp("summer_elite","Summer",84,93,5),
+                Camp("autumn_near","Autumn",44,-30,6,7,6,6,7),Camp("autumn_deep","Autumn",56,-61,7,6,7,7,6),Camp("autumn_grove","Autumn",72,-51,6,7,6,7,6),Camp("autumn_elite","Autumn",84,-86,8),
+                Camp("winter_near","Winter",-47,-31,9,10,9,9,10),Camp("winter_deep","Winter",-76,-49,10,9,10,10,9),Camp("winter_glacier","Winter",-56,-65,9,10,9,10,9),Camp("winter_elite","Winter",-72,-81,11)};
             EditorUtility.SetDirty(world);AssetDatabase.SaveAssets();
             var go=GameObject.Find("Outdoor Gameplay");if(go==null){go=new GameObject("Outdoor Gameplay");Undo.RegisterCreatedObjectUndo(go,"Create outdoor gameplay");}
             var controller=go.GetComponent<OutdoorCampController>();if(controller==null)controller=Undo.AddComponent<OutdoorCampController>(go);Undo.RecordObject(controller,"Configure outdoor world");controller.definition=world;
             EditorSceneManager.MarkSceneDirty(go.scene);AssetDatabase.SaveAssets();
         }
         static OutdoorCampDefinition Camp(string id,string region,float x,float y,params int[] enemies)
-            =>new OutdoorCampDefinition{id=id,region=region,center=new Vector2(x,y),enemies=enemies,respawnSeconds=enemies.Length==1?300:75};
+            =>new OutdoorCampDefinition{id=id,region=region,center=new Vector2(x,y),enemies=enemies,respawnSeconds=enemies.Length==1?180:45};
         static OutdoorEnemyDefinition Enemy(string id,string name,string region,string material,string source,OutdoorAttack attack,bool elite)
         {
             const string folder="Assets/Game/Prefabs/Enemies/Outdoor";Directory.CreateDirectory(folder);
@@ -89,7 +89,7 @@ namespace FourSeasonsWorld
             }
             Color color=region=="Spring"?new Color(.7f,1,.7f):region=="Summer"?new Color(1,.85f,.55f):region=="Autumn"?new Color(1,.6f,.8f):new Color(.6f,.85f,1);
             return new OutdoorEnemyDefinition{id="outdoor_"+id,displayName=name,region=region,materialId=material,prefab=prefab.GetComponent<EnemyBrain>(),attack=attack,elite=elite,
-                health=elite?180:attack==OutdoorAttack.Melee?42:30,damage=elite?16:7,experience=elite?35:6,gold=elite?18:4,lootQuantity=elite?4:1,
+                health=elite?180:attack==OutdoorAttack.Melee?42:30,damage=elite?16:7,experience=elite?35:6,gold=elite?18:4,lootQuantity=elite?5:2,
                 range=attack==OutdoorAttack.Melee?1.35f:attack==OutdoorAttack.Projectile?7:6,windup=elite?1.05f:.75f,cooldown=elite?3:2.4f,speed=attack==OutdoorAttack.Charge?2.2f:1.8f,color=color};
         }
     }

@@ -18,6 +18,8 @@ namespace DungeonMerchant.UI
 
         private PlayerSkillCaster caster;
         private readonly TMP_Text[] keyTexts = new TMP_Text[SpellCatalog.SkillBarSlotCount];
+        // Countdown sits over the icon so the corner label always shows the bound key (Q/E/R/T or a rebind).
+        private readonly TMP_Text[] cooldownTexts = new TMP_Text[SpellCatalog.SkillBarSlotCount];
         private readonly TMP_Text[] nameTexts = new TMP_Text[SpellCatalog.SkillBarSlotCount];
         private readonly Image[] slotBackgrounds = new Image[SpellCatalog.SkillBarSlotCount];
         private readonly Image[] slotIcons = new Image[SpellCatalog.SkillBarSlotCount];
@@ -98,6 +100,10 @@ namespace DungeonMerchant.UI
                 {
                     if (legacyIcon != null)
                         Destroy(legacyIcon.gameObject);
+                    // Authoring-time "1..4" marker baked into some HUD copies; it reads like the item hotkeys 1-4.
+                    Transform authoringMark = placeholder.Find("Icon Mark");
+                    if (authoringMark != null)
+                        authoringMark.gameObject.SetActive(false);
                     Image img = placeholder.GetComponent<Image>();
                     if (img != null)
                     {
@@ -137,7 +143,10 @@ namespace DungeonMerchant.UI
                 {
                     keyTexts[i] = keyTransform.GetComponent<TMP_Text>();
                     if (keyTexts[i] != null)
+                    {
                         keyTexts[i].text = KeyLabel(i);
+                        cooldownTexts[i] = CreateCooldownText(slot, keyTexts[i]);
+                    }
                 }
 
                 Transform nameTransform = slot.Find("Skill Name");
@@ -155,15 +164,18 @@ namespace DungeonMerchant.UI
             var hintObject = new GameObject("Weapon Action Hint", typeof(RectTransform), typeof(TextMeshProUGUI));
             hintObject.transform.SetParent(bar, false);
             var hintRect = (RectTransform)hintObject.transform;
-            hintRect.anchorMin = new Vector2(0.08f, 0.05f);
-            hintRect.anchorMax = new Vector2(0.98f, 0.19f);
+            // [TÌM] dòng gợi ý chiêu vũ khí dưới ô chiêu
+            // [TIM] dong goi y chieu vu khi duoi o chieu
+            // Căn giữa dưới 4 ô chiêu, chừa lề phải để chữ không bị khung/đồ trang trí giữa thanh che (dùng chung mọi màn).
+            hintRect.anchorMin = new Vector2(0.02f, 0.05f);
+            hintRect.anchorMax = new Vector2(0.84f, 0.19f);
             hintRect.offsetMin = Vector2.zero;
             hintRect.offsetMax = Vector2.zero;
             weaponActionHint = hintObject.GetComponent<TextMeshProUGUI>();
             weaponActionHint.font = bar.GetComponentInChildren<TMP_Text>(true)?.font ?? TMP_Settings.defaultFontAsset;
             weaponActionHint.fontSize = 14f;
             weaponActionHint.textWrappingMode = TextWrappingModes.NoWrap;
-            weaponActionHint.alignment = TextAlignmentOptions.Right;
+            weaponActionHint.alignment = TextAlignmentOptions.Center;
             weaponActionHint.color = new Color(1f, 0.84f, 0.48f, 1f);
             weaponActionHint.raycastTarget = true;
             weaponActionHint.text = string.Empty;
@@ -219,7 +231,7 @@ namespace DungeonMerchant.UI
         {
             UpdateCooldownVisuals();
 
-            if (HubMenuHotkeys.WorldInputBlocked || controller == null || controller.IsDead)
+            if (DungeonMerchant.Core.WorldInputGate.Blocked || controller == null || controller.IsDead)
                 return;
 
             for (int i = 0; i < SpellCatalog.SkillBarSlotCount; i++)
@@ -227,6 +239,26 @@ namespace DungeonMerchant.UI
                 if (SkillKeyPressed(i))
                     TryCastSkill(i);
             }
+        }
+
+        private static TMP_Text CreateCooldownText(Transform slot, TMP_Text styleSource)
+        {
+            Transform existing = slot.Find("Skill Cooldown");
+            if (existing != null) return existing.GetComponent<TMP_Text>();
+            var go = new GameObject("Skill Cooldown", typeof(RectTransform), typeof(TextMeshProUGUI));
+            var rect = (RectTransform)go.transform;
+            rect.SetParent(slot, false);
+            rect.anchorMin = new Vector2(0.1f, 0.2f); rect.anchorMax = new Vector2(0.9f, 0.85f);
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            var text = go.GetComponent<TextMeshProUGUI>();
+            text.font = styleSource.font;
+            text.fontSize = Mathf.Max(18f, styleSource.fontSize * 1.8f);
+            text.fontStyle = FontStyles.Bold;
+            text.color = Color.white;
+            text.alignment = TextAlignmentOptions.Center;
+            text.raycastTarget = false;
+            go.SetActive(false);
+            return text;
         }
 
         private void UpdateCooldownVisuals()
@@ -237,7 +269,13 @@ namespace DungeonMerchant.UI
                 SpellDefinition def = spellbook != null ? spellbook.GetEquippedSpell(i) : null;
                 float remaining = caster != null ? caster.GetCooldownRemaining(i) : 0f;
                 if (keyTexts[i] != null)
-                    keyTexts[i].text = remaining > 0.05f ? Mathf.CeilToInt(remaining).ToString() : KeyLabel(i);
+                    keyTexts[i].text = KeyLabel(i);
+                if (cooldownTexts[i] != null)
+                {
+                    bool cooling = remaining > 0.05f;
+                    if (cooldownTexts[i].gameObject.activeSelf != cooling) cooldownTexts[i].gameObject.SetActive(cooling);
+                    if (cooling) cooldownTexts[i].text = Mathf.CeilToInt(remaining).ToString();
+                }
                 bool weaponBlocked = def != null && controller != null && !controller.CanUseSkillWithCurrentWeapon(def, out _);
                 var stats = controller != null ? controller.GetComponent<PlayerStats>() : null;
                 bool resourceBlocked = def != null && stats != null &&

@@ -13,6 +13,7 @@ using UnityEngine.Tilemaps;
 namespace DungeonMerchant.Levels
 {
     // Disposable Editor integration tests; CryptLevelValidation owns save/PlayerPrefs isolation.
+    // [BC-EDITOR][BC-COMBAT] Kiểm thử tự động chiến đấu Level 1 (403 kiểm tra: mọi vũ khí, kỹ năng, lưu/tải).
     public sealed class Level01CombatValidationRunner : MonoBehaviour
     {
         [Serializable] private sealed class Report

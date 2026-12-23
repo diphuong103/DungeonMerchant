@@ -28,12 +28,14 @@ namespace DungeonMerchant.Levels
         private TextMeshPro prompt;
         private bool opened;
 
+        // Mô tả: Gán hình rương đã mở và bán kính tương tác.
         public void Configure(Sprite openSprite, float radius = 3f)
         {
             openedSprite = openSprite;
             interactionRadius = Mathf.Max(0.5f, radius);
         }
 
+        // Mô tả: Cấu hình đầy đủ rương: id duy nhất (để nhớ trong save), số bình máu, bình mana, vàng và lượng mana hồi khi mở.
         public void Configure(Sprite openSprite, string uniqueId, float radius, int healthPotionCount,
             int manaPotionCount, int gold, int manaRestore)
         {
@@ -45,6 +47,7 @@ namespace DungeonMerchant.Levels
             manaRestored = Mathf.Max(0, manaRestore);
         }
 
+        // Mô tả: Kiểm tra save xem rương đã mở chưa (đã mở thì đổi sang hình mở); tạo dòng chữ nhắc phía trên rương, ẩn sẵn.
         private void Awake()
         {
             chestRenderer = GetComponent<SpriteRenderer>();
@@ -66,6 +69,7 @@ namespace DungeonMerchant.Levels
             if (textRenderer != null) textRenderer.sortingOrder = 100;
         }
 
+        // Mô tả: Mỗi frame: tìm người chơi, hiện "F MỞ RƯƠNG" (hoặc "CẦN CHÌA KHÓA") khi đứng gần; bấm Tương tác thì gọi Open().
         private void Update()
         {
             if (opened || Time.timeScale <= 0f) { if (prompt != null) prompt.gameObject.SetActive(false); return; }
@@ -83,20 +87,22 @@ namespace DungeonMerchant.Levels
             if (prompt != null)
             {
                 prompt.gameObject.SetActive(near);
-                if (near) prompt.text = HasKey ? GameplayInput.InteractionLabel + " / E MỞ RƯƠNG" : "CẦN CHÌA KHÓA ĐỂ MỞ";
+                if (near) prompt.text = HasKey ? GameplayInput.InteractionLabel + " MỞ RƯƠNG" : "CẦN CHÌA KHÓA ĐỂ MỞ";
             }
-            if (!near || HubMenuHotkeys.WorldInputBlocked) return;
-            bool alternateE = Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
-            if (GameplayInput.InteractionPressed || alternateE)
-            {
-                // E is also assigned to Skill 2. Consume the frame before the player controller can cast it.
-                if (alternateE) GameInputService.SuppressUntilNextFrame();
+            if (!near || DungeonMerchant.Core.WorldInputGate.Blocked) return;
+            // Only the rebindable Interact action opens the chest (the old hard-coded E key clashed with Skill 2).
+            if (GameplayInput.InteractionPressed)
                 Open();
-            }
         }
 
+        // Mô tả: Rương không cần chìa (requiredItemId rỗng) hoặc túi có chìa khóa thì mở được.
         private bool HasKey => string.IsNullOrEmpty(requiredItemId) || (inventory != null && inventory.CountOf(requiredItemId) > 0);
 
+        // [TÌM] mở rương màn 2
+        // [TIM] mo ruong man 2
+        // Mô tả: Mở rương màn 2: nới túi thêm 2 ô, thêm bình máu (I127) và bình mana (I130); không thêm được thì hủy.
+        //   Trừ chìa khóa (nếu có), cộng vàng, hồi mana, đổi hình rương, ghi vào save để không mở lại được,
+        //   phát âm thanh, hiện gợi ý lần đầu và chữ phần thưởng bay lên.
         private void Open()
         {
             if (inventory == null || !HasKey) return;
@@ -115,6 +121,7 @@ namespace DungeonMerchant.Levels
             if (prompt != null) prompt.gameObject.SetActive(false);
             PlayerSaveAgent.RecordLevel2Pickup(chestId);
             DungeonMerchant.Core.AudioService.Cue("pickup");
+            DungeonMerchant.UI.FirstTimeHints.Show("chest");
             FSFloatingText.Spawn(transform.position + Vector3.up * 1.2f,
                 $"RƯƠNG MỞ: +{healthPotions} BÌNH MÁU • +{manaPotions} BÌNH MANA • +{goldReward} VÀNG" +
                 (manaRestored > 0 ? $" • HỒI {manaRestored} MANA" : ""),

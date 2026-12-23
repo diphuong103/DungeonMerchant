@@ -8,10 +8,13 @@ using UnityEditor;
 using UnityEngine;
 using DungeonMerchant.Player;
 
+// [BC-EDITOR][BC-DATA] Nhập dữ liệu vật phẩm từ file Excel -> tạo/cập nhật các ScriptableObject ItemData.
 public static class ItemDatabaseExcelImporter
 {
     private const string WorkbookPath = "Assets/Game/Data/Items/Dungeon_Merchant_Items_Complete.xlsx";
     private const string GeneratedFolder = "Assets/Game/Data/Items/Generated";
+    // Items cut from the game that the workbook still lists (I150: the dungeon shield).
+    private static readonly HashSet<string> RemovedItemIds = new HashSet<string> { "I150" };
     private const string DatabasePath = "Assets/Game/Data/Items/ItemDatabase.asset";
 
     private static readonly XNamespace MainNs = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
@@ -121,7 +124,7 @@ public static class ItemDatabaseExcelImporter
                 foreach (Dictionary<string, string> row in itemRows)
                 {
                     string itemId = Value(row, "ItemID");
-                    if (string.IsNullOrWhiteSpace(itemId) || itemId == "ItemID")
+                    if (string.IsNullOrWhiteSpace(itemId) || itemId == "ItemID" || RemovedItemIds.Contains(itemId.Trim()))
                     {
                         continue;
                     }

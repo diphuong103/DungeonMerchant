@@ -11,7 +11,7 @@ namespace DungeonMerchant.Levels
         private float previousScale;
         private void Update()
         {
-            if (HubMenuHotkeys.WorldInputBlocked)
+            if (DungeonMerchant.Core.WorldInputGate.Blocked)
             {
                 if (!ownsPause && Time.timeScale > 0f)
                 { previousScale = Time.timeScale; ownsPause = true; Time.timeScale = 0f; }

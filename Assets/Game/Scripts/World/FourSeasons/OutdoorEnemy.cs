@@ -3,6 +3,7 @@ using DungeonMerchant.Enemies;
 
 namespace FourSeasonsWorld
 {
+    // [BC-AI] Quái ngoài trời (4 miền mùa): đuổi theo, tấn công cận chiến hoặc bắn đạn trong phạm vi bãi quái.
     public sealed class OutdoorEnemy : MonoBehaviour
     {
         public EnemyBrain Health {get;private set;}
@@ -15,24 +16,32 @@ namespace FourSeasonsWorld
         private Vector2 home,facing=Vector2.down,attackPoint;
         private float readyAt,releaseAt,chargeUntil;
         private bool attacking,chargeHit;
-        private LineRenderer tell;
-        private static Material tellMaterial;
         private static readonly float[] angles={0,35,-35,70,-70,110,-110};
         private readonly RaycastHit2D[] hits=new RaycastHit2D[16];
+        // Mô tả: Khởi tạo quái ngoài trời từ định nghĩa: gán bãi quái, vị trí gốc, máu/sát thương/EXP/vàng cho EnemyBrain, màu sắc;
+        //   đặt lại trạng thái (không quay về, không tấn công) và chờ 1 giây trước đòn đầu tiên.
         public void Initialize(OutdoorCampController controller,OutdoorEnemyDefinition definition,Vector2 campCenter)
         {
             world=controller;Definition=definition;home=campCenter;
             body=GetComponent<Rigidbody2D>();animationView=GetComponent<EnemySpriteAnimator>();visual=GetComponent<SpriteRenderer>();Health=GetComponent<EnemyBrain>();
             Health.ConfigureEncounter(definition.id,definition.health,definition.damage,definition.experience,definition.gold,false);
             visual.color=definition.color;Returning=false;attacking=false;chargeUntil=0;readyAt=Time.time+1;
-            animationView.Play(EnemyMotionState.Idle,facing,true);ClearTell();
+            animationView.Play(EnemyMotionState.Idle,facing,true);
         }
-        void OnDisable(){if(body!=null)body.linearVelocity=Vector2.zero;ClearTell();if(world!=null)world.ClearProjectiles(this);}
-        void ClearTell(){if(tell!=null)Destroy(tell.gameObject);tell=null;}
+        // Mô tả: Khi quái bị tắt: dừng chuyển động và xóa các viên đạn nó đã bắn.
+        void OnDisable(){if(body!=null)body.linearVelocity=Vector2.zero;if(world!=null)world.ClearProjectiles(this);}
+        // [TÌM] AI quái ngoài trời | quái ngoài trời gây sát thương người chơi
+        // [TIM] ai quai ngoai troi | quai ngoai troi gay sat thuong nguoi choi
+        // Mô tả: AI quái ngoài trời mỗi frame:
+        //   - Game tạm dừng: dời các mốc thời gian để không bị lệch, đứng yên.
+        //   - Người chơi vào vùng an toàn của Sảnh hoặc quái/người chơi ra ngoài phạm vi bãi (leash): quái bất tử, chạy về gốc, về tới nơi thì khởi tạo lại (hồi đầy máu).
+        //   - Đang lao (charge): lao thẳng nhanh gấp 3.4 lần, chạm người chơi thì gây sát thương 1 lần.
+        //   - Đang vung đòn: đứng yên tới lúc ra đòn (Release).
+        //   - Người chơi xa hơn 12 ô: đứng yên; trong tầm đánh và nhìn thấy: tấn công khi hết hồi chiêu; còn lại: đuổi theo.
         void Update()
         {
             if(world==null || Health==null)return;
-            if(Health.IsDead){body.linearVelocity=Vector2.zero;ClearTell();return;}
+            if(Health.IsDead){body.linearVelocity=Vector2.zero;return;}
             animationView.enabled=!world.Paused;
             if(world.Paused)
             {
@@ -46,7 +55,7 @@ namespace FourSeasonsWorld
             if(SeasonalDiscoveryProgress.InSafeHub(target) || Vector2.Distance(target,home)>world.definition.leashDistance || Vector2.Distance(body.position,home)>world.definition.leashDistance)
             {
                 if(!Returning)world.ClearProjectiles(this);
-                Returning=true;Health.Invulnerable=true;attacking=false;chargeUntil=0;ClearTell();
+                Returning=true;Health.Invulnerable=true;attacking=false;chargeUntil=0;
             }
             if(Returning)
             {
@@ -76,6 +85,8 @@ namespace FourSeasonsWorld
             }
             else Move(target-body.position,Definition.speed);
         }
+        // Mô tả: Di chuyển quái có lái tránh vật cản: thử hướng mong muốn rồi lệch ±35°, ±70°, ±110°;
+        //   bỏ hướng đi ra ngoài bãi quái, vào vùng an toàn hoặc bị chặn (Rigidbody2D.Cast). Không có hướng nào thì đứng yên.
         void Move(Vector2 direction,float speed,bool steer=true)
         {
             direction.Normalize();body.linearVelocity=Vector2.zero;
@@ -90,30 +101,18 @@ namespace FourSeasonsWorld
             }
             animationView.Play(EnemyMotionState.Idle,facing,true);
         }
+        // Mô tả: Bắt đầu đòn đánh: đặt thời điểm ra đòn (sau thời gian vung 'windup') và thời gian hồi; đòn vùng thì khóa vị trí người chơi lúc này làm tâm nổ.
         void BeginAttack(Vector2 target)
         {
             attacking=true;releaseAt=Time.time+Definition.windup;readyAt=releaseAt+Definition.cooldown;
             attackPoint=Definition.attack==OutdoorAttack.Area?target:body.position;
             animationView.Play(EnemyMotionState.Attack,facing,false);
-            ClearTell();var go=new GameObject("Outdoor attack tell");go.transform.SetParent(world.transform);tell=go.AddComponent<LineRenderer>();
-            if(tellMaterial==null)tellMaterial=new Material(Shader.Find("Sprites/Default")){hideFlags=HideFlags.HideAndDontSave};
-            tell.sharedMaterial=tellMaterial;tell.useWorldSpace=true;tell.widthMultiplier=.08f;tell.sortingLayerName="Layer 3";tell.sortingOrder=10;
-            tell.startColor=tell.endColor=Definition.region=="Winter"?new Color(.95f,.2f,.5f):new Color(1,.75f,.15f);
-            if(Definition.attack==OutdoorAttack.Charge || Definition.attack==OutdoorAttack.Projectile)
-            {
-                Vector2 side=new Vector2(-facing.y,facing.x)*.45f;float length=Definition.attack==OutdoorAttack.Charge?5:8;
-                tell.positionCount=5;tell.SetPositions(new[]{(Vector3)(attackPoint+side),(Vector3)(attackPoint+facing*length+side),(Vector3)(attackPoint+facing*length-side),(Vector3)(attackPoint-side),(Vector3)(attackPoint+side)});
-            }
-            else
-            {
-                float radius=Definition.attack==OutdoorAttack.Area?2.4f:Definition.range;var points=new Vector3[33];
-                for(int i=0;i<points.Length;i++){float a=i*Mathf.PI*2/32;points[i]=attackPoint+new Vector2(Mathf.Cos(a),Mathf.Sin(a))*radius;}
-                tell.positionCount=points.Length;tell.SetPositions(points);
-            }
         }
+        // Mô tả: Ra đòn theo kiểu tấn công của quái: bắn đạn, lao tới (0.55 giây), hoặc đánh cận chiến/nổ vùng (bán kính 2.4)
+        //   nếu người chơi còn trong phạm vi và không bị tường che thì gây sát thương và đẩy lùi.
         void Release()
         {
-            attacking=false;ClearTell();ServiceFeedback.Play(gameObject,"outdoor_"+Definition.id);
+            attacking=false;ServiceFeedback.Play(gameObject,"outdoor_"+Definition.id);
             Vector2 target=world.Player.position;
             if(Definition.attack==OutdoorAttack.Projectile)OutdoorProjectile.Create(world,this,body.position+facing*.65f,facing,Definition.damage,Definition.color);
             else if(Definition.attack==OutdoorAttack.Charge){chargeUntil=Time.time+.55f;chargeHit=false;}

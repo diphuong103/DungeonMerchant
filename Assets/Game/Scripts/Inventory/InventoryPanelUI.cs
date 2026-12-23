@@ -262,7 +262,9 @@ public sealed class InventoryPanelUI : MonoBehaviour
             int index = page * slotCount + i;
             bool isSelected = selectedStack != null && index < visibleStacks.Count &&
                 visibleStacks[index] == selectedStack;
-            background.sprite = isSelected ? selectedSlotSprite : normalSlotSprite;
+            // An unconfigured panel keeps its authored slot art instead of turning into blank white squares.
+            Sprite frame = isSelected ? selectedSlotSprite : normalSlotSprite;
+            if (frame != null) background.sprite = frame;
         }
     }
 

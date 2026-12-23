@@ -41,6 +41,10 @@ namespace Cainos.PixelArtTopDown_Basic
         public bool IsUnlocked => isUnlocked;
         public int RequiredLevel => requiredLevel;
         public string TargetSceneName => targetSceneName;
+        /// <summary>False for map nodes whose dungeon is not in this build yet (shown as "Sắp ra mắt").</summary>
+        public bool HasPlayableScene => !string.IsNullOrWhiteSpace(targetSceneName)
+            && (!Application.isPlaying || Application.CanStreamedLevelBeLoaded(targetSceneName));
+        public bool IsComingSoon => !HasPlayableScene;
 
         public void Configure(
             string id,
@@ -122,8 +126,9 @@ namespace Cainos.PixelArtTopDown_Basic
                 mapLabel.text = nodeName;
             if (lockLabel != null)
             {
-                lockLabel.text = "CẦN VƯỢT MÀN TRƯỚC";
-                lockLabel.gameObject.SetActive(!isUnlocked);
+                bool comingSoon = Application.isPlaying && IsComingSoon;
+                lockLabel.text = comingSoon ? "SẮP RA MẮT" : "CẦN VƯỢT MÀN TRƯỚC";
+                lockLabel.gameObject.SetActive(!isUnlocked || comingSoon);
             }
             if (iconImage != null)
             {

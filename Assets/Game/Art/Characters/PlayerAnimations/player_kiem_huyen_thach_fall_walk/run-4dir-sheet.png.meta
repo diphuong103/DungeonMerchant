@@ -125,9 +125,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
-        width: 258
-        height: 282
+        y: 990
+        width: 248
+        height: 330
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -146,10 +146,10 @@ TextureImporter:
       name: run-4dir-02
       rect:
         serializedVersion: 2
-        x: 258
-        y: 0
-        width: 258
-        height: 282
+        x: 248
+        y: 990
+        width: 248
+        height: 330
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -168,10 +168,10 @@ TextureImporter:
       name: run-4dir-03
       rect:
         serializedVersion: 2
-        x: 516
-        y: 0
-        width: 258
-        height: 282
+        x: 496
+        y: 990
+        width: 248
+        height: 330
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -190,10 +190,10 @@ TextureImporter:
       name: run-4dir-04
       rect:
         serializedVersion: 2
-        x: 774
-        y: 0
-        width: 258
-        height: 282
+        x: 744
+        y: 990
+        width: 248
+        height: 330
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -212,10 +212,10 @@ TextureImporter:
       name: run-4dir-05
       rect:
         serializedVersion: 2
-        x: 1032
-        y: 0
-        width: 258
-        height: 282
+        x: 992
+        y: 990
+        width: 248
+        height: 330
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -234,10 +234,10 @@ TextureImporter:
       name: run-4dir-06
       rect:
         serializedVersion: 2
-        x: 1290
-        y: 0
-        width: 258
-        height: 282
+        x: 1240
+        y: 990
+        width: 248
+        height: 330
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -256,10 +256,10 @@ TextureImporter:
       name: run-4dir-07
       rect:
         serializedVersion: 2
-        x: 1548
-        y: 0
-        width: 258
-        height: 282
+        x: 1488
+        y: 990
+        width: 248
+        height: 330
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -278,10 +278,10 @@ TextureImporter:
       name: run-4dir-08
       rect:
         serializedVersion: 2
-        x: 1806
-        y: 0
-        width: 258
-        height: 282
+        x: 1736
+        y: 990
+        width: 248
+        height: 330
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -292,6 +292,534 @@ TextureImporter:
       bones: []
       spriteID: 80aa3672d430e4341b48d9b26a6f9290
       internalID: 1301177910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: run-4dir-09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 660
+        width: 248
+        height: 330
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df94644a18cfe0645a06b010efe80906
+      internalID: -1258634809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: run-4dir-10
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 660
+        width: 248
+        height: 330
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6786fd90d64c07544a38a5df8dd41823
+      internalID: -2000120977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: run-4dir-11
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 660
+        width: 248
+        height: 330
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08080be3fe618d24eb159587d75fb616
+      internalID: -1273657084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: run-4dir-12
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 660
+        width: 248
+        height: 330
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33ea2633cc521e8479dee83787f730c9
+      internalID: -2044867312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: run-4dir-13
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 660
+        width: 248
+        height: 330
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a81b7c28adbbc9d45b29ffc541c6a94e
+      internalID: -739031171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: run-4dir-14
+      rect:
+        serializedVersion: 2
+        x: 1240
+        y: 660
+        width: 248
+        height: 330
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 431fa9073871d994ba73c628efd5b434
+      internalID: 1509587566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: run-4dir-15
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 660
+        width: 248
+        height: 330
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74452e1adc5943947af4d91ce877253d
+      internalID: -851491029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: run-4dir-16
+      rect:
+        serializedVersion: 2
+        x: 1736
+        y: 660
+        width: 248
+        height: 330
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 323ae866e7aac0449b6ea00c1ec01cbb
+      internalID: -247645491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: run-4dir-17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 330
+        width: 248
+        height: 330
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a49090e64f20adb448fa2648e70f1d63
+      internalID: 782600332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: run-4dir-18
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 330
+        width: 248
+        height: 330
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80d60ee4245e70348b73870067037471
+      internalID: 1959808164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: run-4dir-19
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 330
+        width: 248
+        height: 330
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86728dd870d2e96419de28188b69e777
+      internalID: -1368556718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: run-4dir-20
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 330
+        width: 248
+        height: 330
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 522de8c07b8f52a44bed71a0d4ac6042
+      internalID: -2077244881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: run-4dir-21
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 330
+        width: 248
+        height: 330
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6916261565580c64b9392b4634eacf28
+      internalID: 2119321812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: run-4dir-22
+      rect:
+        serializedVersion: 2
+        x: 1240
+        y: 330
+        width: 248
+        height: 330
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4f5091ad8aaa954faf634c86dc6a713
+      internalID: 1417229587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: run-4dir-23
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 330
+        width: 248
+        height: 330
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab2791623ff51e94b89f1d2b1f13c174
+      internalID: 264535615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: run-4dir-24
+      rect:
+        serializedVersion: 2
+        x: 1736
+        y: 330
+        width: 248
+        height: 330
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72695bdcb1158ea42a35e3f96ada41da
+      internalID: 1934212092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: run-4dir-25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 248
+        height: 330
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1cd5554bc8ad594ab3bda41ba781a48
+      internalID: -438024229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: run-4dir-26
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 0
+        width: 248
+        height: 330
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ede488247e9d9af41b47ae3fbeb756b3
+      internalID: -1310113657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: run-4dir-27
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 0
+        width: 248
+        height: 330
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00ca877dd218fff44bd6da2d170ff383
+      internalID: 1069000872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: run-4dir-28
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 0
+        width: 248
+        height: 330
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd1a6531769d6f446b4058dff026492d
+      internalID: 1625667161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: run-4dir-29
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 0
+        width: 248
+        height: 330
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf683974c04740340a84f4f8ef940478
+      internalID: -1068111842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: run-4dir-30
+      rect:
+        serializedVersion: 2
+        x: 1240
+        y: 0
+        width: 248
+        height: 330
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5f5625df4dcfc94cb67d5429a2c6039
+      internalID: 1337713429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: run-4dir-31
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 0
+        width: 248
+        height: 330
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd11f25e7454bd441ab8fa4504944a2e
+      internalID: 1113771297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: run-4dir-32
+      rect:
+        serializedVersion: 2
+        x: 1736
+        y: 0
+        width: 248
+        height: 330
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4368ae93469ed14abbbd80e02c71e31
+      internalID: -721087697
       vertices: []
       indices: 
       edges: []
@@ -318,6 +846,30 @@ TextureImporter:
       run-4dir-06: -1648465631
       run-4dir-07: 1803481433
       run-4dir-08: 1301177910
+      run-4dir-09: -1258634809
+      run-4dir-10: -2000120977
+      run-4dir-11: -1273657084
+      run-4dir-12: -2044867312
+      run-4dir-13: -739031171
+      run-4dir-14: 1509587566
+      run-4dir-15: -851491029
+      run-4dir-16: -247645491
+      run-4dir-17: 782600332
+      run-4dir-18: 1959808164
+      run-4dir-19: -1368556718
+      run-4dir-20: -2077244881
+      run-4dir-21: 2119321812
+      run-4dir-22: 1417229587
+      run-4dir-23: 264535615
+      run-4dir-24: 1934212092
+      run-4dir-25: -438024229
+      run-4dir-26: -1310113657
+      run-4dir-27: 1069000872
+      run-4dir-28: 1625667161
+      run-4dir-29: -1068111842
+      run-4dir-30: 1337713429
+      run-4dir-31: 1113771297
+      run-4dir-32: -721087697
       run-4dir-sheet_0: -7143949940968391579
       run-4dir-sheet_1: -90914980243802037
       run-4dir-sheet_2: -626089169699951927

@@ -1,0 +1,228 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f3977ecafb89d54286570cd458eddea, type: 3}
+  m_Name: GameGuide
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.UI.GameGuideContent
+  pages:
+  - tab: "C\u1ED0T TRUY\u1EC6N"
+    title: "K\u1EBB l\u1EEF th\u01B0\u01A1ng l\u1EA1c l\u1ED1i"
+    body: "B\u1EA1n l\xE0 m\u1ED9t th\u01B0\u01A1ng nh\xE2n lang b\u1EA1t. Tr\xEAn
+      \u0111\u01B0\u1EDDng bu\xF4n, \u0111o\xE0n c\u1EE7a b\u1EA1n b\u1ECB ph\u1EE5c
+      k\xEDch v\xE0 m\u1ED9t lu\u1ED3ng ma l\u1EF1c cu\u1ED1n b\u1EA1n t\u1EDBi <color=#E8C46A>S\u1EA3nh
+      C\xE2y C\u1ED5 Th\u1EE5</color> \u2013 v\xF9ng \u0111\u1EA5t an to\xE0n cu\u1ED1i
+      c\xF9ng gi\u1EEFa th\u1EBF gi\u1EDBi b\u1ECB nguy\u1EC1n r\u1EE7a.\n\n\u1EDE
+      trung t\xE2m s\u1EA3nh l\xE0 <color=#E8C46A>C\u1ED5ng H\u1ED3i H\u01B0\u01A1ng</color>,
+      con \u0111\u01B0\u1EDDng duy nh\u1EA5t tr\u1EDF v\u1EC1. C\xE1nh c\u1ED5ng
+      b\u1ECB kh\xF3a b\u1EDFi <color=#E8C46A>n\u0103m t\u1EA7ng phong \u1EA5n</color>,
+      m\u1ED7i t\u1EA7ng do ch\xFAa t\u1EC3 c\u1EE7a m\u1ED9t h\u1EA7m ng\u1EE5c
+      canh gi\u1EEF. Nh\u1EEFng l\u1ED1i duy nh\u1EA5t c\xF2n m\u1EDF \u0111\u1EC1u
+      d\u1EABn xu\u1ED1ng l\xF2ng \u0111\u1EA5t.\n\nH\xE3y chi\u1EBFn \u0111\u1EA5u,
+      thu th\u1EADp chi\u1EBFn l\u1EE3i ph\u1EA9m, bu\xF4n b\xE1n, r\xE8n trang b\u1ECB
+      v\xE0 h\u1ECDc ph\xE9p thu\u1EADt \u0111\u1EC3 \u0111\u1EE7 m\u1EA1nh ph\xE1
+      t\u1EEBng t\u1EA7ng phong \u1EA5n:\n\u2022 <color=#E8C46A>H\u1EA7m M\u1ED9
+      Vong H\u1ED3n</color> \u2013 t\u1EEB c\u1EA5p 1\n\u2022 <color=#E8C46A>T\xE0n
+      T\xEDch \u0110\u1EA7m L\u1EA7y</color> \u2013 t\u1EEB c\u1EA5p 8\n\u2022 Ng\u1EE5c
+      H\u1EAFc Vi\xEAm (c\u1EA5p 15), \u0110i\u1EC7n Huy\u1EBFt Nguy\u1EC7t (c\u1EA5p
+      22), V\u1EF1c Ma Nh\xE3n H\u01B0 V\xF4 (c\u1EA5p 30) \u2013 <i>s\u1EAFp ra
+      m\u1EAFt</i>\n\nM\u1ED7i ch\xFAa t\u1EC3 ng\xE3 xu\u1ED1ng, C\u1ED5ng H\u1ED3i
+      H\u01B0\u01A1ng l\u1EA1i y\u1EBFu \u0111i m\u1ED9t t\u1EA7ng. H\xE0nh tr\xECnh
+      v\u1EC1 nh\xE0 b\u1EAFt \u0111\u1EA7u t\u1EEB \u0111\xE2y."
+  - tab: "\u0110I\u1EC0U KHI\u1EC2N"
+    title: "Ph\xEDm \u0111i\u1EC1u khi\u1EC3n"
+    body: "<color=#E8C46A>Di chuy\u1EC3n</color>\n\u2022 \u0110i l\u1EA1i: <b>WASD</b>
+      ho\u1EB7c <b>ph\xEDm m\u0169i t\xEAn</b>\n\u2022 Ch\u1EA1y nhanh: gi\u1EEF
+      {Sprint}  \u2022  L\u01B0\u1EDBt n\xE9: {Dodge}  \u2022  Nh\u1EA3y: {Jump}\n\n<color=#E8C46A>Chi\u1EBFn
+      \u0111\u1EA5u</color>\n\u2022 \u0110\xE1nh th\u01B0\u1EDDng: {Attack} \u2013
+      \u0111\xF2n \u0111\xE1nh v\xE0 chi\xEAu \u0111\xE1nh xa bay theo h\u01B0\u1EDBng
+      con tr\u1ECF chu\u1ED9t\n\u2022 K\u1EF9 n\u0103ng v\u0169 kh\xED: {WeaponSkill} 
+      \u2022  \u0110\u1ED5i v\u0169 kh\xED: {SwapWeapon} ho\u1EB7c l\u0103n chu\u1ED9t\n\u2022
+      Ph\xE9p thu\u1EADt / chi\xEAu th\u1EE9c: {Skill1} {Skill2} {Skill3} {Skill4}\n\u2022
+      D\xF9ng nhanh v\u1EADt ph\u1EA9m: {QuickItem1} {QuickItem2} {QuickItem3} {QuickItem4}\n\n<color=#E8C46A>T\u01B0\u01A1ng
+      t\xE1c & giao di\u1EC7n</color>\n\u2022 T\u01B0\u01A1ng t\xE1c / nh\u1EB7t
+      \u0111\u1ED3 / m\u1EDF bia \u0111\xE1: {Interact}\n\u2022 T\xFAi \u0111\u1ED3:
+      {UI/Inventory}  \u2022  Nh\xE2n v\u1EADt: {UI/Character}  \u2022  B\u1EA3n
+      \u0111\u1ED3: {UI/Map}\n\u2022 T\u1EA1m d\u1EEBng / menu: {UI/Pause} ho\u1EB7c
+      {UI/Cancel}  \u2022  Ph\xF3ng to / thu nh\u1ECF: {ZoomIn} / {ZoomOut}\n\u2022
+      M\u1EDF l\u1EA1i s\u1ED5 tay n\xE0y: <b>F1</b>\n\nC\xF3 th\u1EC3 \u0111\u1ED5i
+      ph\xEDm trong <b>C\xE0i \u0111\u1EB7t</b>. S\u1ED5 tay lu\xF4n hi\u1EC3n th\u1ECB
+      ph\xEDm b\u1EA1n \u0111ang d\xF9ng."
+  - tab: "S\u1EA2NH & BIA \u0110\xC1"
+    title: "S\u1EA3nh C\xE2y C\u1ED5 Th\u1EE5"
+    body: "S\u1EA3nh l\xE0 v\xF9ng an to\xE0n: qu\xE1i v\u1EADt kh\xF4ng v\xE0o \u0111\u01B0\u1EE3c.
+      \u0110\u1EBFn g\u1EA7n m\u1ED9t bia \u0111\xE1 v\xE0 b\u1EA5m {Interact} \u0111\u1EC3
+      m\u1EDF d\u1ECBch v\u1EE5.\n\n\u2022 <color=#E8C46A>Bia Nhi\u1EC7m V\u1EE5</color>
+      \u2013 nh\u1EADn nhi\u1EC7m v\u1EE5 v\xE0 l\u0129nh th\u01B0\u1EDFng v\xE0ng,
+      kinh nghi\u1EC7m.\n\u2022 <color=#E8C46A>Bia Giao Th\u01B0\u01A1ng</color>
+      \u2013 mua, b\xE1n v\xE0 trao \u0111\u1ED5i v\u1EADt ph\u1EA9m.\n\u2022 <color=#E8C46A>Bia
+      L\xF2 R\xE8n</color> \u2013 ch\u1EBF t\u1EA1o, c\u01B0\u1EDDng h\xF3a v\xE0
+      s\u1EEDa trang b\u1ECB. V\u0169 kh\xED m\u1EA5t \u0111\u1ED9 b\u1EC1n khi chi\u1EBFn
+      \u0111\u1EA5u.\n\u2022 <color=#E8C46A>Bia Chi\u1EBFn L\u01B0\u1EE3c</color>
+      \u2013 c\u1ED9ng \u0111i\u1EC3m ti\u1EC1m n\u0103ng tr\xEAn L\u01B0\u1EDBi
+      M\u1EA1ng Nh\u1EC7n (T\u1EA5n C\xF4ng, Ch\xED M\u1EA1ng, Nhanh Nh\u1EB9n, Sinh
+      L\u1EF1c, Ph\xF2ng Th\u1EE7, Tinh Th\u1EA7n, Th\u1EC3 L\u1EF1c) v\xE0 m\u1EDF
+      k\u1EF9 n\u0103ng v\u0169 kh\xED.\n\u2022 <color=#E8C46A>Bia Ph\xE9p Thu\u1EADt</color>
+      \u2013 h\u1ECDc ph\xE9p v\xE0 g\u1EAFn v\xE0o \xF4 {Skill1}\u2013{Skill4}.\n\u2022
+      <color=#E8C46A>Qu\u1EA3ng Tr\u01B0\u1EDDng T\u01B0\u1EDFng Ni\u1EC7m / C\u1ED5ng
+      D\u1ECBch Chuy\u1EC3n</color> \u2013 m\u1EDF b\u1EA3n \u0111\u1ED3 th\u1EBF
+      gi\u1EDBi \u0111\u1EC3 v\xE0o h\u1EA7m ng\u1EE5c.\n\nQuanh s\u1EA3nh l\xE0
+      b\u1ED1n mi\u1EC1n <color=#E8C46A>Xu\xE2n, H\u1EA1, Thu, \u0110\xF4ng</color>:
+      h\xE1i nguy\xEAn li\u1EC7u, s\u0103n tr\u1EA1i qu\xE1i \u0111\u1EC3 l\u1EA5y
+      kinh nghi\u1EC7m v\xE0 v\u1EADt li\u1EC7u r\xE8n. Qu\xE1i v\xE0 nguy\xEAn li\u1EC7u
+      s\u1EBD h\u1ED3i l\u1EA1i sau m\u1ED9t l\xFAc. C\u1ED5ng c\u1EE7a m\u1ED7i
+      mi\u1EC1n \u0111\u01B0a b\u1EA1n v\u1EC1 s\u1EA3nh."
+  - tab: "H\u1EA6M NG\u1EE4C"
+    title: "Ph\xE1 phong \u1EA5n"
+    body: "<color=#E8C46A>H\u1EA7m M\u1ED9 Vong H\u1ED3n</color> (c\u1EA5p 1)\n\u2022
+      H\u1EA7m m\u1ED9 ch\xECm trong b\xF3ng t\u1ED1i: nh\u1EB7t <color=#E8C46A>\u0111\u1ED1m
+      s\xE1ng</color> \u0111\u1EC3 n\u1EDBi r\u1ED9ng t\u1EA7m nh\xECn, <color=#E8C46A>L\xF5i
+      L\u1EEDa Xanh</color> gi\u1EEF cho \xE1nh s\xE1ng kh\xF4ng t\u1EAFt.\n\u2022
+      H\u1EA1 <color=#E8C46A>4 h\u1ED9 v\u1EC7</color> \u0111\u1EC3 l\u1EA5y 4 \u1EA4n,
+      r\u1ED3i d\xE2ng \u1EA4n l\xEAn ngai \u0111\u1EC3 tri\u1EC7u h\u1ED3i <color=#E8C46A>L\xE3nh
+      Ch\xFAa V\u1EF1c Th\u1EB3m</color>.\n\u2022 \u0110\xE0i ngh\u1EC9 h\u1ED3i
+      m\u1ED9t ph\u1EA7n m\xE1u v\xE0 mana; r\u01B0\u01A1ng c\u1ED5 ch\u1EE9a v\xE0ng
+      v\xE0 b\xECnh mana.\n\u2022 G\u1EE5c ng\xE3 trong h\u1EA7m, ti\u1EBFn \u0111\u1ED9
+      c\u1EE7a l\u01B0\u1EE3t \u0111\xF3 s\u1EBD b\u1EAFt \u0111\u1EA7u l\u1EA1i.\n\n<color=#E8C46A>T\xE0n
+      T\xEDch \u0110\u1EA7m L\u1EA7y</color> (c\u1EA5p 8)\n\u2022 T\xECm <color=#E8C46A>\u1EA4n
+      Phong \u1EA4n</color> \u1EDF \u0110i\u1EC7n Th\u1EDD ph\xEDa T\xE2y \u0111\u1EC3
+      m\u1EDF c\xE1c c\xE1nh c\u1ED5ng \u0111\xE1.\n\u2022 B\xE0n th\u1EDD h\u1ED3i
+      ph\u1EE5c gi\xFAp b\u1EA1n h\u1ED3i s\u1EE9c; r\u01B0\u01A1ng b\xE1u n\u1EB1m
+      r\u1EA3i r\xE1c kh\u1EAFp t\xE0n t\xEDch.\n\u2022 <color=#E8C46A>C\u1EF1 Th\u1EA7n
+      \u0110\u1EA7m L\u1EA7y</color> canh gi\u1EEF l\u1ED1i ra \u2013 h\u1EA1 n\xF3
+      \u0111\u1EC3 ph\xE1 t\u1EA7ng phong \u1EA5n th\u1EE9 hai.\n\nTh\u1EAFng tr\u1EADn,
+      b\u1EA1n c\xF3 th\u1EC3 v\u1EC1 trang ch\u1EE7 ho\u1EB7c quay l\u1EA1i b\u1EA3n
+      \u0111\u1ED3 h\u1EA7m ng\u1EE5c \u0111\u1EC3 \u0111i ti\u1EBFp."
+  - tab: "M\u1EB8O"
+    title: "M\u1EB9o s\u1ED1ng s\xF3t"
+    body: "\u2022 \u0110\u1EB7t b\xECnh m\xE1u v\xE0 b\xECnh mana v\xE0o \xF4 d\xF9ng
+      nhanh {QuickItem1}\u2013{QuickItem4} tr\u01B0\u1EDBc khi v\xE0o h\u1EA7m.\n\u2022
+      Quan s\xE1t qu\xE1i v\u1EADt vung tay ho\u1EB7c t\u1EE5 ph\xE9p r\u1ED3i <color=#E8C46A>l\u01B0\u1EDBt
+      n\xE9</color> b\u1EB1ng {Dodge}. Ch\u1EA1y, l\u01B0\u1EDBt v\xE0 chi\xEAu v\u0169
+      kh\xED ti\xEAu hao th\u1EC3 l\u1EF1c.\n\u2022 M\u1ED7i l\u1EA7n <color=#E8C46A>l\xEAn
+      c\u1EA5p</color> b\u1EA1n nh\u1EADn \u0111i\u1EC3m ti\u1EC1m n\u0103ng \u2013
+      nh\u1EDB gh\xE9 Bia Chi\u1EBFn L\u01B0\u1EE3c \u0111\u1EC3 c\u1ED9ng.\n\u2022
+      S\u1EEDa v\u0169 kh\xED \u1EDF Bia L\xF2 R\xE8n khi \u0111\u1ED9 b\u1EC1n th\u1EA5p;
+      v\u0169 kh\xED h\u1ECFng \u0111\xE1nh y\u1EBFu h\u1EB3n.\n\u2022 B\xE1n b\u1EDBt
+      nguy\xEAn li\u1EC7u th\u1EEBa \u1EDF Bia Giao Th\u01B0\u01A1ng \u0111\u1EC3
+      c\xF3 v\xE0ng mua trang b\u1ECB t\u1ED1t h\u01A1n.\n\u2022 Cung v\xE0 ph\xE9p
+      \u0111\xE1nh xa bay theo h\u01B0\u1EDBng chu\u1ED9t: gi\u1EEF kho\u1EA3ng c\xE1ch
+      v\u1EDBi qu\xE1i m\u1EA1nh.\n\u2022 Ti\u1EBFn \u0111\u1ED9 \u0111\u01B0\u1EE3c
+      l\u01B0u t\u1EF1 \u0111\u1ED9ng. C\xF3 th\u1EC3 l\u01B0u v\xE0 tho\xE1t qua
+      menu {UI/Pause}.\n\nKhi g\u1EB7p v\u1EADt ph\u1EA9m hay c\xF4ng tr\xECnh m\u1EDBi,
+      m\u1ED9t <color=#E8C46A>th\u1EBB h\u01B0\u1EDBng d\u1EABn</color> s\u1EBD hi\u1EC7n
+      \u1EDF b\xEAn tr\xE1i m\xE0n h\xECnh. B\u1EA5m <b>F1</b> b\u1EA5t c\u1EE9 l\xFAc
+      n\xE0o \u0111\u1EC3 m\u1EDF l\u1EA1i s\u1ED5 tay."
+  hints:
+  - id: scene-Gameplay
+    title: "S\u1EA3nh C\xE2y C\u1ED5 Th\u1EE5"
+    body: "\u0110\xE2y l\xE0 v\xF9ng an to\xE0n. \u0110i t\u1EDBi c\xE1c bia \u0111\xE1
+      v\xE0 b\u1EA5m {Interact} \u0111\u1EC3 nh\u1EADn nhi\u1EC7m v\u1EE5, mua b\xE1n,
+      r\xE8n \u0111\u1ED3, c\u1ED9ng \u0111i\u1EC3m v\xE0 h\u1ECDc ph\xE9p. V\xE0o
+      h\u1EA7m ng\u1EE5c qua Qu\u1EA3ng Tr\u01B0\u1EDDng T\u01B0\u1EDFng Ni\u1EC7m.
+      B\u1EA5m <b>F1</b> \u0111\u1EC3 xem l\u1EA1i s\u1ED5 tay."
+  - id: scene-Level01_Crypt
+    title: "H\u1EA7m M\u1ED9 Vong H\u1ED3n"
+    body: "Nh\u1EB7t \u0111\u1ED1m s\xE1ng \u0111\u1EC3 gi\u1EEF t\u1EA7m nh\xECn.
+      H\u1EA1 4 h\u1ED9 v\u1EC7 \u0111\u1EC3 l\u1EA5y 4 \u1EA4n r\u1ED3i d\xE2ng
+      l\xEAn ngai \u0111\u1EC3 g\u1ECDi ch\xFAa t\u1EC3. B\xECnh m\xE1u: {QuickItem1},
+      b\xECnh mana: {QuickItem2}."
+  - id: scene-level2_v2
+    title: "T\xE0n T\xEDch \u0110\u1EA7m L\u1EA7y"
+    body: "C\xE1c c\u1ED5ng \u0111\xE1 b\u1ECB phong \u1EA5n. T\xECm \u1EA4n Phong
+      \u1EA4n \u1EDF \u0110i\u1EC7n Th\u1EDD ph\xEDa T\xE2y, d\xF9ng b\xE0n th\u1EDD
+      \u0111\u1EC3 h\u1ED3i s\u1EE9c v\xE0 h\u1EA1 C\u1EF1 Th\u1EA7n \u0110\u1EA7m
+      L\u1EA7y \u1EDF l\u1ED1i ra."
+  - id: outdoor
+    title: "Mi\u1EC1n hoang d\xE3"
+    body: "B\u1EA1n v\u1EEBa \u0111\u1EB7t ch\xE2n t\u1EDBi m\u1ED9t mi\u1EC1n m\u1EDBi.
+      H\xE1i nguy\xEAn li\u1EC7u v\xE0 s\u0103n tr\u1EA1i qu\xE1i \u0111\u1EC3 l\u1EA5y
+      kinh nghi\u1EC7m, v\u1EADt li\u1EC7u. Qu\xE1i s\u1EBD h\u1ED3i l\u1EA1i sau
+      m\u1ED9t l\xFAc; c\u1ED5ng mi\u1EC1n \u0111\u01B0a b\u1EA1n v\u1EC1 s\u1EA3nh."
+  - id: stele-quest
+    title: "Bia Nhi\u1EC7m V\u1EE5"
+    body: "Nh\u1EADn nhi\u1EC7m v\u1EE5 t\u1EA1i \u0111\xE2y, ho\xE0n th\xE0nh m\u1EE5c
+      ti\xEAu r\u1ED3i quay l\u1EA1i \u0111\u1EC3 l\u0129nh v\xE0ng v\xE0 kinh nghi\u1EC7m."
+  - id: stele-trade
+    title: "Bia Giao Th\u01B0\u01A1ng"
+    body: "Mua trang b\u1ECB, b\xE1n v\u1EADt ph\u1EA9m th\u1EEBa ho\u1EB7c trao
+      \u0111\u1ED5i nguy\xEAn li\u1EC7u. S\u1ED1 v\xE0ng \u0111ang c\xF3 hi\u1EC7n
+      \u1EDF khung nh\xE2n v\u1EADt g\xF3c tr\xEAn tr\xE1i."
+  - id: stele-forge
+    title: "Bia L\xF2 R\xE8n"
+    body: "Ch\u1EBF t\u1EA1o trang b\u1ECB t\u1EEB nguy\xEAn li\u1EC7u, c\u01B0\u1EDDng
+      h\xF3a \u0111\u1EC3 t\u0103ng ch\u1EC9 s\u1ED1 v\xE0 s\u1EEDa v\u0169 kh\xED
+      khi \u0111\u1ED9 b\u1EC1n xu\u1ED1ng th\u1EA5p."
+  - id: stele-combat
+    title: "Bia Chi\u1EBFn L\u01B0\u1EE3c"
+    body: "D\xF9ng \u0111i\u1EC3m ti\u1EC1m n\u0103ng nh\u1EADn khi l\xEAn c\u1EA5p
+      \u0111\u1EC3 c\u1ED9ng ch\u1EC9 s\u1ED1 tr\xEAn L\u01B0\u1EDBi M\u1EA1ng Nh\u1EC7n
+      v\xE0 m\u1EDF k\u1EF9 n\u0103ng v\u0169 kh\xED ({WeaponSkill})."
+  - id: stele-magic
+    title: "Bia Ph\xE9p Thu\u1EADt"
+    body: "H\u1ECDc ph\xE9p m\u1EDBi v\xE0 g\u1EAFn v\xE0o \xF4 {Skill1}\u2013{Skill4}.
+      Ph\xE9p ti\xEAu hao mana v\xE0 c\xF3 th\u1EDDi gian h\u1ED3i chi\xEAu."
+  - id: stele-memorial
+    title: "C\u1ED5ng D\u1ECBch Chuy\u1EC3n"
+    body: "Ch\u1ECDn h\u1EA7m ng\u1EE5c tr\xEAn b\u1EA3n \u0111\u1ED3 th\u1EBF gi\u1EDBi.
+      H\u1EA7m ng\u1EE5c kh\xF3a s\u1EBD m\u1EDF khi b\u1EA1n \u0111\u1EA1t \u0111\u1EE7
+      c\u1EA5p y\xEAu c\u1EA7u."
+  - id: pickup-item
+    title: "Nh\u1EB7t v\u1EADt ph\u1EA9m"
+    body: "V\u1EADt ph\u1EA9m \u0111\xE3 v\xE0o t\xFAi \u0111\u1ED3. B\u1EA5m {UI/Inventory}
+      \u0111\u1EC3 xem, trang b\u1ECB ho\u1EB7c d\xF9ng. \u0110\u1ED3 kh\xF4ng c\u1EA7n
+      c\xF3 th\u1EC3 b\xE1n \u1EDF Bia Giao Th\u01B0\u01A1ng."
+  - id: pickup-gold
+    title: "V\xE0ng"
+    body: "V\xE0ng d\xF9ng \u0111\u1EC3 mua \u0111\u1ED3, r\xE8n v\xE0 s\u1EEDa trang
+      b\u1ECB. Nh\u1EB7t v\xE0ng r\u01A1i t\u1EEB qu\xE1i v\xE0 r\u01B0\u01A1ng."
+  - id: forage
+    title: "H\xE1i l\u01B0\u1EE3m"
+    body: "Nguy\xEAn li\u1EC7u t\u1EF1 nhi\xEAn d\xF9ng \u0111\u1EC3 r\xE8n v\xE0
+      ch\u1EBF t\u1EA1o. C\xE2y c\u1ECF s\u1EBD m\u1ECDc l\u1EA1i sau m\u1ED9t th\u1EDDi
+      gian."
+  - id: consumable
+    title: "D\xF9ng v\u1EADt ph\u1EA9m"
+    body: "B\xECnh thu\u1ED1c h\u1ED3i m\xE1u ho\u1EB7c mana ngay l\u1EADp t\u1EE9c.
+      \u0110\u1EB7t ch\xFAng v\xE0o \xF4 {QuickItem1}\u2013{QuickItem4} \u0111\u1EC3
+      d\xF9ng nhanh khi chi\u1EBFn \u0111\u1EA5u."
+  - id: level-up
+    title: "L\xEAn c\u1EA5p!"
+    body: "B\u1EA1n nh\u1EADn th\xEAm \u0111i\u1EC3m ti\u1EC1m n\u0103ng. H\xE3y
+      gh\xE9 Bia Chi\u1EBFn L\u01B0\u1EE3c \u1EDF s\u1EA3nh \u0111\u1EC3 c\u1ED9ng
+      ch\u1EC9 s\u1ED1. C\u1EA5p cao h\u01A1n c\xF2n m\u1EDF kh\xF3a h\u1EA7m ng\u1EE5c
+      m\u1EDBi."
+  - id: chest
+    title: "R\u01B0\u01A1ng b\xE1u"
+    body: "R\u01B0\u01A1ng ch\u1EE9a v\xE0ng v\xE0 v\u1EADt ph\u1EA9m. M\u1ED7i r\u01B0\u01A1ng
+      ch\u1EC9 m\u1EDF \u0111\u01B0\u1EE3c m\u1ED9t l\u1EA7n."
+  - id: altar
+    title: "B\xE0n th\u1EDD h\u1ED3i ph\u1EE5c"
+    body: "B\xE0n th\u1EDD h\u1ED3i m\xE1u v\xE0 mana cho b\u1EA1n. H\xE3y d\xF9ng
+      tr\u01B0\u1EDBc khi \u0111\u1ED1i \u0111\u1EA7u ch\xFAa t\u1EC3."
+  - id: level2-seal-key
+    title: "\u1EA4n Phong \u1EA4n"
+    body: "B\u1EA1n \u0111\xE3 c\xF3 \u1EA4n Phong \u1EA4n. Mang n\xF3 t\u1EDBi c\xE1c
+      c\u1ED5ng \u0111\xE1 b\u1ECB kh\xF3a \u0111\u1EC3 m\u1EDF \u0111\u01B0\u1EDDng
+      ti\u1EBFn s\xE2u v\xE0o t\xE0n t\xEDch."
+  - id: crypt-seal
+    title: "\u1EA4n h\u1ED9 v\u1EC7"
+    body: "B\u1EA1n \u0111\xE3 nh\u1EADn m\u1ED9t \u1EA4n. Gom \u0111\u1EE7 4 \u1EA4n
+      r\u1ED3i d\xE2ng l\xEAn ngai gi\u1EEFa h\u1EA7m m\u1ED9 \u0111\u1EC3 tri\u1EC7u
+      h\u1ED3i L\xE3nh Ch\xFAa V\u1EF1c Th\u1EB3m."
+  - id: crypt-light
+    title: "\xC1nh s\xE1ng"
+    body: "\xC1nh s\xE1ng n\u1EDBi r\u1ED9ng t\u1EA7m nh\xECn nh\u01B0ng s\u1EBD
+      d\u1EA7n y\u1EBFu \u0111i. Nh\u1EB7t th\xEAm \u0111\u1ED1m s\xE1ng, c\xF2n
+      L\xF5i L\u1EEDa Xanh gi\u1EEF cho n\xF3 kh\xF4ng t\u1EAFt h\u1EB3n."
+  - id: crypt-rest
+    title: "\u0110\xE0i ngh\u1EC9"
+    body: "\u0110\xE0i ngh\u1EC9 h\u1ED3i m\u1ED9t ph\u1EA7n m\xE1u v\xE0 mana. H\xE3y
+      t\u1EADn d\u1EE5ng gi\u1EEFa c\xE1c tr\u1EADn \u0111\xE1nh h\u1ED9 v\u1EC7."

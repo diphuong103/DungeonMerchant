@@ -14,6 +14,7 @@ public sealed class PlayerConsumableUse : MonoBehaviour
     public int MaxMana => stats != null ? stats.MaxMana : 0;
     public int CurrentMana => stats != null ? stats.CurrentMana : 0;
 
+    // Mô tả: Lấy túi đồ, PlayerHealth và PlayerStats trên nhân vật (thiếu PlayerStats thì tự thêm) rồi khởi tạo chỉ số.
     private void Awake()
     {
         if (inventory == null) inventory = GetComponent<PlayerInventory>();
@@ -23,6 +24,13 @@ public sealed class PlayerConsumableUse : MonoBehaviour
         stats.Initialize();
     }
 
+    // [TÌM] dùng thuốc hồi máu | dùng vật phẩm
+    // [TIM] dung thuoc hoi mau | dung vat pham
+    // [BC-INVENTORY] Dùng vật phẩm tiêu hao (bình máu/mana, buff) từ túi đồ hoặc ô dùng nhanh 1-4.
+    // Mô tả: Dùng một vật phẩm tiêu hao theo id (từ túi đồ hoặc ô dùng nhanh 1-4).
+    //   Kiểm tra: vật phẩm tồn tại, là đồ tiêu hao, còn trong túi, đủ cấp, hết thời gian hồi của loại hiệu ứng đó.
+    //   Áp dụng hiệu ứng -> trừ 1 vật phẩm -> đặt hồi chiêu -> phát âm thanh, gợi ý lần đầu, sự kiện ItemUsed, báo nhiệm vụ "consumable:use".
+    //   Bình máu I127 cho thêm +3 tấn công trong 20 giây. Trả về true nếu dùng thành công.
     public bool UseItem(string itemId)
     {
         if (inventory == null || inventory.Database == null || string.IsNullOrWhiteSpace(itemId))
@@ -51,6 +59,7 @@ public sealed class PlayerConsumableUse : MonoBehaviour
             effectCooldownUntil[item.EffectType] = Time.time + item.Cooldown;
 
         DungeonMerchant.Core.AudioService.Cue("potion");
+        DungeonMerchant.UI.FirstTimeHints.Show("consumable");
         ItemUsed?.Invoke(item);
         PlayerQuestLog quests = GetComponent<PlayerQuestLog>();
         if (quests != null)
@@ -58,11 +67,14 @@ public sealed class PlayerConsumableUse : MonoBehaviour
         return true;
     }
 
+    // Mô tả: Hồi 'amount' mana qua PlayerStats; trả về false nếu mana đã đầy.
     public bool RestoreMana(int amount)
     {
         return stats != null && stats.RestoreMana(amount);
     }
 
+    // Mô tả: Áp dụng hiệu ứng theo loại vật phẩm: hồi máu, hồi mana, buff tạm thời (tấn công, phòng thủ, tốc độ, chí mạng; mặc định 30 giây),
+    //   giải độc, bất tử tạm thời hoặc dịch chuyển về làng. Trả về false nếu không có tác dụng (vd máu đã đầy) để không mất vật phẩm.
     private bool ApplyEffect(ItemData item)
     {
         int value = Mathf.Max(1, Mathf.RoundToInt(item.EffectValue));
@@ -77,6 +89,15 @@ public sealed class PlayerConsumableUse : MonoBehaviour
             case ItemEffectType.IncreaseMoveSpeed:
             case ItemEffectType.IncreaseCritRate:
                 return stats != null && stats.AddTimedBuff(item.EffectType, item.EffectValue > 0f ? item.EffectValue : value, item.EffectDuration > 0f ? item.EffectDuration : 30f);
+            case ItemEffectType.CleanseDebuff:
+                // Removes current poison and wards against new poison for the item's duration (I043: 15 s).
+                if (health == null || health.IsDead) return false;
+                health.CleansePoison(item.EffectDuration > 0f ? item.EffectDuration : 10f);
+                return true;
+            case ItemEffectType.TemporaryInvincibility:
+                if (health == null || health.IsDead) return false;
+                health.GrantInvulnerability(item.EffectDuration > 0f ? item.EffectDuration : Mathf.Max(1f, item.EffectValue));
+                return true;
             case ItemEffectType.Teleport:
                 return Cainos.PixelArtTopDown_Basic.WorldMapProgress.ReturnToVillage();
             default:

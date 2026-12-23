@@ -19,7 +19,7 @@ namespace FourSeasonsWorld
             for(int y=0;y<h;y++)for(int x=0;x<w;x++)
             {
                 Vector2 point=d.min+new Vector2(x+.5f,y+.5f);bool valid=true;
-                int count=Physics2D.OverlapCircleNonAlloc(point,.36f,overlaps);
+                int count=Physics2D.OverlapCircle(point,.36f,ContactFilter2D.noFilter,overlaps);
                 if(count==overlaps.Length)valid=false;
                 for(int i=0;i<count && valid;i++){var c=overlaps[i];if(c!=null && !c.isTrigger && !c.CompareTag("Player"))valid=false;}
                 walk[y*w+x]=valid;

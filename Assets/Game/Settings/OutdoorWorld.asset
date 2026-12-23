@@ -27,16 +27,16 @@ MonoBehaviour:
     damage: 7
     experience: 6
     gold: 4
-    lootQuantity: 1
+    lootQuantity: 2
     lootTable:
     - itemId: I142
       chance: 1
-      minQuantity: 1
-      maxQuantity: 1
+      minQuantity: 2
+      maxQuantity: 3
     - itemId: I143
-      chance: 0.2
+      chance: 0.6
       minQuantity: 1
-      maxQuantity: 1
+      maxQuantity: 2
     speed: 1.8
     range: 1.35
     cooldown: 2.4
@@ -54,16 +54,16 @@ MonoBehaviour:
     damage: 7
     experience: 6
     gold: 4
-    lootQuantity: 1
+    lootQuantity: 2
     lootTable:
     - itemId: I143
       chance: 1
-      minQuantity: 1
-      maxQuantity: 1
+      minQuantity: 2
+      maxQuantity: 3
     - itemId: I142
-      chance: 0.2
+      chance: 0.6
       minQuantity: 1
-      maxQuantity: 1
+      maxQuantity: 2
     speed: 2.2
     range: 6
     cooldown: 2.4
@@ -81,16 +81,16 @@ MonoBehaviour:
     damage: 16
     experience: 35
     gold: 18
-    lootQuantity: 4
+    lootQuantity: 5
     lootTable:
     - itemId: I142
       chance: 1
-      minQuantity: 1
-      maxQuantity: 4
+      minQuantity: 4
+      maxQuantity: 6
     - itemId: I143
-      chance: 0.2
-      minQuantity: 1
-      maxQuantity: 1
+      chance: 1
+      minQuantity: 2
+      maxQuantity: 3
     speed: 1.8
     range: 6
     cooldown: 3
@@ -108,16 +108,16 @@ MonoBehaviour:
     damage: 7
     experience: 6
     gold: 4
-    lootQuantity: 1
+    lootQuantity: 2
     lootTable:
     - itemId: I144
       chance: 1
-      minQuantity: 1
-      maxQuantity: 1
+      minQuantity: 2
+      maxQuantity: 3
     - itemId: I145
-      chance: 0.2
+      chance: 0.6
       minQuantity: 1
-      maxQuantity: 1
+      maxQuantity: 2
     speed: 2.2
     range: 6
     cooldown: 2.4
@@ -135,16 +135,16 @@ MonoBehaviour:
     damage: 7
     experience: 6
     gold: 4
-    lootQuantity: 1
+    lootQuantity: 2
     lootTable:
     - itemId: I145
       chance: 1
-      minQuantity: 1
-      maxQuantity: 1
+      minQuantity: 2
+      maxQuantity: 3
     - itemId: I144
-      chance: 0.2
+      chance: 0.6
       minQuantity: 1
-      maxQuantity: 1
+      maxQuantity: 2
     speed: 1.8
     range: 1.35
     cooldown: 2.4
@@ -162,16 +162,16 @@ MonoBehaviour:
     damage: 16
     experience: 35
     gold: 18
-    lootQuantity: 4
+    lootQuantity: 5
     lootTable:
     - itemId: I145
       chance: 1
-      minQuantity: 1
-      maxQuantity: 4
+      minQuantity: 4
+      maxQuantity: 6
     - itemId: I144
-      chance: 0.2
-      minQuantity: 1
-      maxQuantity: 1
+      chance: 1
+      minQuantity: 2
+      maxQuantity: 3
     speed: 2.2
     range: 6
     cooldown: 3
@@ -189,16 +189,16 @@ MonoBehaviour:
     damage: 7
     experience: 6
     gold: 4
-    lootQuantity: 1
+    lootQuantity: 2
     lootTable:
     - itemId: I146
       chance: 1
-      minQuantity: 1
-      maxQuantity: 1
+      minQuantity: 2
+      maxQuantity: 3
     - itemId: I147
-      chance: 0.2
+      chance: 0.6
       minQuantity: 1
-      maxQuantity: 1
+      maxQuantity: 2
     speed: 1.8
     range: 7
     cooldown: 2.4
@@ -216,16 +216,16 @@ MonoBehaviour:
     damage: 7
     experience: 6
     gold: 4
-    lootQuantity: 1
+    lootQuantity: 2
     lootTable:
     - itemId: I147
       chance: 1
-      minQuantity: 1
-      maxQuantity: 1
+      minQuantity: 2
+      maxQuantity: 3
     - itemId: I146
-      chance: 0.2
+      chance: 0.6
       minQuantity: 1
-      maxQuantity: 1
+      maxQuantity: 2
     speed: 2.2
     range: 6
     cooldown: 2.4
@@ -243,16 +243,16 @@ MonoBehaviour:
     damage: 16
     experience: 35
     gold: 18
-    lootQuantity: 4
+    lootQuantity: 5
     lootTable:
     - itemId: I146
       chance: 1
-      minQuantity: 1
-      maxQuantity: 4
+      minQuantity: 4
+      maxQuantity: 6
     - itemId: I147
-      chance: 0.2
-      minQuantity: 1
-      maxQuantity: 1
+      chance: 1
+      minQuantity: 2
+      maxQuantity: 3
     speed: 1.8
     range: 6
     cooldown: 3
@@ -270,16 +270,16 @@ MonoBehaviour:
     damage: 7
     experience: 6
     gold: 4
-    lootQuantity: 1
+    lootQuantity: 2
     lootTable:
     - itemId: I148
       chance: 1
-      minQuantity: 1
-      maxQuantity: 1
+      minQuantity: 2
+      maxQuantity: 3
     - itemId: I149
-      chance: 0.2
+      chance: 0.6
       minQuantity: 1
-      maxQuantity: 1
+      maxQuantity: 2
     speed: 1.8
     range: 1.35
     cooldown: 2.4
@@ -297,16 +297,16 @@ MonoBehaviour:
     damage: 7
     experience: 6
     gold: 4
-    lootQuantity: 1
+    lootQuantity: 2
     lootTable:
     - itemId: I149
       chance: 1
-      minQuantity: 1
-      maxQuantity: 1
+      minQuantity: 2
+      maxQuantity: 3
     - itemId: I148
-      chance: 0.2
+      chance: 0.6
       minQuantity: 1
-      maxQuantity: 1
+      maxQuantity: 2
     speed: 1.8
     range: 7
     cooldown: 2.4
@@ -324,16 +324,16 @@ MonoBehaviour:
     damage: 16
     experience: 35
     gold: 18
-    lootQuantity: 4
+    lootQuantity: 5
     lootTable:
     - itemId: I149
       chance: 1
-      minQuantity: 1
-      maxQuantity: 4
+      minQuantity: 4
+      maxQuantity: 6
     - itemId: I148
-      chance: 0.2
-      minQuantity: 1
-      maxQuantity: 1
+      chance: 1
+      minQuantity: 2
+      maxQuantity: 3
     speed: 1.8
     range: 6
     cooldown: 3
@@ -343,66 +343,87 @@ MonoBehaviour:
   - id: spring_near
     region: Spring
     center: {x: -58, y: 44}
-    enemies: 000000000100000000000000
-    respawnSeconds: 75
+    enemies: 0000000001000000000000000000000001000000
+    respawnSeconds: 45
   - id: spring_deep
     region: Spring
     center: {x: -48, y: 78}
-    enemies: 010000000000000001000000
-    respawnSeconds: 75
+    enemies: 0100000000000000010000000100000000000000
+    respawnSeconds: 45
+  - id: spring_grove
+    region: Spring
+    center: {x: -75, y: 56}
+    enemies: 0000000001000000000000000100000000000000
+    respawnSeconds: 45
   - id: spring_elite
     region: Spring
     center: {x: -87, y: 81}
     enemies: 02000000
-    respawnSeconds: 300
+    respawnSeconds: 180
   - id: summer_near
     region: Summer
     center: {x: 42, y: 64}
-    enemies: 030000000400000003000000
-    respawnSeconds: 75
+    enemies: 0300000004000000030000000300000004000000
+    respawnSeconds: 45
   - id: summer_deep
     region: Summer
     center: {x: 82, y: 64}
-    enemies: 040000000300000004000000
-    respawnSeconds: 75
+    enemies: 0400000003000000040000000400000003000000
+    respawnSeconds: 45
+  - id: summer_oasis
+    region: Summer
+    center: {x: 59, y: 42}
+    enemies: 0300000004000000030000000400000003000000
+    respawnSeconds: 45
   - id: summer_elite
     region: Summer
     center: {x: 84, y: 93}
     enemies: 05000000
-    respawnSeconds: 300
+    respawnSeconds: 180
   - id: autumn_near
     region: Autumn
     center: {x: 44, y: -30}
-    enemies: 060000000700000006000000
-    respawnSeconds: 75
+    enemies: 0600000007000000060000000600000007000000
+    respawnSeconds: 45
   - id: autumn_deep
     region: Autumn
     center: {x: 56, y: -61}
-    enemies: 070000000600000007000000
-    respawnSeconds: 75
+    enemies: 0700000006000000070000000700000006000000
+    respawnSeconds: 45
+  - id: autumn_grove
+    region: Autumn
+    center: {x: 72, y: -51}
+    enemies: 0600000007000000060000000700000006000000
+    respawnSeconds: 45
   - id: autumn_elite
     region: Autumn
     center: {x: 84, y: -86}
     enemies: 08000000
-    respawnSeconds: 300
+    respawnSeconds: 180
   - id: winter_near
     region: Winter
     center: {x: -47, y: -31}
-    enemies: 090000000a00000009000000
-    respawnSeconds: 75
+    enemies: 090000000a00000009000000090000000a000000
+    respawnSeconds: 45
   - id: winter_deep
     region: Winter
     center: {x: -76, y: -49}
-    enemies: 0a000000090000000a000000
-    respawnSeconds: 75
+    enemies: 0a000000090000000a0000000a00000009000000
+    respawnSeconds: 45
+  - id: winter_glacier
+    region: Winter
+    center: {x: -56, y: -65}
+    enemies: 090000000a000000090000000a00000009000000
+    respawnSeconds: 45
   - id: winter_elite
     region: Winter
     center: {x: -72, y: -81}
     enemies: 0b000000
-    respawnSeconds: 300
-  regularBudget: 12
-  eliteBudget: 1
+    respawnSeconds: 180
+  regularBudget: 20
+  eliteBudget: 2
   activateDistance: 48
   despawnDistance: 65
   minimumSpawnDistance: 16
   leashDistance: 26
+  lootDisplaySeconds: 120

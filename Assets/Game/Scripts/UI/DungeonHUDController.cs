@@ -23,6 +23,8 @@ namespace DungeonMerchant.UI
         private RectTransform hudRoot;
         private bool objectiveCreated;
         private int lastBossHealth = -1;
+        private float nextBossSearchAt;
+        private const float BossSearchInterval = 1f;
         private PlayerQuestLog quests;
 
         private void Awake()
@@ -61,8 +63,10 @@ namespace DungeonMerchant.UI
         private void Update()
         {
             if (DungeonMerchant.Levels.CryptLevelController.Instance != null) return;
-            if (boss == null)
+            if (boss == null && Time.unscaledTime >= nextBossSearchAt)
             {
+                // Bosses can be summoned mid-run, so keep looking, but not every frame.
+                nextBossSearchAt = Time.unscaledTime + BossSearchInterval;
                 EnemyBrain[] enemies = FindObjectsByType<EnemyBrain>(FindObjectsSortMode.None);
                 foreach (EnemyBrain enemy in enemies)
                 {

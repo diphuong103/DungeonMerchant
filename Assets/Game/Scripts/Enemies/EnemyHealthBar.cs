@@ -8,6 +8,9 @@ namespace DungeonMerchant.Enemies
     {
         [SerializeField] private SpriteRenderer fill;
         [SerializeField, Min(0)] private int sortingOrder = 20;
+        [Tooltip("Draw just above the owner's sprite (scenes that sort enemies with large per-enemy orders).")]
+        [SerializeField] private bool followOwnerSorting;
+        private SpriteRenderer ownerRenderer, frameRenderer;
 
         private EnemyBrain enemy;
         private Vector3 fullFillScale;
@@ -29,14 +32,27 @@ namespace DungeonMerchant.Enemies
             var frame = transform.Find("Frame");
             if (frame != null)
             {
-                var frameRenderer = frame.GetComponent<SpriteRenderer>();
+                frameRenderer = frame.GetComponent<SpriteRenderer>();
                 if (frameRenderer != null) frameRenderer.sortingOrder = sortingOrder;
             }
+            if (enemy != null) ownerRenderer = enemy.GetComponent<SpriteRenderer>();
+        }
+
+        private void FollowOwnerSorting()
+        {
+            if (!followOwnerSorting || ownerRenderer == null) return;
+            int order = ownerRenderer.sortingOrder + 2;
+            if (frameRenderer != null) { frameRenderer.sortingLayerID = ownerRenderer.sortingLayerID; frameRenderer.sortingOrder = order; }
+            if (fill != null) { fill.sortingLayerID = ownerRenderer.sortingLayerID; fill.sortingOrder = order + 1; }
         }
 
         private void LateUpdate()
         {
             if (enemy == null || fill == null || fullFillWidth <= 0f) return;
+            FollowOwnerSorting();
+            // Hide the bar once the enemy is dead so it does not float over the corpse.
+            bool alive = enemy.CurrentHealth > 0;
+            if (frameRenderer != null) frameRenderer.enabled = alive;
 
             float ratio = enemy.MaxHealth > 0
                 ? Mathf.Clamp01((float)enemy.CurrentHealth / enemy.MaxHealth)

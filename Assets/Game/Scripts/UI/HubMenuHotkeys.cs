@@ -8,12 +8,19 @@ using UnityEngine.InputSystem;
 namespace Cainos.PixelArtTopDown_Basic
 {
     [DefaultExecutionOrder(-100)]
-    public sealed class HubMenuHotkeys : MonoBehaviour
+    public sealed class HubMenuHotkeys : MonoBehaviour, DungeonMerchant.Core.IWorldInputBlocker
     {
         public static HubMenuHotkeys Instance { get; private set; }
         public static bool IsActive => Instance != null && Instance.isActiveAndEnabled;
+        /// <summary>Prefer <see cref="DungeonMerchant.Core.WorldInputGate.Blocked"/> in gameplay code.</summary>
         public static bool WorldInputBlocked => IsActive &&
             (HasServiceOverlayOpen() || Instance.HasOpenHubPanel(true));
+
+        bool DungeonMerchant.Core.IWorldInputBlocker.BlocksWorldInput =>
+            Instance == this && isActiveAndEnabled && (HasServiceOverlayOpen() || HasOpenHubPanel(true));
+
+        private void OnEnable() => DungeonMerchant.Core.WorldInputGate.Register(this);
+        private void OnDisable() => DungeonMerchant.Core.WorldInputGate.Unregister(this);
 
         [SerializeField] private GameObject inventoryPanel;
         [SerializeField] private GameObject settingsPanel;
@@ -108,6 +115,15 @@ namespace Cainos.PixelArtTopDown_Basic
                     child.gameObject.SetActive(false);
                     return;
                 }
+            }
+
+            // Inside a dungeon level Esc belongs to the pause menu (TẠM DỪNG), not the HUD settings.
+            var dungeonOverlay = DungeonMerchant.UI.DungeonOverlayUI.Instance;
+            // (In dungeons the HUD and the pause menu share the same "Panel - Settings".)
+            if (dungeonOverlay != null && dungeonOverlay.isActiveAndEnabled)
+            {
+                dungeonOverlay.HandleCancel();
+                return;
             }
 
             if (settingsPanel != null)

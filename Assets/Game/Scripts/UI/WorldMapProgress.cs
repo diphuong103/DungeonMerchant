@@ -6,6 +6,9 @@ using UnityEngine.SceneManagement;
 
 namespace Cainos.PixelArtTopDown_Basic
 {
+    // [TÌM] bản đồ thế giới | chọn hầm ngục | mở khóa màn
+    // [TIM] ban do the gioi | chon ham nguc | mo khoa man
+    // [BC-SCENE][BC-SAVE] Tiến trình bản đồ thế giới: hầm ngục nào đã mở khóa / đã phá; vào hầm ngục = lưu save rồi SceneLoader.Load(scene).
     /// <summary>
     /// World-map progression (cleared / unlocked dungeons). The data lives in the player
     /// save file (PlayerSaveData v2) so a profile reset or a restored backup always keeps
@@ -29,6 +32,7 @@ namespace Cainos.PixelArtTopDown_Basic
         /// <summary>Raised after a dungeon is cleared or unlocked.</summary>
         public static event Action Changed;
 
+        // Mô tả: Reset dữ liệu tĩnh khi vào Play: xóa danh sách hầm đã phá/đã mở, đánh dấu chưa nạp, bỏ mọi listener.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetSession()
         {
@@ -38,6 +42,7 @@ namespace Cainos.PixelArtTopDown_Basic
             Changed = null;
         }
 
+        // Mô tả: Hầm ngục có id này đã được hoàn thành (đánh boss) chưa.
         public static bool IsCleared(string dungeonId)
         {
             if (string.IsNullOrWhiteSpace(dungeonId)) return false;
@@ -45,6 +50,7 @@ namespace Cainos.PixelArtTopDown_Basic
             return cleared.Contains(dungeonId);
         }
 
+        // Mô tả: Hầm ngục có id này đã được mở khóa chưa.
         public static bool IsUnlocked(string dungeonId)
         {
             if (string.IsNullOrWhiteSpace(dungeonId)) return false;
@@ -52,6 +58,7 @@ namespace Cainos.PixelArtTopDown_Basic
             return unlocked.Contains(dungeonId);
         }
 
+        // Mô tả: Mở khóa một hầm ngục; nếu mới mở thì báo sự kiện Changed để UI bản đồ cập nhật.
         public static void Unlock(string dungeonId)
         {
             if (string.IsNullOrWhiteSpace(dungeonId)) return;
@@ -59,6 +66,7 @@ namespace Cainos.PixelArtTopDown_Basic
             if (unlocked.Add(dungeonId)) Changed?.Invoke();
         }
 
+        // Mô tả: Đánh dấu hầm ngục đã hoàn thành (đồng thời mở khóa); báo Changed nếu có thay đổi.
         /// <summary>Persist a clear and unlock the dungeon on the map.</summary>
         public static void MarkDungeonCleared(string dungeonId)
         {
@@ -69,6 +77,7 @@ namespace Cainos.PixelArtTopDown_Basic
             if (changed) Changed?.Invoke();
         }
 
+        // Mô tả: Đánh dấu hoàn thành hầm ngục đang vào (id lưu trong PlayerPrefs).
         /// <summary>
         /// Convenience hook for a dungeon victory screen. The selected ID is saved
         /// immediately before loading its configured scene.
@@ -78,23 +87,28 @@ namespace Cainos.PixelArtTopDown_Basic
             MarkDungeonCleared(GetCurrentDungeonId());
         }
 
+        // Mô tả: Đọc id hầm ngục người chơi đang vào từ PlayerPrefs.
         public static string GetCurrentDungeonId()
         {
             return PlayerPrefs.GetString(CurrentDungeonKey, string.Empty);
         }
 
+        // Mô tả: Ghi id hầm ngục sắp vào vào PlayerPrefs.
         public static void SetCurrentDungeonId(string dungeonId)
         {
             PlayerPrefs.SetString(CurrentDungeonKey, dungeonId ?? string.Empty);
             PlayerPrefs.Save();
         }
 
+        // Mô tả: Ghi tên scene xuất phát (làng/sảnh) để biết đường quay về sau khi rời hầm ngục.
         public static void SetReturnScene(string sceneName)
         {
             PlayerPrefs.SetString(ReturnSceneKey, sceneName ?? string.Empty);
             PlayerPrefs.Save();
         }
 
+        // Mô tả: Quay về làng: hỏi CryptLevelController có cho rời đi không, lưu game trước khi chuyển,
+        //   rồi nạp scene xuất phát. Báo lỗi nếu chưa có scene hoặc scene không nằm trong Build Settings.
         /// <summary>Wire this to the exit/return button in a dungeon scene.</summary>
         public static bool ReturnToVillage()
         {
@@ -104,7 +118,7 @@ namespace Cainos.PixelArtTopDown_Basic
             if (!string.IsNullOrWhiteSpace(sceneName) && Application.CanStreamedLevelBeLoaded(sceneName))
             {
                 if (!PlayerSaveAgent.SaveBeforeTransition()) return false;
-                SceneManager.LoadScene(sceneName);
+                DungeonMerchant.Core.SceneLoader.Load(sceneName);
                 return true;
             }
 
@@ -112,6 +126,7 @@ namespace Cainos.PixelArtTopDown_Basic
             return false;
         }
 
+        // Mô tả: Xóa toàn bộ tiến độ bản đồ (dùng khi bắt đầu game mới): danh sách hầm, scene quay về và khóa PlayerPrefs kiểu cũ.
         /// <summary>Wipes map progression for a new profile (memory, navigation hints and legacy keys).</summary>
         public static void ResetProgress()
         {
@@ -126,6 +141,7 @@ namespace Cainos.PixelArtTopDown_Basic
 
         // ---- Save integration (PlayerSaveAgent) ----
 
+        // Mô tả: Nạp lại tiến độ từ file save; nếu save cũ không có 2 danh sách này thì đọc từ khóa PlayerPrefs kiểu cũ.
         /// <summary>
         /// Replaces the in-memory state with the saved lists. Null lists mean a v1 save
         /// (or a brand-new profile), whose map state still lives in legacy PlayerPrefs keys.
@@ -144,18 +160,21 @@ namespace Cainos.PixelArtTopDown_Basic
             AddAll(unlocked, savedUnlocked);
         }
 
+        // Mô tả: Trả danh sách hầm đã hoàn thành (đã sắp xếp) để ghi vào file save.
         internal static List<string> CaptureCleared()
         {
             EnsureLoaded();
             return Sorted(cleared);
         }
 
+        // Mô tả: Trả danh sách hầm đã mở khóa (đã sắp xếp) để ghi vào file save.
         internal static List<string> CaptureUnlocked()
         {
             EnsureLoaded();
             return Sorted(unlocked);
         }
 
+        // Mô tả: Xóa các khóa PlayerPrefs kiểu cũ (WorldMap.Cleared.* / WorldMap.Unlocked.*).
         internal static void DeleteLegacyKeys()
         {
             foreach (string id in KnownDungeonIds)
@@ -165,6 +184,8 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Nạp tiến độ lười (chỉ một lần): đọc file save chính, lỗi thì thử file .bak,
+        //   không có cả hai thì đọc khóa PlayerPrefs kiểu cũ.
         /// <summary>
         /// Map queries can run before the player (and its save agent) exists, e.g. from a
         /// map screen's Awake. Read the lists straight from the save file in that case.
@@ -191,6 +212,7 @@ namespace Cainos.PixelArtTopDown_Basic
             ReadLegacyKeys();
         }
 
+        // Mô tả: Đọc tiến độ từ các khóa PlayerPrefs kiểu cũ cho từng id hầm đã biết.
         private static void ReadLegacyKeys()
         {
             foreach (string id in KnownDungeonIds)
@@ -200,6 +222,7 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Thêm các id hợp lệ (không rỗng) từ danh sách vào tập hợp.
         private static void AddAll(HashSet<string> target, List<string> source)
         {
             if (source == null) return;
@@ -207,6 +230,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 if (!string.IsNullOrWhiteSpace(id)) target.Add(id);
         }
 
+        // Mô tả: Chuyển tập hợp thành danh sách sắp xếp theo thứ tự chữ (để file save ổn định).
         private static List<string> Sorted(HashSet<string> source)
         {
             var list = new List<string>(source);

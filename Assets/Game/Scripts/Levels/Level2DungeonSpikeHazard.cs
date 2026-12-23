@@ -12,12 +12,18 @@ namespace DungeonMerchant.Levels
         [SerializeField, Min(0.2f)] private float damageCooldown = 0.9f;
         private float nextDamageAt;
 
+        // Mô tả: Đặt collider của tấm gai thành trigger để người chơi đi xuyên qua được nhưng vẫn nhận sự kiện va chạm.
         private void Awake()
         {
             Collider2D trigger = GetComponent<Collider2D>();
             trigger.isTrigger = true;
         }
 
+        // [TÌM] bẫy gai màn 2
+        // [TIM] bay gai man 2
+        // Mô tả: Unity gọi mỗi frame khi có collider đứng trong vùng gai.
+        //   Nếu là người chơi còn sống và đã hết thời gian hồi (damageCooldown) thì gây 'damage' sát thương,
+        //   hướng đẩy lùi đi từ tâm tấm gai ra phía người chơi.
         private void OnTriggerStay2D(Collider2D other)
         {
             if (Time.time < nextDamageAt) return;

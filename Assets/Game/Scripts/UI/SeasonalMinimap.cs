@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using DungeonMerchant.Enemies;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -26,10 +27,22 @@ namespace FourSeasonsWorld
         [SerializeField] private Mask circularMask;
         [SerializeField] private Text heading;
         private Transform player;
+        private Cainos.PixelArtTopDown_Basic.TopDownCharacterController playerController;
         private bool expanded;
         private readonly System.Collections.Generic.List<RectTransform> markers = new System.Collections.Generic.List<RectTransform>();
         private readonly System.Collections.Generic.List<Vector2> points = new System.Collections.Generic.List<Vector2>();
         private readonly System.Collections.Generic.Dictionary<int,string> campRegions = new System.Collections.Generic.Dictionary<int,string>();
+        private readonly System.Collections.Generic.Dictionary<int,string> campQuestIds = new System.Collections.Generic.Dictionary<int,string>();
+        private readonly System.Collections.Generic.List<Image> markerImages = new System.Collections.Generic.List<Image>();
+        private readonly System.Collections.Generic.List<EnemyBrain> mapEnemies = new System.Collections.Generic.List<EnemyBrain>();
+        private readonly System.Collections.Generic.List<RectTransform> enemyMarkers = new System.Collections.Generic.List<RectTransform>();
+        private static Sprite enemyDotSprite;
+        private float nextEnemyRefreshAt;
+        private SeasonalDiscoveryProgress discovery;
+        private PlayerQuestLog quests;
+        private string headingRegion;
+        private bool headingExpanded;
+        private float headingRefreshAt;
         public Vector2 WorldToUV(Vector2 p) => new Vector2((p.x-worldMin.x)/worldSize.x,(p.y-worldMin.y)/worldSize.y);
         void Start()
         {
@@ -63,7 +76,7 @@ namespace FourSeasonsWorld
             foreach(var p in new[]{new Vector2(-76.1f,90.6f),new Vector2(75,84),new Vector2(75.5f,-67),new Vector2(-58,-58)})Marker(p,Color.white,portalIcon);
             var world=Object.FindFirstObjectByType<OutdoorCampController>();
             if(world!=null && world.definition!=null)foreach(var camp in world.definition.camps)
-            {campRegions[markers.Count]=camp.region;Marker(camp.center,camp.enemies.Length==1?new Color(1,.4f,.2f):new Color(1,.7f,.4f),questIcon);}
+            {campRegions[markers.Count]=camp.region;campQuestIds[markers.Count]="bounty_outdoor_"+camp.region.ToLowerInvariant();Marker(camp.center,camp.enemies.Length==1?new Color(1,.4f,.2f):new Color(1,.7f,.4f),questIcon);}
             playerMarker.SetAsLastSibling();
         }
         static RectTransform Rect(string name,Transform parent,Vector2 size)
@@ -75,13 +88,14 @@ namespace FourSeasonsWorld
             var r=Rect(name,parent,new Vector2(300,30));var t=r.gameObject.AddComponent<Text>();t.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");t.fontSize=18;t.alignment=TextAnchor.MiddleLeft;t.color=Color.white;t.raycastTarget=false;return t;
         }
         void Marker(Vector2 p,Color color,Sprite sprite)
-        {var r=Rect("Landmark",panel,new Vector2(sprite!=null?14:6,sprite!=null?14:6));var i=r.gameObject.AddComponent<Image>();i.sprite=sprite;i.color=color;i.raycastTarget=false;markers.Add(r);points.Add(p);}
+        {var r=Rect("Landmark",panel,new Vector2(sprite!=null?14:6,sprite!=null?14:6));var i=r.gameObject.AddComponent<Image>();i.sprite=sprite;i.color=color;i.raycastTarget=false;markers.Add(r);markerImages.Add(i);points.Add(p);}
         void Layout()
         {
             panel.anchorMin=panel.anchorMax=expanded?new Vector2(.5f,.5f):new Vector2(1,1);
             panel.pivot=expanded?new Vector2(.5f,.5f):new Vector2(1,1);
             panel.anchoredPosition=expanded?new Vector2(0,60):new Vector2(-24,-52);
             panel.sizeDelta=Vector2.one*(expanded?620:256);
+            playerMarker.sizeDelta=Vector2.one*(expanded?30f:22f);
             circularMask.enabled=!expanded;
             panelImage.enabled=!expanded;
             var frameRect=(RectTransform)frameImage.transform;
@@ -101,20 +115,25 @@ namespace FourSeasonsWorld
         void Update()
         {
             if(canvas==null)return;
-            bool blocked=Cainos.PixelArtTopDown_Basic.HubMenuHotkeys.WorldInputBlocked;
+            bool blocked=DungeonMerchant.Core.WorldInputGate.Blocked;
             canvas.enabled=!blocked;
             if(blocked)return;
             bool toggle=DungeonMerchant.Core.GameInputService.UIPressed("Map");
             if(toggle){expanded=!expanded;Layout();}
-            if(player==null){var go=GameObject.FindGameObjectWithTag("Player");if(go!=null)player=go.transform;}
+            if(player==null)
+            {
+                var go=GameObject.FindGameObjectWithTag("Player");
+                if(go!=null){player=go.transform;playerController=go.GetComponent<Cainos.PixelArtTopDown_Basic.TopDownCharacterController>();discovery=go.GetComponent<SeasonalDiscoveryProgress>();quests=go.GetComponent<PlayerQuestLog>();}
+            }
             if(player==null)return;
             Vector2 uv=WorldToUV(player.position);
             float span=expanded?1:.28f;
             Vector2 origin=expanded?Vector2.zero:new Vector2(Mathf.Clamp(uv.x-span*.5f,0,1-span),Mathf.Clamp(uv.y-span*.5f,0,1-span));
             map.uvRect=new Rect(origin,Vector2.one*span);
             Position(playerMarker,uv,origin,span);
-            var discovery=player.GetComponent<SeasonalDiscoveryProgress>();
-            var quests=player.GetComponent<PlayerQuestLog>();
+            Vector2 facing=playerController!=null?playerController.Facing:Vector2.down;
+            playerMarker.localRotation=Quaternion.FromToRotation(Vector3.up,new Vector3(facing.x,facing.y,0f));
+            UpdateEnemyMarkers(origin,span);
             for(int i=0;i<markers.Count;i++)
             {
                 Vector2 markerUv=WorldToUV(points[i]);
@@ -124,15 +143,69 @@ namespace FourSeasonsWorld
                 if(campRegions.TryGetValue(i,out string region))
                 {
                     visible=visible && discovery!=null && discovery.Contains(region);
-                    bool tracked=quests!=null && quests.TrackedQuestId=="bounty_outdoor_"+region.ToLowerInvariant();
+                    bool tracked=quests!=null && quests.TrackedQuestId==campQuestIds[i];
                     markers[i].sizeDelta=Vector2.one*(tracked?11:6);
-                    markers[i].GetComponent<Image>().color=tracked?Color.yellow:new Color(1,.45f,.25f);
+                    markerImages[i].color=tracked?Color.yellow:new Color(1,.45f,.25f);
                 }
-                markers[i].gameObject.SetActive(visible);
+                if(markers[i].gameObject.activeSelf!=visible)markers[i].gameObject.SetActive(visible);
             }
-            heading.text=SeasonalDiscoveryProgress.RegionAt(player.position)+"  •  ["+DungeonMerchant.Core.GameInputService.Label("UI/Map")+"] "+(expanded?"Thu nhỏ":"Toàn cảnh");
+            playerMarker.SetAsLastSibling();
+            // Rebuild the heading when the region or size changes; once a second also picks up a rebound Map key.
+            string playerRegion=SeasonalDiscoveryProgress.RegionAt(player.position);
+            if(playerRegion!=headingRegion || expanded!=headingExpanded || Time.unscaledTime>=headingRefreshAt)
+            {
+                headingRegion=playerRegion;headingExpanded=expanded;headingRefreshAt=Time.unscaledTime+1f;
+                heading.text=playerRegion+"  •  ["+DungeonMerchant.Core.GameInputService.Label("UI/Map")+"] "+(expanded?"Thu nhỏ":"Toàn cảnh");
+            }
         }
         void Position(RectTransform marker,Vector2 uv,Vector2 origin,float span)
-        {Vector2 p=(uv-origin)/span;marker.gameObject.SetActive(p.x>=0 && p.y>=0 && p.x<=1 && p.y<=1);marker.anchoredPosition=(p-Vector2.one*.5f)*panel.rect.width;}
+        {Vector2 p=(uv-origin)/span;bool visible=p.x>=0 && p.y>=0 && p.x<=1 && p.y<=1;if(marker.gameObject.activeSelf!=visible)marker.gameObject.SetActive(visible);marker.anchoredPosition=(p-Vector2.one*.5f)*panel.rect.width;}
+
+        void UpdateEnemyMarkers(Vector2 origin,float span)
+        {
+            if(Time.unscaledTime>=nextEnemyRefreshAt)
+            {
+                nextEnemyRefreshAt=Time.unscaledTime+0.5f;
+                mapEnemies.Clear();
+                mapEnemies.AddRange(Object.FindObjectsByType<EnemyBrain>(FindObjectsSortMode.None));
+                while(enemyMarkers.Count<mapEnemies.Count)
+                {
+                    var marker=Rect("Enemy Map Dot",panel,new Vector2(9,9));
+                    var image=marker.gameObject.AddComponent<Image>();
+                    image.sprite=GetEnemyDotSprite();image.color=Color.red;image.raycastTarget=false;
+                    enemyMarkers.Add(marker);
+                }
+            }
+
+            for(int i=0;i<enemyMarkers.Count;i++)
+            {
+                bool active=i<mapEnemies.Count&&mapEnemies[i]!=null&&!mapEnemies[i].IsDead;
+                var marker=enemyMarkers[i];
+                marker.sizeDelta=Vector2.one*(expanded?14f:9f);
+                if(marker.gameObject.activeSelf!=active)marker.gameObject.SetActive(active);
+                if(!active)continue;
+                Vector2 markerUv=WorldToUV(mapEnemies[i].transform.position);
+                Vector2 position=(markerUv-origin)/span;
+                bool visible=position.x>=0&&position.y>=0&&position.x<=1&&position.y<=1;
+                if(marker.gameObject.activeSelf!=visible)marker.gameObject.SetActive(visible);
+                marker.anchoredPosition=(position-Vector2.one*.5f)*panel.rect.width;
+            }
+        }
+
+        static Sprite GetEnemyDotSprite()
+        {
+            if(enemyDotSprite!=null)return enemyDotSprite;
+            const int size=16;
+            var texture=new Texture2D(size,size,TextureFormat.RGBA32,false){name="Enemy Map Dot"};
+            var pixels=new Color32[size*size];
+            for(int y=0;y<size;y++)for(int x=0;x<size;x++)
+            {
+                float dx=x-7.5f,dy=y-7.5f;
+                pixels[y*size+x]=dx*dx+dy*dy<=49f?new Color32(255,255,255,255):new Color32(0,0,0,0);
+            }
+            texture.SetPixels32(pixels);texture.Apply(false,true);
+            enemyDotSprite=Sprite.Create(texture,new Rect(0,0,size,size),new Vector2(.5f,.5f),100f);
+            return enemyDotSprite;
+        }
     }
 }

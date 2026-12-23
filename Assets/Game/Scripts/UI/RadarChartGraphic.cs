@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 namespace DungeonMerchant.UI
 {
-    /// <summary>Procedural uGUI spider-web / radar chart for displaying 6-axis character stat allocations and pending previews.</summary>
+    /// <summary>Procedural uGUI spider-web / radar chart for N-axis character stat allocations and pending previews.</summary>
     [RequireComponent(typeof(CanvasRenderer))]
     public sealed class RadarChartGraphic : MaskableGraphic
     {
@@ -27,6 +27,19 @@ namespace DungeonMerchant.UI
         private float[] displayCurrent = new float[6];
         private float[] displayPreview = new float[6];
         private bool hasPreviewDelta;
+
+        public int AxisCount
+        {
+            get => Mathf.Max(3, axisCount);
+            set
+            {
+                int clamped = Mathf.Clamp(value, 3, 12);
+                if (clamped == axisCount) return;
+                axisCount = clamped;
+                EnsureArrayLengths(clamped);
+                SetVerticesDirty();
+            }
+        }
 
         public void SetValues(float[] normalizedCurrent, float[] normalizedPreview, bool immediate = false)
         {

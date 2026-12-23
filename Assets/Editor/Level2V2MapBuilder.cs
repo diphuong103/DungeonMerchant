@@ -371,7 +371,7 @@ public static class Level2V2MapBuilder
         else if (spriteName == "potion_red") itemId = "I127";
         else if (spriteName == "potion_blue") itemId = "I130";
         else if (spriteName == "sword") itemId = "I111";
-        else if (spriteName == "shield") itemId = "I150";
+        // The shield (I150) was removed from the game; its map sprite stays decorative.
 
         if (spriteName == "key")
         {

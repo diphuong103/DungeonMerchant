@@ -211,7 +211,7 @@ public static class CryptLevelSetup
 
     private static CryptEnemyDefinition E(string id, string name, CryptEnemyTier tier, int hp, int damage, float speed, float cooldown, bool ranged = false)
         => new CryptEnemyDefinition { id=id, displayName=name, tier=tier, health=hp, damage=damage, speed=speed, cooldown=cooldown, ranged=ranged,
-            experience=tier==CryptEnemyTier.Regular?3:tier==CryptEnemyTier.Elite?8:tier==CryptEnemyTier.MiniBoss?15:40,
+            experience=tier==CryptEnemyTier.Regular?15:tier==CryptEnemyTier.Elite?35:tier==CryptEnemyTier.MiniBoss?70:200,
             gold=tier==CryptEnemyTier.Regular?2:tier==CryptEnemyTier.Elite?8:tier==CryptEnemyTier.MiniBoss?15:60,
             radius=tier==CryptEnemyTier.FinalBoss?.7f:tier==CryptEnemyTier.MiniBoss?.55f:tier==CryptEnemyTier.Elite?.45f:.3f,
             tint=id=="poison_toad"?Color.green:ranged?new Color(.4f,.7f,1f):new Color(.9f,.3f,.7f) };
@@ -225,11 +225,11 @@ public static class CryptLevelSetup
         E("blood_spider","Nhện Chúa Máu",CryptEnemyTier.Elite,110,14,2.6f,1.7f),
         E("hellhound","Sói Địa Ngục",CryptEnemyTier.Elite,110,15,3.1f,1.6f),
         E("evil_eye","Nhãn Ma",CryptEnemyTier.Regular,45,12,1.8f,2f,true),
-        E("chain_executioner","Đao Phủ Xiềng Xích",CryptEnemyTier.MiniBoss,180,14,2f,1.8f),
-        E("night_witch","Dạ Nữ Vu",CryptEnemyTier.MiniBoss,200,12,1.8f,1.9f,true),
-        E("venom_serpent_priestess","Xà Nữ Độc",CryptEnemyTier.MiniBoss,220,14,2.1f,1.8f),
-        E("four_armed_demon","Ma Vương Bốn Tay",CryptEnemyTier.MiniBoss,240,16,1.8f,2f),
-        E("abyss_overlord","Lãnh Chúa Vực Thẳm",CryptEnemyTier.FinalBoss,650,18,2.2f,1.8f)
+        E("chain_executioner","Đao Phủ Xiềng Xích",CryptEnemyTier.MiniBoss,320,14,2f,1.8f),
+        E("night_witch","Dạ Nữ Vu",CryptEnemyTier.MiniBoss,360,12,1.8f,1.9f,true),
+        E("venom_serpent_priestess","Xà Nữ Độc",CryptEnemyTier.MiniBoss,400,14,2.1f,1.8f),
+        E("four_armed_demon","Ma Vương Bốn Tay",CryptEnemyTier.MiniBoss,440,16,1.8f,2f),
+        E("abyss_overlord","Lãnh Chúa Vực Thẳm",CryptEnemyTier.FinalBoss,1200,18,2.2f,1.8f)
     };
     private static CryptGateDefinition Gate(string id, Vector2 p, Vector2 size, int opens, int a, int b)
         => new CryptGateDefinition { id=id, center=p, size=size, opensAfterZone=opens, sideA=a, sideB=b };

@@ -18,14 +18,20 @@ namespace Cainos.PixelArtTopDown_Basic
         [SerializeField] private TMP_Text interactionTitle;
 
         private readonly HashSet<SteleInteractable> nearbySteles = new HashSet<SteleInteractable>();
+        // Mô tả: Các bia đang trong tầm người chơi (tính lại mỗi khung) — dùng cho ân phước hồi phục ở bia.
+        public IReadOnlyCollection<SteleInteractable> NearbySteles => nearbySteles;
         private SteleInteractable[] allSteles = System.Array.Empty<SteleInteractable>();
         private Transform player;
         private SteleInteractable focusedStele;
         private Collider2D playerCollider;
 
+        // Mô tả: Đặt singleton, bố trí khung nhắc tương tác, tìm người chơi và toàn bộ bia đá (SteleInteractable) trong cảnh.
+        //   Gán nút Đóng cho bảng tương tác cũ nếu có.
         private void Awake()
         {
             Instance = this;
+            if (GetComponent<DungeonMerchant.World.SteleBlessingAura>() == null)
+                gameObject.AddComponent<DungeonMerchant.World.SteleBlessingAura>();
             LayoutInteractionPrompt();
             var playerObject = GameObject.FindGameObjectWithTag("Player");
             if (playerObject != null)
@@ -53,6 +59,7 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Đặt khung nhắc 'E / CLICK ĐỂ TƯƠNG TÁC' ở góc trên-trái màn hình với kích thước cố định.
         private void LayoutInteractionPrompt()
         {
             if (promptRoot == null) return;
@@ -68,6 +75,7 @@ namespace Cainos.PixelArtTopDown_Basic
             LayoutPromptLabel(promptText, new Vector2(16, -42), new Vector2(-16, -100), 18);
         }
 
+        // Mô tả: Căn vị trí và cỡ chữ (tự co giãn, tối thiểu 14) cho một dòng chữ trong khung nhắc.
         private static void LayoutPromptLabel(TMP_Text label, Vector2 topLeft, Vector2 bottomRight, float size)
         {
             if (label == null) return;
@@ -84,6 +92,9 @@ namespace Cainos.PixelArtTopDown_Basic
             label.textWrappingMode = TextWrappingModes.Normal;
         }
 
+        // Mô tả: Mỗi khung hình: ẩn khung nhắc khi đang mở popup bia, lò rèn, bản đồ thế giới hoặc menu phím tắt.
+        //   Tìm bia gần nhất trong tầm, hiện tên + gợi ý; bấm phím tương tác để mở/đóng,
+        //   hoặc click chuột trái trúng bia (không đè UI) để mở.
         private void Update()
         {
             if (SteleServicePopupUI.Instance != null && SteleServicePopupUI.Instance.IsOpen)
@@ -139,6 +150,8 @@ namespace Cainos.PixelArtTopDown_Basic
                 TryInteractAtPointer();
         }
 
+        // Mô tả: Cập nhật danh sách bia trong tầm: bán kính lấy từ CircleCollider2D của bia
+        //   (hoặc SteleProximityOutline, mặc định 2.1) cộng thêm kích thước collider người chơi.
         private void RefreshNearbySteles()
         {
             if (player == null)
@@ -180,12 +193,17 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // [TÌM] tương tác bia đá
+        // [TIM] tuong tac bia da
+        // [BC-INTERACT] Tương tác bia đá: đứng gần (trigger) + bấm phím Tương tác (F) -> mở popup tương ứng.
+        // Mô tả: Mở bảng của bia nếu bia đó đang trong tầm người chơi (gọi từ click trực tiếp vào bia).
         public void TryInteract(SteleInteractable stele)
         {
             if (stele != null && nearbySteles.Contains(stele))
                 OpenPanel(stele);
         }
 
+        // Mô tả: Đóng bảng tương tác cũ và popup dịch vụ bia (SteleServicePopupUI).
         public void ClosePanel()
         {
             if (interactionPanel != null)
@@ -194,6 +212,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 SteleServicePopupUI.Instance.Close();
         }
 
+        // Mô tả: Chọn bia gần người chơi nhất trong danh sách bia trong tầm.
         private SteleInteractable FindClosestStele()
         {
             if (player == null)
@@ -217,10 +236,11 @@ namespace Cainos.PixelArtTopDown_Basic
             return closest;
         }
 
+        // Mô tả: Đổi vị trí chuột sang điểm trên mặt phẳng z=0, tìm collider bia tại đó; bia trong tầm thì mở bảng.
         private void TryInteractAtPointer()
         {
             var gameCamera = Camera.main;
-            Vector2 pointerPosition = Input.mousePosition;
+            Vector2 pointerPosition = DungeonMerchant.Core.GameInputService.Pointer;
             if (gameCamera == null || !gameCamera.pixelRect.Contains(pointerPosition))
                 return;
 
@@ -245,8 +265,20 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Mở chức năng của bia: cổng mùa → dịch chuyển về sảnh; bia bản đồ → popup 'CỔNG DỊCH CHUYỂN';
+        //   lò rèn hoặc bia khác → mở popup dịch vụ theo tên bia (SteleServicePopupUI.OpenFor).
+        //   Dự phòng: bật bảng tương tác cũ và ẩn các panel khác.
         private void OpenPanel(SteleInteractable stele)
         {
+            // Regional portal: teleport straight back to the village portal.
+            if (stele != null && stele.TryGetComponent(out FourSeasonsWorld.SeasonalPortalGate gate))
+            {
+                ClosePanel();
+                if (promptRoot != null) promptRoot.SetActive(false);
+                gate.TravelToHub();
+                return;
+            }
+
             if (stele != null && stele.OpensWorldMap && SteleServicePopupUI.Instance != null)
             {
                 ClosePanel();
@@ -287,6 +319,7 @@ namespace Cainos.PixelArtTopDown_Basic
             interactionPanel.SetActive(true);
         }
 
+        // Mô tả: Xóa singleton khi bị hủy.
         private void OnDestroy()
         {
             if (Instance == this)

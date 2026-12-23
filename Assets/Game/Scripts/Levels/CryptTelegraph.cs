@@ -10,6 +10,9 @@ namespace DungeonMerchant.Levels
         private static Material material;
         private readonly List<Transform> lights = new List<Transform>();
         private LineRenderer line;
+        private MeshRenderer fillRenderer;
+        private Mesh fillMesh;
+        private Color fillColor;
         private CryptThreatShape shape;
         private Vector2 origin, direction;
         private float radius, angle, width;
@@ -28,6 +31,13 @@ namespace DungeonMerchant.Levels
             tell.line.useWorldSpace = true; tell.line.widthMultiplier = 0.09f;
             tell.line.startColor = tell.line.endColor = color;
             tell.line.sortingOrder = 30000;
+            // A translucent floor fill makes the danger area readable, not just its outline.
+            tell.fillMesh = new Mesh { name = "Telegraph fill" };
+            go.AddComponent<MeshFilter>().sharedMesh = tell.fillMesh;
+            tell.fillRenderer = go.AddComponent<MeshRenderer>();
+            tell.fillRenderer.sharedMaterial = material;
+            tell.fillRenderer.sortingOrder = 29999;
+            tell.SetFill(color, 0.22f);
             tell.Set(center, heading);
             return tell;
         }
@@ -58,6 +68,7 @@ namespace DungeonMerchant.Levels
             }
             line.positionCount = points.Count; line.SetPositions(points.ToArray());
             if (visualsHidden) return;
+            BuildFill(points);
             int count = shape == CryptThreatShape.Line ? Mathf.CeilToInt(radius / 1.7f) + 1 : 8;
             while (lights.Count < count)
             {
@@ -77,11 +88,48 @@ namespace DungeonMerchant.Levels
             }
         }
 
+        private void BuildFill(List<Vector3> points)
+        {
+            // Fan from the shape's centre (the origin for arcs, the middle of the rectangle for lines).
+            Vector3 centre = shape == CryptThreatShape.Line ? (Vector3)(origin + direction * radius * 0.5f) : (Vector3)origin;
+            var vertices = new Vector3[points.Count + 1]; var colors = new Color[vertices.Length];
+            vertices[0] = transform.InverseTransformPoint(centre); colors[0] = fillColor;
+            for (int i = 0; i < points.Count; i++) { vertices[i + 1] = transform.InverseTransformPoint(points[i]); colors[i + 1] = fillColor; }
+            var triangles = new int[points.Count * 3];
+            for (int i = 0; i < points.Count; i++)
+            {
+                triangles[i * 3] = 0; triangles[i * 3 + 1] = i + 1; triangles[i * 3 + 2] = i + 1 < points.Count ? i + 2 : 1;
+            }
+            fillMesh.Clear(); fillMesh.vertices = vertices; fillMesh.colors = colors; fillMesh.triangles = triangles;
+        }
+        private void SetFill(Color color, float alpha)
+        {
+            fillColor = new Color(color.r, color.g, color.b, alpha);
+            if (fillMesh != null && fillMesh.vertexCount > 0)
+            {
+                var colors = new Color[fillMesh.vertexCount];
+                for (int i = 0; i < colors.Length; i++) colors[i] = fillColor;
+                fillMesh.colors = colors;
+            }
+        }
+        private void OnDestroy() { if (fillMesh != null) Destroy(fillMesh); }
+
         public void HideVisuals()
         {
             visualsHidden = true;
             line.enabled = false;
+            if (fillRenderer != null) fillRenderer.enabled = false;
             foreach (var light in lights) light.gameObject.SetActive(false);
+        }
+
+        /// <summary>Shows a hidden shape again, e.g. a warning that has become a lingering hazard on the floor.</summary>
+        public void ShowVisuals()
+        {
+            if (!visualsHidden) return;
+            visualsHidden = false;
+            line.enabled = true;
+            if (fillRenderer != null) fillRenderer.enabled = true;
+            Set(origin, direction);
         }
 
         public bool Contains(Vector2 point)
@@ -95,6 +143,10 @@ namespace DungeonMerchant.Levels
             return delta.magnitude <= radius && (shape == CryptThreatShape.Circle || Vector2.Angle(direction, delta) <= angle * 0.5f);
         }
 
-        public void SetActiveColor(Color color) { line.startColor = line.endColor = color; line.widthMultiplier = 0.16f; }
+        public void SetActiveColor(Color color)
+        {
+            line.startColor = line.endColor = color; line.widthMultiplier = 0.16f;
+            SetFill(color, 0.45f);
+        }
     }
 }
