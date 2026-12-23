@@ -54,6 +54,8 @@ namespace Cainos.PixelArtTopDown_Basic
 
         public bool IsOpen { get { return root != null && root.activeSelf; } }
 
+        // Mô tả: Đăng ký Instance (singleton), dựng khung popup (BuildShell),
+        //   ẩn mọi canvas 'Popup Canvas - ...' và root để popup chỉ hiện khi tương tác với bia.
         void Awake()
         {
             Instance = this;
@@ -62,15 +64,20 @@ namespace Cainos.PixelArtTopDown_Basic
                 if (child.name.StartsWith("Popup Canvas - ")) child.gameObject.SetActive(false);
             if (root != null) root.SetActive(false);
         }
+        // Mô tả: Hủy đăng ký mọi sự kiện Changed/StaminaChanged của túi đồ, trang bị, chỉ số,
+        //   nhiệm vụ và sổ phép để tránh gọi vào object đã bị hủy.
         void OnDestroy()
         {
             if (playerInventory != null) playerInventory.Changed -= OnInventoryChanged;
             if (playerEquipment != null) playerEquipment.Changed -= OnInventoryChanged;
             if (playerStats != null) playerStats.Changed -= OnStatsChanged;
+            if (playerStats != null) playerStats.StaminaChanged -= OnStaminaChanged;
             if (playerQuests != null) playerQuests.Changed -= OnQuestChanged;
             if (playerSpellbook != null) playerSpellbook.Changed -= OnSpellbookChanged;
             if (Instance == this) Instance = null;
         }
+        // Mô tả: Mỗi khung: nhấn Cancel (Esc) thì đóng popup; khi đang mở Bia Phù Thủy hoặc tab Võ kỹ
+        //   của Bia Chiến Lược thì kiểm tra phím gán nhanh kỹ năng vào ô 1-4.
         void Update()
         {
             if (!HubMenuHotkeys.IsActive && IsOpen && DungeonMerchant.Core.GameInputService.UIPressed("Cancel"))
@@ -84,6 +91,8 @@ namespace Cainos.PixelArtTopDown_Basic
                 HandleCombatQuickBindKeys();
         }
 
+        // Mô tả: Đọc phím AssignSkill1..4; nếu có phím được nhấn thì gán võ kỹ đang chọn vào ô tương ứng
+        //   (gọi ExecuteCombatEquip).
         void HandleCombatQuickBindKeys()
         {
             int keySlot = -1;
@@ -93,6 +102,8 @@ namespace Cainos.PixelArtTopDown_Basic
                 ExecuteCombatEquip(keySlot);
         }
 
+        // Mô tả: Đọc phím AssignSkill1..4; nếu có phím được nhấn thì gán phép đang chọn vào ô tương ứng
+        //   (gọi ExecuteMagicEquip).
         void HandleMagicQuickBindKeys()
         {
             int keySlot = -1;
@@ -101,12 +112,21 @@ namespace Cainos.PixelArtTopDown_Basic
             if (keySlot >= 0)
                 ExecuteMagicEquip(keySlot);
         }
+        // Mô tả: Đóng popup bia: ẩn tooltip đang hiện và tắt root canvas.
         public void Close()
         {
             DungeonMerchant.UI.UIHoverTooltip.Hide();
             if (root != null) root.SetActive(false);
         }
 
+        // [TÌM] mở popup bia đá
+        // [TIM] mo popup bia da
+        // [BC-UI] Mở popup dịch vụ của bia đá (Nhiệm vụ, Giao thương, Lò rèn, Chiến lược, Phép thuật, Cổng dịch chuyển).
+        // Mô tả: Mở popup đúng dịch vụ theo tên bia (gọi từ SteleInteractionController):
+        //   'LÒ RÈN'→Forge, 'GIAO THƯƠNG'→Trade, 'NHIỆM VỤ'→Quest, 'PHÙ THỦY/PHÉP THUẬT'→Magic,
+        //   'CHIẾN LƯỢC/CHIẾN ĐẤU'→Combat, còn lại→Cổng dịch chuyển (Memorial).
+        //   Reset trạng thái chọn/trang/số lượng, bind dữ liệu người chơi, dựng + cập nhật layout,
+        //   hiện popup, hiện gợi ý lần đầu và báo sự kiện 'service:<tên>' cho nhật ký nhiệm vụ.
         public void OpenFor(string value)
         {
             serviceTitle = string.IsNullOrEmpty(value) ? "BIA TƯƠNG TÁC" : value;
@@ -123,6 +143,7 @@ namespace Cainos.PixelArtTopDown_Basic
             else if (service == Service.Trade) serviceTitle = "BIA GIAO THƯƠNG";
             else if (service == Service.Memorial) serviceTitle = "CỔNG DỊCH CHUYỂN";
             SelectPopupCanvas(service);
+            DungeonMerchant.UI.FirstTimeHints.Show("stele-" + service.ToString().ToLowerInvariant());
             selected = -1; tab = 0; actionUsed = false;
             tradeFilter = 0; tradePage = 0; forgeFilter = 0; forgePage = 0; magicPage = 0;
             forgeQuantity = 1; selectedForgeKey = null; lastForgeStatus = null;
@@ -161,6 +182,7 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Tìm PlayerQuestLog trong scene; nếu khác cái đang giữ thì chuyển đăng ký sự kiện Changed sang cái mới.
         void BindPlayerQuests()
         {
             PlayerQuestLog current = FindFirstObjectByType<PlayerQuestLog>();
@@ -170,12 +192,14 @@ namespace Cainos.PixelArtTopDown_Basic
             if (playerQuests != null) playerQuests.Changed += OnQuestChanged;
         }
 
+        // Mô tả: Khi nhiệm vụ thay đổi: làm mới Bia Nhiệm Vụ hoặc Cổng dịch chuyển (vì mở khóa vùng phụ thuộc nhiệm vụ) nếu đang mở.
         void OnQuestChanged()
         {
             if (IsOpen && service == Service.Quest) UpdateQuestLayout();
             if (IsOpen && service == Service.Memorial) UpdateWaystoneLayout();
         }
 
+        // Mô tả: Tìm PlayerSpellbook (tự thêm vào nhân vật nếu chưa có) và đăng ký sự kiện Changed.
         void BindPlayerSpellbook()
         {
             PlayerSpellbook current = FindFirstObjectByType<PlayerSpellbook>();
@@ -191,12 +215,14 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Khi sổ phép thay đổi: làm mới Bia Phù Thủy hoặc Bia Chiến Lược nếu đang mở.
         void OnSpellbookChanged()
         {
             if (IsOpen && service == Service.Magic) UpdateMagicLayout(lastMagicStatus);
             else if (IsOpen && service == Service.Combat) UpdateCombatLayout(lastCombatStatus);
         }
 
+        // Mô tả: Tìm PlayerInventory và PlayerEquipment của nhân vật, chuyển đăng ký sự kiện Changed sang chúng.
         void BindPlayerInventory()
         {
             PlayerInventory current = FindFirstObjectByType<PlayerInventory>();
@@ -209,6 +235,7 @@ namespace Cainos.PixelArtTopDown_Basic
             if (playerEquipment != null) playerEquipment.Changed += OnInventoryChanged;
         }
 
+        // Mô tả: Khi túi đồ/trang bị thay đổi: làm mới layout dịch vụ đang mở (giao thương, lò rèn, phép, chiến lược).
         void OnInventoryChanged()
         {
             if (!IsOpen) return;
@@ -218,15 +245,31 @@ namespace Cainos.PixelArtTopDown_Basic
             else if (service == Service.Combat) UpdateCombatLayout(lastCombatStatus);
         }
 
+        // Mô tả: Tìm PlayerStats và đăng ký sự kiện Changed + StaminaChanged.
         void BindPlayerStats()
         {
             var current = FindFirstObjectByType<DungeonMerchant.Player.PlayerStats>();
             if (current == playerStats) return;
             if (playerStats != null) playerStats.Changed -= OnStatsChanged;
+            if (playerStats != null) playerStats.StaminaChanged -= OnStaminaChanged;
             playerStats = current;
-            if (playerStats != null) playerStats.Changed += OnStatsChanged;
+            if (playerStats != null)
+            {
+                playerStats.Changed += OnStatsChanged;
+                playerStats.StaminaChanged += OnStaminaChanged;
+            }
         }
 
+        // Mô tả: Khi thể lực thay đổi và đang ở tab chỉ số của Bia Chiến Lược: chỉ cập nhật dòng xem trước của trục Thể lực.
+        void OnStaminaChanged(float current, float maximum)
+        {
+            if (!IsOpen || service != Service.Combat || tab != 1 || body == null) return;
+            int axis = DungeonMerchant.Player.PlayerStats.AxisStamina;
+            Transform row = body.Find("Combat Layout/Radar Tab Content/Allocation Panel/Stat Row " + axis);
+            SetChildText(row, "Stat Preview", FormatAxisStatPreview(axis, pendingStatDeltas[axis]));
+        }
+
+        // Mô tả: Khi chỉ số nhân vật thay đổi: làm mới Bia Chiến Lược hoặc Bia Phù Thủy nếu đang mở.
         void OnStatsChanged()
         {
             if (!IsOpen) return;
@@ -234,6 +277,7 @@ namespace Cainos.PixelArtTopDown_Basic
             else if (service == Service.Magic) UpdateMagicLayout(lastMagicStatus);
         }
 
+        // Mô tả: [Editor] Tạo/hiển thị canvas Lò Rèn trong scene để chỉnh sửa giao diện bằng tay.
         [ContextMenu("Create Editable Forge Popup Canvas")]
         public void CreateEditableForgeCanvas()
         {
@@ -253,6 +297,7 @@ namespace Cainos.PixelArtTopDown_Basic
 #endif
         }
 
+        // Mô tả: [Editor] Tạo/hiển thị layout Bia Phù Thủy trong scene để chỉnh sửa giao diện.
         [ContextMenu("Create Editable Wizard Popup Layout")]
         public void CreateEditableWizardLayout()
         {
@@ -273,6 +318,7 @@ namespace Cainos.PixelArtTopDown_Basic
 #endif
         }
 
+        // Mô tả: [Editor] Tạo/hiển thị layout Bia Giao Thương (mặc định tab TRAO ĐỔI) để chỉnh sửa.
         [ContextMenu("Create Editable Trade Popup Layout")]
         public void CreateEditableTradeLayout()
         {
@@ -291,6 +337,7 @@ namespace Cainos.PixelArtTopDown_Basic
 #endif
         }
 
+        // Mô tả: [Editor] Tạo/hiển thị canvas Bia Nhiệm Vụ trong scene để chỉnh sửa.
         [ContextMenu("Create Editable Quest Popup Layout")]
         public void CreateEditableQuestLayout()
         {
@@ -312,6 +359,7 @@ namespace Cainos.PixelArtTopDown_Basic
 #endif
         }
 
+        // Mô tả: [Editor] Tạo/hiển thị canvas Cổng Dịch Chuyển trong scene để chỉnh sửa.
         [ContextMenu("Create Editable Gateway Popup Canvas")]
         public void CreateEditableGatewayCanvas()
         {
@@ -327,6 +375,7 @@ namespace Cainos.PixelArtTopDown_Basic
 #endif
         }
 
+        // Mô tả: [Editor] Tạo/hiển thị canvas Bia Chiến Lược (võ kỹ + chỉ số) trong scene để chỉnh sửa.
         [ContextMenu("Create Editable Combat Popup Canvas")]
         public void CreateEditableCombatLayout()
         {
@@ -367,6 +416,8 @@ namespace Cainos.PixelArtTopDown_Basic
 #endif
         }
 
+        // Mô tả: Gắn sự kiện click cho Bia Chiến Lược (chỉ một lần mỗi canvas): 2 tab, bộ lọc vũ khí,
+        //   danh sách võ kỹ, nút học/nâng cấp, các ô gán phím, nút +/- cộng điểm chỉ số, xác nhận và tẩy điểm.
         void BindCombatLayout()
         {
             if (body == null) return;
@@ -447,7 +498,8 @@ namespace Cainos.PixelArtTopDown_Basic
                 }
             }
 
-            // Tab 1: 6 Stat allocation +/- buttons
+            // Tab 1: Stat allocation +/- buttons (rows/labels are created first if the baked layout has fewer axes)
+            EnsureStatAxisLayout(layout.Find("Radar Tab Content"));
             for (int i = 0; i < DungeonMerchant.Player.PlayerStats.StatAxisCount; i++)
             {
                 int axisIdx = i;
@@ -480,12 +532,79 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Đảm bảo bảng phân bổ điểm có đủ dòng cho mọi trục chỉ số (clone dòng mẫu nếu thiếu)
+        //   và xếp lại vị trí các dòng.
+        /// <summary>
+        /// Makes the radar tab match PlayerStats.StatAxisCount: clones missing stat rows / axis labels
+        /// from the last existing one, fits all rows into the allocation panel and places the axis
+        /// labels around the N-gon. Works on both the scene-baked layout and the code-built one.
+        /// </summary>
+        static void EnsureStatAxisLayout(Transform radarTab)
+        {
+            if (radarTab == null) return;
+            var radarPanel = radarTab.Find("Radar Panel") as RectTransform;
+            var allocPanel = radarTab.Find("Allocation Panel") as RectTransform;
+            if (radarPanel == null || allocPanel == null) return;
+            int count = DungeonMerchant.Player.PlayerStats.StatAxisCount;
+
+            // --- Allocation rows: fit between the header (-44) and the status text (22% from the bottom).
+            const float firstTop = -44f, gap = 5f;
+            float panelHeight = allocPanel.rect.height > 1f ? allocPanel.rect.height : 478f;
+            float usable = panelHeight * (1f - 0.22f) + firstTop - 4f;
+            float pitch = Mathf.Min(54f, usable / count);
+            float rowHeight = pitch - gap;
+            for (int i = 0; i < count; i++)
+            {
+                var row = EnsureClone(allocPanel, "Stat Row " + i, "Stat Row " + (i - 1)) as RectTransform;
+                if (row == null) continue;
+                float top = firstTop - i * pitch;
+                row.anchorMin = new Vector2(0.03f, 1f);
+                row.anchorMax = new Vector2(0.97f, 1f);
+                row.offsetMin = new Vector2(0f, top - rowHeight);
+                row.offsetMax = new Vector2(0f, top);
+            }
+
+            // --- Radar chart + axis labels placed just outside each vertex.
+            var chartRect = radarPanel.Find("Radar Chart") as RectTransform;
+            var chart = chartRect != null ? chartRect.GetComponent<DungeonMerchant.UI.RadarChartGraphic>() : null;
+            if (chart == null) return;
+            chart.AxisCount = count;
+            Vector2 panelSize = radarPanel.rect.size.sqrMagnitude > 1f ? radarPanel.rect.size : new Vector2(524f, 478f);
+            Vector2 chartSize = Vector2.Scale(panelSize, chartRect.anchorMax - chartRect.anchorMin);
+            Vector2 centerNorm = (chartRect.anchorMin + chartRect.anchorMax) * 0.5f;
+            float labelRadius = Mathf.Min(chartSize.x, chartSize.y) * 0.46f + 30f;
+            for (int i = 0; i < count; i++)
+            {
+                var label = EnsureClone(radarPanel, "Axis Label " + i, "Axis Label " + (i - 1)) as RectTransform;
+                if (label == null) continue;
+                label.anchorMin = label.anchorMax = centerNorm;
+                label.pivot = new Vector2(0.5f, 0.5f);
+                label.sizeDelta = new Vector2(130f, 40f);
+                label.anchoredPosition = chart.GetAxisDirection(i) * labelRadius;
+            }
+        }
+
+        // Mô tả: Trả về con tên 'name'; nếu chưa có thì nhân bản từ con mẫu 'templateName'.
+        static Transform EnsureClone(Transform parent, string name, string templateName)
+        {
+            Transform existing = parent.Find(name);
+            if (existing != null) return existing;
+            Transform template = parent.Find(templateName);
+            if (template == null) return null;
+            Transform clone = Instantiate(template.gameObject, parent).transform;
+            clone.name = name;
+            clone.SetSiblingIndex(template.GetSiblingIndex() + 1);
+            return clone;
+        }
+
+        // Mô tả: Lấy danh sách võ kỹ vật lý theo bộ lọc vũ khí: Tất cả / Kiếm / Cung.
         List<SpellDefinition> GetFilteredCombatSkills()
         {
             string filter = combatWeaponFilter == 1 ? "Sword" : (combatWeaponFilter == 2 ? "Bow" : "All");
             return SpellCatalog.GetPhysicalSpells(filter);
         }
 
+        // Mô tả: Học hoặc nâng cấp võ kỹ đang chọn (trừ nguyên liệu/điểm qua PlayerSpellbook), phát hiệu ứng và cập nhật giao diện.
         void ExecuteCombatLearnOrUpgrade()
         {
             BindPlayerSpellbook();
@@ -499,6 +618,7 @@ namespace Cainos.PixelArtTopDown_Basic
             UpdateCombatLayout(lastCombatStatus);
         }
 
+        // Mô tả: Gán võ kỹ đang chọn vào ô kỹ năng slotIndex (phím Q/E/R/T) và báo kết quả.
         void ExecuteCombatEquip(int slotIndex)
         {
             BindPlayerSpellbook();
@@ -516,6 +636,7 @@ namespace Cainos.PixelArtTopDown_Basic
             UpdateCombatLayout(lastCombatStatus);
         }
 
+        // Mô tả: Tổng số điểm chỉ số đang cộng tạm (chưa xác nhận).
         int GetPendingDeltaSum()
         {
             int sum = 0;
@@ -523,6 +644,7 @@ namespace Cainos.PixelArtTopDown_Basic
             return sum;
         }
 
+        // Mô tả: Cộng/trừ tạm 1 điểm vào trục chỉ số; không vượt quá số điểm kỹ năng còn lại và không âm.
         void AdjustPendingStat(int axisIndex, int delta)
         {
             BindPlayerStats();
@@ -544,6 +666,7 @@ namespace Cainos.PixelArtTopDown_Basic
             UpdateCombatLayout();
         }
 
+        // Mô tả: Xác nhận phân bổ điểm tạm vào PlayerStats (TryCommitStatAllocations), xóa điểm tạm, báo kết quả.
         void ExecuteConfirmStatAllocations()
         {
             BindPlayerStats();
@@ -566,6 +689,7 @@ namespace Cainos.PixelArtTopDown_Basic
             UpdateCombatLayout(lastCombatStatus);
         }
 
+        // Mô tả: Tẩy điểm: hoàn lại toàn bộ điểm chỉ số đã cộng với phí vàng StatResetGoldCost.
         void ExecuteResetStatAllocations()
         {
             BindPlayerStats();
@@ -578,6 +702,7 @@ namespace Cainos.PixelArtTopDown_Basic
             UpdateCombatLayout(lastCombatStatus);
         }
 
+        // Mô tả: Vẽ lại Bia Chiến Lược: bật tab đang chọn và gọi cập nhật tab Võ kỹ hoặc tab Chỉ số.
         void UpdateCombatLayout(string overrideStatus = null)
         {
             Transform layout = body != null ? body.Find("Combat Layout") : null;
@@ -606,6 +731,8 @@ namespace Cainos.PixelArtTopDown_Basic
             else UpdateCombatRadarTab(radarTab, overrideStatus);
         }
 
+        // Mô tả: Vẽ tab Võ kỹ: nút lọc vũ khí, danh sách kỹ năng (cấp, trạng thái học), khung chi tiết
+        //   (mô tả, yêu cầu, chi phí), nút học/nâng cấp và thanh 4 ô kỹ năng đã gán.
         void UpdateCombatSkillsTab(Transform skillsTab, string overrideStatus)
         {
             Transform listPanel = skillsTab.Find("Skill List Panel");
@@ -822,6 +949,8 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Vẽ tab chỉ số: biểu đồ mạng nhện (giá trị hiện tại và xem trước khi cộng điểm),
+        //   điểm còn lại, xem trước từng trục và trạng thái các nút cộng/trừ/xác nhận/tẩy điểm.
         void UpdateCombatRadarTab(Transform radarTab, string overrideStatus)
         {
             Transform radarPanel = radarTab.Find("Radar Panel");
@@ -905,6 +1034,7 @@ namespace Cainos.PixelArtTopDown_Basic
             SetChildText(allocPanel, "Allocation Status", status);
         }
 
+        // Mô tả: Tạo chuỗi xem trước chỉ số của một trục: giá trị hiện tại → giá trị sau khi cộng delta điểm (tô vàng).
         string FormatAxisStatPreview(int axisIndex, int delta)
         {
             if (playerStats == null) return "—";
@@ -913,40 +1043,63 @@ namespace Cainos.PixelArtTopDown_Basic
                 case 0:
                 {
                     int cur = playerStats.Attack;
-                    return delta > 0 ? $"ATK {cur} → <color=#FDE047>{cur + delta * 2}</color>" : $"ATK {cur}";
+                    return delta > 0 ? $"Tấn công {cur} → <color=#FDE047>{cur + delta * 2}</color>" : $"Tấn công {cur}";
                 }
                 case 1:
                 {
                     float cur = playerStats.CritRate * 100f;
                     float next = Mathf.Min(100f, cur + delta * 1.5f);
-                    return delta > 0 ? $"CRIT {cur:0.#}% → <color=#FDE047>{next:0.#}%</color>" : $"CRIT {cur:0.#}%";
+                    float dmg = playerStats.CritDamage;
+                    return delta > 0
+                        ? $"Tỉ lệ {cur:0.#}%→<color=#FDE047>{next:0.#}%</color>  ST x{dmg:0.##}→<color=#FDE047>{dmg + delta * 0.05f:0.##}</color>"
+                        : $"Tỉ lệ {cur:0.#}%  |  ST x{dmg:0.##}";
                 }
                 case 2:
                 {
-                    float spd = playerStats.AttackSpeed;
-                    float next = spd + delta * 0.04f;
-                    return delta > 0 ? $"Tốc {spd:0.##} → <color=#FDE047>{next:0.##}</color> (+{delta * 4} TL)" : $"Tốc {spd:0.##}  |  TL {playerStats.MaxStamina}";
+                    float atk = playerStats.AttackSpeed;
+                    float run = playerStats.MoveSpeed;
+                    return delta > 0
+                        ? $"Đánh x{atk:0.00}→<color=#FDE047>{atk + delta * 0.04f:0.00}</color>  Chạy {run:0.##}→<color=#FDE047>{run + delta * 0.08f:0.##}</color>"
+                        : $"Tốc đánh x{atk:0.00}  |  Tốc chạy {run:0.##}";
                 }
                 case 3:
                 {
                     int cur = playerStats.MaxHealth;
-                    return delta > 0 ? $"HP {cur} → <color=#FDE047>{cur + delta * 18}</color>" : $"HP {cur}";
+                    return delta > 0 ? $"Máu {cur} → <color=#FDE047>{cur + delta * 18}</color>" : $"Máu tối đa {cur}";
                 }
                 case 4:
                 {
                     int cur = playerStats.Defense;
-                    return delta > 0 ? $"DEF {cur} → <color=#FDE047>{cur + delta * 2}</color>" : $"DEF {cur}  |  MDEF {playerStats.MagicDefense}";
+                    int next = cur + delta * 2;
+                    float red = cur * 100f / (100f + cur);
+                    float redNext = next * 100f / (100f + next);
+                    return delta > 0
+                        ? $"Giáp {cur}→<color=#FDE047>{next}</color>  Giảm ST {red:0.#}%→<color=#FDE047>{redNext:0.#}%</color>"
+                        : $"Giáp {cur}  |  Giảm sát thương {red:0.#}%";
                 }
                 case 5:
                 {
                     int mp = playerStats.MaxMana;
                     int mag = playerStats.MagicPower;
-                    return delta > 0 ? $"MAG {mag}→<color=#FDE047>{mag + delta * 2}</color>  MP {mp}→<color=#FDE047>{mp + delta * 10}</color>" : $"MAG {mag}  |  MP {mp}";
+                    return delta > 0
+                        ? $"Phép {mag}→<color=#FDE047>{mag + delta * 2}</color>  MP {mp}→<color=#FDE047>{mp + delta * 10}</color>"
+                        : $"Phép thuật {mag}  |  Năng lượng {mp}";
+                }
+                case DungeonMerchant.Player.PlayerStats.AxisStamina:
+                {
+                    int max = Mathf.CeilToInt(playerStats.EffectiveMaxStamina);
+                    float regen = playerStats.StaminaRegenPerSecond;
+                    int nextMax = max + delta * DungeonMerchant.Player.PlayerStats.StaminaPerPoint;
+                    float nextRegen = regen + delta * DungeonMerchant.Player.PlayerStats.StaminaRegenPerPoint;
+                    return delta > 0
+                        ? $"Tối đa {max}→<color=#FDE047>{nextMax}</color>  Hồi {regen:0.#}→<color=#FDE047>{nextRegen:0.#}</color>/s"
+                        : $"Thể lực {Mathf.CeilToInt(playerStats.CurrentStamina)}/{max}  |  Hồi {regen:0.#}/giây";
                 }
                 default: return "—";
             }
         }
 
+        // Mô tả: Tiện ích: gán text cho TMP_Text tại đường dẫn con childPath (bỏ qua nếu không tìm thấy).
         static void SetChildText(Transform parent, string childPath, string value)
         {
             if (parent == null) return;
@@ -956,6 +1109,7 @@ namespace Cainos.PixelArtTopDown_Basic
             if (txt != null) txt.text = value;
         }
 
+        // Mô tả: Gắn sự kiện cho Bia Phù Thủy (một lần): 12 ô phép, nút trang trước/sau, nút học/nâng cấp và các ô gán phím.
         void BindMagicLayout()
         {
             if (!boundPopupRoots.Add(root.GetInstanceID())) return;
@@ -1008,6 +1162,7 @@ namespace Cainos.PixelArtTopDown_Basic
             BindMagicEquipBarButtons();
         }
 
+        // Mô tả: Tìm thanh gán phép 'Magic Equip Bar' (trực tiếp trong layout hoặc trong khung chi tiết).
         Transform FindMagicEquipBar()
         {
             if (body == null) return null;
@@ -1019,6 +1174,7 @@ namespace Cainos.PixelArtTopDown_Basic
             return details != null ? details.Find("Magic Equip Bar") : null;
         }
 
+        // Mô tả: Nâng cấp cấu trúc canvas phép cũ: đảm bảo lưới phép, khung chi tiết và các phần tử cần thiết tồn tại.
         public void EnsureMagicCanvasHierarchy()
         {
             if (body == null) return;
@@ -1062,6 +1218,7 @@ namespace Cainos.PixelArtTopDown_Basic
             EnsureMagicEquipBar();
         }
 
+        // Mô tả: Tạo thanh 4 ô gán phép (Q/E/R/T) nếu canvas chưa có.
         void EnsureMagicEquipBar()
         {
             Transform layout = body != null ? body.Find("Magic Layout") : null;
@@ -1112,6 +1269,7 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Gắn click cho từng ô thanh gán phép → ExecuteMagicEquip(ô).
         void BindMagicEquipBarButtons()
         {
             Transform bar = FindMagicEquipBar();
@@ -1127,6 +1285,7 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Học hoặc nâng cấp phép đang chọn qua PlayerSpellbook, phát hiệu ứng và cập nhật giao diện.
         void ExecuteMagicLearnOrUpgrade()
         {
             BindPlayerSpellbook();
@@ -1140,6 +1299,7 @@ namespace Cainos.PixelArtTopDown_Basic
             UpdateMagicLayout(lastMagicStatus);
         }
 
+        // Mô tả: Gán phép đang chọn vào ô kỹ năng slotIndex (phím Q/E/R/T) và báo kết quả.
         void ExecuteMagicEquip(int slotIndex)
         {
             BindPlayerSpellbook();
@@ -1157,6 +1317,8 @@ namespace Cainos.PixelArtTopDown_Basic
             UpdateMagicLayout(lastMagicStatus);
         }
 
+        // Mô tả: Gắn sự kiện Bia Giao Thương (một lần): 3 tab MUA/BÁN/TRAO ĐỔI, bộ lọc, ô vật phẩm,
+        //   phân trang, thanh số lượng và nút thực hiện.
         void BindTradeLayout()
         {
             if (!boundPopupRoots.Add(root.GetInstanceID())) return;
@@ -1210,6 +1372,7 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Dựng thanh chọn số lượng (-, +, Tối đa) trong thẻ vật phẩm giao dịch nếu chưa có.
         void BuildTradeQuantityBar()
         {
             Transform card = body != null ? body.Find("Trade Layout/Trade Details/Offered Item Card") : null;
@@ -1228,6 +1391,7 @@ namespace Cainos.PixelArtTopDown_Basic
             Btn("Qty Max", bar, "MAX", "tab_inactive", new Vector2(0.82f, 0.05f), new Vector2(1f, 0.95f), Vector2.zero, Vector2.zero, () => SetTradeQuantityMax());
         }
 
+        // Mô tả: Tăng/giảm số lượng giao dịch, kẹp trong [1, số tối đa có thể giao dịch].
         void AdjustTradeQuantity(int delta)
         {
             int maxQty = GetCurrentMaxTradeQuantity();
@@ -1236,6 +1400,7 @@ namespace Cainos.PixelArtTopDown_Basic
             UpdateTradeLayout();
         }
 
+        // Mô tả: Đặt số lượng giao dịch bằng mức tối đa có thể.
         void SetTradeQuantityMax()
         {
             tradeQuantity = Mathf.Max(1, GetCurrentMaxTradeQuantity());
@@ -1243,6 +1408,8 @@ namespace Cainos.PixelArtTopDown_Basic
             UpdateTradeLayout();
         }
 
+        // Mô tả: Số lượng tối đa cho lựa chọn hiện tại: trao đổi theo nguyên liệu đang có,
+        //   mua theo số vàng, bán theo số đang sở hữu (tối đa 99).
         int GetCurrentMaxTradeQuantity()
         {
             if (playerInventory == null) return 1;
@@ -1265,6 +1432,7 @@ namespace Cainos.PixelArtTopDown_Basic
             return Mathf.Clamp(playerInventory.CountOf(item.ItemId), 1, 99);
         }
 
+        // Mô tả: Lấy khóa (id gói trao đổi hoặc ItemId) của mục ở vị trí index để giữ lựa chọn khi danh sách thay đổi.
         string GetTradeKeyAtIndex(int index)
         {
             if (tab == 2)
@@ -1275,6 +1443,7 @@ namespace Cainos.PixelArtTopDown_Basic
             return index >= 0 && index < displayedItems.Count && displayedItems[index] != null ? displayedItems[index].ItemId : null;
         }
 
+        // Mô tả: Tìm lại vị trí của mục theo khóa đã lưu; -1 nếu không còn.
         int FindTradeIndexByKey(string key)
         {
             if (string.IsNullOrEmpty(key)) return -1;
@@ -1290,6 +1459,9 @@ namespace Cainos.PixelArtTopDown_Basic
             return -1;
         }
 
+        // Mô tả: Thực hiện giao dịch theo tab: MUA (trừ vàng, thêm đồ, hoàn vàng nếu túi đầy),
+        //   BÁN (bớt đồ, cộng vàng theo SellPrice), TRAO ĐỔI (TradeExchangeCatalog.TryExchange);
+        //   báo sự kiện 'trade:*' cho nhiệm vụ và hiện thông báo kết quả.
         void ExecuteTradeAction()
         {
             if (playerInventory == null || playerInventory.Database == null)
@@ -1324,6 +1496,8 @@ namespace Cainos.PixelArtTopDown_Basic
 
             if (tab == 0)
             {
+                // [TÌM] mua vật phẩm
+                // [TIM] mua vat pham
                 int totalCost = item.BuyPrice * qty;
                 if (item.BuyPrice <= 0)
                 {
@@ -1361,6 +1535,8 @@ namespace Cainos.PixelArtTopDown_Basic
             else if (tab == 1)
             {
                 int owned = playerInventory.CountOf(item.ItemId);
+                // [TÌM] bán vật phẩm
+                // [TIM] ban vat pham
                 int sellQty = Mathf.Min(qty, owned);
                 if (item.SellPrice <= 0 || item.Category == ItemCategory.Currency || sellQty <= 0)
                 {
@@ -1386,6 +1562,8 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Vẽ lại Bia Giao Thương: lập danh sách vật phẩm theo tab + bộ lọc, ô vật phẩm và phân trang,
+        //   thẻ chi tiết (giá, số lượng, tổng tiền), vàng hiện có, nhãn và trạng thái nút thực hiện.
         void UpdateTradeLayout(string overrideStatus = null)
         {
             Transform layout = body != null ? body.Find("Trade Layout") : null;
@@ -1617,12 +1795,14 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Kiểm tra vật phẩm có khớp bộ lọc giao thương: Tất cả / Trang bị / Tiêu hao / Nguyên liệu.
         bool MatchesTradeFilter(ItemData item)
         {
             return tradeFilter == 0 || (tradeFilter == 1 && item.IsEquipment) ||
                 (tradeFilter == 2 && item.IsConsumable) || (tradeFilter == 3 && item.Category == ItemCategory.Material);
         }
 
+        // Mô tả: Nâng cấp canvas nhiệm vụ cũ (2 tab) lên 3 tab CHÍNH TUYẾN / PHỤ / SĂN THƯỞNG và bổ sung phần tử còn thiếu.
         void EnsureQuestCanvasHierarchy()
         {
             if (body == null) return;
@@ -1716,6 +1896,7 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Gắn sự kiện Bia Nhiệm Vụ (một lần): 3 tab, các dòng nhiệm vụ, phân trang, nút nhận/nhận thưởng và nút theo dõi.
         void BindQuestLayout()
         {
             if (body == null) return;
@@ -1815,6 +1996,8 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Nút chính của nhiệm vụ đang chọn: chưa nhận → nhận (nếu đã mở khóa, không thì báo lý do);
+        //   đã hoàn thành → nhận thưởng (TryClaim).
         void ExecuteQuestPrimaryAction()
         {
             List<QuestDefinition> entries = VisibleQuests();
@@ -1844,6 +2027,7 @@ namespace Cainos.PixelArtTopDown_Basic
             UpdateQuestLayout();
         }
 
+        // Mô tả: Ghim/bỏ ghim theo dõi nhiệm vụ đang làm hoặc chờ nhận thưởng (hiện trên HUD).
         void ExecuteQuestTrackAction()
         {
             List<QuestDefinition> entries = VisibleQuests();
@@ -1867,6 +2051,7 @@ namespace Cainos.PixelArtTopDown_Basic
             UpdateQuestLayout();
         }
 
+        // Mô tả: Đổi chỉ số tab sang loại nhiệm vụ: 0=Main, 1=Side, 2=Bounty.
         string QuestCategoryForTab(int tabIndex)
         {
             if (tabIndex == 1) return "Side";
@@ -1874,6 +2059,7 @@ namespace Cainos.PixelArtTopDown_Basic
             return "Main";
         }
 
+        // Mô tả: Nhóm sắp xếp nhiệm vụ: 0 chờ nhận thưởng, 1 đang làm, 2 có thể nhận, 3 bị khóa, 4 đã xong.
         int QuestSortBucket(QuestDefinition q)
         {
             if (playerQuests == null || q == null) return 9;
@@ -1884,6 +2070,7 @@ namespace Cainos.PixelArtTopDown_Basic
             return 4; // Completed
         }
 
+        // Mô tả: Danh sách nhiệm vụ thuộc tab hiện tại, đã sắp xếp theo QuestSortBucket.
         List<QuestDefinition> VisibleQuests()
         {
             var entries = new List<QuestDefinition>();
@@ -1906,6 +2093,8 @@ namespace Cainos.PixelArtTopDown_Basic
             return entries;
         }
 
+        // Mô tả: Vẽ lại Bia Nhiệm Vụ: dòng nhiệm vụ (trạng thái, màu), phân trang, chi tiết (mô tả, mục tiêu,
+        //   tiến độ, phần thưởng, điều kiện mở khóa) và trạng thái nút nhận/nhận thưởng/theo dõi.
         void UpdateQuestLayout()
         {
             Transform layout = body != null ? body.Find("Quest Layout") : null;
@@ -2156,6 +2345,8 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Vẽ lại Bia Phù Thủy: lưới 12 ô phép theo trang (cấp, khóa/mở), chi tiết phép đang chọn
+        //   (mô tả, sát thương, hồi chiêu, mana, nguyên liệu yêu cầu), nút học/nâng cấp và thanh gán phím.
         void UpdateMagicLayout(string statusOverride = null)
         {
             Transform layout = body != null ? body.Find("Magic Layout") : null;
@@ -2525,6 +2716,7 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Đảm bảo ô phép có đủ phần trang trí (vạch màu, icon, tên, cấp, khóa) — tạo nếu thiếu — và trả về các tham chiếu.
         void EnsureMagicSlotChrome(Transform slot, out Image accentBar, out Image iconImg, out TMP_Text nameText, out TMP_Text lvText, out TMP_Text keyText)
         {
             Transform iconT = slot.Find("Spell Icon");
@@ -2584,6 +2776,7 @@ namespace Cainos.PixelArtTopDown_Basic
             else keyText = keyT.GetComponent<TMP_Text>();
         }
 
+        // Mô tả: Hiện một ô nguyên liệu yêu cầu của phép: icon vật phẩm và số có/cần (đỏ nếu thiếu); ẩn nếu không dùng.
         void UpdateMagicRequirementSlot(Transform details, int slotIndex, string itemId, int requiredQty)
         {
             Transform imgT = details.Find("Requirement " + slotIndex);
@@ -2622,6 +2815,7 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Chuyển trang lưới phép (mỗi trang 12 phép) tới/lui và vẽ lại.
         void UpdateMagicPage(bool forward)
         {
             int pageCount = Mathf.Max(1, Mathf.CeilToInt(SpellCatalog.MagicSpells.Count / 12f));
@@ -2630,6 +2824,7 @@ namespace Cainos.PixelArtTopDown_Basic
             UpdateMagicLayout();
         }
 
+        // Mô tả: Lấy tên ngắn của phép ở vị trí index trong danh mục phép thuật.
         static string SpellName(int index)
         {
             var spells = SpellCatalog.MagicSpells;
@@ -2637,6 +2832,8 @@ namespace Cainos.PixelArtTopDown_Basic
             return spells[Mathf.Clamp(index, 0, spells.Count - 1)].shortName;
         }
 
+        // Mô tả: Gắn sự kiện Lò Rèn (một lần): 3 tab CHẾ TẠO/CƯỜNG HÓA/SỬA CHỮA, bộ lọc, ô vật phẩm,
+        //   phân trang, số lượng chế tạo và nút thực hiện.
         void BindForgeLayout()
         {
             if (!boundPopupRoots.Add(root.GetInstanceID())) return;
@@ -2741,6 +2938,7 @@ namespace Cainos.PixelArtTopDown_Basic
             BindSimpleButton(body.Find("Forge Details/Action"), ExecuteForgeAction);
         }
 
+        // Mô tả: Tiện ích: xóa listener cũ và gắn một hành động click cho nút tại target.
         static void BindSimpleButton(Transform target, UnityEngine.Events.UnityAction action)
         {
             Button btn = target != null ? target.GetComponent<Button>() : null;
@@ -2749,6 +2947,7 @@ namespace Cainos.PixelArtTopDown_Basic
             btn.onClick.AddListener(action);
         }
 
+        // Mô tả: Nâng cấp canvas Lò Rèn cũ: thêm thanh tab, bộ lọc, thanh số lượng, danh sách nguyên liệu nếu còn thiếu.
         public void EnsureForgeCanvasHierarchy()
         {
             if (body == null) return;
@@ -2852,6 +3051,7 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Tăng/giảm số lượng chế tạo, kẹp trong [1, số tối đa chế tạo được].
         void AdjustForgeQuantity(int delta)
         {
             int maxQty = GetCurrentMaxForgeQuantity();
@@ -2860,6 +3060,7 @@ namespace Cainos.PixelArtTopDown_Basic
             UpdateForgeLayout();
         }
 
+        // Mô tả: Đặt số lượng chế tạo bằng mức tối đa có thể.
         void SetForgeQuantityMax()
         {
             forgeQuantity = Mathf.Max(1, GetCurrentMaxForgeQuantity());
@@ -2867,6 +3068,7 @@ namespace Cainos.PixelArtTopDown_Basic
             UpdateForgeLayout();
         }
 
+        // Mô tả: Số lần chế tạo tối đa của công thức đang chọn theo nguyên liệu trong túi (chỉ tab CHẾ TẠO, tối đa 99).
         int GetCurrentMaxForgeQuantity()
         {
             if (tab != 0 || playerInventory == null) return 1;
@@ -2874,6 +3076,7 @@ namespace Cainos.PixelArtTopDown_Basic
             return Mathf.Clamp(CraftingRecipeCatalog.GetMaxCraftable(filteredForgeRecipes[selected], playerInventory), 1, 99);
         }
 
+        // Mô tả: Lấy khóa (ItemId đầu ra hoặc ItemId trang bị) của mục ở vị trí index.
         string GetForgeKeyAtIndex(int index)
         {
             if (tab == 0)
@@ -2882,6 +3085,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 ? forgeEquipmentItems[index].ItemId : null;
         }
 
+        // Mô tả: Tìm lại vị trí mục Lò Rèn theo khóa đã lưu; -1 nếu không còn.
         int FindForgeIndexByKey(string key)
         {
             if (string.IsNullOrEmpty(key)) return -1;
@@ -2896,6 +3100,8 @@ namespace Cainos.PixelArtTopDown_Basic
             return -1;
         }
 
+        // Mô tả: Lập lại danh sách hiển thị: tab CHẾ TẠO = công thức theo bộ lọc;
+        //   tab CƯỜNG HÓA/SỬA CHỮA = trang bị đang có trong túi và đang mặc.
         void RebuildForgeDataLists(ItemDatabase db)
         {
             filteredForgeRecipes.Clear();
@@ -2941,6 +3147,7 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Kiểm tra vật phẩm khớp bộ lọc Lò Rèn: Tất cả / Vũ khí / Giáp-mũ-phụ kiện / Tiêu hao.
         static bool MatchesForgeFilter(ItemData item, int filter)
         {
             if (filter == 0 || item == null) return true;
@@ -2949,6 +3156,8 @@ namespace Cainos.PixelArtTopDown_Basic
             return item.Category == ItemCategory.Consumable;
         }
 
+        // Mô tả: Thực hiện theo tab: CHẾ TẠO (CraftingRecipeCatalog.TryCraft × số lượng),
+        //   CƯỜNG HÓA (ForgeEnhancementCatalog.TryEnhance), SỬA CHỮA (TryRepair); phát hiệu ứng và báo kết quả.
         void ExecuteForgeAction()
         {
             if (playerInventory == null) return;
@@ -2983,6 +3192,7 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Hiện một dòng nguyên liệu/chi phí: icon, chữ số lượng, màu xanh nếu đủ, đỏ nếu thiếu.
         void SetForgeMaterialRow(Transform list, int rowIndex, ItemData iconItem, string text, bool sufficient)
         {
             if (list == null) return;
@@ -3006,6 +3216,7 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Ẩn các dòng nguyên liệu từ usedCount đến 3 (không dùng).
         void HideUnusedForgeMaterialRows(Transform list, int usedCount)
         {
             if (list == null) return;
@@ -3016,6 +3227,8 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Tạo chuỗi toàn bộ chỉ số của vật phẩm (đã tính cấp cường hóa): công, phép, thủ, kháng phép,
+        //   HP/Mana, chí mạng, tốc đánh, tốc chạy, độ bền; đồ tiêu hao thêm mô tả, hiệu lực, hồi chiêu.
         static string FormatItemFullStats(ItemData item, int enhanceLevel = 0)
         {
             if (item == null) return "—";
@@ -3047,6 +3260,7 @@ namespace Cainos.PixelArtTopDown_Basic
             return lines.Count > 0 ? string.Join("\n", lines) : (string.IsNullOrEmpty(item.Description) ? "—" : item.Description);
         }
 
+        // Mô tả: Tạo chuỗi xem trước chỉ số khi cường hóa từ cấp hiện tại lên cấp kế tiếp.
         static string FormatEnhancementPreviewStats(ItemData item, int curLevel, int nextLevel)
         {
             if (item == null) return "—";
@@ -3062,6 +3276,7 @@ namespace Cainos.PixelArtTopDown_Basic
             return string.Join("\n", lines);
         }
 
+        // Mô tả: Thêm một dòng 'Nhãn: +cũ → +mới' (hoặc '+cũ' nếu đã tối đa); bỏ qua nếu chỉ số gốc ≤ 0.
         static void AppendEnhancedStatLine(List<string> lines, string label, int baseVal, int curLevel, int nextLevel)
         {
             if (baseVal <= 0) return;
@@ -3076,6 +3291,8 @@ namespace Cainos.PixelArtTopDown_Basic
             lines.Add($"{label}: {cur}  →  {next} (+{delta})");
         }
 
+        // Mô tả: Vẽ lại Lò Rèn: tiêu đề theo tab, ô vật phẩm + phân trang, chi tiết vật phẩm, chỉ số,
+        //   nguyên liệu/chi phí (chế tạo, cường hóa, sửa độ bền), nhãn và trạng thái nút thực hiện.
         void UpdateForgeLayout(string overrideStatus = null)
         {
             if (body == null) return;
@@ -3430,6 +3647,7 @@ namespace Cainos.PixelArtTopDown_Basic
             new Vector2(75.5f, -67), new Vector2(-58, -58)
         };
 
+        // Mô tả: Gắn sự kiện Cổng Dịch Chuyển (một lần): 2 tab HẦM NGỤC/VÙNG ĐẤT, 4 dòng vùng đất và nút dịch chuyển.
         void BindWaystoneLayout()
         {
             Transform layout = body != null ? body.Find("Memorial Layout") : null;
@@ -3453,6 +3671,8 @@ namespace Cainos.PixelArtTopDown_Basic
             action.onClick.AddListener(ExecuteWaystoneTravel);
         }
 
+        // Mô tả: Kiểm tra có được dịch chuyển tới vùng đất index không: nhân vật còn sống, đang ở bản đồ bốn mùa,
+        //   và đã hoàn thành nhiệm vụ TUẦN TRA của vùng đó ít nhất một lần; trả về lý do.
         bool CanTravelToRegion(int index, out string reason)
         {
             if (index < 0 || index >= TravelQuestIds.Length)
@@ -3470,6 +3690,8 @@ namespace Cainos.PixelArtTopDown_Basic
             return true;
         }
 
+        // Mô tả: Vẽ lại Cổng Dịch Chuyển: tab, dòng vùng đất (đã/chưa mở khóa), thông tin điều kiện
+        //   và nhãn/trạng thái nút (DỊCH CHUYỂN hoặc MỞ MINIMAP HẦM NGỤC).
         void UpdateWaystoneLayout(string feedback = null)
         {
             Transform layout = body != null ? body.Find("Memorial Layout") : null;
@@ -3503,6 +3725,8 @@ namespace Cainos.PixelArtTopDown_Basic
             action.transform.Find("Label").GetComponent<TMP_Text>().text = regions ? "DỊCH CHUYỂN" : "MỞ MINIMAP HẦM NGỤC";
         }
 
+        // Mô tả: Tab HẦM NGỤC: mở bản đồ hầm ngục (WorldMapScreen) rồi đóng popup.
+        //   Tab VÙNG ĐẤT: kiểm tra lại điều kiện, dịch chuyển nhân vật (PlayerTeleport) tới vị trí vùng rồi đóng popup.
         void ExecuteWaystoneTravel()
         {
             if (tab == 0)
@@ -3518,33 +3742,13 @@ namespace Cainos.PixelArtTopDown_Basic
             BindPlayerQuests();
             if (!CanTravelToRegion(selected, out string reason))
             { UpdateWaystoneLayout(reason); return; }
-            Vector2 destination = TravelPositions[selected];
-            var collider = playerStats.GetComponent<Collider2D>();
-            Vector2 size = collider != null ? (Vector2)collider.bounds.size : new Vector2(.7f, .7f);
-            Vector2 offset = collider != null ? (Vector2)(collider.bounds.center - playerStats.transform.position) : Vector2.zero;
-            bool clear = false;
-            // Portal landmarks can contain scenery. Find a nearby unoccupied landing.
-            for (int step = 0; step < 49; step++)
-            {
-                float angle = (step % 8) * Mathf.PI / 4;
-                float radius = step == 0 ? 0 : (1 + (step - 1) / 8) * .75f;
-                Vector2 candidate = TravelPositions[selected] + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius;
-                bool blocked = false;
-                foreach (var hit in Physics2D.OverlapBoxAll(candidate + offset, size + Vector2.one * .15f, 0))
-                    if (!hit.isTrigger && hit != collider && !hit.transform.IsChildOf(playerStats.transform))
-                    { blocked = true; break; }
-                if (!blocked) { destination = candidate; clear = true; break; }
-            }
-            if (!clear) { UpdateWaystoneLayout("Điểm đến đang bị chắn. Hãy thử lại sau."); return; }
-            playerStats.GetComponent<TopDownCharacterController>()?.CancelCurrentAction();
-            var rb = playerStats.GetComponent<Rigidbody2D>();
-            if (rb != null) { rb.linearVelocity = Vector2.zero; rb.position = destination; }
-            var position = playerStats.transform.position;
-            playerStats.transform.position = new Vector3(destination.x, destination.y, position.z);
-            Physics2D.SyncTransforms();
+            // Portal landmarks can contain scenery; PlayerTeleport finds a nearby unoccupied landing.
+            if (!PlayerTeleport.TryTeleport(playerStats, TravelPositions[selected]))
+            { UpdateWaystoneLayout("Điểm đến đang bị chắn. Hãy thử lại sau."); return; }
             Close();
         }
 
+        // Mô tả: Lấy (hoặc tạo mới nếu chưa có) khung popup: root canvas, Popup Frame, tiêu đề, nút đóng và vùng body.
         void BuildShell(string canvasName = "Popup Canvas - Combat")
         {
             if (root != null && frame != null && body != null && title != null) return;
@@ -3577,6 +3781,7 @@ namespace Cainos.PixelArtTopDown_Basic
             body = Rect("Popup Body", frame, Vector2.zero, Vector2.one, new Vector2(40,38), new Vector2(-40,-112));
         }
 
+        // Mô tả: Ẩn mọi canvas popup, chọn canvas 'Popup Canvas - <dịch vụ>' (tạo nếu thiếu) và gán lại root/frame/body/title.
         void SelectPopupCanvas(Service selectedService)
         {
             foreach (Transform child in transform)
@@ -3604,6 +3809,7 @@ namespace Cainos.PixelArtTopDown_Basic
             title = titleObject != null ? titleObject.GetComponent<TMP_Text>() : null;
         }
 
+        // Mô tả: [Editor] Hiển thị xem trước canvas của một dịch vụ theo tên để chỉnh giao diện.
         public void PreviewPopupCanvas(string serviceName)
         {
             if (!System.Enum.TryParse(serviceName, out Service previewService)) return;
@@ -3623,6 +3829,7 @@ namespace Cainos.PixelArtTopDown_Basic
 #endif
         }
 
+        // Mô tả: [Editor] Ẩn mọi canvas xem trước và đánh dấu scene đã thay đổi.
         public void HidePopupPreviews()
         {
             foreach (Transform child in transform)
@@ -3633,6 +3840,7 @@ namespace Cainos.PixelArtTopDown_Basic
 #endif
         }
 
+        // Mô tả: Gắn nút 'Close' của canvas hiện tại vào hàm Close (một lần).
         void BindCloseForCurrentPopup()
         {
             if (root == null || frame == null) return;
@@ -3646,6 +3854,8 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Dựng nội dung body theo dịch vụ: dùng layout có sẵn nếu đã có (chỉ bật hiển thị + cập nhật),
+        //   nâng cấp layout cũ của Chiến Lược/Cổng dịch chuyển, nếu không thì xóa body và dựng mới bằng code.
         void Rebuild()
         {
             if (service == Service.Forge && body.Find("Forge Inventory") != null)
@@ -3718,6 +3928,7 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Tạo (nếu chưa có) thanh phân trang ‹ trang › cho lưới vật phẩm và gắn click (Lò Rèn hoặc Giao Thương).
         void MakePageControls(Transform parent, bool forge)
         {
             Transform pagesT = parent.Find("Item Pages");
@@ -3779,6 +3990,7 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Cập nhật nhãn 'trang / tổng số trang' của thanh phân trang.
         void UpdatePageLabel(Transform parent, int page, int count, int pageSize)
         {
             if (parent == null) return;
@@ -3786,6 +3998,8 @@ namespace Cainos.PixelArtTopDown_Basic
             if (label != null) label.GetComponent<TMP_Text>().text = (page + 1) + " / " + Mathf.Max(1, (count + pageSize - 1) / pageSize);
         }
 
+        // Mô tả: Hiện icon vật phẩm trong ô: sprite, số lượng (nếu > 1) và huy hiệu qua ItemSlotBadgeHelper
+        //   (đang mặc, dấu đã sở hữu); khi tắt huy hiệu thì chỉ gắn tooltip tên.
         void ShowItemIcon(Transform slot, ItemData item, int count, bool showBadges = true, bool showOwnedCheck = false, bool isCatalogPreview = false)
         {
             if (slot == null) return;
@@ -3836,6 +4050,7 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Chỉ bật layout của dịch vụ 'show', tắt layout của các dịch vụ khác trong body.
         void SetStaticLayoutVisibility(Service show)
         {
             Transform magic = body.Find("Magic Layout");
@@ -3856,6 +4071,8 @@ namespace Cainos.PixelArtTopDown_Basic
             if (memorial != null) memorial.gameObject.SetActive(show == Service.Memorial);
         }
 
+        // Mô tả: Dựng bằng code giao diện Bia Chiến Lược: 2 tab VÕ KỸ (KIẾM & CUNG) / CHỈ SỐ MẠNG NHỆN,
+        //   danh sách + chi tiết võ kỹ, thanh gán phím, biểu đồ radar và bảng cộng điểm.
         void Combat()
         {
             SetFrame("popup_frame_steel_cyan");
@@ -4003,24 +4220,10 @@ namespace Cainos.PixelArtTopDown_Basic
             var chartGraphic = chartGo.GetComponent<DungeonMerchant.UI.RadarChartGraphic>();
             chartGraphic.raycastTarget = false;
 
-            // 6 Axis Vertex Labels around the hexagon
-            Vector2[] labelAnchors =
-            {
-                new Vector2(0.50f, 0.90f), // 0: Top (Tấn Công)
-                new Vector2(0.88f, 0.70f), // 1: Top-Right (Chí Mạng)
-                new Vector2(0.88f, 0.30f), // 2: Bottom-Right (Nhanh Nhẹn)
-                new Vector2(0.50f, 0.11f), // 3: Bottom (Sinh Lực)
-                new Vector2(0.12f, 0.30f), // 4: Bottom-Left (Phòng Thủ)
-                new Vector2(0.12f, 0.70f)  // 5: Top-Left (Tinh Thần)
-            };
+            // Axis vertex labels; EnsureStatAxisLayout places them around the N-gon.
             for (int i = 0; i < DungeonMerchant.Player.PlayerStats.StatAxisCount; i++)
-            {
-                Vector2 a = labelAnchors[i];
                 Txt("Axis Label " + i, radarPanel, DungeonMerchant.Player.PlayerStats.StatAxisNames[i], 12, Color.white,
-                    new Vector2(Mathf.Clamp01(a.x - 0.14f), Mathf.Clamp01(a.y - 0.06f)),
-                    new Vector2(Mathf.Clamp01(a.x + 0.14f), Mathf.Clamp01(a.y + 0.06f)),
-                    Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
-            }
+                    new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-65f, -20f), new Vector2(65f, 20f), TextAlignmentOptions.Center);
 
             Txt("Radar Legend", radarPanel, "<color=#38BDF8>■ Hiện tại</color>     <color=#FBBF24>■ Xem trước</color>", 12, Color.white,
                 new Vector2(0.05f, 0.01f), new Vector2(0.95f, 0.06f), Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
@@ -4066,6 +4269,7 @@ namespace Cainos.PixelArtTopDown_Basic
             skillsTab.gameObject.SetActive(tab == 0);
         }
 
+        // Mô tả: Dựng bằng code giao diện Bia Nhiệm Vụ: 3 tab, danh sách nhiệm vụ, khung chi tiết và các nút.
         void Quest()
         {
             SetFrame("popup_frame_brass");
@@ -4144,6 +4348,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 new Vector2(.64f, 0f), new Vector2(.94f, 0f), new Vector2(4, 8), new Vector2(0, 54), delegate { });
         }
 
+        // Mô tả: Dựng bằng code giao diện Bia Giao Thương: 3 tab MUA/BÁN/TRAO ĐỔI, bộ lọc, lưới vật phẩm, thẻ chi tiết và nút.
         void Trade()
         {
             SetFrame("popup_frame_brass");
@@ -4213,6 +4418,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(-145, 10), new Vector2(290, 48), delegate { });
         }
 
+        // Mô tả: Dựng bằng code giao diện Bia Phù Thủy: lưới 12 ô phép có phân trang và khung chi tiết phép.
         void Magic()
         {
             SetFrame("popup_frame_steel_cyan");
@@ -4287,6 +4493,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(-100, 4), new Vector2(200, 44), delegate { });
         }
 
+// Mô tả: Dựng bằng code giao diện Lò Rèn: kho vật phẩm (lưới + phân trang) và khung chi tiết/nguyên liệu/nút.
 void Forge()
 {
     SetFrame("popup_frame_steel_gold");
@@ -4300,7 +4507,7 @@ void Forge()
         new Vector2(.04f, 1), new Vector2(.96f, 1), new Vector2(0, -48), new Vector2(0, -10),
         TextAlignmentOptions.Center);
 
-    string[] weapons = { "THANH KIẾM DŨNG SĨ", "KIẾM SẮT", "RÌU CHIẾN", "KHIÊN ĐỒNG", "CUNG GỖ" };
+    string[] weapons = { "THANH KIẾM DŨNG SĨ", "KIẾM SẮT", "RÌU CHIẾN", "CUNG GỖ" };
     for (int i = 0; i < weapons.Length; i++)
     {
         int index = i;
@@ -4357,6 +4564,7 @@ void Forge()
     Action(detail, "NÂNG CẤP", "btn_ornate_gold");
 }
 
+        // Mô tả: Dựng bằng code giao diện Cổng Dịch Chuyển: 2 tab HẦM NGỤC/VÙNG ĐẤT, danh sách điểm đến và khung thông tin.
         void Memorial()
         {
             SetFrame("popup_frame_brass");
@@ -4378,6 +4586,7 @@ void Forge()
                 new Vector2(.08f, .04f), new Vector2(.92f, .16f), Vector2.zero, Vector2.zero, delegate { });
         }
 
+        // Mô tả: Tiện ích dựng thanh tab chung từ danh sách nhãn (bấm đổi tab và dựng lại).
         void Tabs(string[] labels)
         {
             RectTransform bar=Rect("Tabs",body,new Vector2(0,1),new Vector2(1,1),new Vector2(0,-47),Vector2.zero);
@@ -4388,6 +4597,7 @@ void Forge()
             }
         }
 
+        // Mô tả: Tiện ích dựng danh sách dòng có icon + tên (bấm để chọn dòng).
         void Rows(RectTransform panel,string[] names,float height,string icon)
         {
             for(int i=0;i<names.Length;i++)
@@ -4399,6 +4609,7 @@ void Forge()
             }
         }
 
+        // Mô tả: Tiện ích dựng lưới ô vật phẩm cols×rows căn giữa trong panel.
         void Grid(RectTransform panel,string[] names,int cols,int rows,float cell,float gap,float panelWidth)
         {
             float left=(panelWidth-(cols*cell+(cols-1)*gap))*.5f;
@@ -4414,6 +4625,7 @@ void Forge()
             }
         }
 
+        // Mô tả: Tiện ích dựng dòng trạng thái và nút hành động ở cuối panel (dạng minh họa).
         void Action(RectTransform panel,string label,string button)
         {
             string message=actionUsed?"Đã xác nhận demo • không trừ vật phẩm.":"Dữ liệu/công thức hiện là minh họa.";
@@ -4421,26 +4633,34 @@ void Forge()
             Btn("Action",panel,actionUsed?"ĐÃ XÁC NHẬN":label,button,new Vector2(.5f,0),new Vector2(.5f,0),new Vector2(-132,12),new Vector2(264,52),delegate{actionUsed=true;Rebuild();});
         }
 
+        // Mô tả: Đổi sprite khung popup (kiểu Sliced) theo tên sprite.
         void SetFrame(string name){Image image=frame.GetComponent<Image>();image.sprite=SpriteFor(name);image.type=Image.Type.Sliced;}
+        // Mô tả: Trả về phần tử đang chọn trong mảng (kẹp chỉ số selected).
         string Selected(string[] a){return a.Length==0?string.Empty:a[Mathf.Clamp(selected,0,a.Length-1)];}
+        // Mô tả: Tra sprite UI theo tên trong bộ kit (spriteNames ↔ kitSprites).
         Sprite SpriteFor(string name){if(spriteNames==null||kitSprites==null)return null;for(int i=0;i<spriteNames.Length&&i<kitSprites.Length;i++)if(spriteNames[i]==name)return kitSprites[i];return null;}
+        // Mô tả: Tiện ích tạo GameObject có RectTransform với anchor/offset (hoặc vị trí/kích thước nếu anchor trùng nhau).
         RectTransform Rect(string name,Transform parent,Vector2 amin,Vector2 amax,Vector2 omin,Vector2 omax)
         {
             GameObject go=new GameObject(name,typeof(RectTransform));go.transform.SetParent(parent,false);RectTransform rt=(RectTransform)go.transform;rt.anchorMin=amin;rt.anchorMax=amax;
             if(amin==amax){rt.anchoredPosition=omin;rt.sizeDelta=omax;}else{rt.offsetMin=omin;rt.offsetMax=omax;}return rt;
         }
+        // Mô tả: Tiện ích tạo panel có Image (sprite kit, kiểu Sliced).
         RectTransform Panel(string name,Transform parent,string sprite,Vector2 amin,Vector2 amax,Vector2 omin,Vector2 omax)
         {
             RectTransform rt=Rect(name,parent,amin,amax,omin,omax);Image image=rt.gameObject.AddComponent<Image>();image.sprite=SpriteFor(sprite);image.type=Image.Type.Sliced;return rt;
         }
+        // Mô tả: Tiện ích tạo Image hiển thị sprite kit.
         Image Img(string name,Transform parent,string sprite,Vector2 amin,Vector2 amax,Vector2 omin,Vector2 omax)
         {
             RectTransform rt=Rect(name,parent,amin,amax,omin,omax);Image image=rt.gameObject.AddComponent<Image>();image.sprite=SpriteFor(sprite);image.type=Image.Type.Sliced;image.raycastTarget=false;return image;
         }
+        // Mô tả: Tiện ích tạo TextMeshProUGUI với cỡ chữ, màu và căn lề.
         TMP_Text Txt(string name,Transform parent,string value,int size,Color color,Vector2 amin,Vector2 amax,Vector2 omin,Vector2 omax,TextAlignmentOptions align)
         {
             RectTransform rt=Rect(name,parent,amin,amax,omin,omax);TMP_Text t=rt.gameObject.AddComponent<TextMeshProUGUI>();t.text=value;t.fontSize=size;t.color=color;t.alignment=align;t.textWrappingMode=TextWrappingModes.Normal;t.raycastTarget=false;return t;
         }
+        // Mô tả: Tiện ích tạo Button có nền sprite, nhãn chữ và hành động click.
         Button Btn(string name,Transform parent,string label,string sprite,Vector2 amin,Vector2 amax,Vector2 omin,Vector2 omax,UnityEngine.Events.UnityAction action)
         {
             RectTransform rt=Rect(name,parent,amin,amax,omin,omax);Image image=rt.gameObject.AddComponent<Image>();image.sprite=SpriteFor(sprite);image.type=Image.Type.Sliced;

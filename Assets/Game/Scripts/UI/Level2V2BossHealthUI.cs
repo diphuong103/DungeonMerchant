@@ -5,6 +5,9 @@ using UnityEngine.UI;
 
 namespace DungeonMerchant.UI
 {
+    // [TÌM] thanh máu boss màn 2
+    // [TIM] thanh mau boss man 2
+    // [BC-UI][BC-BOSS] Thanh máu boss Level 2.
     /// <summary>Ornate, fixed-screen boss health bar for the Level 2 V2 encounter.</summary>
     [DisallowMultipleComponent]
     public sealed class Level2V2BossHealthUI : MonoBehaviour
@@ -28,12 +31,16 @@ namespace DungeonMerchant.UI
         [SerializeField] private Image[] phaseDiamonds = new Image[PhaseCount];
         private int litPhaseCount = -1;
 
+        // Mô tả: Dựng thanh máu boss nếu chưa có trong prefab và tìm boss màn 2.
         private void Awake()
         {
             if (panel == null) Build();
             FindBoss();
         }
 
+        // Mô tả: Mỗi khung hình: ẩn thanh khi chưa có boss, boss chưa khởi tạo hoặc đã chết.
+        //   Đặt thanh trên đầu boss (ẩn nếu boss ngoài màn hình), cập nhật phần trăm máu (màu đỏ sẫm → cam),
+        //   tên boss, số máu 'hiện tại / tối đa' và 5 viên kim cương giai đoạn sáng theo tỉ lệ máu.
         private void Update()
         {
             if (boss == null) FindBoss();
@@ -65,12 +72,15 @@ namespace DungeonMerchant.UI
             }
         }
 
+        // Mô tả: Tìm EnemyBrain có IsBoss trong cảnh (kể cả đang ẩn).
         private void FindBoss()
         {
             foreach (EnemyBrain candidate in FindObjectsByType<EnemyBrain>(FindObjectsInactive.Include, FindObjectsSortMode.None))
                 if (candidate.IsBoss) { boss = candidate; return; }
         }
 
+        // Mô tả: Chiếu đỉnh sprite boss sang tọa độ màn hình, kẹp để thanh không tràn khỏi mép màn hình,
+        //   rồi đổi sang tọa độ cục bộ của Canvas. Trả false nếu boss ngoài màn hình hoặc thiếu tham chiếu.
         private bool PlaceAboveBoss()
         {
             Camera camera = Camera.main;
@@ -99,6 +109,8 @@ namespace DungeonMerchant.UI
             return true;
         }
 
+        // Mô tả: Tạo thanh máu boss bằng code (có thể chạy từ menu chuột phải 'Create Editable Boss Bar'):
+        //   khung ảnh, nền + chữ tên boss, nền + thanh máu dạng Filled ngang, chữ số máu, 5 viên kim cương giai đoạn.
         [ContextMenu("Create Editable Boss Bar")]
         private void Build()
         {
@@ -159,13 +171,15 @@ namespace DungeonMerchant.UI
             panel.SetActive(false);
         }
 
+        // Mô tả: Đổi tên GameObject boss thành tiêu đề hiển thị; boss orc/cự thần → 'CỰ THẦN ĐẦM LẦY'.
         private static string GetBossTitle(string objectName)
         {
             string normalized = objectName.ToLowerInvariant();
-            if (normalized.Contains("orc") || normalized.Contains("cự thần")) return "CỰ THẦN HẦM NGỤC";
+            if (normalized.Contains("orc") || normalized.Contains("cự thần")) return "CỰ THẦN ĐẦM LẦY";
             return objectName.Replace('_', ' ').ToUpperInvariant();
         }
 
+        // Mô tả: Tạo một Image UI con, neo góc trên-trái, với vị trí, kích thước, sprite và màu cho trước (không nhận click).
         private static Image CreateImage(string name, RectTransform parent, Sprite sprite, Vector2 topLeftPosition,
             Vector2 size, Color color)
         {
@@ -185,6 +199,7 @@ namespace DungeonMerchant.UI
             return image;
         }
 
+        // Mô tả: Tạo một chữ TextMeshPro căn giữa, neo cạnh trên, cỡ chữ và màu cho trước, không xuống dòng.
         private static TMP_Text MakeCenteredText(string name, RectTransform parent, Vector2 pos, Vector2 size,
             float fontSize, Color color)
         {
@@ -197,7 +212,7 @@ namespace DungeonMerchant.UI
             rect.sizeDelta = size;
             var text = go.GetComponent<TMP_Text>();
             text.font = TMP_Settings.defaultFontAsset;
-            text.text = "CỰ THẦN HẦM NGỤC";
+            text.text = "CỰ THẦN ĐẦM LẦY";
             text.fontSize = fontSize;
             text.color = color;
             text.alignment = TextAlignmentOptions.Center;

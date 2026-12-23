@@ -15,13 +15,17 @@ namespace FourSeasonsWorld
             var item=database!=null?database.Get(id):null;if(item==null || amount<=0)return null;
             var go=new GameObject("Outdoor loot "+id);go.transform.SetParent(world.transform);go.transform.position=position;
             var sr=go.AddComponent<SpriteRenderer>();sr.sprite=item.Icon;sr.sortingLayerName="Layer 3";sr.sortingOrder=2;
-            if(sr.sprite!=null)go.transform.localScale=Vector3.one*(.55f/Mathf.Max(sr.sprite.bounds.size.x,sr.sprite.bounds.size.y));
+            DungeonMerchant.World.GroundLootVisual.Apply(go,item,amount);
             var pickup=go.AddComponent<OutdoorPickup>();pickup.world=world;pickup.itemId=id;pickup.quantity=amount;pickup.expiresAt=Time.time+Mathf.Max(5f,displaySeconds);return pickup;
         }
         public bool TryCollect(PlayerInventory inventory)
         {
             if(claimed || inventory==null || !inventory.AddItem(itemId,quantity))return false;
-            claimed=true;DungeonMerchant.Core.AudioService.Cue("pickup");Destroy(gameObject);return true;
+            string itemName=inventory.Database!=null && inventory.Database.TryGet(itemId,out ItemData item)?item.ItemName:itemId;
+            DungeonMerchant.Core.GameNotifications.Raise($"Đã nhặt {itemName} x{quantity} vào túi.");
+            FSFloatingText.Spawn(transform.position+Vector3.up*.35f,"+"+quantity+" "+itemName,
+                new Color(.72f,1f,.82f),SortingLayer.NameToID("Layer 3"));
+            claimed=true;DungeonMerchant.Core.AudioService.Cue("pickup");DungeonMerchant.UI.FirstTimeHints.Show("pickup-item");Destroy(gameObject);return true;
         }
         void Update()
         {

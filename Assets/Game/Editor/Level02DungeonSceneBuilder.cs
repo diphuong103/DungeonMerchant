@@ -267,7 +267,7 @@ public static class Level02DungeonSceneBuilder
             Rigidbody2D body = go.AddComponent<Rigidbody2D>();
             body.bodyType = RigidbodyType2D.Static;
             TilemapCollider2D tileCollider = go.AddComponent<TilemapCollider2D>();
-            tileCollider.usedByComposite = true;
+            tileCollider.compositeOperation = Collider2D.CompositeOperation.Merge;
             CompositeCollider2D composite = go.AddComponent<CompositeCollider2D>();
             composite.geometryType = CompositeCollider2D.GeometryType.Outlines;
         }

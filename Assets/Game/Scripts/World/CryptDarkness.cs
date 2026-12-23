@@ -5,6 +5,9 @@ namespace DungeonMerchant.World
 {
     // A multiplicative camera mask also darkens unlit sprites, enemy bars and world VFX.
     // Screen Space Overlay canvases render afterward, so HUD and menus stay readable.
+    // [TÌM] bóng tối màn 1 | ánh sáng màn 1
+    // [TIM] bong toi man 1 | anh sang man 1
+    // [BC-LIGHT] Bóng tối Hầm mộ: lớp phủ tối có vùng sáng quanh người chơi và các nguồn sáng; bán kính sáng giảm dần, nhặt đốm sáng để nới rộng.
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Camera))]
     public sealed class CryptDarkness : MonoBehaviour
@@ -35,11 +38,18 @@ namespace DungeonMerchant.World
         private Texture2D sightTexture;
         private readonly Color[] sightSamples = new Color[256];
         private float nextSightUpdate;
+        // Mô tả: Độ tối hiện tại của màn hầm mộ (0 = sáng, 1 = tối hoàn toàn).
         public float Darkness => darkness;
+        // Mô tả: Bán kính vùng sáng quanh người chơi.
         public float PlayerRadius => playerRadius;
+        // Mô tả: Đặt độ tối (kẹp 0..1).
         public void SetDarkness(float amount) { darkness = Mathf.Clamp01(amount); }
+        // Mô tả: Đặt bán kính sáng quanh người chơi (tối thiểu 0.1); CryptLevelController gọi khi đèn hao dần/được nạp.
         public void SetPlayerRadius(float radius) { playerRadius = Mathf.Max(0.1f, radius); }
 
+        // Mô tả: Chỉ chạy khi Play: yêu cầu material bóng tối và camera orthographic.
+        //   Tạo bản sao material, mesh quad và GameObject mặt nạ con của camera, đặt ở sorting layer cuối/order cao nhất để phủ toàn màn hình.
+        //   Đăng ký sự kiện beginCameraRendering để cập nhật mặt nạ mỗi khung hình (URP).
         private void OnEnable()
         {
             if (!Application.isPlaying) return;
@@ -69,16 +79,21 @@ namespace DungeonMerchant.World
             RenderPipelineManager.beginCameraRendering += OnBeginCameraRendering;
         }
 
+        // Mô tả: Với Built-in pipeline (không có SRP): cập nhật mặt nạ bóng tối trước khi camera vẽ.
         private void OnPreCull()
         {
             if (GraphicsSettings.currentRenderPipeline == null) UpdateMask();
         }
 
+        // Mô tả: Với URP/SRP: chỉ cập nhật mặt nạ khi đúng camera này bắt đầu render.
         private void OnBeginCameraRendering(ScriptableRenderContext context, Camera camera)
         {
             if (camera == view && GraphicsSettings.currentRenderPipeline != null) UpdateMask();
         }
 
+        // Mô tả: Cập nhật mặt nạ bóng tối mỗi khung hình: phóng quad phủ kín khung nhìn camera.
+        //   Gom tối đa 64 nguồn sáng: quanh người chơi, đuốc/đèn trong cảnh (CryptLightSource), điểm dễ nhìn (CryptReadability), ánh sáng kỹ năng/đạn phép.
+        //   Bỏ qua nguồn sáng ngoài màn hình; đẩy mảng vị trí/màu/đuôi sáng, độ tối, tầm nhìn môi trường vào shader rồi cập nhật mặt nạ tầm nhìn.
         private void UpdateMask()
         {
             if (instanceMaterial == null || maskRenderer == null) return;
@@ -125,6 +140,8 @@ namespace DungeonMerchant.World
             UpdateSight();
         }
 
+        // Mô tả: Tạo mặt nạ tầm nhìn (chặn sáng sau tường): cứ 0.075s bắn 256 tia quanh người chơi.
+        //   Độ dài mỗi tia lấy từ CryptLevelController.LightSightLength (tối đa 50), ghi vào texture 256x1 cho shader dùng.
         private void UpdateSight()
         {
             var run = DungeonMerchant.Levels.CryptLevelController.Instance;
@@ -151,6 +168,7 @@ namespace DungeonMerchant.World
             instanceMaterial.SetFloat("_HasSightMask", 1f);
         }
 
+        // Mô tả: Thêm một nguồn sáng vào mảng gửi shader: vị trí + bán kính + độ mềm viền, màu + cường độ, điểm cuối (mặc định trùng vị trí).
         private void AddLight(ref int count, Vector2 position, float radius, Color color, float intensity, float softness)
         {
             positions[count] = new Vector4(position.x, position.y, radius, softness);
@@ -159,6 +177,8 @@ namespace DungeonMerchant.World
             count++;
         }
 
+        // Mô tả: Thêm ánh sáng của kỹ năng (SkillLightEmitter) đang hoạt động, lọc theo loại đạn hoặc không phải đạn.
+        //   Đạn phép có vệt sáng: điểm cuối (TrailEnd) được ghi vào mảng ends để shader vẽ thành dải sáng.
         private void AddSkillLights(ref int count, float halfWidth, float halfHeight, bool projectiles)
         {
             foreach (var light in SkillLightEmitter.Active)
@@ -175,6 +195,7 @@ namespace DungeonMerchant.World
             }
         }
 
+        // Mô tả: Hủy đăng ký sự kiện render, tắt và giải phóng mặt nạ, mesh, material, texture tầm nhìn đã tạo.
         private void OnDisable()
         {
             RenderPipelineManager.beginCameraRendering -= OnBeginCameraRendering;
@@ -184,6 +205,7 @@ namespace DungeonMerchant.World
             mask = null; mesh = null; instanceMaterial = null; maskRenderer = null;
         }
 
+        // Mô tả: Hủy một tài nguyên Unity: Destroy khi đang Play, DestroyImmediate khi ở Editor.
         private static void Release(Object resource)
         {
             if (resource == null) return;

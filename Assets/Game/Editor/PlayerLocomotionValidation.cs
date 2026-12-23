@@ -186,8 +186,12 @@ public static class PlayerLocomotionValidation
             Set(controller, "movement", new Vector2(1, 1).normalized);
             Set(controller, "isSprinting", true);
             Tick(controller, true, 1f, 0.1f);
-            var lastWalk = profiles[profiles.Count - 1].walk4Dir;
-            Require(Array.IndexOf(lastWalk, renderer.sprite) >= lastWalk.Length * 3 / 4 && !renderer.flipX,
+            // Sprint uses directional run art when the profile has a full stride, otherwise the walk sheet.
+            var lastProfile = profiles[profiles.Count - 1];
+            var sprintSheet = lastProfile.run4Dir != null && lastProfile.run4Dir.Length >= 16 && lastProfile.run4Dir.Length % 4 == 0
+                ? lastProfile.run4Dir
+                : lastProfile.walk4Dir;
+            Require(Array.IndexOf(sprintSheet, renderer.sprite) >= sprintSheet.Length * 3 / 4 && !renderer.flipX,
                 "Diagonal sprint shows side artwork while facing up.");
             report.checks.Add("Diagonal sprint selects the resolved facing, independent of equal input-axis magnitudes.");
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Game/Prefabs/Characters/Player.prefab");

@@ -20,6 +20,8 @@ namespace Cainos.PixelArtTopDown_Basic
         private float shakeUntil, shakeDuration, shakePixels, nextShakeAt;
         private int lastPixelHeight;
 
+        // Mô tả: Rung camera nhẹ khi tung kỹ năng (mạnh: 3 pixel / 0.12 giây, thường: 2 pixel / 0.08 giây), cách nhau tối thiểu 0.1 giây.
+        //   Bỏ qua nếu người chơi tắt rung trong Cài đặt hoặc game đang tạm dừng.
         public void RequestSkillShake(bool strong)
         {
             if (!DungeonMerchant.UI.SkillEffectsSettings.ShakeEnabled || Time.timeScale <= 0f || Time.time < nextShakeAt) return;
@@ -29,6 +31,20 @@ namespace Cainos.PixelArtTopDown_Basic
             nextShakeAt = Time.time + 0.1f;
         }
 
+        // Mô tả: Rung camera theo cường độ (pixel) và thời gian; không cho cú rung yếu ghi đè cú rung mạnh đang diễn ra.
+        //   Được CombatFeedback.Shake gọi khi trúng đòn.
+        /// <summary>Generic shake: intensity is in screen pixels (about 1-4), duration in seconds.</summary>
+        public void RequestShake(float intensity, float duration)
+        {
+            if (!DungeonMerchant.UI.SkillEffectsSettings.ShakeEnabled || Time.timeScale <= 0f || intensity <= 0f || duration <= 0f) return;
+            // Keep a stronger shake that is still running instead of replacing it with a weaker one.
+            if (Time.time < shakeUntil && shakePixels > intensity) return;
+            shakeDuration = Mathf.Clamp(duration, 0.02f, 0.5f);
+            shakePixels = Mathf.Clamp(intensity, 0.5f, 6f);
+            shakeUntil = Time.time + shakeDuration;
+        }
+
+        // Mô tả: Đặt camera trực giao (orthographic), áp mức zoom mặc định khớp pixel, tự tìm người chơi theo tag nếu chưa gán.
         private void Awake()
         {
             controlledCamera = GetComponent<Camera>();
@@ -44,6 +60,14 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // [TÌM] camera theo người chơi
+        // [TIM] camera theo nguoi choi
+        // [BC-CAMERA] Camera bám theo người chơi trong LateUpdate (sau khi nhân vật đã di chuyển), giữ trong biên bản đồ, hỗ trợ phóng to/thu nhỏ.
+        // Mô tả: Chạy sau khi nhân vật đã di chuyển trong frame:
+        //   - Màn hình đổi độ phân giải: tính lại zoom cho khớp pixel.
+        //   - Bỏ độ lệch rung của frame trước, Lerp camera về vị trí người chơi (mượt theo followSpeed), giữ trong biên bản đồ.
+        //   - Thêm độ lệch rung (giảm dần) nếu đang rung.
+        //   - Đọc phím Phóng to / Thu nhỏ (= / -) để đổi mức zoom.
         private void LateUpdate()
         {
             if (Screen.height > 0 && Screen.height != lastPixelHeight)
@@ -69,7 +93,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 transform.position += shakeOffset;
             }
 
-            if (HubMenuHotkeys.WorldInputBlocked || Time.timeScale <= 0f) return;
+            if (DungeonMerchant.Core.WorldInputGate.Blocked || Time.timeScale <= 0f) return;
 
             // The mouse wheel swaps weapons, so zoom has its own keys. One press moves one whole pixel scale.
             int step = (DungeonMerchant.Core.GameInputService.Pressed("ZoomIn") ? 1 : 0)
@@ -78,6 +102,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 SetPixelScale(Mathf.RoundToInt(Screen.height / (2f * pixelArtPixelsPerUnit * controlledCamera.orthographicSize)) + step);
         }
 
+        // Mô tả: Làm tròn mức zoom yêu cầu về một tỉ lệ pixel nguyên (mỗi pixel ảnh = số nguyên pixel màn hình) để pixel art không bị méo.
         private void ApplyPixelAlignedZoom(float requestedSize)
         {
             if (controlledCamera == null || Screen.height <= 0)
@@ -87,6 +112,7 @@ namespace Cainos.PixelArtTopDown_Basic
             SetPixelScale(pixelScale);
         }
 
+        // Mô tả: Đặt orthographicSize theo tỉ lệ pixel nguyên, kẹp trong khoảng minZoom..maxZoom.
         private void SetPixelScale(int pixelScale)
         {
             float largestScale = Screen.height / (2f * pixelArtPixelsPerUnit);
@@ -95,8 +121,10 @@ namespace Cainos.PixelArtTopDown_Basic
             controlledCamera.orthographicSize = largestScale / Mathf.Clamp(pixelScale, farthest, closest);
         }
 
+        // Mô tả: Khi tắt camera: bỏ độ lệch rung còn lại và dừng rung.
         private void OnDisable() { transform.position -= shakeOffset; shakeOffset = Vector3.zero; shakeUntil = 0f; }
 
+        // Mô tả: Giữ khung nhìn camera nằm trong biên bản đồ (theo bounds của renderer nền); bản đồ nhỏ hơn khung nhìn thì căn giữa.
         private void ClampCameraToMap()
         {
             if (!clampToMapBounds || boundsRenderer == null || controlledCamera == null || !controlledCamera.orthographic) return;

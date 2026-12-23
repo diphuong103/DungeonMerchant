@@ -3,17 +3,23 @@ using DungeonMerchant.Player;
 using FourSeasonsWorld;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
 using Cainos.PixelArtTopDown_Basic;
 
 namespace DungeonMerchant.Levels
 {
+    // [TÌM] bàn thờ hồi máu màn 2
+    // [TIM] ban tho hoi mau man 2
     /// <summary>Reusable rest point for the west crypt branch.</summary>
     [DisallowMultipleComponent]
     public sealed class Level2V2HealingAltar : MonoBehaviour
     {
         [SerializeField, Min(0.5f)] private float interactionRadius = 2.4f;
-        [SerializeField, Min(1)] private int healthRestored = 55;
-        [SerializeField, Min(1)] private int manaRestored = 35;
+        [Header("Restored per use: a share of the maximum (enemy damage scales by level), never below the flat minimum")]
+        [SerializeField, Range(0.05f, 1f)] private float healthFraction = 0.35f;
+        [SerializeField, Range(0.05f, 1f)] private float manaFraction = 0.35f;
+        [SerializeField, Min(1), FormerlySerializedAs("healthRestored")] private int minimumHealth = 55;
+        [SerializeField, Min(1), FormerlySerializedAs("manaRestored")] private int minimumMana = 35;
         [SerializeField, Min(1f)] private float cooldownSeconds = 45f;
 
         private Transform player;
@@ -21,6 +27,7 @@ namespace DungeonMerchant.Levels
         private TextMeshPro prompt;
         private float readyAt;
 
+        // Mô tả: Tạo dòng chữ nhắc (TextMeshPro) phía trên tế đàn, ẩn sẵn cho tới khi người chơi đến gần.
         private void Awake()
         {
             var promptObject = new GameObject("Healing Altar Prompt");
@@ -38,6 +45,9 @@ namespace DungeonMerchant.Levels
             if (renderer != null) renderer.sortingOrder = 100;
         }
 
+        // Mô tả: Mỗi frame: tìm người chơi, hiện chữ nhắc khi đứng gần (đếm ngược nếu đang hồi).
+        //   Khi bấm phím Tương tác (và không có UI chặn): nếu máu/mana đã đầy thì báo;
+        //   ngược lại hồi 35% máu và mana tối đa (tối thiểu 55 máu / 35 mana), đặt thời gian hồi 45 giây, phát âm thanh và chữ "HỒI PHỤC".
         private void Update()
         {
             if (Time.timeScale <= 0f) { if (prompt != null) prompt.gameObject.SetActive(false); return; }
@@ -60,17 +70,20 @@ namespace DungeonMerchant.Levels
                         ? $"ĐÀN HỒI PHỤC · {Mathf.CeilToInt(readyAt - Time.time)}s"
                         : GameplayInput.InteractionLabel + " NGHỈ TẠI TẾ ĐÀN";
             }
-            if (!near || Time.time < readyAt || HubMenuHotkeys.WorldInputBlocked || !GameplayInput.InteractionPressed) return;
+            if (!near || Time.time < readyAt || DungeonMerchant.Core.WorldInputGate.Blocked || !GameplayInput.InteractionPressed) return;
             if (stats == null || stats.CurrentHealth >= stats.MaxHealth && stats.CurrentMana >= stats.MaxMana)
             {
                 CryptLevelController.Instance?.Notify("Sinh lực và mana đã đầy.", 1.5f);
                 return;
             }
 
+            int healthRestored = Mathf.Max(minimumHealth, Mathf.CeilToInt(stats.MaxHealth * healthFraction));
+            int manaRestored = Mathf.Max(minimumMana, Mathf.CeilToInt(stats.MaxMana * manaFraction));
             stats.RestoreHealth(healthRestored);
             stats.RestoreMana(manaRestored);
             readyAt = Time.time + cooldownSeconds;
             DungeonMerchant.Core.AudioService.Cue("service");
+            DungeonMerchant.UI.FirstTimeHints.Show("altar");
             var spriteRenderer = GetComponent<SpriteRenderer>();
             FSFloatingText.Spawn(transform.position + Vector3.up * 1.35f,
                 $"HỒI PHỤC +{healthRestored} MÁU · +{manaRestored} MANA",

@@ -37,75 +37,189 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 37b4c374aafe0ab4b8443c8c09d270e3, type: 3}
   cues:
   - id: attack
-    clip: {fileID: 8300000, guid: 61a9ddf3479f1044db73b6ee34cd2203, type: 3}
+    clip: {fileID: 8300000, guid: 2a8b11cbedfe65046aa4622dad70d47e, type: 3}
+    variations:
+    - {fileID: 8300000, guid: 6bd38c543149f7b4e9efee0b3010b7c6, type: 3}
+    - {fileID: 8300000, guid: 43566717bd294f84191115b25d491e5b, type: 3}
     ui: 0
-    volume: 0.35
-    cooldown: 0.08
+    volume: 0.55
+    cooldown: 0.06
+    pitch: 1
+    pitchJitter: 0.08
   - id: weapon-skill
-    clip: {fileID: 8300000, guid: ea149a316a526994f9d4c1b4ecc34689, type: 3}
+    clip: {fileID: 8300000, guid: ebdad0d2eebbb9c458fa43303760de27, type: 3}
+    variations:
+    - {fileID: 8300000, guid: 216292feb2eeb764aad39029c54062e1, type: 3}
     ui: 0
     volume: 0.6
     cooldown: 0.08
+    pitch: 1
+    pitchJitter: 0.05
   - id: magic-skill
-    clip: {fileID: 8300000, guid: f20a1f377d4500d4682703a22ac9fb4f, type: 3}
+    clip: {fileID: 8300000, guid: 497eedc6f663a194fb42fb3d3b560cba, type: 3}
+    variations:
+    - {fileID: 8300000, guid: c77455869db1ad74184ecc87a62b5592, type: 3}
     ui: 0
     volume: 0.5
     cooldown: 0.08
+    pitch: 1
+    pitchJitter: 0.05
   - id: hurt
-    clip: {fileID: 8300000, guid: 74b82aca2e2da8a45a79f3ddd4bb5ad2, type: 3}
+    clip: {fileID: 8300000, guid: 339b1f575592c5f4c88ffab96c6a06cb, type: 3}
+    variations:
+    - {fileID: 8300000, guid: 7d5c7ecf8aa70c74cb68377561944973, type: 3}
+    - {fileID: 8300000, guid: 1ac421cdccea33140b9fc4bff9172195, type: 3}
     ui: 0
     volume: 0.6
     cooldown: 0.2
+    pitch: 1
+    pitchJitter: 0.06
   - id: death
     clip: {fileID: 8300000, guid: da5044b07c6ac634eb69e9e36f4f43f5, type: 3}
+    variations: []
     ui: 0
     volume: 0.75
     cooldown: 0.5
+    pitch: 1
+    pitchJitter: 0
   - id: enemy-death
-    clip: {fileID: 8300000, guid: 76c7d316de79e014482cd5c23ab790f8, type: 3}
+    clip: {fileID: 8300000, guid: 3472e08d4e451f84ca65cd724af218db, type: 3}
+    variations:
+    - {fileID: 8300000, guid: c430b35cda2244f4d91ab83598ac8ae0, type: 3}
+    - {fileID: 8300000, guid: ed9b5b4d7aa914440bdc4b5ea0a3537b, type: 3}
+    - {fileID: 8300000, guid: b18c1b00c84a6c049bf563e045699d47, type: 3}
     ui: 0
-    volume: 0.55
-    cooldown: 0.08
+    volume: 0.5
+    cooldown: 0.06
+    pitch: 1
+    pitchJitter: 0.08
   - id: pickup
     clip: {fileID: 8300000, guid: 2d2469e0ba1ad8947b6c250d4cb68ecd, type: 3}
+    variations: []
     ui: 0
     volume: 0.45
     cooldown: 0.08
+    pitch: 1
+    pitchJitter: 0
   - id: service
     clip: {fileID: 8300000, guid: 037510de58548bf49bb442ff8b9280d8, type: 3}
+    variations: []
     ui: 0
     volume: 0.5
     cooldown: 0.1
+    pitch: 1
+    pitchJitter: 0
   - id: npc
     clip: {fileID: 8300000, guid: 78ea9af882152de47895436477c478c3, type: 3}
+    variations: []
     ui: 1
     volume: 0.4
     cooldown: 0.15
+    pitch: 1
+    pitchJitter: 0
   - id: ui
     clip: {fileID: 8300000, guid: eb14db294aee2bf4f8cb1c50458d8cb2, type: 3}
+    variations: []
     ui: 1
     volume: 0.35
     cooldown: 0.05
+    pitch: 1
+    pitchJitter: 0
   - id: warning
     clip: {fileID: 8300000, guid: 781dbc582979a3d4a9d43d66025dfc53, type: 3}
+    variations: []
     ui: 0
     volume: 0.28
     cooldown: 0.25
+    pitch: 1
+    pitchJitter: 0
   - id: impact
-    clip: {fileID: 8300000, guid: 31f7800ac5275964faaf28f3008b8212, type: 3}
+    clip: {fileID: 8300000, guid: f486062bf935942498837950c88da261, type: 3}
+    variations:
+    - {fileID: 8300000, guid: 98ddae79455ff36498f8d3680e8cbbdd, type: 3}
+    - {fileID: 8300000, guid: 3cec6801bce510248ace5a053ec4d776, type: 3}
+    - {fileID: 8300000, guid: 60a3a1384f338814a85d79cc58b00525, type: 3}
     ui: 0
-    volume: 0.45
-    cooldown: 0.08
+    volume: 0.55
+    cooldown: 0.04
+    pitch: 1
+    pitchJitter: 0.1
   - id: victory
     clip: {fileID: 8300000, guid: 37167ad2f78ae8b4da7d1f74a746297a, type: 3}
+    variations: []
     ui: 0
     volume: 0.85
     cooldown: 2
+    pitch: 1
+    pitchJitter: 0
   - id: potion
     clip: {fileID: 8300000, guid: 562cde54be5a36f4e8835fbdfd221603, type: 3}
+    variations: []
     ui: 0
     volume: 0.4
     cooldown: 0.1
+    pitch: 1
+    pitchJitter: 0
+  - id: attack-heavy
+    clip: {fileID: 8300000, guid: 1d8c9ec2885a2bb4f978bfa2eee7ca80, type: 3}
+    variations: []
+    ui: 0
+    volume: 0.65
+    cooldown: 0.06
+    pitch: 1
+    pitchJitter: 0.05
+  - id: punch
+    clip: {fileID: 8300000, guid: 472aa61359d28194ab9b175f4acee820, type: 3}
+    variations:
+    - {fileID: 8300000, guid: b72218aeaa1764a429be5a61b10c4211, type: 3}
+    - {fileID: 8300000, guid: cf18941e413dee54290d697d0f9467d9, type: 3}
+    ui: 0
+    volume: 0.5
+    cooldown: 0.05
+    pitch: 1
+    pitchJitter: 0.1
+  - id: bow
+    clip: {fileID: 8300000, guid: 7fc2a8c2a4913fc47ae2f57544826c61, type: 3}
+    variations: []
+    ui: 0
+    volume: 0.6
+    cooldown: 0.05
+    pitch: 1
+    pitchJitter: 0.06
+  - id: bow-skill
+    clip: {fileID: 8300000, guid: e4de230551823c846bef499a7eeb6707, type: 3}
+    variations: []
+    ui: 0
+    volume: 0.7
+    cooldown: 0.08
+    pitch: 1
+    pitchJitter: 0.05
+  - id: skill-ice_shard
+    clip: {fileID: 8300000, guid: 385e42ef709a2104480f49e50e24ea05, type: 3}
+    variations: []
+    ui: 0
+    volume: 0.6
+    cooldown: 0.08
+    pitch: 1
+    pitchJitter: 0.05
+  - id: enemy-swing
+    clip: {fileID: 8300000, guid: 2a8b11cbedfe65046aa4622dad70d47e, type: 3}
+    variations:
+    - {fileID: 8300000, guid: 6bd38c543149f7b4e9efee0b3010b7c6, type: 3}
+    - {fileID: 8300000, guid: 43566717bd294f84191115b25d491e5b, type: 3}
+    ui: 0
+    volume: 0.35
+    cooldown: 0.08
+    pitch: 0.82
+    pitchJitter: 0.06
+  - id: enemy-cast
+    clip: {fileID: 8300000, guid: 497eedc6f663a194fb42fb3d3b560cba, type: 3}
+    variations: []
+    ui: 0
+    volume: 0.3
+    cooldown: 0.12
+    pitch: 1.25
+    pitchJitter: 0.05
   maxVoices: 12
   crossfade: 1.5
   regionDebounce: 0.6

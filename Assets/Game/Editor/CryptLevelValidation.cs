@@ -24,6 +24,8 @@ public static class CryptLevelValidation
     private static readonly string[] StringKeys = { "DungeonMerchant.Player.StatAllocations.v1", "WorldMap.CurrentDungeon", "WorldMap.ReturnScene" };
     [Serializable] private sealed class Pref { public string key, value; public bool exists, isString; }
     [Serializable] private sealed class Prefs { public List<Pref> values = new List<Pref>(); }
+    // 20 regular x15 + 2 elite x35 + 4 mini-boss x70 + boss 200 (Level01Definition experience per tier).
+    private const int ExpectedRunExperience = 850;
     [Serializable] private sealed class Report { public bool passed; public string error; public int spawned, experience, gold; public List<string> checks; }
     private static readonly List<string> checks = new List<string>();
     private static int stage, startXP, startGold;
@@ -53,7 +55,10 @@ public static class CryptLevelValidation
 
     [MenuItem("Dungeon Merchant/Levels/Validate Level 01 Flow")]
     public static void Run()
-    { StartValidation(false); }
+    {
+        // Always a fresh level-1 save: the exact EXP/gold assertions would otherwise depend on the developer's own save.
+        StartValidation(true);
+    }
 
     private static void StartValidation(bool fresh)
     {
@@ -93,7 +98,7 @@ public static class CryptLevelValidation
     }
 
     [MenuItem("Dungeon Merchant/Levels/Preview Level 01 With Isolated Save")]
-    public static void Preview() { Run(); SessionState.SetBool(PreviewKey,true); }
+    public static void Preview() { StartValidation(false); SessionState.SetBool(PreviewKey,true); }
 
     [MenuItem("Dungeon Merchant/Levels/Preview Level 01 With Fresh Level 1 Save")]
     public static void PreviewFresh() { StartValidation(true); SessionState.SetBool(PreviewKey,true); }
@@ -119,6 +124,8 @@ public static class CryptLevelValidation
     {
         if (!SessionState.GetBool(ActiveKey, false) || SessionState.GetBool(PreviewKey,false) || !EditorApplication.isPlaying || finishing) return;
         var run = CryptLevelController.Instance;
+        // Scene changes go through the async SceneLoader (fade + loading bar); loading the hub is not a stall.
+        if (DungeonMerchant.Core.SceneLoader.IsLoading) { deadline = EditorApplication.timeSinceStartup + 60f; return; }
         if (stage == 12 && UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "Gameplay")
         {
             Check(run == null, "Return portal loads Hub and removes dungeon run");
@@ -208,7 +215,7 @@ public static class CryptLevelValidation
                         var potion=run.Inventory.Database.Get("I127");
                         for(int slot=0;slot<run.Inventory.Capacity;slot++) full.Add(new InventoryStack(potion,potion.MaxStack));
                         run.Inventory.RestoreStacks(full);
-                        var drop=UnityEngine.Object.FindObjectsByType<CryptPickup>(FindObjectsSortMode.None).First(p=>p.name=="Bình HP");
+                        var drop=UnityEngine.Object.FindObjectsByType<CryptPickup>(FindObjectsSortMode.None).First(p=>p.name.EndsWith("Bình HP"));
                         Move(run,drop.transform.position); drop.SendMessage("Update");
                         Check(drop!=null && !run.Inventory.AddItem("I127",1), "Full bag leaves guaranteed potion on ground");
                         Check(run.TakeSeal(0), "Z1 clears and grants seal only after all enemies");
@@ -287,7 +294,8 @@ public static class CryptLevelValidation
                     Check(run.Victory && run.TotalSpawned == 27, "Full run wins after exactly 27 spawns");
                     Check(run.AliveCount == 0 && run.PendingSpawns == 0, "Victory cancels remaining enemies and pending spawns");
                     Check(Time.timeScale > 0f && run.Player.GetComponent<Cainos.PixelArtTopDown_Basic.TopDownCharacterController>().enabled, "Victory permits movement and looting");
-                    Check(run.Stats.TotalExperience-startXP == 176, "Exact total EXP reward: 176");
+                    Check(run.ClosedGateCount == 0, "Victory reopens every arena gate so the player can return to the map");
+                    Check(run.Stats.TotalExperience-startXP == ExpectedRunExperience, "Exact total EXP reward: " + ExpectedRunExperience + " (got " + (run.Stats.TotalExperience-startXP) + ")");
                     Check(run.Inventory.Gold-startGold == 196, "Exact total gold reward including chest: 196");
                     completedRun = new Report { spawned=run.TotalSpawned, experience=run.Stats.TotalExperience-startXP, gold=run.Inventory.Gold-startGold };
                     run.Retry(); stage = 8; break;
@@ -295,7 +303,7 @@ public static class CryptLevelValidation
                     if (run.Victory) break;
                     Check(run.CurrentZone==0 && run.Seals.All(s=>!s) && !run.HasCore && run.TotalSpawned==9
                         && run.ResidentGuards.All(g=>!g.IsAlerted), "Retry resets progress and recreates first-wave patrols");
-                    Check(run.Stats.TotalExperience-startXP==176 && run.Inventory.Gold-startGold==196, "Retry preserves earned assets");
+                    Check(run.Stats.TotalExperience-startXP==ExpectedRunExperience && run.Inventory.Gold-startGold==196, "Retry preserves earned assets");
                     Check(run.Stats.CurrentHealth==run.Stats.MaxHealth, "Retry restores full health");
                     Move(run,new Vector2(13f,-23.45f)); stage=9; break;
                 case 9:
@@ -307,11 +315,11 @@ public static class CryptLevelValidation
                 case 11:
                     if (run.Failed) break;
                     Check(run.CurrentZone==0 && run.Seals.All(s=>!s), "Death retry begins at zone one without seals");
-                    Check(run.Stats.TotalExperience-startXP==176 && run.Inventory.Gold-startGold==196, "Death retry preserves previously earned assets");
+                    Check(run.Stats.TotalExperience-startXP==ExpectedRunExperience && run.Inventory.Gold-startGold==196, "Death retry preserves previously earned assets");
                     run.ReturnToHub(); stage=12; break;
                 case 13:
                     if(Time.time<cancelWaitUntil) break;
-                    Check(run.TotalSpawned==25 && run.Stats.TotalExperience-startXP==170 && run.Inventory.Gold-startGold==192,
+                    Check(run.TotalSpawned==25 && run.Stats.TotalExperience-startXP==ExpectedRunExperience-2*15 && run.Inventory.Gold-startGold==192,
                         "Cancelled summons never spawn or grant rewards");
                     Check(run.Effects.childCount==0 && !run.PlayerHealth.IsDead, "Victory leaves no enemy hazards after cancellation");
                     Finish(run,null); break;

@@ -355,7 +355,7 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 1
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 4
 --- !u!58 &6306120820517141957
 CircleCollider2D:
@@ -598,16 +598,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.Enemies.EnemyBrain
   enemyId: hellhound
   isBoss: 0
+  useBossSpecial: 1
   experienceReward: 0
   goldReward: 0
+  goldRewardMax: 0
   maxHealth: 60
   damage: 8
+  defense: 0
   moveSpeed: 2.2
   detectionRadius: 8
   attackRadius: 1.1
   attackCooldown: 1.25
   attackHitTime: 0.5
   patrolRadius: 0.8
+  leashRadius: 0
+  defenseThresholdHealthRatio: 0
+  defenseThresholdDamageReduction: 0
+  defenseThresholdMoveSpeedMultiplier: 1
+  itemDrops: []
   attackType: 0
   projectileSpeed: 5.5
   projectilePrefab: {fileID: 0}

@@ -20,13 +20,17 @@ public sealed class ServiceFeedback : MonoBehaviour
 
     private static string AuthoredCue(string cue)
     {
-        if (cue.StartsWith("outdoor_")) return "attack";
+        if (cue.StartsWith("outdoor_")) return "enemy-swing";
         SpellDefinition spell = SpellCatalog.Get(cue);
-        return spell == null ? "service" : spell.IsPhysical ? "weapon-skill" : "magic-skill";
+        if (spell == null) return "service";
+        if (spell.RequiresBow) return "bow-skill";
+        return spell.IsPhysical ? "weapon-skill" : "magic-skill";
     }
 
     private void Emit(string cue)
     {
+        // A skill may own a dedicated cue ("skill-<id>"); otherwise it shares its category's cue.
+        if (SpellCatalog.Get(cue) != null && DungeonMerchant.Core.AudioService.Cue("skill-" + cue)) return;
         if (DungeonMerchant.Core.AudioService.Cue(AuthoredCue(cue))) return;
         if (source == null) { source = gameObject.AddComponent<AudioSource>(); source.playOnAwake = false; source.spatialBlend = 0; source.volume = .18f; }
         if (!clips.TryGetValue(cue, out var clip))

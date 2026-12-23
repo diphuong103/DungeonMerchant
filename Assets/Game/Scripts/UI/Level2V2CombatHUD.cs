@@ -1,4 +1,6 @@
 using System.Collections;
+using System.Collections.Generic;
+using DungeonMerchant.Enemies;
 using DungeonMerchant.Player;
 using Cainos.PixelArtTopDown_Basic;
 using TMPro;
@@ -25,6 +27,10 @@ namespace DungeonMerchant.UI
         [SerializeField] private Sprite minimapFrame;
         [SerializeField] private Sprite minimapMask;
         [SerializeField] private Sprite playerMapIcon;
+        [Tooltip("Round explorable minimap (HubRefresh/MapHUD art). When its frame is set it replaces the legacy full-map panel.")]
+        [SerializeField] private DungeonMinimap.Art minimapArt;
+        [SerializeField, Min(120f)] private float minimapDiameter = 230f;
+        private DungeonMinimap dungeonMinimap;
         private PlayerHealth health;
         private PlayerStats stats;
         private PlayerInventory inventory;
@@ -36,6 +42,11 @@ namespace DungeonMerchant.UI
         [SerializeField] private TMP_Text identityText;
         [SerializeField] private TMP_Text hpText, mpText, currencyText;
         [SerializeField] private Image hpFill, mpFill;
+        // Stamina and EXP bars match the Hub/Crypt HUD; they are added at runtime to the authored panel.
+        private Image staminaFill, expFill;
+        private TMP_Text staminaText, expText;
+        private int shownStamina = -1, shownMaxStamina = -1, shownExp = -1, shownExpNeed = -1;
+        private static Sprite whiteBarSprite;
         [SerializeField] private Button[] slotButtons = new Button[6];
         [SerializeField] private Image[] slotIcons = new Image[6];
         [SerializeField] private TMP_Text[] slotCounts = new TMP_Text[6];
@@ -43,6 +54,10 @@ namespace DungeonMerchant.UI
         [SerializeField] private TMP_Text[] slotKeys = new TMP_Text[6];
         [SerializeField] private RawImage minimapImage;
         [SerializeField] private Image minimapPlayer;
+        private readonly List<EnemyBrain> minimapEnemies = new List<EnemyBrain>();
+        private readonly List<RectTransform> minimapEnemyMarkers = new List<RectTransform>();
+        private static Sprite enemyDotSprite;
+        private float nextEnemyRefreshAt;
         private Texture2D minimapTexture;
         private Tilemap mapGround;
         private BoundsInt mapCells;
@@ -57,12 +72,15 @@ namespace DungeonMerchant.UI
         {
             ResolvePlayer();
             if (hpFill == null) Build();
+            EnsureProgressBars();
+            if (minimapPlayer != null) minimapPlayer.rectTransform.sizeDelta = new Vector2(24f, 24f);
             for (int i = 0; i < slotButtons.Length; i++)
             {
                 int index = i;
                 if (slotButtons[i] != null) slotButtons[i].onClick.AddListener(() => ActivateSlot(index));
             }
-            BuildMinimapTexture();
+            if (minimapArt.frame != null) BuildDungeonMinimap();
+            else BuildMinimapTexture();
             RefreshIcons();
         }
 
@@ -193,7 +211,7 @@ namespace DungeonMerchant.UI
             var rawRect = (RectTransform)rawObject.transform; rawRect.SetParent(map, false); rawRect.anchorMin = Vector2.zero; rawRect.anchorMax = Vector2.one; rawRect.offsetMin = rawRect.offsetMax = Vector2.zero;
             minimapImage = rawObject.GetComponent<RawImage>(); minimapImage.raycastTarget = false;
             var marker = new GameObject("Player Map Marker", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
-            var markerRect = (RectTransform)marker.transform; markerRect.SetParent(map, false); markerRect.sizeDelta = new Vector2(14f, 14f);
+            var markerRect = (RectTransform)marker.transform; markerRect.SetParent(map, false); markerRect.sizeDelta = new Vector2(24f, 24f);
             minimapPlayer = marker.GetComponent<Image>(); minimapPlayer.sprite = playerMapIcon; minimapPlayer.raycastTarget = false;
         }
 
@@ -242,11 +260,19 @@ namespace DungeonMerchant.UI
         private void Update()
         {
             if (health == null || stats == null || inventory == null || consumables == null) ResolvePlayer();
-            for (int i = 0; i < SpellCatalog.SkillBarSlotCount; i++)
-                if (DungeonMerchant.Core.GameInputService.Pressed("Skill" + (i + 1))) ActivateSkill(i);
-            if (DungeonMerchant.Core.GameInputService.Pressed("QuickItem1")) UsePotion(0);
-            if (DungeonMerchant.Core.GameInputService.Pressed("QuickItem2")) UsePotion(1);
-            UpdateMinimapMarker();
+            // When the shared Hub hotbar (PlayerSkillBarUI / ConsumableQuickBarUI) replaces this Action Bar,
+            // those components own the skill and quick-item keys; handling them here too would fire twice.
+            bool ownsHotbar = slotButtons.Length > 0 && slotButtons[0] != null && slotButtons[0].gameObject.activeInHierarchy;
+            if (ownsHotbar)
+            {
+                for (int i = 0; i < SpellCatalog.SkillBarSlotCount; i++)
+                    if (DungeonMerchant.Core.GameInputService.Pressed("Skill" + (i + 1))) ActivateSkill(i);
+                if (DungeonMerchant.Core.GameInputService.Pressed("QuickItem1")) UsePotion(0);
+                if (DungeonMerchant.Core.GameInputService.Pressed("QuickItem2")) UsePotion(1);
+            }
+            RefreshProgressBars();
+            if (dungeonMinimap != null) UpdateDungeonMinimapObjective();
+            else UpdateMinimapMarker();
             if (potionStatus != null && statusUntil > 0f && Time.unscaledTime >= statusUntil)
             {
                 potionStatus.text = "";
@@ -303,6 +329,50 @@ namespace DungeonMerchant.UI
         {
             if (mpText != null) mpText.text = $"{current} / {maximum}";
             if (mpFill != null) mpFill.fillAmount = maximum > 0 ? Mathf.Clamp01((float)current / maximum) : 0f;
+        }
+
+        private void EnsureProgressBars()
+        {
+            if (expFill != null || hpFill == null) return;
+            RectTransform hpFrame = hpFill.transform.parent as RectTransform;
+            RectTransform panel = hpFrame != null ? hpFrame.parent as RectTransform : null;
+            if (panel == null) return;
+            if (whiteBarSprite == null)
+                whiteBarSprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0f, 0f, 4f, 4f), new Vector2(0.5f, 0.5f), 100f);
+            panel.sizeDelta = new Vector2(panel.sizeDelta.x, Mathf.Max(panel.sizeDelta.y, 150f));
+            staminaFill = CreateArtBar("Stamina", panel, new Vector2(104f, -83f), new Vector2(270f, 13f), whiteBarSprite, out staminaText);
+            staminaFill.color = new Color(0.45f, 0.86f, 0.38f, 1f);
+            staminaText.fontSize = 9f;
+            expFill = CreateArtBar("EXP", panel, new Vector2(104f, -100f), new Vector2(270f, 13f), whiteBarSprite, out expText);
+            expFill.color = new Color(0.98f, 0.78f, 0.25f, 1f);
+            expText.fontSize = 9f;
+            if (currencyText != null)
+                currencyText.rectTransform.anchoredPosition = new Vector2(currencyText.rectTransform.anchoredPosition.x, -120f);
+            // The key hint sits under the panel; push it below the taller panel.
+            Transform hint = transform.Find("Menu Keys");
+            if (hint is RectTransform hintRect)
+                hintRect.anchoredPosition = new Vector2(hintRect.anchoredPosition.x, Mathf.Min(hintRect.anchoredPosition.y, -166f));
+        }
+
+        private void RefreshProgressBars()
+        {
+            if (stats == null || expFill == null) return;
+            int stamina = Mathf.RoundToInt(stats.CurrentStamina);
+            int maxStamina = Mathf.RoundToInt(stats.EffectiveMaxStamina);
+            if (stamina != shownStamina || maxStamina != shownMaxStamina)
+            {
+                shownStamina = stamina; shownMaxStamina = maxStamina;
+                staminaFill.fillAmount = maxStamina > 0 ? Mathf.Clamp01((float)stamina / maxStamina) : 0f;
+                staminaText.text = $"THỂ LỰC  {stamina} / {maxStamina}";
+            }
+            int exp = Mathf.Max(0, stats.ExperienceInLevel);
+            int need = Mathf.Max(0, stats.ExperienceToNextLevel);
+            if (exp != shownExp || need != shownExpNeed)
+            {
+                shownExp = exp; shownExpNeed = need;
+                expFill.fillAmount = need > 0 ? Mathf.Clamp01((float)exp / need) : 1f;
+                expText.text = need > 0 ? $"EXP  {exp} / {need}" : "EXP  TỐI ĐA";
+            }
         }
 
         private void RefreshIdentity()
@@ -408,6 +478,35 @@ namespace DungeonMerchant.UI
             minimapImage.texture = minimapTexture;
         }
 
+        private void BuildDungeonMinimap()
+        {
+            var grid = GameObject.Find("Dungeon Grid");
+            var groundTransform = grid != null ? grid.transform.Find("Ground") : null;
+            var wallsTransform = grid != null ? grid.transform.Find("Walls") : null;
+            var groundMap = groundTransform != null ? groundTransform.GetComponent<Tilemap>() : null;
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            var canvas = GetComponentInParent<Canvas>();
+            if (groundMap == null || player == null || canvas == null) { BuildMinimapTexture(); return; }
+            // The legacy full-map panel gives way to the shared round minimap used in the crypt.
+            if (minimapImage != null)
+            {
+                var legacy = minimapImage.transform;
+                while (legacy.parent != null && legacy.parent != canvas.transform) legacy = legacy.parent;
+                if (legacy.name == "Minimap Frame") legacy.gameObject.SetActive(false);
+            }
+            dungeonMinimap = DungeonMinimap.Create((RectTransform)canvas.transform, groundMap,
+                wallsTransform != null ? wallsTransform.GetComponent<Tilemap>() : null, player.transform,
+                minimapArt, minimapDiameter, new Vector2(-24f, -20f));
+        }
+
+        private void UpdateDungeonMinimapObjective()
+        {
+            var results = DungeonMerchant.Levels.Level2RunResults.Instance;
+            if (results != null && results.TryGetObjective(out Vector2 point, out bool isExit))
+                dungeonMinimap.SetObjective(point, isExit);
+            else dungeonMinimap.SetObjective(null);
+        }
+
         private void UpdateMinimapMarker()
         {
             if (minimapPlayer == null || mapGround == null) return;
@@ -418,6 +517,58 @@ namespace DungeonMerchant.UI
             float y = Mathf.Clamp01((cell.y - mapCells.yMin + 0.5f) / Mathf.Max(1f, mapCells.size.y));
             RectTransform parent = (RectTransform)minimapPlayer.transform.parent;
             minimapPlayer.rectTransform.anchoredPosition = new Vector2((x - 0.5f) * parent.rect.width, (y - 0.5f) * parent.rect.height);
+            Vector2 facing = controller != null ? controller.Facing : Vector2.down;
+            minimapPlayer.rectTransform.localRotation = Quaternion.FromToRotation(Vector3.up, new Vector3(facing.x, facing.y, 0f));
+
+            if (Time.unscaledTime >= nextEnemyRefreshAt)
+            {
+                nextEnemyRefreshAt = Time.unscaledTime + 0.5f;
+                minimapEnemies.Clear();
+                minimapEnemies.AddRange(FindObjectsByType<EnemyBrain>(FindObjectsSortMode.None));
+                while (minimapEnemyMarkers.Count < minimapEnemies.Count)
+                {
+                    var markerObject = new GameObject("Enemy Map Dot", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                    RectTransform markerRect = (RectTransform)markerObject.transform;
+                    markerRect.SetParent(parent, false);
+                    markerRect.sizeDelta = new Vector2(10f, 10f);
+                    Image markerImage = markerObject.GetComponent<Image>();
+                    markerImage.sprite = GetEnemyDotSprite();
+                    markerImage.color = Color.red;
+                    markerImage.raycastTarget = false;
+                    minimapEnemyMarkers.Add(markerRect);
+                }
+            }
+
+            for (int i = 0; i < minimapEnemyMarkers.Count; i++)
+            {
+                bool active = i < minimapEnemies.Count && minimapEnemies[i] != null && !minimapEnemies[i].IsDead;
+                RectTransform marker = minimapEnemyMarkers[i];
+                if (marker.gameObject.activeSelf != active) marker.gameObject.SetActive(active);
+                if (!active) continue;
+                Vector3Int enemyCell = mapGround.WorldToCell(minimapEnemies[i].transform.position);
+                float enemyX = Mathf.Clamp01((enemyCell.x - mapCells.xMin + 0.5f) / Mathf.Max(1f, mapCells.size.x));
+                float enemyY = Mathf.Clamp01((enemyCell.y - mapCells.yMin + 0.5f) / Mathf.Max(1f, mapCells.size.y));
+                marker.anchoredPosition = new Vector2((enemyX - 0.5f) * parent.rect.width, (enemyY - 0.5f) * parent.rect.height);
+            }
+            minimapPlayer.rectTransform.SetAsLastSibling();
+        }
+
+        private static Sprite GetEnemyDotSprite()
+        {
+            if (enemyDotSprite != null) return enemyDotSprite;
+            const int size = 16;
+            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false) { name = "Enemy Map Dot" };
+            var pixels = new Color32[size * size];
+            for (int y = 0; y < size; y++)
+                for (int x = 0; x < size; x++)
+                {
+                    float dx = x - 7.5f, dy = y - 7.5f;
+                    pixels[y * size + x] = dx * dx + dy * dy <= 49f ? new Color32(255, 255, 255, 255) : new Color32(0, 0, 0, 0);
+                }
+            texture.SetPixels32(pixels);
+            texture.Apply(false, true);
+            enemyDotSprite = Sprite.Create(texture, new Rect(0f, 0f, size, size), new Vector2(0.5f, 0.5f), 100f);
+            return enemyDotSprite;
         }
 
         private static Image CreateBar(string name, RectTransform parent, Vector2 offset, Vector2 size,

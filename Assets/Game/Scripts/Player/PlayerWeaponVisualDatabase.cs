@@ -36,6 +36,7 @@ namespace DungeonMerchant.Player
         public Sprite customArrowSprite;
     }
 
+    // [BC-ANIMATION][BC-DATA] ScriptableObject chứa các bộ sprite đi/chạy/đánh/né cho từng loại vũ khí.
     [CreateAssetMenu(fileName = "PlayerWeaponVisualDatabase", menuName = "Dungeon Merchant/Player/Weapon Visual Database")]
     public sealed class PlayerWeaponVisualDatabase : ScriptableObject
     {

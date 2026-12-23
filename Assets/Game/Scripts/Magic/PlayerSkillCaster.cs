@@ -18,16 +18,20 @@ namespace DungeonMerchant.Player
         private PlayerHealth health;
         private SpriteRenderer view;
         private PlayerGroundTargeting targeting;
+        // Mô tả: Ô kỹ năng đang ở chế độ ngắm mặt đất (-1 nếu không ngắm).
         public int TargetingSlot => targeting != null ? targeting.SelectedSlot : -1;
+        // Mô tả: Bật để dùng hiệu ứng kỹ năng kiểu cũ thay cho SkillPresentationCatalog.
         public bool UseLegacyVisuals { get; set; }
         public event Action<string> Released;
         private sealed class Aura { public SpriteEffectRunner runner, back; public uint lease, backLease; }
 
+        // Mô tả: Lấy các component liên quan và gắn PlayerGroundTargeting (tạo mới nếu chưa có).
         private void Awake()
         {
             ResolveReferences();
             targeting = GetComponent<PlayerGroundTargeting>() ?? gameObject.AddComponent<PlayerGroundTargeting>();
         }
+        // Mô tả: Lấy lại tham chiếu controller, chỉ số, sách phép, sprite, máu; đăng ký lại sự kiện Died khi đổi PlayerHealth.
         private void ResolveReferences()
         {
             controller = GetComponent<TopDownCharacterController>(); stats = GetComponent<PlayerStats>();
@@ -40,13 +44,17 @@ namespace DungeonMerchant.Player
                 if (health != null && isActiveAndEnabled) health.Died += Cleanup;
             }
         }
+        // Mô tả: Lấy lại tham chiếu và đăng ký dọn dẹp khi người chơi chết.
         private void OnEnable()
         {
             ResolveReferences();
             if (health != null) { health.Died -= Cleanup; health.Died += Cleanup; }
         }
+        // Mô tả: Hủy đăng ký sự kiện chết và dọn dẹp hiệu ứng/đạn.
         private void OnDisable() { if (health != null) health.Died -= Cleanup; Cleanup(); }
+        // Mô tả: Dọn dẹp: hủy ngắm, xóa hiệu ứng và đạn thuộc người chơi, xóa danh sách aura.
         private void Cleanup() { if (targeting != null) targeting.Cancel(); SkillVfxLibrary.ReleaseOwned(transform); PlayerArrowProjectile.ClearOwned(transform); auras.Clear(); }
+        // Mô tả: Thời gian hồi chiêu còn lại của kỹ năng ở ô (0 nếu bật chế độ test không hồi chiêu).
         public float GetCooldownRemaining(int slot)
         {
             if (SkillTestingSettings.NoCooldowns || slot < 0 || slot >= SpellCatalog.SkillBarSlotCount) return 0f;
@@ -54,10 +62,12 @@ namespace DungeonMerchant.Player
             return def != null && readyAt.TryGetValue(def.id, out float time) ? Mathf.Max(0f, time - Time.time) : 0f;
         }
 
+        // Mô tả: Chiêu chuột phải theo vũ khí đang cầm: kiếm → 'sword_dash', cung → 'bow_backstep', không vũ khí → null.
         public SpellDefinition WeaponAction => controller == null || controller.EquippedWeaponItem == null ? null
             : controller.CurrentWeaponKind == PlayerWeaponKind.Sword ? SpellCatalog.Get("sword_dash")
             : controller.CurrentWeaponKind == PlayerWeaponKind.Bow ? SpellCatalog.Get("bow_backstep") : null;
 
+        // Mô tả: Thời gian hồi còn lại của chiêu chuột phải (chiêu vũ khí).
         public float GetWeaponActionCooldownRemaining()
         {
             var def = WeaponAction;
@@ -65,10 +75,12 @@ namespace DungeonMerchant.Player
                 ? Mathf.Max(0f, ready - Time.time) : 0f;
         }
 
+        // Mô tả: Dùng chiêu chuột phải: chặn khi tạm dừng, mở UI, đang bận/chết, đang ngắm hoặc chuột trên UI;
+        //   kiểm tra hồi chiêu, mana, thể lực rồi tung chiêu theo hướng ngắm.
         public bool TryUseWeaponAction()
         {
             ResolveReferences();
-            if (Time.timeScale <= 0f || HubMenuHotkeys.WorldInputBlocked || !isActiveAndEnabled
+            if (Time.timeScale <= 0f || DungeonMerchant.Core.WorldInputGate.Blocked || !isActiveAndEnabled
                 || !controller.isActiveAndEnabled || controller.IsBusy || controller.IsDead
                 || PlayerGroundTargeting.BlocksSecondaryAttack || (targeting != null && targeting.PointerOverUI())) return false;
             var def = WeaponAction;
@@ -79,12 +91,14 @@ namespace DungeonMerchant.Player
             return CommitCast(-1, def, level, controller.GetAimDirection(), transform.position);
         }
 
+        // Mô tả: Kiểm tra kỹ năng ở ô có dùng được ngay không: ô hợp lệ, không tạm dừng/mở UI, không bận/chết,
+        //   đã gán và học phép, hết hồi chiêu, đúng loại vũ khí, đủ mana và thể lực. Trả phép và cấp.
         public bool CanPrepareSkill(int slot, out SpellDefinition def, out int level)
         {
             def = null; level = 0;
             // A HUD may create this component before the player's Awake adds its dependencies.
             ResolveReferences();
-            if (slot < 0 || slot >= SpellCatalog.SkillBarSlotCount || Time.timeScale <= 0f || HubMenuHotkeys.WorldInputBlocked
+            if (slot < 0 || slot >= SpellCatalog.SkillBarSlotCount || Time.timeScale <= 0f || DungeonMerchant.Core.WorldInputGate.Blocked
                 || !isActiveAndEnabled || !controller.isActiveAndEnabled || controller.IsBusy || controller.IsDead) return false;
             if (book == null) book = GetComponent<PlayerSpellbook>();
             def = book != null ? book.GetEquippedSpell(slot) : null;
@@ -96,10 +110,11 @@ namespace DungeonMerchant.Player
             return true;
         }
 
+        // Mô tả: Lý do tiếng Việt vì sao không dùng được kỹ năng ở ô (hiện trên thanh kỹ năng); chuỗi rỗng nếu dùng được.
         public string GetSkillBlockReason(int slot)
         {
             ResolveReferences();
-            if (Time.timeScale <= 0f || HubMenuHotkeys.WorldInputBlocked) return "Đóng menu để dùng kỹ năng.";
+            if (Time.timeScale <= 0f || DungeonMerchant.Core.WorldInputGate.Blocked) return "Đóng menu để dùng kỹ năng.";
             if (controller.IsDead) return "Không thể dùng kỹ năng khi đã gục ngã.";
             if (controller.IsBusy) return "Chờ hành động hiện tại kết thúc.";
             var def = book != null ? book.GetEquippedSpell(slot) : null;
@@ -111,6 +126,8 @@ namespace DungeonMerchant.Player
             return "";
         }
 
+        // Mô tả: Bấm phím kỹ năng (Q/E/R/T...): phép chọn vị trí → bật chế độ ngắm mặt đất;
+        //   phép khác → tung ngay theo hướng chuột.
         public bool TryCastSkill(int slot)
         {
             if (!CanPrepareSkill(slot,out var def,out int level)) return false;
@@ -120,6 +137,7 @@ namespace DungeonMerchant.Player
             return CommitCast(slot,def,level,controller.GetAimDirection(),controller.GetAimWorldPoint(PlayerGroundTargeting.CastRange));
         }
 
+        // Mô tả: Tung phép chọn vị trí tại điểm đã ngắm (sau khi xác nhận): kiểm tra điểm hợp lệ rồi tung, thành công thì thoát ngắm.
         public bool TryCastSkillAt(int slot, Vector2 point)
         {
             if (!CanPrepareSkill(slot,out var def,out int level) || !SpellCatalog.IsGroundTargeted(def)) return false;
@@ -131,6 +149,12 @@ namespace DungeonMerchant.Player
             return accepted;
         }
 
+        // [TÌM] tung kỹ năng | hồi chiêu kỹ năng
+        // [TIM] tung ky nang | hoi chieu ky nang
+        // [BC-SKILL] Thi triển kỹ năng: kiểm tra & trừ mana/thể lực, đặt thời gian hồi chiêu, lấy hướng chuột tại lúc tung chiêu, rồi tạo hiệu ứng theo castType (đạn, sóng kiếm, vùng, buff...).
+        // Mô tả: Thực hiện tung chiêu: trừ mana và thể lực, đặt hồi chiêu (giảm theo CooldownRate tối đa 50%),
+        //   báo nhiệm vụ 'combat:cast_skill', tính sát thương (kỹ năng vật lý có thể chí mạng) và lượng hồi máu.
+        //   Chiêu lướt/xoáy/lùi bắn ra ngay; chiêu khác phát hoạt ảnh thi triển và ra đòn ở khung hình 'release'.
         private bool CommitCast(int slot, SpellDefinition def, int level, Vector2 aim, Vector2 target)
         {
             // These close-range sword skills start from the player's current stance.
@@ -150,12 +174,18 @@ namespace DungeonMerchant.Player
             int heal = SpellCatalog.GetHealAmount(def, level, stats.MagicPower);
             var profile = !UseLegacyVisuals && SkillPresentationCatalog.Current != null ? SkillPresentationCatalog.Current.Find(def.id) : null;
             bool immediate = def.castType == "SwordDashStrike" || def.castType == "SwordWhirlwind" || def.castType == "BowBackstepShot";
+            // Directional skills fire several frames after the key press: aim at the pointer as it is at release,
+            // not where it was when the key went down. Ground-targeted and stance-based skills keep their locked aim.
+            bool liveAim = !immediate && !SpellCatalog.IsGroundTargeted(def)
+                && def.castType != "SwordArcSlash" && def.castType != "SwordWhirlwind";
             Action release = () =>
             {
                 if (!isActiveAndEnabled || controller.IsDead || !controller.CanUseSkillWithCurrentWeapon(def, out _)) return;
                 ServiceFeedback.Play(gameObject, def.id); Released?.Invoke(def.id);
+                Vector2 fireAim = liveAim ? controller.GetAimDirection() : aim;
+                if (fireAim.sqrMagnitude < 0.0001f) fireAim = aim;
                 // Preserve original VFX independently of the corrected character/release timeline.
-                Execute(def, level, damage, heal, aim, target, profile != null && profile.useOriginalVfx ? null : profile);
+                Execute(def, level, damage, heal, fireAim.normalized, target, profile != null && profile.useOriginalVfx ? null : profile);
             };
             if (immediate) release();
             else
@@ -165,11 +195,13 @@ namespace DungeonMerchant.Player
                 float fps = profile != null ? profile.characterFps : def.IsPhysical ? 13f : controller.CastFps;
                 int frame = profile != null ? profile.releaseFrame : def.id == "sword_soul_wave" ? 6 : 4;
                 controller.PlaySkillPresentation(frames, fps, frame, !def.IsPhysical, aim, release, profile?.characterMaterial,
-                    directionalSword: def.castType == "SwordArcSlash");
+                    directionalSword: def.castType == "SwordArcSlash", trackAim: liveAim);
             }
             return true;
         }
 
+        // Mô tả: Bắn một viên đạn kỹ năng: có bộ hiển thị mới thì dùng PlayerArrowProjectile với profile,
+        //   không thì dùng đạn hoạt ảnh kiểu cũ của controller. 'origin' cho phép bắn từ điểm khác (vd tâm nổ).
         private void Projectile(SpellDefinition def, SkillPresentationProfile p, Vector2 dir, float speed, int damage,
             int hits, string legacy, float fps, string impact = null, float impactFps = 14f, bool alternate = false, Vector2? origin = null)
         {
@@ -182,16 +214,36 @@ namespace DungeonMerchant.Player
             if (modern) projectile.ConfigurePresentation(p, alternate);
             else projectile.ConfigureAnimation(SkillVfxLibrary.GetFrames(legacy),fps,impact,impactFps);
         }
+        private const string SwordWaveFrames = "SkillFX/FX/fx_sword_soul_wave_crescent";
+        // Mô tả: Chém sóng kiếm (Hồn kiếm): bắn sóng hình trăng khuyết bay xa theo tầm vũ khí, xuyên nhiều mục tiêu.
+        private void SwordWave(SpellDefinition def, SkillPresentationProfile p, Vector2 dir, int damage, int hits)
+        {
+            var frames = SkillVfxLibrary.GetFrames(SwordWaveFrames);
+            if (frames.Length == 0)
+            { Projectile(def, p, dir, def.projectileSpeed, damage, hits, "SkillFX/FX/fx_sword_soul_wave_proj", 12f); return; }
+            // Sized and paced with the character so the crescent reads as a ranged wave in every scene scale.
+            float reach = controller.ReachScale;
+            float speed = Mathf.Max(1f, def.projectileSpeed * reach);
+            float range = (def.projectileRange > 0f ? def.projectileRange : 8f) * reach;
+            Vector2 start = (Vector2)transform.position + dir * 0.55f * reach;
+            var wave = PlayerArrowProjectile.Spawn(start, dir, speed, damage, def.knockback, transform, null, Color.white,
+                view.sortingLayerID, SkillVfxLibrary.SortingOrder(view), hits, range / speed);
+            wave.ConfigureWave(frames, 16f, reach, 0.8f * reach, 0.22f, 0.035f, new Color(0.7f, 0.5f, 1f, 0.45f));
+        }
+        // Mô tả: Tạo hiệu ứng nổ tại một điểm (dùng clip mới nếu có, không thì hiệu ứng cũ).
         private void BurstAt(SkillPresentationProfile p, string legacy, float fps, Vector2 point, float width = 0f, int order = 2)
         {
             if (p != null && p.cast != null && p.cast.IsValid) SkillVfxLibrary.SpawnClip(p.cast,(Vector3)point-(Vector3)p.cast.offset,view,transform,width:width);
             else SkillVfxLibrary.SpawnOneShot(legacy,point,fps,view.sortingLayerID,SkillVfxLibrary.SortingOrder(view)+order);
         }
+        // Mô tả: Tạo hiệu ứng nổ tại vị trí người chơi (dùng clip mới nếu có, không thì hiệu ứng cũ).
         private void Burst(SkillPresentationProfile p, string legacy, float fps, float width = 0f, int order = 2)
         {
             if (p != null && p.cast != null && p.cast.IsValid) SkillVfxLibrary.SpawnClip(p.cast, transform.position, view, transform, width: width);
             else controller.SpawnVfxAtPlayer(legacy, fps, order);
         }
+        // Mô tả: Hiệu ứng hào quang cho buff có thời hạn (khiên, gió): nếu đang có thì làm mới thời gian,
+        //   nếu chưa thì tạo hiệu ứng 3 pha (bắt đầu/lặp/kết thúc) bám theo người chơi, thời gian còn lại lấy từ buff.
         private void AuraEffect(SpellDefinition def, SkillPresentationProfile p, float duration, ItemEffectType buff,
             string start, float sfps, string loop, float lfps, string end, float efps)
         {
@@ -227,6 +279,10 @@ namespace DungeonMerchant.Player
             }
             auras[def.id] = aura;
         }
+        // Mô tả: Thực thi hiệu ứng kỹ năng theo castType:
+        //   đạn đơn/xuyên/quạt (cầu lửa, mảnh băng, mưa tên quạt), nổ vòng (RadialNova), khiên hồi máu + tăng thủ,
+        //   buff gió (công, tốc chạy, chí mạng), sóng chấn động, xoáy hồn (hút máu theo số trúng),
+        //   chém vòng cung, lướt chém, xoáy kiếm, sóng kiếm, lùi bắn, tên xuyên, mưa tên.
         private void Execute(SpellDefinition def, int level, int dmg, int heal, Vector2 aim, Vector2 target, SkillPresentationProfile p)
         {
             float radius = SpellCatalog.GetAreaRadius(def, level);
@@ -299,7 +355,7 @@ namespace DungeonMerchant.Player
                 case "SwordWhirlwind":
                     controller.ExecuteSwordWhirlwind(Mathf.Max(3, def.projectileCount + (level >= 4 ? 1 : 0)), radius, dmg, def.knockback, p); break;
                 case "SwordWaveProjectile":
-                    Projectile(def, p, aim, def.projectileSpeed, dmg, maxHits, "SkillFX/FX/fx_sword_soul_wave_proj", 12f);
+                    SwordWave(def, p, aim, dmg, maxHits);
                     if (heal > 0) stats.RestoreHealth(heal); break;
                 case "BowBackstepShot":
                     controller.ExecuteBowBackstepShot(aim, def.projectileSpeed, dmg, def.knockback, def.GetAccentColor(), p); break;
@@ -309,6 +365,7 @@ namespace DungeonMerchant.Player
                     controller.ExecuteBowArrowRain(target, Mathf.Max(3, SpellCatalog.GetProjectileCount(def, level)), radius, dmg, def.knockback, def.GetAccentColor(), p, false); break;
             }
         }
+        // Mô tả: Xoay vector theo góc (độ) và chuẩn hóa; dùng để rải đạn hình quạt/vòng tròn.
         private static Vector2 Rotate(Vector2 v, float degrees)
         {
             float angle = degrees * Mathf.Deg2Rad, c = Mathf.Cos(angle), s = Mathf.Sin(angle);

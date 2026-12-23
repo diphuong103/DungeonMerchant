@@ -22,11 +22,13 @@ public sealed class PlayerSpellbook : MonoBehaviour
 
     public event Action Changed;
 
+    // Mô tả: Khởi tạo sách phép khi component được tạo.
     private void Awake()
     {
         Initialize();
     }
 
+    // Mô tả: Khởi tạo một lần: áp dụng các phép mặc định.
     public void Initialize()
     {
         if (initialized) return;
@@ -34,6 +36,7 @@ public sealed class PlayerSpellbook : MonoBehaviour
         ApplyDefaults();
     }
 
+    // Mô tả: Đặt các phép 'unlockedByDefault' lên cấp 1 và gán sẵn vào ô Q/E/R/T theo DefaultSlotIds nếu đã học.
     private void ApplyDefaults()
     {
         spellLevels.Clear();
@@ -52,6 +55,7 @@ public sealed class PlayerSpellbook : MonoBehaviour
         }
     }
 
+    // Mô tả: Cấp hiện tại của phép (0 = chưa học).
     public int GetSpellLevel(string spellId)
     {
         Initialize();
@@ -59,8 +63,10 @@ public sealed class PlayerSpellbook : MonoBehaviour
         return spellLevels.TryGetValue(spellId, out int lv) ? lv : 0;
     }
 
+    // Mô tả: Phép đã học chưa (cấp > 0).
     public bool IsLearned(string spellId) => GetSpellLevel(spellId) > 0;
 
+    // Mô tả: Id phép đang gán ở ô kỹ năng (bỏ qua chiêu mặc định của vũ khí).
     public string GetEquippedSpellId(int slotIndex)
     {
         Initialize();
@@ -70,11 +76,13 @@ public sealed class PlayerSpellbook : MonoBehaviour
         return SpellCatalog.Get(id)?.IsWeaponDefault == true ? null : id;
     }
 
+    // Mô tả: Định nghĩa phép (SpellDefinition) đang gán ở ô kỹ năng.
     public SpellDefinition GetEquippedSpell(int slotIndex)
     {
         return SpellCatalog.Get(GetEquippedSpellId(slotIndex));
     }
 
+    // Mô tả: Tìm ô đang gán phép này (-1 nếu không có); đồng thời dọn chiêu vũ khí lỡ nằm trong ô.
     public int FindEquippedSlot(string spellId)
     {
         Initialize();
@@ -88,6 +96,7 @@ public sealed class PlayerSpellbook : MonoBehaviour
         return -1;
     }
 
+    // Mô tả: Gán phép đã học vào ô kỹ năng; nếu phép đã ở ô khác thì đổi chỗ hai ô. Báo sự kiện Changed.
     public bool EquipSpell(int slotIndex, string spellId)
     {
         Initialize();
@@ -107,6 +116,8 @@ public sealed class PlayerSpellbook : MonoBehaviour
         return true;
     }
 
+    // Mô tả: Kiểm tra học/nâng cấp phép được không: phép tồn tại, không phải chiêu vũ khí, chưa đạt cấp tối đa,
+    //   đủ cấp nhân vật, đủ 2 loại nguyên liệu và vàng. Trả lý do tiếng Việt.
     public bool CanLearnOrUpgrade(string spellId, PlayerInventory inventory, PlayerStats stats, out string reason)
     {
         Initialize();
@@ -179,6 +190,11 @@ public sealed class PlayerSpellbook : MonoBehaviour
         return true;
     }
 
+    // [TÌM] học kỹ năng | nâng cấp kỹ năng
+    // [TIM] hoc ky nang | nang cap ky nang
+    // [BC-SKILL] Học / nâng cấp kỹ năng ở Bia Phép Thuật (kiểm tra cấp, vàng, nguyên liệu).
+    // Mô tả: Học hoặc nâng cấp phép: trừ vàng và nguyên liệu (lỗi giữa chừng thì hoàn lại), tăng cấp phép.
+    //   Học mới thì tự gán vào ô trống đầu tiên. Báo Changed và sự kiện nhiệm vụ spell:learn/upgrade, growth:any.
     public bool TryLearnOrUpgrade(string spellId, PlayerInventory inventory, PlayerStats stats, PlayerQuestLog quests, out string message)
     {
         if (!CanLearnOrUpgrade(spellId, inventory, stats, out message))
@@ -262,6 +278,7 @@ public sealed class PlayerSpellbook : MonoBehaviour
         return true;
     }
 
+    // Mô tả: Trả danh sách phép đã học kèm cấp để ghi vào file save.
     public List<SavedSpellProgress> CaptureSpells()
     {
         Initialize();
@@ -274,6 +291,7 @@ public sealed class PlayerSpellbook : MonoBehaviour
         return list;
     }
 
+    // Mô tả: Trả mảng id phép đang gán ở các ô kỹ năng để ghi vào file save.
     public string[] CaptureEquippedSlots()
     {
         Initialize();
@@ -282,6 +300,8 @@ public sealed class PlayerSpellbook : MonoBehaviour
         return slots;
     }
 
+    // Mô tả: Nạp lại sách phép từ file save: bắt đầu từ mặc định, đặt cấp các phép (kẹp theo cấp tối đa),
+    //   gán lại ô kỹ năng nếu hợp lệ (đã học, không trùng, không phải chiêu vũ khí). Báo Changed.
     public void Restore(List<SavedSpellProgress> savedSpells, string[] savedEquipped)
     {
         Initialize();

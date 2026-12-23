@@ -18,12 +18,14 @@ namespace FourSeasonsWorld
             if(sr.sprite!=null)go.transform.localScale=Vector3.one*(.3f/Mathf.Max(sr.sprite.bounds.size.x,sr.sprite.bounds.size.y));
             var p=go.AddComponent<OutdoorProjectile>();p.world=world;p.Owner=owner;p.direction=direction.normalized;p.damage=damage;
         }
+        // Same results as the obsolete *NonAlloc queries: default raycast layers, project trigger setting.
+        static ContactFilter2D LegacyQueryFilter(){var f=new ContactFilter2D();f.SetLayerMask(Physics2D.DefaultRaycastLayers);f.useTriggers=Physics2D.queriesHitTriggers;return f;}
         void FixedUpdate()
         {
             if(world==null || Owner==null || Owner.Health.IsDead || world.PlayerHealth==null || world.PlayerHealth.IsDead){Destroy(gameObject);return;}
             if(world.Paused)return;
             Vector2 start=transform.position;float length=5*Time.fixedDeltaTime;
-            int n=Physics2D.CircleCastNonAlloc(start,.12f,direction,hits,length);
+            int n=Physics2D.CircleCast(start,.12f,direction,LegacyQueryFilter(),hits,length);
             if(n==hits.Length){Destroy(gameObject);return;}
             // Hit the nearest solid or player; never damage through a wall.
             float nearest=float.MaxValue;Collider2D target=null;

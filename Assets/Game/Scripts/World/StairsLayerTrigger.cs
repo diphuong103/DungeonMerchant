@@ -17,6 +17,7 @@ namespace Cainos.PixelArtTopDown_Basic
         public string layerLower;
         public string sortingLayerLower;
 
+        // [BC-PHYSICS] Trigger cầu thang: đổi layer/sorting của nhân vật khi đi lên/xuống tầng.
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (direction == Direction.South && other.transform.position.y < transform.position.y) SetLayerAndSortingLayer(other.gameObject, layerUpper, sortingLayerUpper);

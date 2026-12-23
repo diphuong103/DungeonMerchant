@@ -191,7 +191,9 @@ namespace DungeonMerchant.Editor
             foreach (Transform child in root) child.gameObject.SetActive(false);
         }
 
-        private static void ApplyHotbar(Transform canvas)
+        /// <summary>Lays out "HUD - Skills" + "HUD - Quick Items" under <paramref name="canvas"/> as the Hub hotbar.
+        /// Also used for the dungeon levels (see LevelHotbarApply).</summary>
+        internal static void ApplyHotbar(Transform canvas)
         {
             var skills = canvas.Find("HUD - Skills") as RectTransform;
             var items = canvas.Find("HUD - Quick Items") as RectTransform;
@@ -214,6 +216,10 @@ namespace DungeonMerchant.Editor
             SetImage(divider, "Hotbar/divider_vertical", Image.Type.Simple);
             divider.raycastTarget = false;
             divider.transform.SetSiblingIndex(1);
+            // The bars sit right above their frame and below every menu panel on the same canvas
+            // (pause, settings, results, bag), or they would be drawn over those panels.
+            skills.SetSiblingIndex(2);
+            items.SetSiblingIndex(3);
 
             SetRect(skills, new Vector2(.5f, 0), Vector2.zero, new Vector2(-390, 6), new Vector2(380, 185));
             SetRect(items, new Vector2(.5f, 0), Vector2.zero, new Vector2(-10, 6), new Vector2(380, 185));
@@ -265,7 +271,9 @@ namespace DungeonMerchant.Editor
             var rect = slot as RectTransform;
             SetRect(rect, Vector2.zero, new Vector2(.5f, .5f), new Vector2(x, 80), new Vector2(72, 72));
             Skin(slot, "", sprite);
-            var button = slot.GetComponent<Button>() ?? Undo.AddComponent<Button>(slot.gameObject);
+            // Explicit null check: GetComponent returns a fake-null object in the Editor, so ?? would not add one.
+            var button = slot.GetComponent<Button>();
+            if (button == null) button = Undo.AddComponent<Button>(slot.gameObject);
             Undo.RecordObject(button, "Style Hub hotbar slot");
             var state = button.spriteState;
             state.highlightedSprite = Load(sprite.Replace("_frame", "_selected"));
@@ -300,7 +308,11 @@ namespace DungeonMerchant.Editor
             var key = slot.Find(keyName) as RectTransform;
             if (key != null)
             {
+                // Badge directly under the key text. Moving the badge alone is not repeatable: on a second
+                // run the badge already sits before the key and SetSiblingIndex would lift it above the text.
                 badge.transform.SetSiblingIndex(key.GetSiblingIndex());
+                if (badge.transform.GetSiblingIndex() > key.GetSiblingIndex())
+                    key.SetSiblingIndex(badge.transform.GetSiblingIndex());
                 SetRect(key, new Vector2(0, 1), new Vector2(.5f, .5f),
                     new Vector2(3, -3), new Vector2(24, 22));
                 var keyText = key.GetComponent<TMPro.TMP_Text>();
@@ -324,7 +336,8 @@ namespace DungeonMerchant.Editor
                 child = go.transform;
                 child.SetParent(parent, false);
             }
-            return child.GetComponent<Image>() ?? Undo.AddComponent<Image>(child.gameObject);
+            var image = child.GetComponent<Image>();
+            return image != null ? image : Undo.AddComponent<Image>(child.gameObject);
         }
 
         private static void SetRect(RectTransform rect, Vector2 anchors, Vector2 pivot, Vector2 position, Vector2 size)

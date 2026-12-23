@@ -152,7 +152,7 @@ namespace DungeonMerchant.UI
             if (canvasRect == null) return;
 
             Camera cam = rootCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : rootCanvas.worldCamera;
-            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, Input.mousePosition, cam, out Vector2 localPoint))
+            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, DungeonMerchant.Core.GameInputService.Pointer, cam, out Vector2 localPoint))
                 return;
 
             Vector2 pos = localPoint + new Vector2(18f, -18f);

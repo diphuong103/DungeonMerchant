@@ -2,7 +2,7 @@
     "passed": true,
     "error": "",
     "spawned": 27,
-    "experience": 176,
+    "experience": 850,
     "gold": 196,
     "checks": [
         "14 combat definitions",
@@ -45,7 +45,8 @@
         "Full run wins after exactly 27 spawns",
         "Victory cancels remaining enemies and pending spawns",
         "Victory permits movement and looting",
-        "Exact total EXP reward: 176",
+        "Victory reopens every arena gate so the player can return to the map",
+        "Exact total EXP reward: 850 (got 850)",
         "Exact total gold reward including chest: 196",
         "Retry resets progress and recreates first-wave patrols",
         "Retry preserves earned assets",

@@ -16,7 +16,8 @@ namespace DungeonMerchant.Levels
         {
             if (id == "victory") return id;
             if (id == "seal") return "pickup";
-            return id.Contains("warning") || id == "battle" || id == "ritual" ? "warning" : "attack";
+            if (id == "beam") return "enemy-cast";
+            return id.Contains("warning") || id == "battle" || id == "ritual" ? "warning" : "enemy-swing";
         }
         public void Cue(string id, bool strong)
         {

@@ -37,12 +37,14 @@ namespace FourSeasonsWorld
         bool ready = true;
         float respawnAt;
 
+        // Mô tả: Lấy SpriteRenderer và ghi nhớ sprite đầy đủ ban đầu để khôi phục khi cây/quả mọc lại.
         void Awake()
         {
             sr = GetComponent<SpriteRenderer>();
             if (sr != null) fullSprite = sr.sprite;
         }
 
+        // Mô tả: Tìm Transform người chơi (theo tag 'Player', dự phòng theo tên) và lưu cache tĩnh cho mọi vật hái.
         static Transform FindPlayer()
         {
             if (playerT != null) return playerT;
@@ -53,8 +55,11 @@ namespace FourSeasonsWorld
             return playerT;
         }
 
+        // Mô tả: Cho biết vật này đang sẵn sàng để hái (chưa bị hái hoặc đã mọc lại).
         public bool CanHarvest { get { return ready; } }
 
+        // Mô tả: Kiểm tra người chơi có trong bán kính nhặt không.
+        //   Trục Y được nhân 1.3 để vùng nhặt dạng elip, hợp với góc nhìn top-down.
         public bool PlayerInRange()
         {
             var p = FindPlayer();
@@ -64,6 +69,8 @@ namespace FourSeasonsWorld
             return d.sqrMagnitude <= pickupRadius * pickupRadius;
         }
 
+        // Mô tả: Khi đã hái: đợi hết thời gian hồi và người chơi đi xa rồi mới mọc lại (Restore).
+        //   Khi sẵn sàng: nếu bật autoCollect thì cứ mỗi 4 khung hình kiểm tra khoảng cách và tự hái.
         void Update()
         {
             if (!ready)
@@ -75,10 +82,16 @@ namespace FourSeasonsWorld
             if (autoCollect && (Time.frameCount + GetInstanceID()) % 4 == 0 && PlayerInRange()) Harvest();
         }
 
+        // [TÌM] hái nguyên liệu | hái lượm
+        // [TIM] hai nguyen lieu | hai luom
+        // [BC-INVENTORY] Hái lượm nguyên liệu ngoài trời, cây cỏ mọc lại sau một thời gian.
+        // Mô tả: Hái vật phẩm: chặn khi game tạm dừng/UI đang mở/người chơi đã chết hoặc ngoài tầm.
+        //   Đổi id cũ sang id vật phẩm thật, thêm vào túi đồ; túi đầy thì không hái.
+        //   Phát âm thanh, gợi ý lần đầu, ẩn/đổi sprite, hiện chữ nổi '+số lượng tên', bắn sự kiện onHarvested và Harvested (cho nhiệm vụ).
         /// <summary>Gọi từ input của bạn nếu tắt autoCollect.</summary>
         public bool Harvest()
         {
-            if (!ready || !PlayerInRange() || Time.timeScale <= 0f || Cainos.PixelArtTopDown_Basic.HubMenuHotkeys.WorldInputBlocked) return false;
+            if (!ready || !PlayerInRange() || Time.timeScale <= 0f || DungeonMerchant.Core.WorldInputGate.Blocked) return false;
             var player = FindPlayer();
             var inventory = player != null ? player.GetComponent<PlayerInventory>() : null;
             var health = player != null ? player.GetComponent<DungeonMerchant.Player.PlayerHealth>() : null;
@@ -87,6 +100,7 @@ namespace FourSeasonsWorld
             if (!inventory.AddItem(resolvedId, amount)) return false;
             ready = false;
             DungeonMerchant.Core.AudioService.Cue("pickup");
+            DungeonMerchant.UI.FirstTimeHints.Show("forage");
             respawnAt = Time.time + respawnSeconds;
             if (sr != null)
             {
@@ -98,6 +112,7 @@ namespace FourSeasonsWorld
             return true;
         }
 
+        // Mô tả: Ánh xạ id vật hái kiểu cũ (crimberry, red_mushroom...) sang mã vật phẩm trong ItemDatabase (I101..I109).
         // Legacy world-generator names map to existing authored materials.
         // The notification events below are informational; inventory is committed here once.
         public static string ResolveItemId(string id)
@@ -113,12 +128,14 @@ namespace FourSeasonsWorld
             }
         }
 
+        // Mô tả: Cho vật mọc lại: đánh dấu sẵn sàng, bật lại sprite đầy đủ.
         void Restore()
         {
             ready = true;
             if (sr != null) { sr.enabled = true; sr.sprite = fullSprite; }
         }
 
+        // Mô tả: Đổi id dạng 'red_mushroom' thành chữ dễ đọc 'Red mushroom' (thay _ bằng khoảng trắng, viết hoa chữ đầu).
         static string Pretty(string id)
         {
             if (string.IsNullOrEmpty(id)) return "";
@@ -126,6 +143,7 @@ namespace FourSeasonsWorld
             return char.ToUpper(s[0]) + s.Substring(1);
         }
 
+        // Mô tả: Chọn màu chữ nổi theo loại vật hái (quả mọng đỏ, nấm cam, hạt vàng, pha lê băng xanh).
         static Color PopupColor(string id)
         {
             switch (id)
@@ -145,7 +163,15 @@ namespace FourSeasonsWorld
         TextMesh tm; float t; Vector3 start; Color baseColor;
         const float Life = 1.1f;
 
+        // Mô tả: Tạo chữ nổi với tỉ lệ mặc định 1 (gọi sang overload có scale).
         public static void Spawn(Vector3 pos, string text, Color color, int sortingLayerId)
+        {
+            Spawn(pos, text, color, sortingLayerId, 1f);
+        }
+
+        // Mô tả: Tạo GameObject TextMesh chữ nổi tại vị trí cho trước, font mặc định của Unity.
+        //   Đặt sorting layer/order cao để hiện trên sprite thế giới, gắn FSFloatingText để tự bay lên và mờ dần.
+        public static void Spawn(Vector3 pos, string text, Color color, int sortingLayerId, float scale)
         {
             var go = new GameObject("FS Popup");
             go.transform.position = pos;
@@ -155,7 +181,7 @@ namespace FourSeasonsWorld
 #else
             var font = Resources.GetBuiltinResource<Font>("Arial.ttf");
 #endif
-            tm.font = font; tm.text = text; tm.fontSize = 64; tm.characterSize = 0.07f;
+            tm.font = font; tm.text = text; tm.fontSize = 64; tm.characterSize = 0.07f * Mathf.Max(0.2f, scale);
             tm.anchor = TextAnchor.MiddleCenter; tm.color = color;
             var mr = go.GetComponent<MeshRenderer>();
             mr.sharedMaterial = font.material;
@@ -164,6 +190,7 @@ namespace FourSeasonsWorld
             f.tm = tm; f.start = pos; f.baseColor = color;
         }
 
+        // Mô tả: Hiệu ứng chữ nổi: bay lên 0.9 đơn vị trong 1.1 giây, nửa sau mờ dần rồi tự hủy.
         void Update()
         {
             t += Time.deltaTime;

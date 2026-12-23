@@ -11,6 +11,9 @@ using UnityEngine.InputSystem;
 
 namespace DungeonMerchant.Player
 {
+    // [TÌM] chọn vùng kỹ năng
+    // [TIM] chon vung ky nang
+    // [BC-SKILL] Chọn vị trí trên mặt đất cho kỹ năng vùng (hiện vòng ngắm, xác nhận bằng chuột).
     [DefaultExecutionOrder(-200)]
     public sealed class PlayerGroundTargeting : MonoBehaviour
     {
@@ -34,9 +37,12 @@ namespace DungeonMerchant.Player
         private bool floorsCached;
         private GUIStyle hintStyle;
 
+        // Mô tả: Reset trạng thái tĩnh khi vào Play (hỗ trợ tắt Domain Reload): bỏ phiên ngắm hiện tại và các cờ khung hình.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetInput() { Active = null; escapeFrame = primaryFrame = -1; }
 
+        // Mô tả: Bắt đầu chế độ ngắm mặt đất cho kỹ năng ở ô 'slot' (chỉ áp dụng kỹ năng chọn vị trí).
+        //   Hủy phiên ngắm khác nếu có, tạo/bật vòng chỉ thị (SkillTargetIndicator) theo bán kính và màu kỹ năng, đặt mục tiêu theo chuột.
         public bool Begin(int slot, SpellDefinition def, int level)
         {
             if (!SpellCatalog.IsGroundTargeted(def)) return false;
@@ -54,6 +60,7 @@ namespace DungeonMerchant.Player
             return true;
         }
 
+        // Mô tả: Bán kính vùng tác dụng của kỹ năng theo cấp; nếu không có thì lấy nửa bề rộng hiệu ứng cast, mặc định 1.5.
         public static float Radius(SpellDefinition def, int level)
         {
             float area = SpellCatalog.GetAreaRadius(def,level);
@@ -63,6 +70,7 @@ namespace DungeonMerchant.Player
             return profile != null && profile.cast != null && profile.cast.IsValid ? profile.cast.width * 0.5f : 1.5f;
         }
 
+        // Mô tả: Đặt điểm ngắm, kiểm tra hợp lệ (CanPlaceAt) và cập nhật vòng chỉ thị (xanh/đỏ) cùng tầm tung chiêu.
         public void SetTarget(Vector2 point)
         {
             TargetPoint = point;
@@ -70,6 +78,9 @@ namespace DungeonMerchant.Player
             if (indicator != null) indicator.Show(point,transform.position,CastRange,TargetValid);
         }
 
+        // Mô tả: Xác nhận tung chiêu tại điểm: kiểm tra kỹ năng ở ô vẫn là kỹ năng đang ngắm và cùng cấp (nếu khác thì hủy).
+        //   Điểm hợp lệ thì gọi PlayerSkillCaster.TryCastSkillAt rồi thoát chế độ ngắm.
+        //   Đánh dấu primaryFrame để cú click này không kích hoạt đòn đánh thường.
         public bool ConfirmAt(Vector2 point)
         {
             if (!IsTargeting || caster == null) return false;
@@ -81,6 +92,7 @@ namespace DungeonMerchant.Player
             Cancel(); return true;
         }
 
+        // Mô tả: Thoát chế độ ngắm: bỏ ô kỹ năng đang chọn, ẩn vòng chỉ thị, xóa Active.
         public void Cancel()
         {
             SelectedSlot = -1; selected = null; TargetValid = false;
@@ -88,6 +100,7 @@ namespace DungeonMerchant.Player
             if (Active == this) Active = null;
         }
 
+        // Mô tả: Hủy ngắm do người chơi bấm phím; đánh dấu khung hình để Esc không mở menu tạm dừng và chuột không ra đòn đánh.
         public void CancelFromInput(bool escape = false)
         {
             if (escape) escapeFrame = Time.frameCount;
@@ -95,7 +108,11 @@ namespace DungeonMerchant.Player
             Cancel();
         }
 
+        // Mô tả: Khi component bị tắt thì hủy chế độ ngắm.
         private void OnDisable() { Cancel(); }
+        // Mô tả: Mỗi khung hình khi đang ngắm: Esc/chuột phải → hủy.
+        //   Game tạm dừng, mất focus hoặc kỹ năng không còn dùng được → hủy.
+        //   Cập nhật điểm ngắm theo chuột; bấm xác nhận (không đè lên UI) thì tung chiêu.
         private void Update()
         {
             if (!IsTargeting) return;
@@ -114,6 +131,8 @@ namespace DungeonMerchant.Player
             }
         }
 
+        // Mô tả: Kiểm tra điểm có đặt được kỹ năng không, trả lý do bằng tiếng Việt nếu không:
+        //   số không hợp lệ, ngoài tầm 6.5, không phải ô sàn/cỏ, bị vật cản đè lên, hoặc đường từ người chơi tới điểm bị tường chắn.
         public bool CanPlaceAt(Vector2 point, out string reason)
         {
             if (float.IsNaN(point.x) || float.IsNaN(point.y) || float.IsInfinity(point.x) || float.IsInfinity(point.y))
@@ -131,6 +150,7 @@ namespace DungeonMerchant.Player
             reason = null; return true;
         }
 
+        // Mô tả: Collider có tính là vật cản không: bỏ qua trigger, cảnh khác, chính người chơi, vật thể động (Rigidbody không Static) và đối tượng nhận sát thương (IDamageable).
         private bool Obstructs(Collider2D collider)
         {
             if (collider == null || collider.isTrigger || collider.gameObject.scene != gameObject.scene || collider.transform == transform || collider.transform.IsChildOf(transform)) return false;
@@ -139,6 +159,7 @@ namespace DungeonMerchant.Player
             return true;
         }
 
+        // Mô tả: Tìm các Tilemap sàn trong cảnh một lần: ưu tiên tên chứa 'Grass', dự phòng 'Floor'/'Ground'; bỏ qua Wall/Cliff/Border.
         private void CacheFloors()
         {
             floorsCached = true; floors.Clear();
@@ -154,6 +175,7 @@ namespace DungeonMerchant.Player
             if (floors.Count == 0) floors.AddRange(fallback);
         }
 
+        // Mô tả: Chuột có đang nằm trên UI (GraphicRaycaster) không, để click vào nút không bị hiểu là tung chiêu.
         public bool PointerOverUI()
         {
             if (EventSystem.current == null) return false;
@@ -162,6 +184,7 @@ namespace DungeonMerchant.Player
             return uiHits.Exists(hit => hit.module is UnityEngine.UI.GraphicRaycaster);
         }
 
+        // Mô tả: Đổi vị trí chuột trên màn hình sang tọa độ thế giới qua Camera.main (không có camera thì trả vị trí người chơi).
         private Vector2 ReadMouseWorld()
         {
             var camera = Camera.main;
@@ -169,25 +192,31 @@ namespace DungeonMerchant.Player
             Vector3 mouse = MousePosition(); mouse.z = Mathf.Abs(camera.transform.position.z-transform.position.z);
             return camera.ScreenToWorldPoint(mouse);
         }
+        // Mô tả: Vị trí con trỏ trên màn hình lấy từ GameInputService (Input System mới).
         private static Vector2 MousePosition()
         {
             return DungeonMerchant.Core.GameInputService.Pointer;
         }
+        // Mô tả: Phím/nút xác nhận mục tiêu (action UI 'ConfirmTarget') vừa được bấm.
         private static bool LeftPressed()
         {
             return DungeonMerchant.Core.GameInputService.UIPressed("ConfirmTarget");
         }
+        // Mô tả: Phím/nút hủy mục tiêu (action UI 'CancelTarget') vừa được bấm.
         private static bool RightPressed()
         {
             return DungeonMerchant.Core.GameInputService.UIPressed("CancelTarget");
         }
+        // Mô tả: Phím Cancel (Esc) vừa được bấm.
         private static bool EscapePressed()
         {
             return DungeonMerchant.Core.GameInputService.UIPressed("Cancel");
         }
+        // Mô tả: Vẽ hộp hướng dẫn cuối màn hình khi đang ngắm: tên kỹ năng, phím tung/hủy theo binding hiện tại,
+        //   và mô tả vùng tác dụng hoặc lý do không hợp lệ (chữ đỏ).
         private void OnGUI()
         {
-            if (!IsTargeting || Time.timeScale <= 0f || HubMenuHotkeys.WorldInputBlocked) return;
+            if (!IsTargeting || Time.timeScale <= 0f || DungeonMerchant.Core.WorldInputGate.Blocked) return;
             if (hintStyle == null) hintStyle = new GUIStyle(GUI.skin.box){fontSize=16,alignment=TextAnchor.MiddleCenter,richText=true};
             string title = selected.name + " · " + DungeonMerchant.Core.GameInputService.Label("Gameplay/Attack") + ": tung chiêu | " + DungeonMerchant.Core.GameInputService.Label("Gameplay/WeaponSkill") + " / Esc: hủy";
             string detail = TargetValid ? selected.castType == "RadialNova" ? "Chọn tâm phát nổ; cầu lửa tỏa ra ngoài vòng" : "Chọn vùng tác dụng" : "<color=#FF7777>"+InvalidReason+"</color>";

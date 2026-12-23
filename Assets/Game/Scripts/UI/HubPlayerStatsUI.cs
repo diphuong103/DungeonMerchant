@@ -23,11 +23,14 @@ namespace Cainos.PixelArtTopDown_Basic
         private PlayerQuestLog quests;
         private TMP_Text questBody;
 
+        // Mô tả: Tìm HUD và bảng nhân vật, tạo thêm dòng Thể lực, nhãn EXP, thanh thể lực và huy hiệu vàng.
+        //   Đăng ký sự kiện của nhiệm vụ, túi đồ và chỉ số để cập nhật UI (không cần kiểm tra mỗi khung hình).
         private void Start()
         {
             hud = transform.Find("HUD - Player");
             profile = transform.Find("Panel - Character/Window Frame/Stats Panel/Profile Content");
             characterPortrait = transform.Find("Panel - Character/Window Frame/Character Portrait/Profile Content");
+            CreateProfileStaminaEntry();
             if (hud != null)
             {
                 CreateExperienceLabel();
@@ -50,12 +53,16 @@ namespace Cainos.PixelArtTopDown_Basic
 
             stats = FindFirstObjectByType<PlayerStats>();
             if (stats == null) return;
+            // [TÌM] thanh máu HUD | cập nhật giao diện
+            // [TIM] thanh mau hud | cap nhat giao dien
+            // [BC-UI][BC-EVENT] HUD đăng ký event của PlayerStats/Inventory/Quest: chỉ vẽ lại khi dữ liệu đổi (không kiểm tra mỗi frame).
             stats.Changed += Refresh;
             stats.StaminaChanged += RefreshStamina;
             Refresh();
             RefreshStamina(stats.CurrentStamina, stats.EffectiveMaxStamina);
         }
 
+        // Mô tả: Hủy đăng ký các sự kiện chỉ số, túi đồ và nhiệm vụ.
         private void OnDestroy()
         {
             if (stats != null)
@@ -67,11 +74,13 @@ namespace Cainos.PixelArtTopDown_Basic
             if (quests != null) quests.Changed -= RefreshQuest;
         }
 
+        // Mô tả: Cập nhật khung theo dõi nhiệm vụ trên HUD.
         private void RefreshQuest()
         {
             if (questBody != null) questBody.text = quests != null ? quests.TrackerText() : "Chưa có nhiệm vụ.";
         }
 
+        // Mô tả: Cập nhật số vàng trên huy hiệu ở ảnh đại diện; gán icon vàng từ ItemDatabase nếu chưa có.
         private void RefreshGold()
         {
             if (goldText == null) return;
@@ -86,6 +95,8 @@ namespace Cainos.PixelArtTopDown_Basic
             }
         }
 
+        // Mô tả: Cập nhật HUD: tên + cấp, máu, năng lượng (mana), thanh EXP;
+        //   và bảng nhân vật: cấp, máu, năng lượng, tấn công, phòng thủ, tốc độ, thể lực, vàng.
         private void Refresh()
         {
             if (stats == null) return;
@@ -110,6 +121,7 @@ namespace Cainos.PixelArtTopDown_Basic
             RefreshGold();
         }
 
+        // Mô tả: Cập nhật thanh thể lực (độ dài theo tỉ lệ) và chữ 'THỂ LỰC hiện tại/tối đa'.
         private void RefreshStamina(float current, float maximum)
         {
             if (staminaFill != null && staminaBack != null)
@@ -123,8 +135,52 @@ namespace Cainos.PixelArtTopDown_Basic
             {
                 staminaText.text = $"THỂ LỰC  {Mathf.CeilToInt(current)}/{Mathf.CeilToInt(maximum)}";
             }
+
+            SetText(profile, "Value Thể lực", $"{Mathf.CeilToInt(current)}/{Mathf.CeilToInt(maximum)}");
         }
 
+        // Profile stat rows, top to bottom. "Vàng" is the legacy object name of the "Điểm kỹ năng" row.
+        private static readonly string[] ProfileRowOrder =
+            { "Cấp độ", "Máu", "Năng lượng", "Thể lực", "Tấn công", "Phòng thủ", "Tốc độ", "Vàng" };
+        private const float ProfileFirstRowY = -60f;
+        private const float ProfileRowPitch = 28f; // 8 rows must end above "TRANG BỊ ĐANG SỬ DỤNG" (y = -292)
+
+        // Mô tả: Thêm dòng 'Thể lực' vào bảng nhân vật (sao chép dòng Tốc độ) và sắp lại 8 dòng chỉ số cách đều nhau.
+        private void CreateProfileStaminaEntry()
+        {
+            if (profile == null) return;
+            if (profile.Find("Value Thể lực") == null)
+            {
+                Transform labelTemplate = profile.Find("Stat Tốc độ");
+                Transform valueTemplate = profile.Find("Value Tốc độ");
+                if (labelTemplate == null || valueTemplate == null) return;
+
+                Transform label = Instantiate(labelTemplate.gameObject, profile, false).transform;
+                label.name = "Stat Thể lực";
+                label.GetComponent<TMP_Text>().text = "Thể lực";
+
+                Transform value = Instantiate(valueTemplate.gameObject, profile, false).transform;
+                value.name = "Value Thể lực";
+                value.GetComponent<TMP_Text>().text = "—";
+            }
+
+            for (int i = 0; i < ProfileRowOrder.Length; i++)
+            {
+                float y = ProfileFirstRowY - i * ProfileRowPitch;
+                PlaceProfileRow(profile.Find("Stat " + ProfileRowOrder[i]) as RectTransform, y);
+                PlaceProfileRow(profile.Find("Value " + ProfileRowOrder[i]) as RectTransform, y);
+            }
+        }
+
+        // Mô tả: Đặt một dòng chỉ số trong bảng nhân vật ở tọa độ y cho trước.
+        private static void PlaceProfileRow(RectTransform rect, float y)
+        {
+            if (rect == null) return;
+            rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, y);
+            rect.sizeDelta = new Vector2(rect.sizeDelta.x, ProfileRowPitch);
+        }
+
+        // Mô tả: Tạo thanh thể lực xanh lá dưới thanh năng lượng trên HUD (dùng lại nếu đã có).
         private void CreateStaminaBar()
         {
             Transform existing = hud.Find("Runtime Stamina Bar");
@@ -186,6 +242,7 @@ namespace Cainos.PixelArtTopDown_Basic
             staminaText.raycastTarget = false;
         }
 
+        // Mô tả: Tạo nhãn 'EXP hiện tại/cần' trên HUD (dùng lại nếu đã có).
         private void CreateExperienceLabel()
         {
             Transform existing = hud.Find("Runtime EXP Text");
@@ -207,6 +264,7 @@ namespace Cainos.PixelArtTopDown_Basic
             experienceText.raycastTarget = false;
         }
 
+        // Mô tả: Tạo huy hiệu vàng (icon + số) ở dưới ảnh đại diện trên HUD (dùng lại nếu đã có).
         private void CreateAvatarGoldBadge()
         {
             Transform portrait = hud.Find("Player Portrait");
@@ -288,6 +346,7 @@ namespace Cainos.PixelArtTopDown_Basic
             goldText.raycastTarget = false;
         }
 
+        // Mô tả: Đặt chữ cho TMP_Text con theo tên (bỏ qua nếu không tìm thấy).
         private static void SetText(Transform parent, string childName, string value)
         {
             Transform child = parent != null ? parent.Find(childName) : null;
@@ -295,6 +354,7 @@ namespace Cainos.PixelArtTopDown_Basic
             if (text != null) text.text = value;
         }
 
+        // Mô tả: Đặt độ dài thanh (máu/mana/EXP) theo tỉ lệ value/maximum so với nền.
         private static void SetFill(Transform parent, string fillName, string backgroundName, int value, int maximum)
         {
             RectTransform fill = parent != null ? parent.Find(fillName) as RectTransform : null;

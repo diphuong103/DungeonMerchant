@@ -403,7 +403,7 @@
         "PASS Fresh profile not marked clear before victory",
         "PASS Failed write never marks world map clear",
         "PASS Victory commits character save before map clear",
-        "PASS Save v1 persists clear flag with character",
+        "PASS Save v2 persists clear flag and map state with character",
         "PASS Player death cancels damaging and decorative projectiles",
         "PASS No projectile damage after player death"
     ],

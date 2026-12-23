@@ -35,9 +35,16 @@ namespace DungeonMerchant.Levels
             dungeonId = progressDungeonId;
         }
 
+        // The level hotbar (skills + quick items, with its header labels) fills about the bottom 200 px
+        // of the 1080p HUD; the prompt must sit above it or the bar hides it.
+        private const float PromptBottom = 240f;
+
         private void Awake()
         {
             CreateGlow();
+            if (promptRoot != null && promptRoot.transform is RectTransform rect
+                && rect.anchorMax.y < 0.01f && rect.anchoredPosition.y < PromptBottom)
+                rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, PromptBottom);
         }
 
         private void Update()
@@ -66,24 +73,39 @@ namespace DungeonMerchant.Levels
             RefreshPrompt();
         }
 
-        private void LeaveLevel()
+        /// <summary>Leaves through the north exit from anywhere (victory panel). False if leaving is not allowed yet.</summary>
+        public bool CompleteDungeon()
+        {
+            bossDefeated |= guardedBoss != null && guardedBoss.IsDead;
+            if (player == null)
+            {
+                GameObject candidate = GameObject.FindGameObjectWithTag("Player");
+                if (candidate != null) player = candidate.transform;
+            }
+            return LeaveLevel();
+        }
+
+        public bool BossDefeated => bossDefeated || (guardedBoss != null && guardedBoss.IsDead);
+        public EnemyBrain GuardedBoss => guardedBoss;
+
+        private bool LeaveLevel()
         {
             if (guardedBoss == null)
             {
                 ShowStatus("Lối thoát chưa liên kết với boss. Hãy báo lỗi màn chơi.");
                 Debug.LogError("Level 2 exit is fail-closed because its boss reference is missing.", this);
-                return;
+                return false;
             }
             if (!bossDefeated)
             {
                 ShowStatus("Cổng bị khóa. Hãy hạ Cự Thần Đầm Lầy trước.");
-                return;
+                return false;
             }
             if (!Application.CanStreamedLevelBeLoaded(returnScene))
             {
                 ShowStatus("Không tìm thấy Gameplay trong Build Settings.");
                 Debug.LogError("Level 2 exit cannot load scene: " + returnScene, this);
-                return;
+                return false;
             }
             WorldMapProgress.SetCurrentDungeonId(dungeonId);
             WorldMapProgress.SetReturnScene(returnScene);
@@ -98,13 +120,14 @@ namespace DungeonMerchant.Levels
             if (!PlayerSaveAgent.SaveBeforeTransition())
             {
                 ShowStatus("Không thể lưu nhân vật để rời khu vực.");
-                return;
+                return false;
             }
             WorldMapProgress.MarkDungeonCleared(dungeonId);
             FindFirstObjectByType<Level2DungeonDirector>()?.NotifyDungeonExit();
 
             Time.timeScale = 1f;
-            SceneManager.LoadScene(returnScene);
+            DungeonMerchant.Core.SceneLoader.Load(returnScene);
+            return true;
         }
 
         private void CreateGlow()
@@ -150,10 +173,10 @@ namespace DungeonMerchant.Levels
 
         private string PromptMessage()
         {
-            if (Time.timeScale <= 0f || HubMenuHotkeys.WorldInputBlocked) return null;
+            if (Time.timeScale <= 0f || DungeonMerchant.Core.WorldInputGate.Blocked) return null;
             if (Time.unscaledTime <= statusUntil) return statusMessage;
             if (player == null || Vector2.Distance(player.position, transform.position) > interactionRadius) return null;
-            return bossDefeated ? GameplayInput.InteractionLabel + "  TRỞ VỀ LÀNG" : "HẠ CỰ THẦN ĐẦM LẦY ĐỂ MỞ CỔNG";
+            return bossDefeated ? GameplayInput.InteractionLabel + "  VỀ TRANG CHỦ" : "HẠ CỰ THẦN ĐẦM LẦY ĐỂ MỞ CỔNG";
         }
 
         private void RefreshPrompt()
@@ -178,7 +201,8 @@ namespace DungeonMerchant.Levels
                 fontStyle = FontStyle.Bold,
                 normal = { textColor = Color.white }
             };
-            GUI.Box(new Rect((Screen.width - width) * 0.5f, Screen.height - 118f, width, height), message, style);
+            float bottom = PromptBottom * Screen.height / 1080f;
+            GUI.Box(new Rect((Screen.width - width) * 0.5f, Screen.height - bottom - height, width, height), message, style);
         }
 
         private void ShowStatus(string message)

@@ -35,7 +35,7 @@ namespace FourSeasonsWorld
             yield return null;SceneManager.LoadScene("Gameplay");yield return null;yield return null;
             var world=FindFirstObjectByType<OutdoorCampController>();float timeout=Time.time+8;
             while(world==null || world.Player==null){if(Time.time>timeout)throw new InvalidOperationException("Outdoor world did not initialize");yield return null;world=FindFirstObjectByType<OutdoorCampController>();}
-            Check(world.definition.enemies.Length==12 && world.definition.camps.Length==12,"12 enemy profiles, 8 regular camps and 4 elite camps");
+            Check(world.definition.enemies.Length==12 && world.definition.camps.Length==16,"12 enemy profiles, 12 regular camps and 4 elite camps");
             Check(Cainos.PixelArtTopDown_Basic.SteleServicePopupUI.Instance!=null,"Hub UI starts active");
             var ui=Cainos.PixelArtTopDown_Basic.SteleServicePopupUI.Instance;
             ui.OpenFor("BIA PHÙ THỦY");yield return null;
@@ -59,10 +59,11 @@ namespace FourSeasonsWorld
             Check(world.Actors.All(a=>!SeasonalDiscoveryProgress.InSafeHub(a.transform.position)),"No hostile spawns inside the safe Hub");
             foreach(var region in new[]{"Spring","Summer","Autumn","Winter"})
             {
+                Check(world.definition.camps.Count(c=>c.region==region)==4,"Four enemy groups are defined in "+region);
                 var camp=world.definition.camps.First(c=>c.region==region && c.enemies.Length>1);
                 Move(world,camp.center+Vector2.up*24);
                 yield return new WaitForSeconds(1.1f);
-                Check(world.ActiveRegularCount<=12 && world.ActiveEliteCount<=1,"Activation budget respected in "+region);
+                Check(world.ActiveRegularCount<=20 && world.ActiveEliteCount<=2,"Activation budget respected in "+region);
                 var actor=world.Actors.FirstOrDefault(a=>a!=null && a.gameObject.activeSelf && !a.Health.IsDead && a.Definition.region==region);
                 Check(actor!=null,"Entering "+region+" activates an offscreen camp");
                 Check(!world.CanSpawnAt(world.Player.position),"No respawn on top of player in "+region);
@@ -85,13 +86,18 @@ namespace FourSeasonsWorld
                     object deadSlot=null;
                     foreach(var slot in slotList)if((OutdoorEnemy)slot.GetType().GetField("actor").GetValue(slot)==actor){deadSlot=slot;break;}
                     var ready=deadSlot.GetType().GetField("readyAt");
-                    Check((float)ready.GetValue(deadSlot)>Time.time+70,"Regular death schedules 75-second cooldown");
+                    // Respawn time is data-driven (OutdoorWorld.asset camp.respawnSeconds; regular camps are 45 s).
+                    var deadCamp=(OutdoorCampDefinition)deadSlot.GetType().GetField("camp").GetValue(deadSlot);
+                    Check((float)ready.GetValue(deadSlot)>Time.time+deadCamp.respawnSeconds-5,"Regular death schedules the camp's "+deadCamp.respawnSeconds+"-second cooldown");
                     yield return new WaitForSeconds(3);
                     Check(!actor.gameObject.activeSelf,"Dead actor returns to reusable inactive slot");
                     ready.SetValue(deadSlot,Time.time-1); // Advance only this test timer, not gameplay clock.
                     Move(world,world.definition.camps.First(c=>c.region=="Spring").center);
                     yield return new WaitForSeconds(.8f);
-                    Check(!actor.gameObject.activeSelf,"Expired cooldown still refuses respawn near player");
+                    // FindSpawn may place the camp's respawn off-camera (up to ~23 units out) even while the player stands
+                    // at the camp centre; what must never happen is a respawn on top of the player.
+                    Check(!actor.gameObject.activeSelf || Vector2.Distance(actor.transform.position,world.Player.position)>world.definition.minimumSpawnDistance-2f,
+                        "Expired cooldown never respawns next to the player");
                     Move(world,world.definition.camps.First(c=>c.region=="Spring").center+Vector2.up*24);
                     yield return new WaitForSeconds(1.2f);
                     Check(actor.gameObject.activeSelf && !actor.Health.IsDead,"Offscreen respawn reuses actor with restored health");

@@ -96,7 +96,7 @@ public sealed class ConsumableQuickBarUI : MonoBehaviour
             title.text = DefaultTitle;
             statusUntil = 0;
         }
-        if (Cainos.PixelArtTopDown_Basic.HubMenuHotkeys.WorldInputBlocked) return;
+        if (DungeonMerchant.Core.WorldInputGate.Blocked) return;
         for (int i = 0; i < SlotCount; i++)
             if (Pressed(i)) UseSlot(i);
     }
@@ -136,7 +136,7 @@ public sealed class ConsumableQuickBarUI : MonoBehaviour
 
     public void UseSlot(int index)
     {
-        if (Cainos.PixelArtTopDown_Basic.HubMenuHotkeys.WorldInputBlocked) return;
+        if (DungeonMerchant.Core.WorldInputGate.Blocked) return;
         if (index < 0 || index >= SlotCount || inventory == null || consumableUse == null) return;
         string id = assignments.Get(index);
         if (string.IsNullOrEmpty(id)) return;

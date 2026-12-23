@@ -2,6 +2,9 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
+// [TÌM] kéo thả vật phẩm
+// [TIM] keo tha vat pham
+// [BC-UI] Kéo thả vật phẩm: cài IBeginDragHandler / IDragHandler / IEndDragHandler của Unity EventSystem.
 /// <summary>Drags an inventory item to an equipment or quick slot without changing inventory until drop.</summary>
 public sealed class InventoryDragSource : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
@@ -12,12 +15,15 @@ public sealed class InventoryDragSource : MonoBehaviour, IBeginDragHandler, IDra
     private Camera uiCamera;
     public ItemData DraggedItem { get; private set; }
 
+    // Mô tả: Gán bảng túi đồ sở hữu ô này và chỉ số ô, để biết đang kéo vật phẩm nào.
     public void Configure(InventoryPanelUI owner, int slotIndex)
     {
         panel = owner;
         index = slotIndex;
     }
 
+    // Mô tả: Unity EventSystem gọi khi bắt đầu kéo chuột trên ô túi đồ.
+    //   Chỉ cho kéo trang bị hoặc vật phẩm tiêu hao; tạo một ảnh xem trước (icon 64x64) trên canvas gốc để đi theo con trỏ.
     public void OnBeginDrag(PointerEventData eventData)
     {
         DraggedItem = panel != null ? panel.GetVisibleItem(index) : null;
@@ -43,6 +49,7 @@ public sealed class InventoryDragSource : MonoBehaviour, IBeginDragHandler, IDra
         OnDrag(eventData);
     }
 
+    // Mô tả: Gọi liên tục khi đang kéo: đổi tọa độ màn hình của chuột sang tọa độ canvas và di chuyển ảnh xem trước theo.
     public void OnDrag(PointerEventData eventData)
     {
         if (preview == null || canvasRect == null) return;
@@ -50,6 +57,7 @@ public sealed class InventoryDragSource : MonoBehaviour, IBeginDragHandler, IDra
             ((RectTransform)preview.transform).anchoredPosition = point;
     }
 
+    // Mô tả: Kết thúc kéo: xóa ảnh xem trước. Việc đặt vật phẩm do ô nhận thả xử lý (EquipmentPanelUI, ConsumableQuickBarUI đọc DraggedItem khi thả).
     public void OnEndDrag(PointerEventData eventData)
     {
         if (preview != null) Destroy(preview);
@@ -57,6 +65,7 @@ public sealed class InventoryDragSource : MonoBehaviour, IBeginDragHandler, IDra
         DraggedItem = null;
     }
 
+    // Mô tả: Khi bảng túi đồ bị đóng giữa lúc kéo: dọn ảnh xem trước để không bị sót trên màn hình.
     private void OnDisable()
     {
         if (preview != null) Destroy(preview);

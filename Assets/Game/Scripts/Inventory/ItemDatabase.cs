@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+// [BC-DATA] Kho tra cứu vật phẩm theo id (Dictionary) - ScriptableObject chứa danh sách ItemData.
 [CreateAssetMenu(fileName = "ItemDatabase", menuName = "Dungeon Merchant/Items/Item Database")]
 public class ItemDatabase : ScriptableObject
 {

@@ -1,4 +1,3 @@
-using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -15,6 +14,10 @@ namespace DungeonMerchant.Levels
         [SerializeField] private GameObject bossRoot;
         [SerializeField] private TMP_Text rewardFeedback;
         [SerializeField] private TMP_Text ritualMarker;
+        [Header("Minimap (HubRefresh/MapHUD art)")]
+        [SerializeField] private DungeonMerchant.UI.DungeonMinimap.Art minimapArt;
+        [SerializeField, Min(120f)] private float minimapDiameter = 230f;
+        private DungeonMerchant.UI.DungeonMinimap minimap;
         private float rewardFeedbackUntil;
         public void Initialize(CryptLevelController owner)
         {
@@ -22,6 +25,54 @@ namespace DungeonMerchant.Levels
             run.Stats.ExperienceGained += ExperienceGained;
             run.Stats.LevelChanged += LevelChanged;
             if (canvas == null) Build();
+            KeepClearOfHotbar();
+            BuildMinimap();
+        }
+
+        // The level hotbar (skills + quick items, with its header labels) fills about the bottom 200 px
+        // of the 1080p reference; bottom-anchored texts must start above it.
+        private const float MessageTop = 330f, PromptTop = 420f;
+        private void KeepClearOfHotbar()
+        {
+            Raise(message, MessageTop);
+            Raise(prompt, PromptTop);
+        }
+        private static void Raise(TMP_Text text, float top)
+        {
+            if (text == null) return;
+            var rect = text.rectTransform;
+            if (rect.anchorMin.y < 0.01f && rect.anchoredPosition.y < top) rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, top);
+        }
+
+        private void BuildMinimap()
+        {
+            if (minimap != null || canvas == null || run.Ground == null) return;
+            var wallsTransform = run.Ground.transform.parent != null ? run.Ground.transform.parent.Find("Walls") : null;
+            var walls = wallsTransform != null ? wallsTransform.GetComponent<UnityEngine.Tilemaps.Tilemap>() : null;
+            minimap = DungeonMerchant.UI.DungeonMinimap.Create((RectTransform)canvas.transform, run.Ground, walls, run.Player,
+                minimapArt, minimapDiameter, new Vector2(-24f, -20f));
+            // The objective column sits under the map instead of behind it.
+            float drop = minimapDiameter + 16f;
+            foreach (var text in new[] { objective, seals, wave })
+            {
+                if (text == null) continue;
+                var rect = text.rectTransform;
+                if (rect.anchorMin.y > 0.99f && rect.anchoredPosition.y > -drop) rect.anchoredPosition -= new Vector2(0f, drop);
+                text.alignment = TextAlignmentOptions.TopRight;
+            }
+        }
+
+        private void UpdateMinimapObjective()
+        {
+            if (minimap == null) return;
+            if (run.Victory) { minimap.SetObjective(run.RitualPosition, true); return; }
+            if (run.RitualReady) { minimap.SetObjective(run.RitualPosition); return; }
+            var seal = run.PendingSealPosition;
+            if (seal.HasValue) { minimap.SetObjective(seal.Value); return; }
+            if (!run.InEncounter)
+                for (int i = 0; i < run.Seals.Count; i++)
+                    if (!run.Seals[i]) { minimap.SetObjective(run.World(run.Definition.zones[i].triggerCell)); return; }
+            minimap.SetObjective(null);
         }
 
         [ContextMenu("Create Editable HUD")]
@@ -38,9 +89,9 @@ namespace DungeonMerchant.Levels
             seals = Text(root.transform, "Seals", new Vector2(1f, 1f), new Vector2(-32f, -132f), new Vector2(530f, 40f), 22f);
             wave = Text(root.transform, "Wave", new Vector2(1f, 1f), new Vector2(-32f, -176f), new Vector2(530f, 35f), 20f);
             Text(root.transform, "Menu keys", new Vector2(0f, 1f), new Vector2(32f, -260f), new Vector2(570f, 35f), 20f).text = "B: Túi đồ   •   Tab: Nhân vật   •   P: Tạm dừng";
-            message = Text(root.transform, "Message", new Vector2(0.5f, 0f), new Vector2(0f, 250f), new Vector2(980f, 95f), 25f);
+            message = Text(root.transform, "Message", new Vector2(0.5f, 0f), new Vector2(0f, MessageTop), new Vector2(980f, 95f), 25f);
             message.alignment = TextAlignmentOptions.Center;
-            prompt = Text(root.transform, "Interaction", new Vector2(0.5f, 0f), new Vector2(0f, 350f), new Vector2(900f, 45f), 26f);
+            prompt = Text(root.transform, "Interaction", new Vector2(0.5f, 0f), new Vector2(0f, PromptTop), new Vector2(900f, 45f), 26f);
             prompt.alignment = TextAlignmentOptions.Center;
             ritualMarker = Text(root.transform, "Ritual marker", Vector2.zero, Vector2.zero, new Vector2(460f, 75f), 24f);
             ritualMarker.alignment = TextAlignmentOptions.Center;
@@ -67,53 +118,147 @@ namespace DungeonMerchant.Levels
             text.outlineWidth = 0.15f; text.outlineColor = Color.black;
             return text;
         }
+        private static readonly string[] SealNames = { "Cổng", "Bóng", "Nguyền", "Điện" };
+        private int sealsKey = -1;
+        private long waveKey = long.MinValue;
+        private int markerKey = -1;
+        private int bossHealthKey = -1;
+        private readonly System.Text.StringBuilder builder = new System.Text.StringBuilder(96);
+
+        // Strings are only rebuilt when the values they show change, so the HUD allocates nothing on quiet frames.
         private void Update()
         {
             if (run == null || objective == null) return;
-            if (Time.time >= rewardFeedbackUntil) rewardFeedback.text = "";
-            canvas.enabled = Time.timeScale>0f && !Cainos.PixelArtTopDown_Basic.HubMenuHotkeys.WorldInputBlocked;
-            objective.text = run.Objective;
-            string[] names = { "Cổng", "Bóng", "Nguyền", "Điện" };
-            seals.text = string.Join("  ", names.Select((n, i) => (run.Seals[i] ? "<color=#72EFAB>" : "<color=#888888>") + n + "</color>"));
-            if(run.SealsOffered) seals.text="Bốn Ấn đã dâng lên ngai vàng";
-            wave.text = run.InEncounter && run.CurrentZone <= 4 ? "Đợt " + (run.CurrentWave + 1) + "/3  •  Còn " + run.AliveCount : "";
-            if (run.InEncounter && run.PendingSpawns > 0) wave.text += "  •  " + run.PendingSpawns + " đang tới";
-            if (run.PendingSealPosition.HasValue)
+            if (rewardFeedback.text.Length > 0 && Time.time >= rewardFeedbackUntil) rewardFeedback.text = "";
+            canvas.enabled = Time.timeScale>0f && !DungeonMerchant.Core.WorldInputGate.Blocked;
+            SetText(objective, run.Objective);
+            UpdateSeals();
+            UpdateWave();
+            SetText(message, Time.time < run.MessageUntil ? run.Message : "");
+            SetText(prompt, run.Prompt ?? "");
+            UpdateRitualMarker();
+            UpdateBoss();
+            UpdateMinimapObjective();
+        }
+
+        private static void SetText(TMP_Text target, string value)
+        {
+            if (!string.Equals(target.text, value)) target.text = value;
+        }
+
+        private void UpdateSeals()
+        {
+            int key = run.SealsOffered ? 1 << 8 : 0;
+            for (int i = 0; i < run.Seals.Count; i++) if (run.Seals[i]) key |= 1 << i;
+            if (key == sealsKey) return;
+            sealsKey = key;
+            if (run.SealsOffered) { seals.text = "Bốn Ấn đã dâng lên ngai vàng"; return; }
+            builder.Clear();
+            for (int i = 0; i < SealNames.Length; i++)
             {
-                Vector2 offset = run.PendingSealPosition.Value-(Vector2)run.Player.position;
-                string vertical = offset.y > 1f ? "bắc" : offset.y < -1f ? "nam" : "";
-                string horizontal = offset.x > 1f ? "đông" : offset.x < -1f ? "tây" : "";
-                wave.text = "Ấn ở phía " + horizontal + " " + vertical + " — " + Mathf.CeilToInt(offset.magnitude) + " m";
+                if (i > 0) builder.Append("  ");
+                builder.Append(i < run.Seals.Count && run.Seals[i] ? "<color=#72EFAB>" : "<color=#888888>").Append(SealNames[i]).Append("</color>");
             }
-            message.text = Time.time < run.MessageUntil ? run.Message : "";
-            prompt.text = run.Prompt ?? "";
-            ritualMarker.gameObject.SetActive(false);
+            seals.text = builder.ToString();
+        }
+
+        private static string Direction(Vector2 offset, bool keepEmptyParts)
+        {
+            string vertical = offset.y > 1f ? "bắc" : offset.y < -1f ? "nam" : "";
+            string horizontal = offset.x > 1f ? "đông" : offset.x < -1f ? "tây" : "";
+            if (keepEmptyParts) return horizontal + " " + vertical;
+            return (horizontal + (vertical.Length > 0 ? " " + vertical : "")).Trim();
+        }
+
+        private static int DirectionCode(Vector2 offset)
+        {
+            int v = offset.y > 1f ? 1 : offset.y < -1f ? 2 : 0;
+            int h = offset.x > 1f ? 1 : offset.x < -1f ? 2 : 0;
+            return v * 3 + h;
+        }
+
+        private void UpdateWave()
+        {
+            // Mode: 3 ritual, 2 pending seal, 1 encounter, 0 none. Each packs the values its text shows.
+            long key;
+            Vector2 offset = Vector2.zero;
             if (run.RitualReady)
             {
-                Vector2 offset = run.RitualPosition - (Vector2)run.Player.position;
-                string direction = (offset.x > 1f ? "đông" : offset.x < -1f ? "tây" : "")
-                    + (offset.y > 1f ? " bắc" : offset.y < -1f ? " nam" : "");
-                wave.text = "Vòng triệu hồi: " + direction.Trim() + " • " + Mathf.CeilToInt(offset.magnitude) + " m";
+                offset = run.RitualPosition - (Vector2)run.Player.position;
+                key = 3L << 60 | (long)DirectionCode(offset) << 32 | (uint)Mathf.CeilToInt(offset.magnitude);
+            }
+            else if (run.PendingSealPosition.HasValue)
+            {
+                offset = run.PendingSealPosition.Value - (Vector2)run.Player.position;
+                key = 2L << 60 | (long)DirectionCode(offset) << 32 | (uint)Mathf.CeilToInt(offset.magnitude);
+            }
+            else if (run.InEncounter)
+            {
+                bool showWave = run.CurrentZone <= 4;
+                key = 1L << 60 | (showWave ? 1L << 59 : 0) | (long)(run.CurrentWave & 0xFF) << 40 | (long)(run.AliveCount & 0xFFFF) << 20 | (uint)(run.PendingSpawns & 0xFFFFF);
+            }
+            else key = 0;
+            if (key == waveKey) return;
+            waveKey = key;
+            long mode = key >> 60;
+            if (mode == 3)
+                wave.text = "Vòng triệu hồi: " + Direction(offset, false) + " • " + Mathf.CeilToInt(offset.magnitude) + " m";
+            else if (mode == 2)
+                wave.text = "Ấn ở phía " + Direction(offset, true) + " — " + Mathf.CeilToInt(offset.magnitude) + " m";
+            else if (mode == 1)
+            {
+                builder.Clear();
+                if (run.CurrentZone <= 4) builder.Append("Đợt ").Append(run.CurrentWave + 1).Append("/3  •  Còn ").Append(run.AliveCount);
+                if (run.PendingSpawns > 0) builder.Append("  •  ").Append(run.PendingSpawns).Append(" đang tới");
+                wave.text = builder.ToString();
+            }
+            else wave.text = "";
+        }
+
+        private void UpdateRitualMarker()
+        {
+            bool visible = false;
+            if (run.RitualReady)
+            {
                 var camera = Camera.main;
                 if (camera != null)
                 {
                     var point = camera.WorldToViewportPoint(run.RitualPosition);
-                    bool visible = point.z > 0f && point.x > .05f && point.x < .95f && point.y > .08f && point.y < .85f;
-                    ritualMarker.gameObject.SetActive(visible);
+                    visible = point.z > 0f && point.x > .05f && point.x < .95f && point.y > .08f && point.y < .85f;
                     if (visible)
                     {
                         ritualMarker.rectTransform.anchorMin = ritualMarker.rectTransform.anchorMax = new Vector2(point.x, point.y);
                         ritualMarker.rectTransform.anchoredPosition = new Vector2(0f, 55f);
-                        ritualMarker.text = "▼ VÒNG TRIỆU HỒI\n" + (offset.magnitude <= CryptLevelController.RitualInteractionRadius
-                            ? DungeonMerchant.Core.GameplayInput.InteractionLabel + " Dâng bốn Ấn" : "Đến gần để dâng bốn Ấn");
+                        Vector2 offset = run.RitualPosition - (Vector2)run.Player.position;
+                        int key = offset.magnitude <= CryptLevelController.RitualInteractionRadius ? 1 : 0;
+                        if (key != markerKey)
+                        {
+                            markerKey = key;
+                            ritualMarker.text = "▼ VÒNG TRIỆU HỒI\n" + (key == 1
+                                ? DungeonMerchant.Core.GameplayInput.InteractionLabel + " Dâng bốn Ấn" : "Đến gần để dâng bốn Ấn");
+                        }
                     }
                 }
             }
-            var actor = run.Actors.FirstOrDefault(a => a.Definition.tier == CryptEnemyTier.FinalBoss);
-            bossRoot.SetActive(actor != null && !run.Victory);
-            if (actor == null) return;
-            boss.text = "Lãnh Chúa Vực Thẳm  " + actor.Health.CurrentHealth + " / " + actor.Health.MaxHealth;
-            var size = bossFill.rectTransform.sizeDelta; size.x = 660f * actor.Health.CurrentHealth / actor.Health.MaxHealth; bossFill.rectTransform.sizeDelta = size;
+            if (!visible) markerKey = -1; // rebuild on next show, picking up any rebinding of Interact
+            if (ritualMarker.gameObject.activeSelf != visible) ritualMarker.gameObject.SetActive(visible);
+        }
+
+        private void UpdateBoss()
+        {
+            CryptEnemyCombat bossActor = null;
+            var actors = run.Actors;
+            for (int i = 0; i < actors.Count; i++)
+                if (actors[i] != null && actors[i].Definition.tier == CryptEnemyTier.FinalBoss) { bossActor = actors[i]; break; }
+            bool show = bossActor != null && !run.Victory;
+            if (bossRoot.activeSelf != show) bossRoot.SetActive(show);
+            if (bossActor == null) return;
+            int current = bossActor.Health.CurrentHealth, max = bossActor.Health.MaxHealth;
+            int key = current * 100003 + max;
+            if (key == bossHealthKey) return;
+            bossHealthKey = key;
+            boss.text = "Lãnh Chúa Vực Thẳm  " + current + " / " + max;
+            var size = bossFill.rectTransform.sizeDelta; size.x = 660f * current / max; bossFill.rectTransform.sizeDelta = size;
         }
         private void ExperienceGained(int amount)
         {

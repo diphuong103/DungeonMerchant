@@ -17,6 +17,7 @@ namespace DungeonMerchant.Player
         private Sprite[] startFrames, loopFrames, endFrames;
         private float startFps, loopFps, endFps, elapsed, phaseElapsed, expiresAt, fadeDuration;
         private int phase;
+        private Color fadeColor = Color.white;
         private Func<float> remaining;
         private SkillLightEmitter skillLight;
         public uint Lease { get; private set; }
@@ -34,6 +35,7 @@ namespace DungeonMerchant.Player
             owner = followTarget = null; owned = following = false; remaining = null;
             startFrames = loopFrames = endFrames = null;
             elapsed = phaseElapsed = 0f; phase = 0;
+            fadeColor = Color.white;
         }
         public void SetSprite(Sprite sprite) { sr.sprite = sprite; }
         public void SetWidth(float width)
@@ -76,10 +78,13 @@ namespace DungeonMerchant.Player
             { mode = Mode.Phased; phase = 1; phaseElapsed = 0f; sr.color = Color.white; }
         }
         private void BeginLight() { skillLight = SkillLightEmitter.Attach(sr); }
-        public void InitializeFade(float duration)
+        public void InitializeFade(float duration) => InitializeFade(duration, Color.white, true);
+        /// <summary>Fades from <paramref name="color"/> to transparent; afterimages pass light=false to stay cheap.</summary>
+        public void InitializeFade(float duration, Color color, bool light)
         {
-            mode = Mode.Fade; fadeDuration = Mathf.Max(0.01f, duration); elapsed = 0f;
-            if (skillLight == null || !skillLight.enabled) BeginLight();
+            mode = Mode.Fade; fadeDuration = Mathf.Max(0.01f, duration); elapsed = 0f; fadeColor = color;
+            sr.color = color;
+            if (light && (skillLight == null || !skillLight.enabled)) BeginLight();
         }
         public void Stop(bool playEnd = true)
         {
@@ -114,7 +119,7 @@ namespace DungeonMerchant.Player
             }
             if (mode == Mode.Fade)
             {
-                sr.color = new Color(1f, 1f, 1f, Mathf.Clamp01(1f - elapsed / fadeDuration));
+                sr.color = new Color(fadeColor.r, fadeColor.g, fadeColor.b, fadeColor.a * Mathf.Clamp01(1f - elapsed / fadeDuration));
                 if (elapsed >= fadeDuration) Stop(false);
                 return;
             }

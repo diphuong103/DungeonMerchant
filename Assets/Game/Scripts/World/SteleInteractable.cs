@@ -2,6 +2,7 @@ using UnityEngine;
 
 namespace Cainos.PixelArtTopDown_Basic
 {
+    // [BC-COMPONENT][BC-INTERACT] Component gắn lên bia đá/cổng: tên dịch vụ + vùng trigger (CircleCollider2D) để người chơi đứng gần thì hiện nút Tương tác.
     [DisallowMultipleComponent]
     public sealed class SteleInteractable : MonoBehaviour
     {

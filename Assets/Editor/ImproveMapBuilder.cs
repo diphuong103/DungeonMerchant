@@ -8,6 +8,36 @@ using UnityEngine.Tilemaps;
 
 public class ImproveMapBuilder : EditorWindow
 {
+    /// <summary>
+    /// Writes the slice rects through the Sprite Editor data provider (TextureImporter.spritesheet is obsolete).
+    /// Existing sprites keep their IDs by name so scene and prefab references survive a re-slice.
+    /// </summary>
+    static void ApplySpriteRects(TextureImporter importer, List<SpriteMetaData> metas)
+    {
+        var factory = new UnityEditor.U2D.Sprites.SpriteDataProviderFactories();
+        factory.Init();
+        var provider = factory.GetSpriteEditorDataProviderFromObject(importer);
+        provider.InitSpriteEditorDataProvider();
+        var existing = new Dictionary<string, GUID>();
+        foreach (var rect in provider.GetSpriteRects()) existing[rect.name] = rect.spriteID;
+        var rects = new List<UnityEditor.SpriteRect>();
+        var ids = new List<UnityEditor.SpriteNameFileIdPair>();
+        foreach (var meta in metas)
+        {
+            GUID id = existing.TryGetValue(meta.name, out GUID kept) ? kept : GUID.Generate();
+            rects.Add(new UnityEditor.SpriteRect
+            {
+                name = meta.name, rect = meta.rect, alignment = (SpriteAlignment)meta.alignment,
+                pivot = meta.pivot, border = meta.border, spriteID = id
+            });
+            ids.Add(new UnityEditor.SpriteNameFileIdPair(meta.name, id));
+        }
+        provider.SetSpriteRects(rects.ToArray());
+        var names = provider.GetDataProvider<UnityEditor.U2D.Sprites.ISpriteNameFileIdDataProvider>();
+        if (names != null) names.SetNameFileIdPairs(ids);
+        provider.Apply();
+    }
+
     [MenuItem("Tools/Improve Map/Slice All Assets")]
     static void SliceAll()
     {
@@ -40,7 +70,7 @@ public class ImproveMapBuilder : EditorWindow
                     pivot = new Vector2(0.5f, 0.5f)
                 });
             }
-            imp.spritesheet = metas.ToArray();
+            ApplySpriteRects(imp, metas);
             imp.SaveAndReimport();
             Debug.Log("Sliced " + metas.Count + " sprites: " + pngPath);
             sliced++;
