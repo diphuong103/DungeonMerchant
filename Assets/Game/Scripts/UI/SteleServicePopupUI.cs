@@ -2095,6 +2095,33 @@ namespace Cainos.PixelArtTopDown_Basic
 
         // Mô tả: Vẽ lại Bia Nhiệm Vụ: dòng nhiệm vụ (trạng thái, màu), phân trang, chi tiết (mô tả, mục tiêu,
         //   tiến độ, phần thưởng, điều kiện mở khóa) và trạng thái nút nhận/nhận thưởng/theo dõi.
+        // [TÌM] bảng nhiệm vụ chồng chữ | bố cục chi tiết nhiệm vụ
+        // [TIM] bang nhiem vu chong chu | bo cuc chi tiet nhiem vu
+        // Mô tả: Xếp khung chi tiết nhiệm vụ thành các dải không chồng nhau (từ trên xuống): tên, gạch ngang, dòng gợi ý
+        //   (chỉ khi có), mô tả, MỤC TIÊU, PHẦN THƯỞNG, trạng thái, nút. Chữ dài tự thu nhỏ thay vì tràn sang dải khác.
+        void LayoutQuestDetails(Transform details, bool hasMeta)
+        {
+            void Band(string path, float yMin, float yMax, float fontMax, float fontMin, TextAlignmentOptions? align = null)
+            {
+                if (!(details.Find(path) is RectTransform rect)) return;
+                rect.anchorMin = new Vector2(.07f, yMin); rect.anchorMax = new Vector2(.93f, yMax);
+                rect.offsetMin = rect.offsetMax = Vector2.zero;
+                TMP_Text text = rect.GetComponent<TMP_Text>();
+                if (text == null || fontMax <= 0f) return;
+                text.enableAutoSizing = true; text.fontSizeMax = fontMax; text.fontSizeMin = fontMin;
+                text.textWrappingMode = TextWrappingModes.Normal;
+                text.overflowMode = TextOverflowModes.Ellipsis;
+                text.margin = Vector4.zero;
+                if (align.HasValue) text.alignment = align.Value;
+            }
+            Band("Quest Meta", .805f, .86f, 13f, 10f, TextAlignmentOptions.Center);
+            details.Find("Quest Meta")?.gameObject.SetActive(hasMeta);
+            Band("Quest Description", .63f, hasMeta ? .80f : .855f, 15f, 11f, TextAlignmentOptions.TopLeft);
+            Band("Objectives Heading", .565f, .62f, 18f, 14f);
+            Band("Quest Objectives", .39f, .56f, 15f, 11f, TextAlignmentOptions.TopLeft);
+            Band("Rewards Heading", .315f, .375f, 18f, 14f);
+        }
+
         void UpdateQuestLayout()
         {
             Transform layout = body != null ? body.Find("Quest Layout") : null;
@@ -2168,7 +2195,7 @@ namespace Cainos.PixelArtTopDown_Basic
                     else if (state == 1) tag = isTracked ? "  <color=#6EE0FF>★ THEO DÕI</color>" : "  <color=#8BE9FD>• ĐANG LÀM</color>";
                     else if (state == 3) tag = "  <color=#7CE89A>[x] XONG</color>";
                     else if (!unlocked) tag = "  <color=#999999>[KHÓA]</color>";
-                    else if (q.repeatable && doneCount > 0) tag = $"  <color=#B8E986>↻ ×{doneCount}</color>";
+                    else if (q.repeatable && doneCount > 0) tag = $"  <color=#B8E986>(LẶP LẠI ×{doneCount})</color>"; // "↻" không có trong font LiberationSans
                     else tag = "  <color=#F8D57E>• MỚI</color>";
 
                     TMP_Text rowTxt = label.GetComponent<TMP_Text>();
@@ -2221,6 +2248,7 @@ namespace Cainos.PixelArtTopDown_Basic
 
             Transform description = details.Find("Quest Description");
             if (description != null) description.GetComponent<TMP_Text>().text = quest != null ? quest.description : "";
+            LayoutQuestDetails(details, meta != null && !string.IsNullOrEmpty(meta.GetComponent<TMP_Text>().text));
 
             Transform objectives = details.Find("Quest Objectives");
             if (objectives != null)

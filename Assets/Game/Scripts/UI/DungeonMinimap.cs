@@ -44,6 +44,14 @@ namespace DungeonMerchant.UI
         private Vector3Int lastRevealCell = new Vector3Int(int.MinValue, 0, 0);
         private Vector2? objective;
         private Vector2 lastPlayerPosition, facing = Vector2.down;
+        // Big map (whole explored level): N / click the minimap to open, N / click / Esc to close.
+        private RectTransform bigMapRoot, bigMapArea, bigPlayer, bigObjective;
+        private RawImage bigMapImage;
+        private Image bigObjectiveImage;
+        private readonly List<RectTransform> bigEnemyDots = new List<RectTransform>();
+        private Sprite frameSprite;
+        private static DungeonMinimap openBigMap;
+        public bool BigMapOpen => bigMapRoot != null && bigMapRoot.gameObject.activeSelf;
 
         // Mô tả: Tạo bản đồ nhỏ (minimap) hình tròn ở góc trên-phải của Canvas và dựng nội dung (Build).
         /// <summary>Builds a minimap under <paramref name="parent"/>, anchored to its top-right corner.</summary>
@@ -64,11 +72,9 @@ namespace DungeonMerchant.UI
         public void SetObjective(Vector2? point, bool isExit = false)
         {
             objective = point;
-            if (objectiveImage != null)
-            {
-                var sprite = isExit && exitSprite != null ? exitSprite : objectiveSprite;
-                if (objectiveImage.sprite != sprite) objectiveImage.sprite = sprite;
-            }
+            var sprite = isExit && exitSprite != null ? exitSprite : objectiveSprite;
+            if (objectiveImage != null && objectiveImage.sprite != sprite) objectiveImage.sprite = sprite;
+            if (bigObjectiveImage != null && sprite != null && bigObjectiveImage.sprite != sprite) bigObjectiveImage.sprite = sprite;
         }
 
         // Mô tả: Dựng giao diện minimap: nền, vùng cắt tròn (Mask), ảnh bản đồ, khung, dấu người chơi và mục tiêu.
@@ -76,7 +82,7 @@ namespace DungeonMerchant.UI
         private void Build(RectTransform rect, Tilemap groundMap, Tilemap wallMap, Transform target, Art art)
         {
             ground = groundMap; walls = wallMap; player = target;
-            objectiveSprite = art.objective; exitSprite = art.exit != null ? art.exit : art.objective;
+            objectiveSprite = art.objective; exitSprite = art.exit != null ? art.exit : art.objective; frameSprite = art.frame;
             dotSprite = CircleSprite();
 
             // Dark backing disc, then the masked map, then the ornamental frame on top.
@@ -100,6 +106,7 @@ namespace DungeonMerchant.UI
                 objectiveSprite != null ? Color.white : Color.yellow);
             objectiveImage = objectiveMarker.GetComponent<Image>();
             objectiveMarker.SetParent(rect, true); // pinned to the rim, so it must not be clipped by the mask
+            EnableClickToOpen(rect);
 
             if (ground == null) return;
             ground.CompressBounds();
@@ -147,6 +154,155 @@ namespace DungeonMerchant.UI
             UpdateEnemies(position);
             UpdateObjective(position);
             playerMarker.SetAsLastSibling();
+            HandleBigMapInput();
+            if (BigMapOpen) UpdateBigMap(position);
+        }
+
+        // [TÌM] bản đồ lớn trong màn chơi | [TIM] ban do lon trong man choi
+        // Mô tả: Click vào minimap để mở bản đồ lớn (cần GraphicRaycaster trên canvas chứa minimap).
+        private void EnableClickToOpen(RectTransform rect)
+        {
+            Canvas canvas = rect.GetComponentInParent<Canvas>();
+            if (canvas != null && canvas.rootCanvas.GetComponent<GraphicRaycaster>() == null)
+                canvas.rootCanvas.gameObject.AddComponent<GraphicRaycaster>();
+            var hit = rect.gameObject.AddComponent<Image>();
+            hit.color = Color.clear;
+            var button = rect.gameObject.AddComponent<Button>();
+            button.targetGraphic = hit;
+            button.transition = Selectable.Transition.None;
+            var navigation = button.navigation; navigation.mode = Navigation.Mode.None; button.navigation = navigation;
+            button.onClick.AddListener(ToggleBigMap);
+        }
+
+        // Mô tả: Phím Bản đồ (mặc định N) mở/đóng bản đồ lớn; không xử lý khi đang mở túi đồ/menu hoặc tạm dừng.
+        private void HandleBigMapInput()
+        {
+            if (Time.timeScale <= 0f || DungeonMerchant.Core.WorldInputGate.Blocked)
+            {
+                if (BigMapOpen) SetBigMap(false);
+                return;
+            }
+            if (DungeonMerchant.Core.GameInputService.UIPressed("Map")) ToggleBigMap();
+        }
+
+        // Mô tả: Đóng bản đồ lớn đang mở (gọi từ phím Esc); trả về true nếu đã đóng.
+        public static bool CloseBigMap()
+        {
+            if (openBigMap == null || !openBigMap.BigMapOpen) return false;
+            openBigMap.SetBigMap(false);
+            return true;
+        }
+
+        // Mô tả: Mở/đóng bản đồ lớn.
+        public void ToggleBigMap() => SetBigMap(!BigMapOpen);
+
+        private void SetBigMap(bool open)
+        {
+            if (open && texture == null) return;
+            if (open && bigMapRoot == null) BuildBigMap();
+            if (bigMapRoot == null) return;
+            bigMapRoot.gameObject.SetActive(open);
+            if (open) { bigMapRoot.SetAsLastSibling(); openBigMap = this; }
+            else if (openBigMap == this) openBigMap = null;
+        }
+
+        // Mô tả: Dựng bản đồ lớn: nền tối toàn màn, khung giữa màn theo tỉ lệ hầm ngục, tiêu đề + hướng dẫn, ảnh bản đồ đã khám phá.
+        private void BuildBigMap()
+        {
+            Canvas canvas = GetComponentInParent<Canvas>();
+            if (canvas == null) return;
+            var root = (RectTransform)Child("Dungeon Big Map", canvas.rootCanvas.transform, typeof(Image)).transform;
+            root.anchorMin = Vector2.zero; root.anchorMax = Vector2.one; root.offsetMin = root.offsetMax = Vector2.zero;
+            var dim = root.GetComponent<Image>(); dim.color = new Color(0f, 0f, 0f, 0.72f); dim.raycastTarget = true;
+            var close = root.gameObject.AddComponent<Button>(); close.transition = Selectable.Transition.None;
+            var navigation = close.navigation; navigation.mode = Navigation.Mode.None; close.navigation = navigation;
+            close.onClick.AddListener(() => SetBigMap(false));
+
+            float aspect = cells.size.y > 0 ? (float)cells.size.x / cells.size.y : 1f;
+            Vector2 size = aspect >= 1f ? new Vector2(1100f, 1100f / aspect) : new Vector2(720f * aspect, 720f);
+            if (size.y > 720f) size *= 720f / size.y;
+            var panel = (RectTransform)Child("Panel", root, typeof(Image)).transform;
+            panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(0.5f, 0.5f);
+            panel.anchoredPosition = new Vector2(0f, 10f); panel.sizeDelta = size + new Vector2(48f, 48f);
+            var panelImage = panel.GetComponent<Image>(); panelImage.color = new Color(0.05f, 0.045f, 0.08f, 0.97f);
+            var outline = panel.gameObject.AddComponent<Outline>();
+            outline.effectColor = new Color(0.86f, 0.68f, 0.32f, 1f); outline.effectDistance = new Vector2(3f, -3f);
+
+            bigMapArea = (RectTransform)Child("Map Area", panel, typeof(RawImage)).transform;
+            bigMapArea.anchorMin = bigMapArea.anchorMax = bigMapArea.pivot = new Vector2(0.5f, 0.5f);
+            bigMapArea.sizeDelta = size;
+            bigMapImage = bigMapArea.GetComponent<RawImage>(); bigMapImage.texture = texture; bigMapImage.uvRect = new Rect(0, 0, 1, 1);
+
+            TMPro.TMP_Text template = GetComponentInParent<Canvas>().GetComponentInChildren<TMPro.TMP_Text>(true);
+            var title = Child("Title", panel, typeof(TMPro.TextMeshProUGUI)).GetComponent<TMPro.TextMeshProUGUI>();
+            if (template != null) title.font = template.font;
+            title.text = "BẢN ĐỒ HẦM NGỤC   <size=70%><color=#C8C0A8>[" + DungeonMerchant.Core.GameInputService.Label("UI/Map") + "] / Esc / click để đóng</color></size>";
+            title.fontSize = 26f; title.color = new Color(1f, 0.84f, 0.5f, 1f); title.alignment = TMPro.TextAlignmentOptions.Center;
+            var titleRect = title.rectTransform; titleRect.anchorMin = new Vector2(0f, 1f); titleRect.anchorMax = new Vector2(1f, 1f);
+            titleRect.pivot = new Vector2(0.5f, 0f); titleRect.anchoredPosition = new Vector2(0f, 8f); titleRect.sizeDelta = new Vector2(0f, 40f);
+
+            bigObjective = BigMarker("Objective", objectiveSprite != null ? objectiveSprite : dotSprite, 30f, objectiveSprite != null ? Color.white : Color.yellow);
+            bigObjectiveImage = bigObjective.GetComponent<Image>();
+            bigPlayer = BigMarker("Player", playerMarker.GetComponent<Image>().sprite, 30f, playerMarker.GetComponent<Image>().color);
+            bigMapRoot = root;
+            bigMapRoot.gameObject.SetActive(false);
+        }
+
+        // Mô tả: Tạo dấu trên bản đồ lớn (người chơi, mục tiêu, quái).
+        private RectTransform BigMarker(string name, Sprite sprite, float size, Color color)
+        {
+            var image = Child(name, bigMapArea, typeof(Image)).GetComponent<Image>();
+            image.sprite = sprite; image.color = color; image.preserveAspect = true;
+            var rect = image.rectTransform; rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.sizeDelta = new Vector2(size, size);
+            return rect;
+        }
+
+        // Mô tả: Đổi vị trí thế giới sang tọa độ trên bản đồ lớn (toàn bộ phạm vi ô của hầm ngục).
+        private Vector2 ToBigMap(Vector2 world)
+        {
+            Vector2 local = ground.transform.InverseTransformPoint(world);
+            Vector3 cellSize = ground.layoutGrid != null ? ground.layoutGrid.cellSize : Vector3.one;
+            float u = (local.x / cellSize.x - cells.xMin) / cells.size.x;
+            float v = (local.y / cellSize.y - cells.yMin) / cells.size.y;
+            return new Vector2((u - 0.5f) * bigMapArea.rect.width, (v - 0.5f) * bigMapArea.rect.height);
+        }
+
+        // Mô tả: Cập nhật bản đồ lớn: vị trí/hướng người chơi, mục tiêu (nhấp nháy) và quái đã nằm trong vùng đã khám phá.
+        private void UpdateBigMap(Vector2 position)
+        {
+            bigPlayer.anchoredPosition = ToBigMap(position);
+            bigPlayer.localRotation = playerMarker.localRotation;
+            bool showObjective = objective.HasValue;
+            if (bigObjective.gameObject.activeSelf != showObjective) bigObjective.gameObject.SetActive(showObjective);
+            if (showObjective)
+            {
+                bigObjective.anchoredPosition = ToBigMap(objective.Value);
+                float pulse = 1f + 0.15f * Mathf.Sin(Time.unscaledTime * 5f);
+                bigObjective.localScale = new Vector3(pulse, pulse, 1f);
+            }
+            while (bigEnemyDots.Count < enemies.Count) bigEnemyDots.Add(BigMarker("Enemy", dotSprite, 10f, new Color(1f, 0.25f, 0.25f)));
+            for (int i = 0; i < bigEnemyDots.Count; i++)
+            {
+                var enemy = i < enemies.Count ? enemies[i] : null;
+                bool show = enemy != null && enemy.isActiveAndEnabled && !enemy.IsDead && IsExplored(enemy.transform.position);
+                if (bigEnemyDots[i].gameObject.activeSelf != show) bigEnemyDots[i].gameObject.SetActive(show);
+                if (!show) continue;
+                bigEnemyDots[i].anchoredPosition = ToBigMap(enemy.transform.position);
+                float size = enemy.IsBoss ? 18f : 10f;
+                bigEnemyDots[i].sizeDelta = new Vector2(size, size);
+                bigEnemyDots[i].GetComponent<Image>().color = enemy.IsBoss ? new Color(1f, 0.55f, 0.1f) : new Color(1f, 0.25f, 0.25f);
+            }
+            bigObjective.SetAsLastSibling();
+            bigPlayer.SetAsLastSibling();
+        }
+
+        // Mô tả: Ô tại vị trí thế giới đã được khám phá chưa.
+        private bool IsExplored(Vector2 world)
+        {
+            var cell = ground.WorldToCell(world);
+            int ix = cell.x - cells.xMin, iy = cell.y - cells.yMin;
+            return ix >= 0 && iy >= 0 && ix < cells.size.x && iy < cells.size.y && explored[iy * cells.size.x + ix];
         }
 
         // Mô tả: Khám phá các ô trong bán kính 7 quanh người chơi (chỉ khi đổi ô): tô màu tường hoặc sàn, ô đã khám phá bỏ qua.

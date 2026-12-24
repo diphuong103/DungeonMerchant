@@ -80,7 +80,9 @@ namespace DungeonMerchant.UI
 
         private void Build()
         {
-            Transform bar = transform.Find("HUD - Skills");
+            // [TÌM] hotbar prefab PF_Hotbar | [TIM] hotbar prefab PF_Hotbar
+            // Hotbar nằm trong prefab PF_Hotbar (con trực tiếp của canvas); vẫn hỗ trợ bố cục cũ đặt thẳng dưới canvas.
+            Transform bar = HotbarLookup.Find(transform, "HUD - Skills");
             if (bar == null)
                 return;
 
@@ -161,6 +163,15 @@ namespace DungeonMerchant.UI
                 btn.onClick.AddListener(() => TryCastSkill(index));
             }
 
+            // Dòng gợi ý đã dựng sẵn trong prefab thì dùng luôn (giữ vị trí/kiểu chữ người dùng chỉnh), chỉ tạo mới khi thiếu.
+            Transform bakedHint = bar.Find("Weapon Action Hint");
+            if (bakedHint != null && bakedHint.GetComponent<TMP_Text>() != null)
+            {
+                weaponActionHint = bakedHint.GetComponent<TMP_Text>();
+                weaponActionHint.text = string.Empty;
+                built = true;
+                return;
+            }
             var hintObject = new GameObject("Weapon Action Hint", typeof(RectTransform), typeof(TextMeshProUGUI));
             hintObject.transform.SetParent(bar, false);
             var hintRect = (RectTransform)hintObject.transform;

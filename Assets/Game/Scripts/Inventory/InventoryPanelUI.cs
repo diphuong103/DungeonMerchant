@@ -38,6 +38,11 @@ public sealed class InventoryPanelUI : MonoBehaviour
     {
         ResolveReferences();
         Build();
+        // [TÌM] ô trang bị trong túi đồ hầm ngục
+        // [TIM] o trang bi trong tui do ham nguc
+        // Scene Sảnh gắn sẵn EquipmentPanelUI; túi đồ ở Level 1/Level 2 thì chưa -> tự thêm để mọi màn đều có
+        // dải ô Vũ khí 1/2, Giáp, Mũ, Phụ kiện (bấm để tháo, kéo thả để mặc).
+        if (GetComponent<EquipmentPanelUI>() == null) gameObject.AddComponent<EquipmentPanelUI>();
     }
 
     private void OnEnable()

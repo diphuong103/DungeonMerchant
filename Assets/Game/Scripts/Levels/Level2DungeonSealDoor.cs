@@ -83,11 +83,14 @@ namespace DungeonMerchant.Levels
             GUIStyle style = new GUIStyle(GUI.skin.box)
             {
                 alignment = TextAnchor.MiddleCenter,
-                fontSize = 15,
+                fontSize = Mathf.Max(12, Mathf.RoundToInt(17f * Screen.height / 1080f)),
                 fontStyle = FontStyle.Bold,
                 normal = { textColor = Color.white }
             };
-            GUI.Box(new Rect((Screen.width - 340f) * 0.5f, Screen.height - 88f, 340f, 36f), text, style);
+            // [TÌM] dòng nhắc đè lên hotbar | [TIM] dong nhac de len hotbar
+            // Hotbar chiếm ~200 px đáy (khung 1080p) nên dòng nhắc đặt phía trên nó.
+            float scale = Screen.height / 1080f, width = 380f * scale, height = 40f * scale;
+            GUI.Box(new Rect((Screen.width - width) * 0.5f, Screen.height - 240f * scale - height, width, height), text, style);
         }
 
         // Mô tả: Lưu thông báo và thời điểm hết hiển thị (2.5 giây theo thời gian thực).

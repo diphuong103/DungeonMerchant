@@ -212,6 +212,7 @@ MonoBehaviour:
   - displayName: "L\u1ED1i v\xE0o"
     sealName: "\u1EA4n C\u1ED5ng"
     rewardItem: I127
+    sealIcon: {fileID: 21300000, guid: 1e82647d8c051404cb826a661153e8a1, type: 3}
     triggerCell: {x: 6, y: -12}
     sealCell: {x: 7, y: -18}
     triggerSize: {x: 10.2, y: 1.2}
@@ -386,6 +387,7 @@ MonoBehaviour:
   - displayName: "H\xE0nh lang c\u1ED5"
     sealName: "\u1EA4n B\xF3ng"
     rewardItem: I130
+    sealIcon: {fileID: 21300000, guid: 785965217d259a04cbd7ae308e47fce8, type: 3}
     triggerCell: {x: 17, y: -12}
     sealCell: {x: 19, y: -17}
     triggerSize: {x: 10.2, y: 2.2}
@@ -489,6 +491,7 @@ MonoBehaviour:
   - displayName: "Ph\xF2ng nguy\u1EC1n r\u1EE7a"
     sealName: "\u1EA4n Nguy\u1EC1n"
     rewardItem: I127
+    sealIcon: {fileID: 21300000, guid: 8c4dcde60d3f55341a51d8766a2c8646, type: 3}
     triggerCell: {x: 20, y: -21}
     sealCell: {x: 22, y: -24}
     triggerSize: {x: 6, y: 1.2}
@@ -718,6 +721,7 @@ MonoBehaviour:
   - displayName: "\u0110i\u1EC7n th\u1EDD c\u1ED5"
     sealName: "\u1EA4n \u0110i\u1EC7n"
     rewardItem: I127
+    sealIcon: {fileID: 21300000, guid: f063d407bf8e53644833d8cae5734641, type: 3}
     triggerCell: {x: 31, y: -10}
     sealCell: {x: 33, y: -9}
     triggerSize: {x: 2, y: 2}
@@ -885,6 +889,7 @@ MonoBehaviour:
   - displayName: "Ph\xF2ng Boss"
     sealName: 
     rewardItem: 
+    sealIcon: {fileID: 0}
     triggerCell: {x: 44, y: -12}
     sealCell: {x: 0, y: 0}
     triggerSize: {x: 2, y: 2}
@@ -1063,6 +1068,7 @@ MonoBehaviour:
     type: 3}
   chestSprite: {fileID: 3585194248103084266, guid: e1f2187407b59ab43ac4c452b2c42727,
     type: 3}
+  lightShardSprite: {fileID: 21300000, guid: 0d9661e2f8df5c849aa71069773d3b45, type: 3}
   ritualCell: {x: 48, y: -12}
   bossCell: {x: 48, y: -12}
   chestCell: {x: 29, y: -23}

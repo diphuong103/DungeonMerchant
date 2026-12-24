@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d8d418b366f0ea4f815ca648858f24f, type: 3}
+  m_Name: DungeonHudSkin
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonMerchant.UI.DungeonHudSkin
+  panel: {fileID: 21300000, guid: 6af38e6d009f1dd4ca7e9695ced19e37, type: 3}
+  portrait: {fileID: 21300000, guid: 5a7c1e8f87230c24e93b55ba5d98dd9b, type: 3}
+  portraitFrame: {fileID: 21300000, guid: d01b29d888ced9943924d2d1dc559250, type: 3}
+  barBack: {fileID: 21300000, guid: 4d6b40e034706d747ac3328b9b929e00, type: 3}
+  hpFill: {fileID: 21300000, guid: 0227a0a6f8290b8418c7b3d635b4ea0e, type: 3}
+  mpFill: {fileID: 21300000, guid: 5219ac097a720c144b6ec3004abe796d, type: 3}
+  expFill: {fileID: 21300000, guid: d2f8fd275739ac04d81e291da92b20e4, type: 3}
+  buttonNormal: {fileID: 21300000, guid: 026696dc93169be4ab2fd9a9e7499e38, type: 3}
+  buttonHighlight: {fileID: 21300000, guid: f528f2804297898498f98ccb2e499710, type: 3}
+  buttonPressed: {fileID: 21300000, guid: 34e1a196c9bbbcc41ba78ff8956ef434, type: 3}
+  bagIcon: {fileID: 21300000, guid: 7c3e7a7fcf15ced43ac249458f463785, type: 3}

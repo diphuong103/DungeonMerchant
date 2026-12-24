@@ -26,7 +26,17 @@ namespace DungeonMerchant.Levels
             run.Stats.LevelChanged += LevelChanged;
             if (canvas == null) Build();
             KeepClearOfHotbar();
+            HideStaticKeyHint();
             BuildMinimap();
+        }
+
+        // [TÌM] đồng bộ HUD hầm ngục với Hub | ẩn dòng chữ phím tắt cũ
+        // Mô tả: Hàng nút TÚI ĐỒ / TẠM DỪNG (DungeonHudSync) thay dòng chữ "B: Túi đồ • Tab…" đã lưu sẵn trong scene.
+        private void HideStaticKeyHint()
+        {
+            if (canvas == null || DungeonMerchant.UI.DungeonHudSync.Instance == null) return;
+            Transform hint = canvas.transform.Find("Menu keys");
+            if (hint != null) hint.gameObject.SetActive(false);
         }
 
         // The level hotbar (skills + quick items, with its header labels) fills about the bottom 200 px
@@ -88,7 +98,9 @@ namespace DungeonMerchant.Levels
             objective = Text(root.transform, "Objective", new Vector2(1f, 1f), new Vector2(-32f, -36f), new Vector2(530f, 90f), 23f);
             seals = Text(root.transform, "Seals", new Vector2(1f, 1f), new Vector2(-32f, -132f), new Vector2(530f, 40f), 22f);
             wave = Text(root.transform, "Wave", new Vector2(1f, 1f), new Vector2(-32f, -176f), new Vector2(530f, 35f), 20f);
-            Text(root.transform, "Menu keys", new Vector2(0f, 1f), new Vector2(32f, -260f), new Vector2(570f, 35f), 20f).text = "B: Túi đồ   •   Tab: Nhân vật   •   P: Tạm dừng";
+            // [TÌM] đồng bộ HUD hầm ngục với Hub: hàng nút TÚI ĐỒ / TẠM DỪNG (DungeonHudSync) thay dòng chữ phím tắt.
+            if (DungeonMerchant.UI.DungeonHudSync.Instance == null)
+                Text(root.transform, "Menu keys", new Vector2(0f, 1f), new Vector2(32f, -260f), new Vector2(570f, 35f), 20f).text = "B: Túi đồ   •   Tab: Nhân vật   •   P: Tạm dừng";
             message = Text(root.transform, "Message", new Vector2(0.5f, 0f), new Vector2(0f, MessageTop), new Vector2(980f, 95f), 25f);
             message.alignment = TextAlignmentOptions.Center;
             prompt = Text(root.transform, "Interaction", new Vector2(0.5f, 0f), new Vector2(0f, PromptTop), new Vector2(900f, 45f), 26f);
@@ -123,6 +135,7 @@ namespace DungeonMerchant.Levels
         private long waveKey = long.MinValue;
         private int markerKey = -1;
         private int bossHealthKey = -1;
+        private DungeonMerchant.UI.BossHealthFrame bossFrame;
         private readonly System.Text.StringBuilder builder = new System.Text.StringBuilder(96);
 
         // Strings are only rebuilt when the values they show change, so the HUD allocates nothing on quiet frames.
@@ -251,6 +264,21 @@ namespace DungeonMerchant.Levels
             for (int i = 0; i < actors.Count; i++)
                 if (actors[i] != null && actors[i].Definition.tier == CryptEnemyTier.FinalBoss) { bossActor = actors[i]; break; }
             bool show = bossActor != null && !run.Victory;
+            // [TÌM] khung máu boss màn 1 | [TIM] khung mau boss man 1
+            // Framed boss bar (portrait, phase, damage trail) replaces the plain title + thin line.
+            if (bossFrame == null && canvas != null)
+                bossFrame = DungeonMerchant.UI.BossHealthFrame.Create((RectTransform)canvas.transform, objective != null ? objective.font : null);
+            if (bossFrame != null)
+            {
+                if (bossRoot.activeSelf) bossRoot.SetActive(false);
+                bossFrame.Show(show);
+                if (bossActor == null) return;
+                var sprite = bossActor.GetComponent<SpriteRenderer>();
+                bossFrame.Set(bossActor.Definition.displayName, sprite != null ? sprite.sprite : null,
+                    bossActor.Health.CurrentHealth, bossActor.Health.MaxHealth,
+                    run.BossPhaseTwo ? "GIAI ĐOẠN 2 · CUỒNG NỘ" : "GIAI ĐOẠN 1");
+                return;
+            }
             if (bossRoot.activeSelf != show) bossRoot.SetActive(show);
             if (bossActor == null) return;
             int current = bossActor.Health.CurrentHealth, max = bossActor.Health.MaxHealth;

@@ -30,6 +30,12 @@ namespace DungeonMerchant.UI
         [SerializeField] private TMP_Text value;
         [SerializeField] private Image[] phaseDiamonds = new Image[PhaseCount];
         private int litPhaseCount = -1;
+        // [TÌM] khung máu boss đồng bộ màn 1 | [TIM] khung mau boss dong bo man 1
+        // Khung máu boss cố định giữa-trên màn hình, dùng chung với màn 1 (BossHealthFrame).
+        // Hiện khi boss trong tầm nhìn và giữ thêm vài giây sau khi boss ra khỏi màn hình.
+        private BossHealthFrame topFrame;
+        private float topFrameVisibleUntil;
+        private const float TopFrameLinger = 4f;
 
         // Mô tả: Dựng thanh máu boss nếu chưa có trong prefab và tìm boss màn 2.
         private void Awake()
@@ -48,8 +54,11 @@ namespace DungeonMerchant.UI
             if (boss == null || !boss.gameObject.activeInHierarchy || !boss.IsInitialized || boss.IsDead)
             {
                 panel.SetActive(false);
+                if (topFrame != null) { topFrame.Show(false); topFrameVisibleUntil = 0f; }
                 return;
             }
+
+            if (UpdateTopFrame()) { panel.SetActive(false); return; }
 
             panel.SetActive(true);
             if (!PlaceAboveBoss())
@@ -70,6 +79,40 @@ namespace DungeonMerchant.UI
                 for (int i = 0; i < phaseDiamonds.Length; i++)
                     phaseDiamonds[i].sprite = i < litCount ? phaseDiamondLit : phaseDiamondEmpty;
             }
+        }
+
+        // Mô tả: Cập nhật khung máu boss giữa-trên (giống màn 1). Trả true nếu khung đang dùng (thanh nổi trên đầu boss bị ẩn);
+        //   false nếu không tạo được khung (khi đó giữ thanh nổi cũ làm dự phòng).
+        private bool UpdateTopFrame()
+        {
+            if (topFrame == null && canvasRect != null)
+                topFrame = BossHealthFrame.Create(canvasRect, title != null ? title.font : TMP_Settings.defaultFontAsset);
+            if (topFrame == null) return false;
+            if (BossOnScreen()) topFrameVisibleUntil = Time.time + TopFrameLinger;
+            bool show = Time.time <= topFrameVisibleUntil;
+            topFrame.Show(show);
+            if (show)
+            {
+                SpriteRenderer sprite = boss.GetComponent<SpriteRenderer>();
+                if (sprite == null) sprite = boss.GetComponentInChildren<SpriteRenderer>();
+                float ratio = boss.MaxHealth > 0 ? Mathf.Clamp01((float)boss.CurrentHealth / boss.MaxHealth) : 0f;
+                int segment = Mathf.Clamp(Mathf.CeilToInt(ratio * PhaseCount), 1, PhaseCount);
+                topFrame.Set(GetBossTitle(boss.gameObject.name), sprite != null ? sprite.sprite : null,
+                    boss.CurrentHealth, boss.MaxHealth, "SINH LỰC " + segment + "/" + PhaseCount, 0f);
+            }
+            return true;
+        }
+
+        // Mô tả: Boss có nằm trong khung hình camera chính không (dựa trên tâm sprite).
+        private bool BossOnScreen()
+        {
+            Camera camera = Camera.main;
+            if (camera == null) return false;
+            SpriteRenderer bossRenderer = boss.GetComponent<SpriteRenderer>();
+            if (bossRenderer == null) bossRenderer = boss.GetComponentInChildren<SpriteRenderer>();
+            Vector3 point = bossRenderer != null ? bossRenderer.bounds.center : boss.transform.position;
+            Vector3 view = camera.WorldToViewportPoint(point);
+            return view.z > 0f && view.x > -0.05f && view.x < 1.05f && view.y > -0.05f && view.y < 1.05f;
         }
 
         // Mô tả: Tìm EnemyBrain có IsBoss trong cảnh (kể cả đang ẩn).

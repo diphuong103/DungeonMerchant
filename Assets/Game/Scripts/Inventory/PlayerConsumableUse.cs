@@ -67,6 +67,29 @@ public sealed class PlayerConsumableUse : MonoBehaviour
         return true;
     }
 
+    // [TÌM] thời gian hồi bình vật phẩm | hồi chiêu vật phẩm
+    // [TIM] thoi gian hoi binh vat pham | hoi chieu vat pham
+    // Mô tả: Số giây còn lại trước khi dùng lại được vật phẩm (hồi chiêu dùng chung theo loại hiệu ứng). 0 = sẵn sàng.
+    public float GetCooldownRemaining(ItemData item)
+    {
+        if (item == null || item.Cooldown <= 0f) return 0f;
+        return effectCooldownUntil.TryGetValue(item.EffectType, out float readyAt) ? Mathf.Max(0f, readyAt - Time.time) : 0f;
+    }
+
+    // Mô tả: Lý do ngắn (in hoa) khi vật phẩm không dùng được lúc này: đang hồi, máu/năng lượng đã đầy, chưa đủ cấp; null nếu dùng được.
+    public string GetBlockReason(string itemId)
+    {
+        ItemData item = inventory != null && inventory.Database != null ? inventory.Database.Get(itemId) : null;
+        if (item == null || !item.IsConsumable) return "KHÔNG THỂ DÙNG";
+        if (inventory.CountOf(itemId) <= 0) return "HẾT VẬT PHẨM";
+        if (stats != null && item.RequiredLevel > stats.Level) return "CẦN CẤP " + item.RequiredLevel;
+        float wait = GetCooldownRemaining(item);
+        if (wait > 0f) return "ĐANG HỒI " + Mathf.CeilToInt(wait) + "s";
+        if (item.EffectType == ItemEffectType.HealHP && health != null && health.CurrentHealth >= health.MaxHealth) return "MÁU ĐÃ ĐẦY";
+        if (item.EffectType == ItemEffectType.RestoreMana && stats != null && stats.CurrentMana >= stats.MaxMana) return "NĂNG LƯỢNG ĐÃ ĐẦY";
+        return null;
+    }
+
     // Mô tả: Hồi 'amount' mana qua PlayerStats; trả về false nếu mana đã đầy.
     public bool RestoreMana(int amount)
     {

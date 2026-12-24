@@ -125,6 +125,8 @@ namespace DungeonMerchant.Core
                 if (!string.IsNullOrEmpty(path) && path.StartsWith(keyboard, StringComparison.OrdinalIgnoreCase))
                 {
                     string key = path.Substring(keyboard.Length);
+                    // "digit1".."digit0" → "1".."0" (the device's display name can come back as the raw control name).
+                    if (key.Length == 6 && key.StartsWith("digit", StringComparison.OrdinalIgnoreCase)) return key.Substring(5);
                     switch (key)
                     {
                         case "upArrow": return "Mũi tên lên";

@@ -33,6 +33,8 @@ namespace DungeonMerchant.Levels
     [Serializable] public sealed class CryptZone
     {
         public string displayName, sealName, rewardItem;
+        // [TÌM] icon ấn triệu hồi boss | [TIM] icon an trieu hoi boss
+        public Sprite sealIcon;
         public Vector2Int triggerCell, sealCell;
         public Vector2 triggerSize;
         public Vector2Int[] markers, floorCells;
@@ -57,6 +59,10 @@ namespace DungeonMerchant.Levels
         public CryptZone[] zones;
         public CryptGateDefinition[] gates;
         public Sprite brazierSprite, pillarSprite, chestSprite;
+        // Ground sprite of 'Hạt Sáng' (dropped by the Final Boss's servants).
+        public Sprite lightShardSprite;
+        // Mô tả: Icon của Ấn thứ 'index' (null nếu chưa gán).
+        public Sprite SealIcon(int index) => zones != null && index >= 0 && index < zones.Length ? zones[index].sealIcon : null;
         public Vector2Int ritualCell = new Vector2Int(48, -12);
         public Vector2Int bossCell = new Vector2Int(48, -12);
         public Vector2Int chestCell = new Vector2Int(29, -23);

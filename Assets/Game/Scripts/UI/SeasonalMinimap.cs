@@ -48,8 +48,24 @@ namespace FourSeasonsWorld
         {
             if(canvas==null)Build();
             AddMarkers();
+            EnableClickToggle();
             Layout();
         }
+        // [TÌM] click minimap mở bản đồ lớn | [TIM] click minimap mo ban do lon
+        // Mô tả: Cho phép click chuột vào minimap để mở bản đồ lớn (click lần nữa để thu nhỏ), giống phím Map (N).
+        void EnableClickToggle()
+        {
+            if(canvas.GetComponent<GraphicRaycaster>()==null)canvas.gameObject.AddComponent<GraphicRaycaster>();
+            map.raycastTarget=true;
+            var button=map.GetComponent<Button>();
+            if(button==null)button=map.gameObject.AddComponent<Button>();
+            button.transition=Selectable.Transition.None;
+            var navigation=button.navigation;navigation.mode=Navigation.Mode.None;button.navigation=navigation;
+            button.onClick.RemoveListener(ToggleExpanded);
+            button.onClick.AddListener(ToggleExpanded);
+        }
+        // Mô tả: Mở/thu bản đồ lớn.
+        public void ToggleExpanded(){expanded=!expanded;Layout();}
         [ContextMenu("Create Editable Minimap")]
         void Build()
         {
@@ -105,12 +121,15 @@ namespace FourSeasonsWorld
             frameImage.sprite=expanded?bigMapFrame:minimapFrame;
             frameImage.type=expanded?Image.Type.Sliced:Image.Type.Simple;
             frameImage.fillCenter=false;
+            // [TÌM] chữ tiêu đề minimap đè viền | [TIM] chu tieu de minimap de vien
+            // Small map: the caption sits under the disc (it used to overlap the frame's top), centred on it.
             heading.rectTransform.anchorMin=heading.rectTransform.anchorMax=expanded?new Vector2(.5f,.5f):new Vector2(1,1);
-            heading.rectTransform.pivot=expanded?new Vector2(.5f,0):new Vector2(1,1);
-            heading.rectTransform.anchoredPosition=expanded?new Vector2(0,390):new Vector2(-24,-18);
-            heading.rectTransform.sizeDelta=new Vector2(expanded?620:310,32);
+            heading.rectTransform.pivot=expanded?new Vector2(.5f,0):new Vector2(.5f,1);
+            heading.rectTransform.anchoredPosition=expanded?new Vector2(0,390):new Vector2(-24-128,-52-256-8);
+            heading.rectTransform.sizeDelta=new Vector2(expanded?620:300,26);
             heading.alignment=TextAnchor.MiddleCenter;
-            heading.fontSize=22;
+            heading.fontSize=expanded?22:17;
+            if(heading.GetComponent<Outline>()==null){var outline=heading.gameObject.AddComponent<Outline>();outline.effectColor=new Color(0,0,0,.85f);outline.effectDistance=new Vector2(1.5f,-1.5f);}
         }
         void Update()
         {
@@ -119,7 +138,7 @@ namespace FourSeasonsWorld
             canvas.enabled=!blocked;
             if(blocked)return;
             bool toggle=DungeonMerchant.Core.GameInputService.UIPressed("Map");
-            if(toggle){expanded=!expanded;Layout();}
+            if(toggle)ToggleExpanded();
             if(player==null)
             {
                 var go=GameObject.FindGameObjectWithTag("Player");

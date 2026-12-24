@@ -386,6 +386,7 @@ namespace DungeonMerchant.Levels
                 origins[i]=(Vector2)Player.position+new Vector2(Mathf.Cos(angle),Mathf.Sin(angle))*1.5f;
                 offerings[i]=Mark("Ấn dâng ngai",origins[i],Color.yellow,.6f,Effects);
                 offerings[i].GetComponent<SpriteRenderer>().sprite=CryptMarkerArt.Get(false);
+                ApplySprite(offerings[i],definition.SealIcon(i),.85f);
                 offerings[i].AddComponent<CryptReadability>().Radius=1f;
             }
             float elapsed=0f;
@@ -438,10 +439,12 @@ namespace DungeonMerchant.Levels
             if (!CanSummon()) return;
             int room = definition.bossSummonCap - actors.Count(a => a != null && a.BossAdd) - PendingSpawns;
             count = Mathf.Min(count, room);
-            var ids = definition.bossSummonIds != null && definition.bossSummonIds.Length > 0 ? definition.bossSummonIds : new[] { "crypt_acolyte" };
+            // [TÌM] boss triệu hồi quái các khu trước | [TIM] boss trieu hoi quai cac khu truoc
+            // Random regular/elite enemies from the four zones already cleared (fallback: bossSummonIds).
+            var ids = SummonPool();
             for (int i = 0; i < count; i++)
             {
-                string id = ids[summonIndex++ % ids.Length];
+                string id = ids[UnityEngine.Random.Range(0, ids.Count)]; summonIndex++;
                 if (definition.Enemy(id) == null) continue;
                 float angle = (summonIndex * 137f) * Mathf.Deg2Rad;
                 PendingSpawns++;
@@ -449,6 +452,31 @@ namespace DungeonMerchant.Levels
             }
         }
         private int summonIndex;
+        private List<string> summonPool;
+        // Mô tả: Danh sách quái thường/tinh anh xuất hiện ở 4 khu trước (khu 1–4), dùng để boss triệu hồi ngẫu nhiên.
+        private List<string> SummonPool()
+        {
+            if (summonPool != null && summonPool.Count > 0) return summonPool;
+            summonPool = new List<string>();
+            for (int z = 0; z < definition.zones.Length && z < 4; z++)
+            {
+                var waves = definition.zones[z].waves;
+                if (waves == null) continue;
+                foreach (var wave in waves)
+                {
+                    if (wave == null || wave.enemies == null) continue;
+                    foreach (var spawn in wave.enemies)
+                    {
+                        var data = spawn != null ? definition.Enemy(spawn.enemyId) : null;
+                        if (data != null && data.prefab != null && data.tier <= CryptEnemyTier.Elite && !summonPool.Contains(data.id))
+                            summonPool.Add(data.id);
+                    }
+                }
+            }
+            if (summonPool.Count == 0)
+                summonPool.AddRange(definition.bossSummonIds != null && definition.bossSummonIds.Length > 0 ? definition.bossSummonIds : new[] { "crypt_acolyte" });
+            return summonPool;
+        }
         // Mô tả: Vị trí đài điện thờ tiếp theo để bắn tia hư không (xoay vòng).
         public Vector2 NextBeamOrigin() => World(definition.beamCells[beamIndex++ % definition.beamCells.Length]);
         // Mô tả: Đặt hồi chiêu tia điện thờ 8 giây.
@@ -929,7 +957,14 @@ namespace DungeonMerchant.Levels
             var go = Mark(label, position, color, kind == CryptPickupKind.Exit ? 1.4f : 0.5f, stageRoot.transform);
             if (kind == CryptPickupKind.Rest) ApplySprite(go, definition.brazierSprite, 1.2f);
             if (kind == CryptPickupKind.Chest) ApplySprite(go, definition.chestSprite, 1.2f);
-            if (kind == CryptPickupKind.Seal) go.GetComponent<SpriteRenderer>().sprite = CryptMarkerArt.Get(false);
+            if (kind == CryptPickupKind.Seal)
+            {
+                go.GetComponent<SpriteRenderer>().sprite = CryptMarkerArt.Get(false);
+                ApplySprite(go, definition.SealIcon(index), 0.9f); // seal icon (Cổng / Bóng / Nguyền / Điện) when assigned
+            }
+            // [TÌM] hình Hạt Sáng rơi khi đánh boss | [TIM] hinh hat sang roi khi danh boss
+            if (kind == CryptPickupKind.Light && definition.lightShardSprite != null)
+                DungeonMerchant.World.GroundLootVisual.Apply(go, definition.lightShardSprite, new Color(0.45f, 0.9f, 1f), 1);
             if (kind == CryptPickupKind.Exit) go.GetComponent<SpriteRenderer>().sprite = CryptMarkerArt.Get(true);
             if ((kind == CryptPickupKind.Item || kind == CryptPickupKind.Gold)
                 && Inventory.Database.TryGet(item, out var itemData) && itemData.Icon != null)

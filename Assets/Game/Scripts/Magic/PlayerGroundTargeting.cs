@@ -139,6 +139,8 @@ namespace DungeonMerchant.Player
             { reason = "Vị trí không hợp lệ"; return false; }
             if (Vector2.Distance(transform.position,point) > CastRange + 0.001f)
             { reason = "Ngoài tầm tung chiêu"; return false; }
+            // Re-scan after a scene change (cached tilemaps destroyed) - stale lists rejected every point.
+            if (floorsCached && floors.Exists(f => f == null)) floorsCached = false;
             if (!floorsCached) CacheFloors();
             if (floors.Count > 0 && !floors.Exists(f => f != null && f.HasTile(f.WorldToCell(point))))
             { reason = "Chọn vị trí trên mặt đất"; return false; }
@@ -159,20 +161,24 @@ namespace DungeonMerchant.Player
             return true;
         }
 
-        // Mô tả: Tìm các Tilemap sàn trong cảnh một lần: ưu tiên tên chứa 'Grass', dự phòng 'Floor'/'Ground'; bỏ qua Wall/Cliff/Border.
+        // [TÌM] không tung được chiêu vùng | kiểm tra mặt đất
+        // [TIM] khong tung duoc chieu vung | kiem tra mat dat
+        // Mô tả: Tìm các Tilemap nền trong cảnh: mọi lớp đi được (Grass, Ground, Floor, Paths, Paving, Bridges, Earth…),
+        //   bỏ qua tường/vách/viền/va chạm/nước. Trước đây chỉ lấy lớp tên 'Grass' nên đường đi, nền vùng mùa thu… bị báo
+        //   "Chọn vị trí trên mặt đất" và không tung được chiêu.
         private void CacheFloors()
         {
             floorsCached = true; floors.Clear();
-            var fallback = new List<Tilemap>();
+            string[] blocked = { "Wall", "Cliff", "Border", "Collision", "Water", "Shadow", "Roof" };
             foreach (var map in FindObjectsByType<Tilemap>(FindObjectsSortMode.None))
             {
                 if (!map.gameObject.activeInHierarchy || map.gameObject.scene != gameObject.scene) continue;
-                string name = map.name;
-                if (name.IndexOf("Wall",StringComparison.OrdinalIgnoreCase)>=0 || name.IndexOf("Cliff",StringComparison.OrdinalIgnoreCase)>=0 || name.IndexOf("Border",StringComparison.OrdinalIgnoreCase)>=0) continue;
-                if (name.IndexOf("Grass",StringComparison.OrdinalIgnoreCase)>=0) floors.Add(map);
-                else if (name.IndexOf("Floor",StringComparison.OrdinalIgnoreCase)>=0 || name.IndexOf("Ground",StringComparison.OrdinalIgnoreCase)>=0) fallback.Add(map);
+                string name = map.name; bool skip = false;
+                foreach (string word in blocked)
+                    if (name.IndexOf(word, StringComparison.OrdinalIgnoreCase) >= 0) { skip = true; break; }
+                var renderer = map.GetComponent<TilemapRenderer>();
+                if (!skip && renderer != null && renderer.enabled) floors.Add(map);
             }
-            if (floors.Count == 0) floors.AddRange(fallback);
         }
 
         // Mô tả: Chuột có đang nằm trên UI (GraphicRaycaster) không, để click vào nút không bị hiểu là tung chiêu.
@@ -217,11 +223,23 @@ namespace DungeonMerchant.Player
         private void OnGUI()
         {
             if (!IsTargeting || Time.timeScale <= 0f || DungeonMerchant.Core.WorldInputGate.Blocked) return;
-            if (hintStyle == null) hintStyle = new GUIStyle(GUI.skin.box){fontSize=16,alignment=TextAnchor.MiddleCenter,richText=true};
+            // [TÌM] khung gợi ý chọn vùng đè lên hotbar | [TIM] khung goi y chon vung de len hotbar
+            // Scaled to the 1080p HUD and drawn above the skill/item hotbar (its top is ~200 px of 1080), never over it.
+            float scale = Screen.height / 1080f;
+            if (hintStyle == null)
+            {
+                hintStyle = new GUIStyle(GUI.skin.box){alignment=TextAnchor.MiddleCenter,richText=true};
+                var background = new Texture2D(1,1){hideFlags=HideFlags.HideAndDontSave};
+                background.SetPixel(0,0,new Color(0.05f,0.04f,0.08f,0.86f)); background.Apply();
+                hintStyle.normal.background = background;
+                hintStyle.normal.textColor = new Color(1f,0.9f,0.7f,1f);
+            }
+            hintStyle.fontSize = Mathf.Max(12, Mathf.RoundToInt(19f*scale));
             string title = selected.name + " · " + DungeonMerchant.Core.GameInputService.Label("Gameplay/Attack") + ": tung chiêu | " + DungeonMerchant.Core.GameInputService.Label("Gameplay/WeaponSkill") + " / Esc: hủy";
             string detail = TargetValid ? selected.castType == "RadialNova" ? "Chọn tâm phát nổ; cầu lửa tỏa ra ngoài vòng" : "Chọn vùng tác dụng" : "<color=#FF7777>"+InvalidReason+"</color>";
-            float width = Mathf.Min(680f,Screen.width-20f);
-            GUI.Box(new Rect((Screen.width-width)*0.5f,Screen.height-120f,width,55f),title+"\n"+detail,hintStyle);
+            float width = Mathf.Min(700f*scale,Screen.width-20f), height = 62f*scale;
+            float top = Screen.height - 222f*scale - height;
+            GUI.Box(new Rect((Screen.width-width)*0.5f,top,width,height),title+"\n"+detail,hintStyle);
         }
     }
 }

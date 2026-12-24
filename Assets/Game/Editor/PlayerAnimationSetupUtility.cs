@@ -439,7 +439,7 @@ public static class PlayerAnimationSetupUtility
         Canvas[] canvases = UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None);
         foreach (Canvas canvas in canvases)
         {
-            Transform bar = canvas.transform.Find("HUD - Skills");
+            Transform bar = DungeonMerchant.UI.HotbarLookup.Find(canvas.transform, "HUD - Skills");
             if (bar == null) continue;
             for (int i = 0; i < 4; i++)
             {

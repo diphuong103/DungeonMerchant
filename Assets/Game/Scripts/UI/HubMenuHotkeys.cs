@@ -31,10 +31,18 @@ namespace Cainos.PixelArtTopDown_Basic
         {
             Instance = this;
             DungeonMerchant.UI.SkillEffectsSettings.Install(settingsPanel);
+            // [TÌM] đồng bộ HUD hầm ngục với Hub | [TIM] dong bo hud ham nguc voi hub
+            // Dungeon overlay: same player panel + clickable navigation row as the Hub.
+            if (GetComponent<DungeonMerchant.UI.DungeonOverlayUI>() != null && GetComponent<DungeonMerchant.UI.DungeonHudSync>() == null)
+                gameObject.AddComponent<DungeonMerchant.UI.DungeonHudSync>();
+            KeepNavigationIconInside("HUD - Top Navigation/Button - Inventory/Backpack Icon Body");
+            SizeNavigationIcon("HUD - Top Navigation/Button - Settings/Settings Cog Center");
             BindCloseButton(inventoryPanel, CloseInventory);
             BindCloseButton(characterPanel, CloseCharacter);
             BindCloseButton(settingsPanel, CloseSettings);
             BindHudButton("Player Portrait", ToggleCharacter);
+            // [TÌM] click avatar mở bảng nhân vật | [TIM] click avatar mo bang nhan vat
+            BindHudButton(transform.Find("HUD - Player/Avatar Placeholder"), ToggleCharacter);
             BindHudButton("Button - Inventory", ToggleInventory);
             BindHudButton("Button - Settings", ToggleSettings);
             if (GetComponent<HubPlayerStatsUI>() == null)
@@ -88,6 +96,8 @@ namespace Cainos.PixelArtTopDown_Basic
         private void HandleEscape()
         {
             if (DungeonMerchant.Player.PlayerGroundTargeting.EscapeConsumedThisFrame) return;
+            // Dungeon big map (DungeonMinimap) closes before the pause menu opens.
+            if (DungeonMerchant.UI.DungeonMinimap.CloseBigMap()) return;
             if (WorldMapScreen.Instance != null && WorldMapScreen.Instance.IsOpen)
             {
                 WorldMapScreen.Instance.Close();
@@ -188,9 +198,30 @@ namespace Cainos.PixelArtTopDown_Basic
                 settingsPanel.SetActive(false);
         }
 
-        private void BindHudButton(string objectName, UnityAction onClick)
+        // Mô tả: Đưa icon túi đồ của nút "TÚI ĐỒ" (Hub) về trong khung nút, ngang hàng icon bánh răng của "CÀI ĐẶT".
+        private void KeepNavigationIconInside(string path)
         {
-            Transform target = FindDescendantByName(transform, objectName);
+            RectTransform icon = transform.Find(path) as RectTransform;
+            if (icon == null || icon.anchoredPosition.x >= 0f) return;
+            icon.anchoredPosition = new Vector2(16f, icon.anchoredPosition.y);
+        }
+
+        // Mô tả: Icon bánh răng của nút "CÀI ĐẶT" chỉ 10x10 (gần như không thấy): cho bằng icon túi đồ 24x24.
+        private void SizeNavigationIcon(string path)
+        {
+            if (!(transform.Find(path) is RectTransform icon) || icon.sizeDelta.x >= 20f) return;
+            icon.anchorMin = icon.anchorMax = icon.pivot = new Vector2(0f, 1f);
+            icon.anchoredPosition = new Vector2(16f, -17f);
+            icon.sizeDelta = new Vector2(24f, 24f);
+            if (icon.GetComponent<Image>() is Image image) image.preserveAspect = true;
+        }
+
+        private void BindHudButton(string objectName, UnityAction onClick) =>
+            BindHudButton(FindDescendantByName(transform, objectName), onClick);
+
+        // Mô tả: Biến target thành nút bấm được (thêm Button nếu thiếu, bật raycast) và gắn hành động click.
+        private static void BindHudButton(Transform target, UnityAction onClick)
+        {
             if (target == null) return;
 
             Button button = target.GetComponent<Button>();

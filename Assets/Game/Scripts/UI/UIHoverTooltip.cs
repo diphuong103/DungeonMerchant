@@ -40,7 +40,11 @@ namespace DungeonMerchant.UI
             if (instance != null && instance.panelRect != null)
                 return instance;
 
-            Canvas targetCanvas = FindTopCanvas();
+            // [TÌM] tooltip lúc hiện lúc không | canvas riêng cho tooltip
+            // [TIM] tooltip luc hien luc khong | canvas rieng cho tooltip
+            // Own overlay canvas: the "top" scene canvas can be the Scene Loader (order 32000, alpha 0 after a load),
+            // which made the tooltip invisible whenever it was created there.
+            Canvas targetCanvas = TooltipCanvas();
             if (targetCanvas == null) return null;
 
             Transform existing = targetCanvas.transform.Find("Runtime Hover Tooltip");
@@ -59,22 +63,23 @@ namespace DungeonMerchant.UI
             return instance;
         }
 
-        private static Canvas FindTopCanvas()
+        private static Canvas tooltipCanvas;
+
+        // Mô tả: Canvas riêng cho tooltip (Screen Space Overlay, nằm trên HUD và popup nhưng dưới màn hình tải),
+        //   không chặn chuột, giữ qua các scene.
+        private static Canvas TooltipCanvas()
         {
-            Canvas[] canvases = FindObjectsByType<Canvas>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
-            Canvas best = null;
-            int bestOrder = int.MinValue;
-            for (int i = 0; i < canvases.Length; i++)
-            {
-                Canvas c = canvases[i];
-                if (c == null || !c.isRootCanvas || c.renderMode == RenderMode.WorldSpace) continue;
-                if (c.sortingOrder >= bestOrder)
-                {
-                    bestOrder = c.sortingOrder;
-                    best = c;
-                }
-            }
-            return best;
+            if (tooltipCanvas != null) return tooltipCanvas;
+            var go = new GameObject("Hover Tooltip Canvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
+            DontDestroyOnLoad(go);
+            tooltipCanvas = go.GetComponent<Canvas>();
+            tooltipCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            tooltipCanvas.sortingOrder = 30000;
+            var scaler = go.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920f, 1080f);
+            scaler.matchWidthOrHeight = 0.5f;
+            return tooltipCanvas;
         }
 
         private void Build(Canvas canvas)

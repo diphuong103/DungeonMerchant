@@ -60,6 +60,9 @@ namespace DungeonMerchant.Levels
             Health.Died += Died;
             readyAt = Time.time + 0.8f + (add ? 0.4f : run.AliveCount * 0.2f);
             specialAt = Time.time + (definition.id == "chain_executioner" ? 3f : 4f);
+            // [TÌM] boss màn 1 ra chiêu nhanh hơn | [TIM] boss man 1 ra chieu nhanh hon
+            // The Final Boss opens with a special after 2.5 s and calls its first servants after 8 s.
+            if (definition.tier == CryptEnemyTier.FinalBoss) { specialAt = Time.time + 2.5f; nextSummonAt = Time.time + 8f; }
             lastProgress = body.position; lastHP = Health.CurrentHealth;
             patrolHome = body.position; lastSeenPlayer = run.Player.position;
             if (residentGuard) PreparePatrol();
@@ -123,6 +126,11 @@ namespace DungeonMerchant.Levels
             }
             if (Definition.ranged && sight && delta.magnitude >= 4f && delta.magnitude <= 6f)
             { body.linearVelocity = Vector2.zero; Play(EnemyMotionState.Idle); return; }
+            // [TÌM] quái chạm vào đẩy lùi người chơi | [TIM] quai cham vao day lui nguoi choi
+            // Quái cận chiến đã sát người chơi nhưng chưa tới lượt đánh (đòn đang hồi / đủ 2 quái đánh cùng lúc) thì đứng chờ,
+            // không tiếp tục đi vào người chơi - trước đây hai Rigidbody cùng khối lượng va nhau nên người chơi bị ủi lùi.
+            if (!Definition.ranged && sight && delta.magnitude <= HoldDistance())
+            { body.linearVelocity = Vector2.zero; Play(EnemyMotionState.Idle); return; }
             Vector2 goal = Definition.ranged && sight && delta.magnitude < 3.5f ? body.position - facing * 2f : target;
             if (Time.time >= pathAt)
             {
@@ -183,6 +191,19 @@ namespace DungeonMerchant.Levels
         }
 
         // Mô tả: Tầm đánh cận chiến theo loại quái: boss 2.2–2.8, quái thường 1.3.
+        // Mô tả: Khoảng cách quái đứng chờ trước người chơi: bán kính quái + bán kính thân người chơi + khe hở 0.2
+        //   (luôn nhỏ hơn tầm đánh cận chiến nên quái vẫn ra đòn được).
+        private float HoldDistance()
+        {
+            if (playerBodyRadius < 0f)
+            {
+                var playerCollider = run.Player != null ? run.Player.GetComponent<Collider2D>() : null;
+                playerBodyRadius = playerCollider != null ? Mathf.Max(playerCollider.bounds.extents.x, playerCollider.bounds.extents.y) : 0.42f;
+            }
+            return Mathf.Min(Definition.radius + playerBodyRadius + 0.2f, MeleeRadius() * 0.85f);
+        }
+        private float playerBodyRadius = -1f;
+
         private float MeleeRadius()
         {
             switch (Definition.id)
@@ -200,8 +221,9 @@ namespace DungeonMerchant.Levels
         // Mô tả: Đến lúc boss cuối triệu hồi chưa: lần đầu khi máu ≤ 80%, sau đó định kỳ trong giai đoạn 2.
         private bool SummonDue()
         {
-            if (!firstSummonDone) return Health.CurrentHealth <= Health.MaxHealth * 4 / 5;
-            return phaseTriggered && run.BossPhaseTwo && Time.time >= nextSummonAt;
+            // First call after 8 s of fighting or at 90% health; then on a timer in both phases.
+            if (!firstSummonDone) return Time.time >= nextSummonAt || Health.CurrentHealth <= Health.MaxHealth * 9 / 10;
+            return Time.time >= nextSummonAt;
         }
 
         // [TÌM] quái màn 1 tấn công người chơi | đòn đánh thường quái màn 1
@@ -306,6 +328,11 @@ namespace DungeonMerchant.Levels
                         yield return Beam(run.NextBeamOrigin(), 1.3f, 0.6f, 20, 0.5f);
                         run.BeamUsed();
                     }
+                    else if (bossSpecialIndex++ % 2 == 1)
+                    {
+                        yield return VoidRain();
+                        fissureReadyAt = Time.time + 6f;
+                    }
                     else
                     {
                         run.Notify("Lãnh Chúa xé toạc mặt đất — tránh khỏi vệt nứt!", 2f);
@@ -318,7 +345,7 @@ namespace DungeonMerchant.Levels
                         yield return new WaitForSeconds(1.3f);
                         fissureReadyAt = Time.time + 7f;
                     }
-                    specialAt = Time.time + (run.BossPhaseTwo ? 0.15f : 7f); break;
+                    specialAt = Time.time + (run.BossPhaseTwo ? 0.15f : 4.5f); break;
             }
             run.ReleaseSpecial(this); readyAt = Time.time + 0.15f; Busy = false;
         }
@@ -328,7 +355,11 @@ namespace DungeonMerchant.Levels
         private IEnumerator Threat(CryptThreatShape shape, Vector2 origin, Vector2 direction, float radius,
             float angle, float width, float warning, int damage, bool sight, float duration)
         {
-            var mark = OwnTell(origin, direction, shape, radius, angle, width, new Color(1f, 0.25f, 0.5f));
+            // Final Boss specials show their danger zone (circle / arc) so the player can read and dodge them.
+            // [TÌM] ô vuông định hướng chiêu boss | [TIM] o vuong dinh huong chieu boss
+            // Vùng dạng đường thẳng (ô chữ nhật chỉ hướng) không hiện - chỉ còn tính sát thương.
+            var mark = OwnTell(origin, direction, shape, radius, angle, width, new Color(1f, 0.25f, 0.5f),
+                Definition.tier == CryptEnemyTier.FinalBoss && shape != CryptThreatShape.Line);
             run.Cue(Definition.id, true);
             yield return new WaitForSeconds(warning);
             while (CanAct() && Time.timeScale <= 0f) yield return null;
@@ -346,7 +377,7 @@ namespace DungeonMerchant.Levels
         {
             run.Cue("beam-warning", false);
             Vector2 heading = ((Vector2)run.Player.position - origin).normalized;
-            var mark = OwnTell(origin, heading, CryptThreatShape.Line, run.SightLength(origin, heading, 10f), 0f, 1f, Color.cyan);
+            var mark = OwnTell(origin, heading, CryptThreatShape.Line, run.SightLength(origin, heading, 10f), 0f, 1f, Color.cyan); // ô chữ nhật chỉ hướng tia: ẩn
             float elapsed = 0f;
             while (elapsed < warning && CanAct() && mark != null)
             {
@@ -382,7 +413,7 @@ namespace DungeonMerchant.Levels
             if (CanAct())
             {
                 Health.Invulnerable = false;
-                run.BeginBossAdds(); firstSummonDone = true; nextSummonAt = Time.time + run.Definition.bossSummonInterval;
+                run.BeginBossAdds(); firstSummonDone = true; nextSummonAt = Time.time + SummonInterval();
                 specialAt = Time.time + 2f; readyAt = Time.time + 0.8f;
             }
             run.ReleaseSpecial(this); Busy = false;
@@ -390,15 +421,50 @@ namespace DungeonMerchant.Levels
 
         // [TÌM] boss màn 1 triệu hồi quái
         // [TIM] boss man 1 trieu hoi quai
-        // Mô tả: Boss cuối làm nghi thức 1.2 giây rồi triệu hồi 2 thuộc hạ quanh mình.
+        // Mô tả: Chu kỳ triệu hồi: giai đoạn 1 ~13 giây, giai đoạn 2 ~9 giây (theo bossSummonInterval = 16).
+        private float SummonInterval() => run.Definition.bossSummonInterval * (run.BossPhaseTwo ? 0.55f : 0.8f);
+        private int bossSpecialIndex;
+
+        // [TÌM] chiêu đặc biệt Mưa Hư Không | [TIM] chieu dac biet mua hu khong
+        // Mô tả: Mưa Hư Không: rải 5 (giai đoạn 2: 7) vòng tím hiện rõ quanh người chơi, mỗi vòng nổ sau 1.1 giây.
+        private IEnumerator VoidRain()
+        {
+            run.Notify("Lãnh Chúa gọi Mưa Hư Không — tránh khỏi các vòng tím!", 2.5f);
+            run.Cue("ritual", false);
+            int count = run.BossPhaseTwo ? 7 : 5;
+            for (int i = 0; i < count && CanAct(); i++)
+            {
+                Vector2 center = (Vector2)run.Player.position + (i == 0 ? Vector2.zero : Random.insideUnitCircle * 2.8f);
+                StartCoroutine(VoidDrop(center));
+                yield return new WaitForSeconds(0.22f);
+            }
+            yield return new WaitForSeconds(1.4f);
+        }
+
+        // Mô tả: Một vòng của Mưa Hư Không: hiện vòng cảnh báo 1.1 giây rồi gây sát thương nếu người chơi đứng trong vòng.
+        private IEnumerator VoidDrop(Vector2 center)
+        {
+            var mark = run.Tell(center, Vector2.up, CryptThreatShape.Circle, 1.25f, 360f, 0f, new Color(0.85f, 0.2f, 1f));
+            yield return new WaitForSeconds(1.1f);
+            while (CanAct() && Time.timeScale <= 0f) yield return null;
+            if (CanAct() && mark != null)
+            {
+                mark.SetActiveColor(Color.red);
+                if (mark.Contains(run.Player.position)) run.PlayerHealth.TakeDamage(Dmg(16), Vector2.up);
+                yield return new WaitForSeconds(0.15f);
+            }
+            if (mark != null) Destroy(mark.gameObject);
+        }
+
+        // Mô tả: Boss cuối làm nghi thức 1.2 giây rồi triệu hồi thuộc hạ (quái ngẫu nhiên từ các khu trước) quanh mình.
         private IEnumerator Summon()
         {
             Busy = true; body.linearVelocity = Vector2.zero;
             Play(EnemyMotionState.Special, 1.2f); windupUntil = Time.time + 1.2f;
             run.Notify("Lãnh Chúa Vực Thẳm triệu hồi thuộc hạ!", 3f); run.Cue("ritual", false);
             yield return new WaitForSeconds(1.2f);
-            if (CanAct()) run.SummonMinions(body.position, 2);
-            firstSummonDone = true; nextSummonAt = Time.time + run.Definition.bossSummonInterval;
+            if (CanAct()) run.SummonMinions(body.position, run.BossPhaseTwo ? 3 : 2);
+            firstSummonDone = true; nextSummonAt = Time.time + SummonInterval();
             run.ReleaseSpecial(this); readyAt = Time.time + 0.6f; Busy = false;
         }
 
@@ -411,6 +477,8 @@ namespace DungeonMerchant.Levels
             {
                 time += Time.deltaTime;
                 Vector2 step = heading * (distance / duration) * Time.deltaTime;
+                // Không lao vào thân người chơi (tránh ủi người chơi lùi lại).
+                if (run.Player != null && Vector2.Distance(body.position + step, run.Player.position) < Definition.radius + Mathf.Max(playerBodyRadius, 0.42f)) break;
                 if (run.CanStep(body.position, step, Definition.radius, Zone)) body.MovePosition(body.position + step);
                 yield return null;
             }

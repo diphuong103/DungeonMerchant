@@ -1,6 +1,6 @@
 {
-    "passed": true,
-    "error": "",
+    "passed": false,
+    "error": "System.InvalidOperationException: Open Gameplay in Edit Mode first.\r\n  at FourSeasonsWorld.SeasonalPackPlacer.RequireScene () [0x0003d] in D:\\projects\\DungeonMerchant\\Assets\\Game\\Editor\\FourSeasons\\SeasonalPackPlacer.cs:46 \r\n  at FourSeasonsWorld.SeasonalPackPlacer.ResolveAndValidate (FourSeasonsWorld.SeasonalLayoutData data, System.Boolean relocate) [0x00000] in D:\\projects\\DungeonMerchant\\Assets\\Game\\Editor\\FourSeasons\\SeasonalPackPlacer.cs:83 \r\n  at TaskCompletionValidation.Run () [0x00a09] in D:\\projects\\DungeonMerchant\\Assets\\Game\\Editor\\TaskCompletionValidation.cs:89 ",
     "checks": [
         "38 recipes including thirteen accessories",
         "Recipe outputs are unique",
@@ -153,8 +153,6 @@
         "Forage adds authored item exactly once",
         "Depleted forage cannot duplicate rewards",
         "Minimap corners match actual 200-unit scene bounds",
-        "Safe Hub boundaries exclude outdoor regions",
-        "All 177 seasonal placements validate",
-        "All 69 seasonal prefabs exist"
+        "Safe Hub boundaries exclude outdoor regions"
     ]
 }

@@ -160,7 +160,7 @@ public static class CryptLevelValidation
                         "Dormant guards do not activate combat or later waves");
                     var menu=Cainos.PixelArtTopDown_Basic.HubMenuHotkeys.Instance;
                     Check(menu!=null && UnityEngine.Object.FindFirstObjectByType<ConsumableQuickBarUI>()!=null, "Inventory menus and quick potion HUD are available");
-                    Check(menu.transform.Find("HUD - Quick Items/Quick Slot 1/Item Icon")!=null, "Quick potion HUD builds its actual slot icons");
+                    Check(DungeonMerchant.UI.HotbarLookup.Find(menu.transform, "HUD - Quick Items")?.Find("Quick Slot 1/Item Icon")!=null, "Quick potion HUD builds its actual slot icons");
                     menu.ToggleInventory(); run.GetComponent<CryptMenuPause>().SendMessage("Update");
                     Check(Time.timeScale==0f, "Inventory menu pauses dungeon simulation");
                     menu.CloseInventory(); run.GetComponent<CryptMenuPause>().SendMessage("Update");

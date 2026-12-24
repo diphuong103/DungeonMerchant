@@ -36,6 +36,7 @@ namespace Cainos.PixelArtTopDown_Basic
                 CreateExperienceLabel();
                 CreateStaminaBar();
                 CreateAvatarGoldBadge();
+                ArrangePlayerPanel();
             }
 
             Transform tracker = transform.Find("HUD - Quest Tracker/Quest Body");
@@ -60,6 +61,50 @@ namespace Cainos.PixelArtTopDown_Basic
             stats.StaminaChanged += RefreshStamina;
             Refresh();
             RefreshStamina(stats.CurrentStamina, stats.EffectiveMaxStamina);
+        }
+
+        // [TÌM] bố cục khung nhân vật HUD | [TIM] bo cuc khung nhan vat hud
+        // Mô tả: Xếp các dòng của khung nhân vật (540x210) cách đều, không dòng nào chạm viền:
+        //   tên → MÁU → NĂNG LƯỢNG → thanh EXP (chữ nằm trong thanh) → thanh THỂ LỰC (chữ nằm trong thanh).
+        //   Dùng chung cho Hub và 2 màn chơi (cùng cấu trúc "HUD - Player").
+        private void ArrangePlayerPanel()
+        {
+            void Row(string name, float y, float height)
+            {
+                if (!(hud.Find(name) is RectTransform rect)) return;
+                rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0f, 1f);
+                rect.anchoredPosition = new Vector2(148f, y);
+                rect.sizeDelta = new Vector2(rect.sizeDelta.x, height);
+            }
+            Row("Player Name", -20f, 30f);
+            foreach (string n in new[] { "HP Back", "HP Fill", "HP Text" }) Row(n, -58f, 26f);
+            foreach (string n in new[] { "MP Back", "MP Fill", "MP Text" }) Row(n, -94f, 22f);
+            foreach (string n in new[] { "EXP Back", "EXP Fill", "Runtime EXP Text" }) Row(n, -126f, 18f);
+            Row("Runtime Stamina Bar", -154f, 18f);
+            if (staminaBack != null) staminaBack.sizeDelta = new Vector2(staminaBack.sizeDelta.x, 18f);
+            if (staminaFill != null) staminaFill.sizeDelta = new Vector2(staminaFill.sizeDelta.x, 18f);
+            if (staminaText != null)
+            {
+                staminaText.fontSize = 14f;
+                staminaText.alignment = TextAlignmentOptions.Center;
+            }
+            if (experienceText != null)
+            {
+                experienceText.fontSize = 14f;
+                experienceText.alignment = TextAlignmentOptions.Center;
+                experienceText.transform.SetAsLastSibling();
+            }
+            foreach (string n in new[] { "HP Text", "MP Text" })
+            {
+                TMP_Text label = hud.Find(n) != null ? hud.Find(n).GetComponent<TMP_Text>() : null;
+                if (label == null) continue;
+                label.enableAutoSizing = true; label.fontSizeMax = 20f; label.fontSizeMin = 14f;
+                label.alignment = TextAlignmentOptions.Center;
+            }
+            // Gold badge sits under the portrait, level with the stamina row.
+            Transform badge = hud.Find("Runtime Gold Badge");
+            if (badge is RectTransform badgeRect && badgeRect.anchorMin == new Vector2(0f, 1f))
+                badgeRect.anchoredPosition = new Vector2(badgeRect.anchoredPosition.x, -150f);
         }
 
         // Mô tả: Hủy đăng ký các sự kiện chỉ số, túi đồ và nhiệm vụ.

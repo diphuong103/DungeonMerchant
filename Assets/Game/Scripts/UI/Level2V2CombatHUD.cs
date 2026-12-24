@@ -64,6 +64,7 @@ namespace DungeonMerchant.UI
         private TMP_Text potionStatus;
         private float statusUntil;
         private System.Action<int> levelChangedHandler;
+        private bool usesSharedPlayerHud;
 
         private static readonly Color Gold = new Color(1f, 0.76f, 0.25f, 1f);
         private static readonly Color PanelColor = new Color(0.045f, 0.035f, 0.075f, 0.94f);
@@ -82,6 +83,22 @@ namespace DungeonMerchant.UI
             if (minimapArt.frame != null) BuildDungeonMinimap();
             else BuildMinimapTexture();
             RefreshIcons();
+        }
+
+        // [TÌM] đồng bộ HUD hầm ngục với Hub | [TIM] dong bo hud ham nguc voi hub
+        // Mô tả: Nếu canvas overlay có khung "HUD - Player" dùng chung (như Hub và Màn 1) thì ẩn khung
+        //   "Player Status" riêng và dòng chữ phím tắt cứng; hàng nút TÚI ĐỒ / TẠM DỪNG thay thế dòng chữ đó.
+        private void Start()
+        {
+            DungeonHudSync shared = DungeonHudSync.Instance;
+            if (shared == null || !shared.HasPlayerHud) return;
+            usesSharedPlayerHud = true;
+            foreach (string legacy in new[] { "Player Status", "Menu Keys" })
+            {
+                Transform target = transform.Find(legacy);
+                if (target != null) target.gameObject.SetActive(false);
+            }
+            RefreshCurrency();
         }
 
         private void OnEnable()
@@ -379,15 +396,25 @@ namespace DungeonMerchant.UI
         {
             if (identityText != null && stats != null)
                 identityText.text = $"CHIẾN BINH HẦM NGỤC     LV.{stats.Level}";
-            if (currencyText != null && inventory != null)
-                currencyText.text = $"VÀNG: {inventory.Gold}    CHÌA KHÓA: {inventory.CountOf("I054")}";
+            RefreshCurrency();
         }
 
         private void RefreshInventory()
         {
             RefreshIcons();
-            if (inventory != null && currencyText != null)
-                currencyText.text = $"VÀNG: {inventory.Gold}    CHÌA KHÓA: {inventory.CountOf("I054")}";
+            RefreshCurrency();
+        }
+
+        // Mô tả: Cập nhật vàng + chìa khóa. Khi dùng khung HUD chung (vàng đã hiện ở huy hiệu ảnh đại diện),
+        //   chỉ hiện số chìa khóa ở dòng thông tin dưới hàng nút điều hướng.
+        private void RefreshCurrency()
+        {
+            if (inventory == null) return;
+            int keys = inventory.CountOf("I054");
+            if (usesSharedPlayerHud && DungeonHudSync.Instance != null)
+                DungeonHudSync.Instance.SetInfo($"CHÌA KHÓA: {keys}");
+            else if (currencyText != null)
+                currencyText.text = $"VÀNG: {inventory.Gold}    CHÌA KHÓA: {keys}";
         }
 
         private void RefreshIcons()

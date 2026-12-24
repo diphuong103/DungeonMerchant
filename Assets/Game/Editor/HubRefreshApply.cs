@@ -193,8 +193,18 @@ namespace DungeonMerchant.Editor
 
         /// <summary>Lays out "HUD - Skills" + "HUD - Quick Items" under <paramref name="canvas"/> as the Hub hotbar.
         /// Also used for the dungeon levels (see LevelHotbarApply).</summary>
+        internal const string HotbarPrefabPath = "Assets/Game/Prefabs/UI/PF_Hotbar.prefab";
+
         internal static void ApplyHotbar(Transform canvas)
         {
+            // [TÌM] hotbar prefab PF_Hotbar | [TIM] hotbar prefab PF_Hotbar
+            // The hotbar is now the shared prefab PF_Hotbar ("HUD - Hotbar"): edit it there, never overwrite it from code.
+            Transform hotbarSkills = DungeonMerchant.UI.HotbarLookup.Find(canvas, "HUD - Skills");
+            if (hotbarSkills != null && hotbarSkills.parent != canvas)
+            {
+                Debug.Log("[Hotbar] " + canvas.name + " dùng prefab " + HotbarPrefabPath + " - mở prefab đó để chỉnh, bỏ qua bố cục bằng code.");
+                return;
+            }
             var skills = canvas.Find("HUD - Skills") as RectTransform;
             var items = canvas.Find("HUD - Quick Items") as RectTransform;
             if (skills == null || items == null)
@@ -227,7 +237,7 @@ namespace DungeonMerchant.Editor
             MakeTransparent(items.GetComponent<Image>());
 
             SetupTitle(skills, "Skills Title", "CHIÊU THỨC", 210);
-            SetupTitle(items, "Hotbar Title", "VẬT PHẨM SỬ DỤNG", 170);
+            SetupTitle(items, "Hotbar Title", "VẬT PHẨM SỬ DỤNG", 190); // centre of the item slots (70..310)
 
             int[] skillX = { 90, 170, 250, 330 };
             int[] itemX = { 70, 150, 230, 310 };

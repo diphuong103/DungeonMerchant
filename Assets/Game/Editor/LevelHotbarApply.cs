@@ -50,8 +50,8 @@ namespace DungeonMerchant.Editor
                 }
 
                 Transform canvas = skills.transform;
-                var skillBar = canvas.Find("HUD - Skills");
-                var itemBar = canvas.Find("HUD - Quick Items");
+                var skillBar = DungeonMerchant.UI.HotbarLookup.Find(canvas, "HUD - Skills");
+                var itemBar = DungeonMerchant.UI.HotbarLookup.Find(canvas, "HUD - Quick Items");
                 if (skillBar == null || itemBar == null)
                 {
                     Debug.LogWarning("[LevelHotbar] Hotbar panels missing under " + canvas.name + " in " + path);
